@@ -4,6 +4,7 @@
  * options it suits. They are for shops of every kind, with no invented proof: no ratings, no counts, no urgency, and
  * no price, stock level or delivery time, which belong to the store.
  */
+import { sizeChart } from './defaults';
 import type { AiExample } from '@catalogue/pack';
 
 const NO_IMAGE = { assetId: null, alt: '' };
@@ -75,6 +76,7 @@ export const BARROW_EXAMPLES: AiExample[] = [
     props: {
       eyebrow: 'Help',
       heading: 'Delivery and returns',
+      initial: 'first',
       items: [
         { question: 'How much is delivery?', answer: [{ type: 'p', spans: [{ text: 'Delivery options and prices for your address are shown at checkout.' }] }] },
         { question: 'How do I return something?', answer: [{ type: 'p', spans: [{ text: 'Email us with your order number. Our returns policy, shown at checkout, says how long you have.' }] }] }
@@ -85,14 +87,16 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'size-table',
     componentId: 'data.table',
     keywords: ['size', 'size chart', 'fit', 'measurements', 'table', 'compare', 'dimensions'],
-    description: 'A size or comparison table with row headings',
-    props: { eyebrow: '', heading: 'Sizes', lead: 'Measurements in centimetres, taken flat.', caption: 'Chest and length by size', rowHeaders: true }
+    description: 'A shirt size chart with row headings and a switch to read centimetres in inches',
+    variants: { layout: 'run' },
+    props: sizeChart()
   },
   {
     id: 'steps-routine',
     componentId: 'content.steps',
     keywords: ['routine', 'steps', 'how to', 'guide', 'preparation', 'brew', 'use', 'care'],
-    description: 'Steps for using a product, in order',
+    description: 'An ordered routine with an icon for each product',
+    variants: { marker: 'icons' },
     props: { eyebrow: 'How to use', heading: 'Three steps', lead: '', steps: [{ icon: 'droplet', title: 'Cleanse', description: 'Massage onto damp skin and rinse.' }, { icon: 'sparkles', title: 'Treat', description: 'Press a few drops into clean skin.' }, { icon: 'sun', title: 'Moisturise', description: 'Finish with a layer of cream.' }], actionLabel: '', actionLink: { type: 'none', target: '' } }
   },
   {
@@ -101,7 +105,7 @@ export const BARROW_EXAMPLES: AiExample[] = [
     keywords: ['about', 'story', 'brand', 'materials', 'craft', 'process', 'picture', 'image'],
     description: 'A short brand or material story beside a picture, ending at the products; the body says what it is made of, where and how, in plain words',
     variant: 'media-end',
-    props: { eyebrow: 'The materials', heading: 'Made from what lasts', body: ['Cotton and linen, chosen to wear well and wash well.'], points: [{ text: 'Where it is made' }, { text: 'What it is made of' }], image: NO_IMAGE, actionLabel: 'See the shop', actionLink: '/shop/', linkLabel: '' }
+    props: { eyebrow: 'The materials', heading: 'Two cloths for summer', body: ['We cut the same relaxed shirt in two cloths.'], points: [{ label: 'Cotton', text: 'Smooth, with a close weave.' }, { label: 'Linen', text: 'A little texture, with more room for air.' }], image: NO_IMAGE, actionLabel: 'See the shop', actionLink: '/shop/', linkLabel: '' }
   },
   {
     id: 'cta-contact-shop',
@@ -109,6 +113,6 @@ export const BARROW_EXAMPLES: AiExample[] = [
     keywords: ['cta', 'banner', 'contact', 'question', 'help', 'closing'],
     description: 'A closing banner inviting a question about a product or an order',
     variant: 'inverse',
-    props: { heading: 'A question before you order?', lead: 'Write to us and we will reply by email.', primaryLabel: 'Contact us', primaryLink: '/contact/', secondaryLabel: '' }
+    props: { eyebrow: 'Choosing a size', heading: 'Between sizes?', lead: 'Tell us which piece you’re considering and how you want it to fit.', primaryLabel: 'Ask the shop', primaryLink: '/contact/' }
   }
 ];

@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Offer fit guides, assembly sheets and patterns. Each row can download a library file, open a page or stay as a plain listing.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -13,14 +13,19 @@
 		"menu",
 		"price list",
 		"form",
-		"block"
+		"block",
+		"guide",
+		"instructions",
+		"care",
+		"size chart"
 	],
 	"icon": "file-down",
 	"properties": {
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Downloads"
+			"default": "Fit and care",
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -62,27 +67,31 @@
 				"title": {
 					"type": "string",
 					"label": "Name",
-					"default": "Price list",
+					"default": "Care sheet",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 148
 				},
 				"format": {
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "Shown in the file’s tile, such as PDF, DOCX or ZIP. Four letters fit."
+					"description": "Use a short name, such as PDF, DOCX or ZIP. Clear it for a paper icon.",
+					"maxLength": 12
 				},
 				"size": {
 					"type": "string",
 					"label": "Size",
 					"default": "",
-					"description": "As it should read, such as 240 KB or 2.4 MB."
+					"description": "As it should read, such as 240 KB or 2.4 MB.",
+					"maxLength": 38
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 320
 				},
 				"file": {
 					"type": "link",
@@ -91,16 +100,16 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "Choose a document from the library, so it downloads under its own file name."
+					"description": "Choose a library document for a download arrow or a link to open a page."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First file",
+					"title": "Fit guide",
 					"format": "PDF",
-					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
+					"size": "",
+					"description": "Shoulder, sleeve and hem measurements for every size.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -108,10 +117,10 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second file",
-					"format": "DOCX",
-					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
+					"title": "Care by fabric",
+					"format": "PDF",
+					"size": "",
+					"description": "How to wash linen, brushed cotton and wool.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -119,10 +128,10 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third file",
+					"title": "Delivery checklist",
 					"format": "PDF",
-					"size": "2.4 MB",
-					"description": "",
+					"size": "",
+					"description": "What to check when the parcel arrives.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -131,8 +140,14 @@
 			],
 			"max": 12,
 			"titleField": "title",
-			"min": 1,
+			"min": 0,
 			"sampleDefault": true
+		},
+		"linkedOnly": {
+			"type": "boolean",
+			"label": "Only show linked files",
+			"default": false,
+			"description": "Hide files until they have a destination. The heading disappears with the last file."
 		}
 	},
 	"copyFields": [
@@ -178,21 +193,6 @@
 									"children": [
 										{
 											"kind": "element",
-											"id": "tile",
-											"tag": "div",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-format",
-													"tag": "span",
-													"text": {
-														"$item": "format"
-													}
-												}
-											]
-										},
-										{
-											"kind": "element",
 											"id": "row",
 											"tag": "div",
 											"link": {
@@ -200,32 +200,59 @@
 											},
 											"children": [
 												{
+													"kind": "element",
+													"id": "tile",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "text",
+															"id": "format",
+															"tag": "span",
+															"text": {
+																"$item": "format"
+															}
+														}
+													]
+												},
+												{
 													"kind": "text",
 													"id": "title",
 													"tag": "p",
 													"text": {
 														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
 													}
 												},
 												{
 													"kind": "text",
-													"id": "md-size",
+													"id": "size",
 													"tag": "p",
 													"text": {
+														"$item": "size"
+													},
+													"when": {
 														"$item": "size"
 													}
 												},
 												{
 													"kind": "text",
-													"id": "md-description",
+													"id": "description",
 													"tag": "p",
 													"text": {
+														"$item": "description"
+													},
+													"when": {
 														"$item": "description"
 													}
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "title"
+									}
 								}
 							]
 						}
@@ -253,7 +280,8 @@
 				"transitionDuration",
 				"transitionEasing",
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"hidden"
 			]
 		},
 		"heading": {
@@ -279,7 +307,8 @@
 				"paddingBlock",
 				"minHeight",
 				"gap"
-			]
+			],
+			"list": "files"
 		},
 		"tile": {
 			"nodeId": "tile",
@@ -287,17 +316,9 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius",
-				"shadow",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing",
-				"width",
-				"height"
-			]
+				"radius"
+			],
+			"list": "files"
 		},
 		"title": {
 			"nodeId": "title",
@@ -305,7 +326,38 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "files"
+		},
+		"format": {
+			"nodeId": "format",
+			"label": "Format",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "File size",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "files"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "files"
 		}
 	},
 	"variantAxes": {
@@ -324,35 +376,233 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Columns",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"grid": {
+					"label": "Two when they fit"
+				},
+				"single": {
+					"label": "One column"
+				}
+			}
+		},
+		"mark": {
+			"label": "Format",
+			"prop": "variant_mark",
+			"default": "tile",
+			"options": {
+				"tile": {
+					"label": "File tile"
+				},
+				"text": {
+					"label": "Text only"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "A restaurant’s menus, beside its opening hours",
+			"description": "Keep garment measurements and washing instructions together.",
 			"props": {
-				"heading": "Menus",
+				"heading": "Fit and care",
 				"files": [
 					{
-						"title": "Lunch, Tuesday to Saturday",
+						"title": "Fit guide",
 						"format": "PDF",
-						"size": "220 KB",
-						"description": ""
+						"size": "",
+						"description": "Shoulder, sleeve and hem measurements for every size."
 					},
 					{
-						"title": "Dinner",
+						"title": "Care by fabric",
 						"format": "PDF",
-						"size": "310 KB",
-						"description": "Changes with the season; this one runs to the end of March."
-					},
-					{
-						"title": "Allergens for every dish",
-						"format": "PDF",
-						"size": "95 KB",
-						"description": ""
+						"size": "",
+						"description": "How to wash linen, brushed cotton and wool."
 					}
 				]
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"download"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.surface"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "h3",
+				"classes": [
+					"download__heading"
+				],
+				"part": "heading",
+				"rules": {
+					"base": {
+						"textStyle": "text.h3"
+					}
+				},
+				"text": {
+					"prop": "heading",
+					"tagProp": "headingLevel"
+				}
+			},
+			{
+				"tag": "ul",
+				"classes": [
+					"download__list"
+				],
+				"part": "list",
+				"children": [
+					{
+						"tag": "li",
+						"classes": [
+							"download__item"
+						],
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"download__row"
+								],
+								"part": "row",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"download__tile"
+										],
+										"part": "tile",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"download__format"
+												],
+												"part": "format",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "format"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"download__text"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"download__title"
+												],
+												"part": "title",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "title"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"download__size"
+												],
+												"part": "size",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.84
+													}
+												},
+												"text": {
+													"field": "size"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"download__description"
+												],
+												"part": "description",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.84
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				],
+				"each": "files"
+			}
+		]
+	}
 }

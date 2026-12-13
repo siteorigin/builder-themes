@@ -1,5 +1,5 @@
 /**
- * What Barrow's four shop kits share: links to the connected store's own pages (the storefront link type), the shell
+ * What Barrow's shop kits share: links to the connected store's own pages (the storefront link type), the shell
  * (a shopping header with search and the cart, a footer of shop links), the parts every shop's pages are made of (a
  * product page, a listing, a message form), and the four ways a listing opens. A kit gives each its own words, products and pictures.
  *
@@ -173,8 +173,8 @@ const away = (product: NamedProduct) => {
 
 /** How one shop sets its product pages: the opening its trade needs, the room the gallery takes, and what it says under the product. */
 export interface ProductLook {
-  /** The trade's own opening: the order on top (clothes), measured (furniture), a label (skin care), a counter (coffee). */
-  layout?: 'order' | 'bay' | 'label' | 'counter';
+  /** The trade's own opening: the order on top (clothes), measured (furniture), a label (skin care), a counter (coffee) or a test bench (equipment). */
+  layout?: 'order' | 'bay' | 'label' | 'counter' | 'bench';
   /** How many of twelve columns the gallery takes. */
   gallery?: number;
   /** What the shop says under each product, in place of its categories: the one question its trade gets asked. */
@@ -215,7 +215,7 @@ export function productBody(
   const look = what.look ?? {};
   const facts = b.place('block.facts', { heading: 'Details', headingLevel: 'h2', items: what.facts.map((f) => ({ ...f, link: f.link ?? NO_LINK })) },
     // The trade openings already draw their own edges, so the facts under them are set in pairs with no rules.
-    look.layout && look.layout !== 'order' ? { variant: { layout: 'grid' }, overrides: { row: { base: { border: 'none', paddingBlock: { token: 'space.xs' } } } } } : {});
+    look.layout && look.layout !== 'order' ? { variant: { layout: 'grid', finish: 'plain' } } : {});
   const notes = [
     { id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options and their cost for your address are shown before you pay.', linkLabel: '', link: NO_LINK },
     { id: 'note-returns', title: 'Returns', body: 'Email us with your order number and what you would like to send back, and we will reply with how to return it. Our returns policy, shown at checkout, says how long you have.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') },
@@ -265,15 +265,6 @@ export function signupBand(b: ContentBuilder, what: { heading: string; lead: str
     variant: { spacing: 'compact', tone },
     slots: { content: [b.place('block.signup', { eyebrow: '', heading: what.heading, headingLevel: 'h2', lead: what.lead, endpoint: '', accessKey: '', submitLabel: 'Subscribe' }, { variant: { tone }, overrides: { inner: { base: { paddingBlock: '0px', paddingInline: '0px' } }, heading: { base: { textStyle: { token: 'text.h2' } } } } })] }
   });
-}
-
-/** A table prop from plain rows: the first column heads each row. */
-export function table(columns: string[], rows: string[][], alignEnd: number[] = []) {
-  const ids = columns.map((_, i) => `col_${i + 1}`);
-  return {
-    columns: columns.map((label, i) => ({ id: ids[i], label, ...(alignEnd.includes(i) ? { align: 'end' } : {}) })),
-    rows: rows.map((cells, r) => ({ id: `row_${r + 1}`, cells: Object.fromEntries(cells.map((c, i) => [ids[i], [{ text: c }]])) }))
-  };
 }
 
 /** One category page of a kit, at the storefront's own address for the collection, opened the shop's own way. */

@@ -51,19 +51,27 @@
 	},
 	"every-control": {
 		"props": {
-			"title": "A short title for the recording",
-			"artist": "Who made it, or a subtitle",
+			"title": "Sew a button back on",
+			"artist": "At the cutting table · 03",
 			"transcript": [
 				{
 					"type": "p",
 					"spans": [
 						{
-							"text": "A first paragraph of the transcript."
+							"text": "Start on the inside of the shirt. Pass the needle through one hole and down through the next, leaving a little room for the buttonhole band. Wind the thread around the stem and tie it off on the inside."
 						}
 					]
 				}
 			],
-			"showDownload": true
+			"showDownload": true,
+			"cover": {
+				"assetId": "@media:alder-mend",
+				"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+			},
+			"openTranscript": true,
+			"audio": {
+				"url": "https://example.com/repair.mp3"
+			}
 		},
 		"overrides": {
 			"caption": {
@@ -76,6 +84,152 @@
 					"gap": "40px"
 				}
 			}
+		}
+	},
+	"sleeve": {
+		"props": {
+			"title": "Sew a button back on",
+			"artist": "At the cutting table · 03",
+			"cover": {
+				"assetId": "@media:alder-mend",
+				"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Start on the inside of the shirt. Pass the needle through one hole and down through the next, leaving a little room for the buttonhole band. Wind the thread around the stem and tie it off on the inside."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"audio": {
+				"url": "https://example.com/repair.mp3"
+			}
+		},
+		"variants": {
+			"art": "sleeve",
+			"tone": "card"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:coverSize": 10
+				}
+			}
+		}
+	},
+	"wide-cover": {
+		"props": {
+			"title": "Sew a button back on",
+			"artist": "",
+			"cover": {
+				"assetId": "@media:alder-mend",
+				"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Start on the inside of the shirt. Pass the needle through one hole and down through the next, leaving a little room for the buttonhole band. Wind the thread around the stem and tie it off on the inside."
+						}
+					]
+				}
+			],
+			"openTranscript": false,
+			"transcriptLabel": "Read the instructions"
+		},
+		"variants": {
+			"art": "wide",
+			"tone": "campaign"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"cover": {
+				"assetId": "@media:form-story",
+				"alt": "أدوات النجارة على منضدة خشبية"
+			},
+			"title": "صوت المسحاج على خشب البلوط",
+			"artist": "من داخل الورشة",
+			"audio": {
+				"url": "https://example.com/wood.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "صوت المسحاج وهو يمر على سطح لوح من خشب البلوط."
+						}
+					]
+				}
+			],
+			"openTranscript": true,
+			"transcriptLabel": "اقرأ وصف التسجيل الصوتي"
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:coverSize": 4
+				}
+			}
+		}
+	},
+	"player-only": {
+		"props": {
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "  "
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"text-only": {
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Start on the inside of the shirt. Pass the needle through one hole and down through the next, leaving a little room for the buttonhole band. Wind the thread around the stem and tie it off on the inside."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Readthefulltranscriptincludingallofthesewinginstructions",
+			"openTranscript": true
+		}
+	},
+	"empty": {
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": " "
+						}
+					]
+				}
+			],
+			"title": "   "
 		}
 	}
 }

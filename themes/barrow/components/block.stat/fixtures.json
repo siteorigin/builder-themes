@@ -18,5 +18,98 @@
 			"label": "",
 			"footnote": ""
 		}
+	},
+	"linen": {
+		"props": {
+			"value": "21",
+			"unit": "%",
+			"label": "Linen",
+			"footnote": "The remaining 79% is cotton."
+		},
+		"variants": {
+			"tone": "inverse",
+			"mark": "bar",
+			"size": "display"
+		}
+	},
+	"capacity": {
+		"props": {
+			"value": "180",
+			"unit": "ml",
+			"label": "Fill line",
+			"footnote": "On a 250 ml cup.",
+			"maximum": 250
+		},
+		"variants": {
+			"tone": "muted",
+			"mark": "bar",
+			"size": "compact"
+		}
+	},
+	"excess": {
+		"props": {
+			"value": "125",
+			"unit": "g",
+			"label": "Coffee",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "default",
+			"mark": "bar",
+			"size": "display"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"value": "15",
+			"unit": "غرام",
+			"label": "قهوة مطحونة",
+			"footnote": "لتحضير فنجان من القهوة"
+		},
+		"variants": {
+			"tone": "muted",
+			"mark": "plain",
+			"size": "display"
+		},
+		"lang": "ar"
+	},
+	"unlabelled": {
+		"props": {
+			"value": "61",
+			"unit": "cm",
+			"label": "",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "default",
+			"mark": "rule",
+			"size": "compact"
+		}
+	},
+	"zero": {
+		"props": {
+			"value": "0",
+			"unit": "%",
+			"label": "Remaining",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "default",
+			"mark": "bar",
+			"size": "display"
+		}
+	},
+	"cleared": {
+		"props": {
+			"value": "",
+			"unit": "cm",
+			"label": "Chest width",
+			"footnote": ""
+		},
+		"variants": {
+			"tone": "inverse",
+			"mark": "bar",
+			"size": "display"
+		}
 	}
 }

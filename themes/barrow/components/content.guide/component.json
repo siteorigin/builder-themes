@@ -1,8 +1,8 @@
 {
 	"componentId": "content.guide",
 	"contractVersion": 1,
-	"name": "Guide",
-	"description": "One guide, article or story from its title to its last line: a title, a sentence under it, a picture and the text, in a layout made for how it is read. A collection's entries open on it, and it stands on a page of its own.",
+	"name": "Guide or story",
+	"description": "Use a glossary, a recipe, a room, a place or a care label to tell the story of a product. Add a caption and a route to the shop. Works on a page or as the article in a collection.",
 	"category": "content",
 	"tags": [
 		"guide",
@@ -13,15 +13,26 @@
 		"instructions",
 		"advice",
 		"journal",
-		"post"
+		"post",
+		"care",
+		"clothing",
+		"size",
+		"materials"
 	],
 	"icon": "file-text",
 	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 60
+		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A short title for the guide",
-			"sampleDefault": true
+			"default": "Reading the back of a shirt",
+			"sampleDefault": true,
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -59,7 +70,8 @@
 			"type": "string",
 			"label": "Line under the title",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"image": {
 			"type": "image",
@@ -73,9 +85,89 @@
 		"body": {
 			"type": "richtext",
 			"label": "Text",
-			"default": [],
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Two details worth checking before you choose a shirt."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Yoke",
+								"strong": true
+							},
+							{
+								"text": " The panel running across the top of the back. Check that its ends sit at your shoulders."
+							}
+						],
+						[
+							{
+								"text": "Pleat",
+								"strong": true
+							},
+							{
+								"text": " The fold just below the yoke. Reach forward to see how much extra room it gives you."
+							}
+						]
+					]
+				}
+			],
 			"codeForm": "blocks",
-			"description": "Headings, paragraphs and lists. Begin a list item with bold words and most layouts set them large: a measurement, a term, an amount."
+			"description": "Headings, paragraphs and lists. Begin a list item with bold words and most layouts set them large: a measurement, a term, an amount.",
+			"sampleDefault": true
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 240,
+			"group": "Media",
+			"multiline": true
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"group": "Picture",
+			"default": false
+		},
+		"mat": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Picture ground",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"description": "The space around a picture that fits inside the frame.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "wholePicture",
+						"equals": true
+					}
+				}
+			],
+			"group": "Picture"
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Closing link label",
+			"default": "",
+			"maxLength": 72
+		},
+		"link": {
+			"type": "link",
+			"label": "Closing link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"parts": {
@@ -85,7 +177,9 @@
 			"styleControls": [
 				"background",
 				"paddingBlock",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -99,7 +193,7 @@
 					"css": "--guide-picture",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many twelfths of the page the picture takes in Leave room, from tablet up; the text takes the rest.",
+					"description": "Picture width out of twelve columns in Leave room and Care label.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -174,7 +268,8 @@
 			"label": "Title and line",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"color"
 			]
 		},
 		"content": {
@@ -182,7 +277,8 @@
 			"label": "Text column",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"color"
 			],
 			"variables": {
 				"termShare": {
@@ -257,14 +353,20 @@
 			"nodeId": "picture",
 			"label": "Picture",
 			"styleControls": [
-				"aspectRatio"
+				"aspectRatio",
+				"background"
 			]
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
-				"objectPosition"
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"body": {
@@ -284,6 +386,38 @@
 				"paddingBlock",
 				"background"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"plate": {
+			"nodeId": "plate",
+			"label": "Illustration",
+			"styleControls": [
+				"hidden"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Closing link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -293,7 +427,7 @@
 			"part": "container",
 			"variable": "pictureShare",
 			"between": [
-				"picture",
+				"plate",
 				"content"
 			],
 			"of": 12,
@@ -317,6 +451,9 @@
 				},
 				"landscape": {
 					"label": "The place first, wide picture"
+				},
+				"label": {
+					"label": "Care label, detail beside a portrait"
 				}
 			}
 		}
@@ -337,12 +474,30 @@
 	"copyFields": [
 		"heading",
 		"lead",
-		"body"
+		"body",
+		"eyebrow",
+		"caption",
+		"linkLabel"
 	],
 	"slots": {
 		"foot": {
 			"label": "After the text",
 			"description": "What follows the last line: who wrote it and when, and links to the guides before and after it."
 		}
-	}
+	},
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

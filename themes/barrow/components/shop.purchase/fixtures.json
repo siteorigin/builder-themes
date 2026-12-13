@@ -1,13 +1,43 @@
 {
 	"own-labels": {
 		"props": {
-			"quantityLabel": "A quantity label",
-			"buttonLabel": "A button label"
+			"quantityLabel": "Number of bags",
+			"buttonLabel": "Add coffee to cart"
+		},
+		"variants": {
+			"layout": "default"
 		}
 	},
 	"no-quantity": {
 		"props": {
 			"showQuantity": false
 		}
+	},
+	"with-delivery": {
+		"variants": {
+			"layout": "stacked"
+		},
+		"props": {
+			"buttonLabel": "Add the selected finish to my cart"
+		},
+		"slots": {
+			"after": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Measure the doorway and the turn on the stairs before ordering."
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"quantityLabel": "عدد القطع",
+			"buttonLabel": "أضف الاختيار إلى سلة التسوق"
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"lang": "ar"
 	}
 }

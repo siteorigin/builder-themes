@@ -1,17 +1,20 @@
 <script>
-	/**
-	 * Stats: a few figures set large, each on a hairline with its label beneath and a line of context, and a note on
-	 * where the numbers come from. The figures sit four across, three across, or two across beside the heading.
-	 */
+	/** Comparable figures share a scale. A range, an ambiguous number or a different unit leaves the values in type alone. */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A few figures worth knowing',
+		eyebrow = 'Field shirt',
+		heading = 'A medium, laid flat',
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'A short note, such as where these figures come from or what they leave out.',
+		maximum = 0,
+		sourceLabel = '',
+		sourceLink = null,
+		variant_mark = 'rule',
+		variant_size = 'display',
+		note = 'Use the same points on a shirt you already wear.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -23,40 +26,62 @@
 		class: className = ''
 	} = $props();
 
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const readings = $derived((items ?? []).filter((item) => has(item.value)));
+	const labelled = $derived(readings.every((item) => has(item.label)));
+	const linked = $derived(has(sourceLink) && has(sourceLabel));
+	const limit = $derived.by(() => {
+		if (variant_mark !== 'bar' || !readings.length) return 0;
+		const unit = readings[0].unit?.trim() ?? '';
+		if (!readings.every((item) => (item.unit?.trim() ?? '') === unit && /^\d+(?:\.\d+)?$/.test(item.value.trim()))) return 0;
+		const largest = Math.max(...readings.map((item) => Number(item.value)));
+		const cap = maximum || (unit === '%' ? 100 : largest);
+		return cap >= largest && Number.isFinite(cap) ? cap : 0;
+	});
 </script>
 
 <section
-	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
+	class={['stats', 'so-section', 'stats--tone-' + variant_tone, 'stats--layout-' + variant_layout, 'stats--size-' + variant_size, variant_mark !== 'plain' && !limit && 'stats--ruled', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['stats__inner', so_o?.container]}>
-		{#if hasIntro}
+		{#if has(heading) || has(eyebrow) || has(lead)}
 			<div class={['stats__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="stats__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p class={['stats__eyebrow', so_o?.eyebrow]} data-so-text={so_text?.('eyebrow')}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['stats__heading', so_o?.heading]}>{heading}</svelte:element>
+					<svelte:element this={headingLevel} class={['stats__heading', so_o?.heading]} data-so-text={so_text?.('heading')}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<p class={['stats__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items) || has(note)}
+		{#if readings.length || has(note) || linked}
 			<div class={['stats__body', so_o?.body]}>
-				{#if has(items)}
-					<dl class={['stats__grid', so_o?.grid]}>
+				{#if readings.length}
+					<svelte:element this={labelled ? 'dl' : 'ul'} class={['stats__grid', so_o?.grid]} style:--figures={readings.length}>
 						{#each items as item (item.id)}
-							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
-								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-								<dd class="stats__value-row">
-									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
-								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
-							</div>
+							{#if has(item.value)}
+								<svelte:element this={labelled ? 'div' : 'li'} class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
+									{#if has(item.label)}
+										<svelte:element this={labelled ? 'dt' : 'p'} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]} data-so-text={so_text?.('items.label', item.id)}>{item.label}</svelte:element>
+									{/if}
+									<svelte:element this={labelled ? 'dd' : 'p'} class="stats__reading">
+										<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+										{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
+										{#if limit}
+											<span aria-hidden="true" class="stats__track"><span class="stats__bar" style:width={Number(item.value) / limit * 100 + '%'}></span></span>
+										{/if}
+									</svelte:element>
+									{#if has(item.context)}
+										<svelte:element this={labelled ? 'dd' : 'p'} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]} data-so-text={so_text?.('items.context', item.id)}>{item.context}</svelte:element>
+									{/if}
+								</svelte:element>
+							{/if}
 						{/each}
-					</dl>
+					</svelte:element>
 				{/if}
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
+				{#if linked}
+					<SoLink link={sourceLink} appearance="text" class={['stats__source', so_o?.source]} data-so-text={so_text?.('sourceLabel')}>{sourceLabel}</SoLink>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -64,12 +89,13 @@
 
 <style>
 	.stats {
+		container: stats / inline-size;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
-		background: var(--so-color-background);
-		color: var(--so-color-text);
-		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
+		color: var(--so-color-text);
+		background: var(--so-color-background);
 	}
 	.stats:where(.stats--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -78,24 +104,22 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-
-	/* The Container part. Its split is how many of twelve columns the heading takes beside the figures in the split
-	   layout; the column gap between them is the layout's own, so the owner's gap is the rows' when they stack. */
+	:global(:where(html:not([data-so-editing]))) .stats:where(:not(:has(.stats__inner > *))) {
+		display: none;
+	}
 	.stats__inner {
+		display: grid;
 		--stats-split: 4;
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-2xl);
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
-
 	.stats__intro {
-		display: flex;
-		flex-direction: column;
+		display: grid;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: 48rem;
 	}
 	.stats__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -118,67 +142,47 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 	.stats__lead {
-		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
 	}
 	:where(.stats--tone-inverse) .stats__lead {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		opacity: 0.84;
 	}
 
 	.stats__body {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-2xl);
-		min-width: 0;
-	}
-
-	/* Each figure is three rows of the grid (value, label, context), so the labels line up across a row of figures
-	   however their values wrap. The bottom margin spaces wrapped rows; the grid gives the last one back. */
-	.stats__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		column-gap: var(--so-space-lg);
-		margin-block-end: calc(-1 * var(--so-space-2xl));
+		align-content: start;
+		gap: var(--so-space-md);
+		container: readings / inline-size;
+	}
+	.stats__grid {
+		--across: 1;
+		display: grid;
+		grid-template-columns: repeat(min(var(--figures), var(--across)), minmax(0, 1fr));
+		gap: var(--so-space-lg);
 	}
 	.stats__figure {
-		display: grid;
-		grid-row: span 3;
-		grid-template-rows: subgrid;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: start;
-		row-gap: 0;
-		min-width: 0;
-		margin-block-end: var(--so-space-2xl);
-		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
 	}
-	.stats__label {
-		margin-block-start: var(--so-space-md);
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
+	:where(.stats--ruled) .stats__figure {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
 	}
-	/* The value comes first on screen; the label stays first in the source, as the term it describes. */
-	.stats__value-row {
-		order: -1;
+	.stats__reading {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: var(--so-space-xs);
-		font-family: var(--so-text-stat-family);
-		font-size: var(--so-text-stat-size);
-		line-height: var(--so-text-stat-line-height);
-		font-weight: var(--so-text-stat-weight);
-		letter-spacing: var(--so-text-stat-tracking);
+		gap: var(--so-space-xs);
+		order: -1;
 	}
 	.stats__value {
 		font-family: var(--so-text-stat-family);
@@ -186,76 +190,88 @@
 		line-height: var(--so-text-stat-line-height);
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
+		text-transform: var(--so-text-stat-transform, none);
 		font-variant-numeric: tabular-nums;
+		unicode-bidi: isolate;
+	}
+	:where(.stats--size-compact) .stats__value {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
 	}
 	.stats__unit {
-		font-size: 0.5em;
-		white-space: nowrap;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
 	}
-	.stats__context {
-		margin-block-start: var(--so-space-xs);
+	.stats__label {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
+	}
+	.stats__context, .stats__note {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
+		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
+		max-width: 42rem;
 	}
-	:where(.stats--tone-inverse) .stats__context {
+	:where(.stats--tone-inverse) .stats__context, :where(.stats--tone-inverse) .stats__note {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		opacity: 0.84;
 	}
-
-	.stats__note {
-		max-width: 40em;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		color: var(--so-color-muted);
+	.stats__track {
+		flex-basis: 100%;
+		background: color-mix(in srgb, currentColor 14%, transparent);
 	}
-	:where(.stats--tone-inverse) .stats__note {
+	.stats__bar {
+		display: block;
+		height: var(--so-space-xs);
+		background: currentColor;
+	}
+	:where(.stats__body) :global(.stats__source) {
+		justify-self: start;
+	}
+	:where(.stats--tone-inverse) :global(.stats__source) {
 		color: var(--so-color-on-inverse);
-		opacity: 0.78;
 	}
 
-	@media (min-width: 768px) and (max-width: 1023.98px) {
+	@container readings (min-width: 18rem) {
 		.stats__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		:where(.stats--layout-three-columns) .stats__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			--across: 2;
 		}
 	}
-
-	@media (min-width: 1024px) {
-		.stats__lead {
-			margin-block-start: var(--so-space-md);
+	@container readings (width < 32rem) {
+		.stats__grid:where(:has(> :nth-child(3):last-child)) {
+			--across: 1;
 		}
-		.stats__grid {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	@container readings (min-width: 32rem) {
+		:where(.stats--layout-three-columns, .stats--layout-default) .stats__grid {
+			--across: 3;
 		}
-		:where(.stats--layout-three-columns) .stats__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	@container readings (min-width: 56rem) {
+		:where(.stats--layout-default) .stats__grid {
+			--across: 4;
 		}
-		/* Heading beside the figures: its share of twelve for the heading (a third by default), two figures across in the
-		   rest. */
-		:where(.stats--layout-split) .stats__inner {
-			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--stats-split) / 12)) minmax(0, 1fr);
+	}
+	@container stats (min-width: 48rem) {
+		:where(.stats--layout-split) .stats__inner:where(:has(.stats__intro + .stats__body)) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-xl)) * var(--stats-split) / 12)) minmax(0, 1fr);
 			align-items: start;
-			column-gap: var(--so-space-3xl);
-		}
-		:where(.stats--layout-split) .stats__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		/* Beside the figures the heading fills its share; with no heading, the figures take the whole row. */
-		:where(.stats--layout-split) .stats__intro {
-			max-width: none;
-		}
-		:where(.stats--layout-split) .stats__body:where(:only-child) {
-			grid-column: 1 / -1;
 		}
 	}
 </style>

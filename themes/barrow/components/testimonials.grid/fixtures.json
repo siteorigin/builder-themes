@@ -263,5 +263,566 @@
 				}
 			}
 		}
+	},
+	"staff": {
+		"props": {
+			"heading": "From the tasting table",
+			"lead": "",
+			"items": [
+				{
+					"quote": "Rub a few beans between your fingers and smell them before you grind. Try it again when the coffee is wet.",
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"source": "Meet the producers",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-0"
+					},
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"featured": true,
+					"disclosure": ""
+				},
+				{
+					"quote": "Dark roasts grind more easily. Check the grind again when you change the bag in the hopper.",
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"source": "Coffee shelf",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-1"
+					},
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"featured": false,
+					"disclosure": ""
+				},
+				{
+					"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"source": "Brew guide",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					},
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"featured": false,
+					"disclosure": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default",
+			"voice": "quote"
+		}
+	},
+	"pair": {
+		"props": {
+			"heading": "From the tasting table",
+			"lead": "",
+			"items": [
+				{
+					"quote": "Dark roasts grind more easily. Check the grind again when you change the bag in the hopper.",
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"source": "Coffee shelf",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-1"
+					},
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"featured": false,
+					"disclosure": ""
+				},
+				{
+					"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"source": "Brew guide",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					},
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"featured": false,
+					"disclosure": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair",
+			"tone": "muted",
+			"voice": "quote"
+		}
+	},
+	"rows": {
+		"props": {
+			"heading": "From the tasting table",
+			"lead": "",
+			"items": [
+				{
+					"quote": "Rub a few beans between your fingers and smell them before you grind. Try it again when the coffee is wet.",
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"source": "Meet the producers",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-0"
+					},
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"featured": true,
+					"disclosure": ""
+				},
+				{
+					"quote": "Dark roasts grind more easily. Check the grind again when you change the bag in the hopper.",
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"source": "Coffee shelf",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-1"
+					},
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"featured": false,
+					"disclosure": ""
+				},
+				{
+					"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"source": "Brew guide",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					},
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"featured": false,
+					"disclosure": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse",
+			"voice": "quote"
+		}
+	},
+	"permission": {
+		"props": {
+			"heading": "From the tasting table",
+			"lead": "",
+			"items": [
+				{
+					"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"source": "Brew guide",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					},
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"featured": false,
+					"disclosure": "From a conversation with the shop team. Shared with permission."
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "default",
+			"voice": "quote"
+		}
+	},
+	"anonymous": {
+		"props": {
+			"heading": "A closer look",
+			"lead": "",
+			"items": [
+				{
+					"quote": "The shirt measures 58 cm from underarm to underarm.",
+					"source": "Fitting notes"
+				},
+				{
+					"quote": "Lay both sleeves flat beside each other."
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair",
+			"tone": "inverse",
+			"voice": "note"
+		}
+	},
+	"missing-words": {
+		"props": {
+			"heading": "Back length",
+			"lead": "",
+			"items": [
+				{
+					"quote": " ",
+					"name": "Kit",
+					"source": "",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/staff"
+					}
+				},
+				{
+					"id": "item-3",
+					"quote": "Turn the shirt over. Measure down the centre of the back from the collar seam to the hem.",
+					"name": "Back length",
+					"role": "Collar to hem",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"disclosure": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted",
+			"voice": "note"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"heading": "مقاسات القميص",
+			"lead": "",
+			"items": [
+				{
+					"quote": "استعمل قميصاً يناسبك. أغلق الأزرار ثم قس العرض تحت الإبطين.",
+					"name": "ليلى",
+					"role": "مقاسات القمصان",
+					"source": "دليل المقاسات",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/size"
+					},
+					"portrait": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"name": "الأكمام",
+					"quote": "قس الطول من حافة الكتف إلى نهاية الكم."
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse",
+			"voice": "note"
+		},
+		"lang": "ar"
+	},
+	"twelve": {
+		"props": {
+			"heading": "From the tasting table",
+			"lead": "",
+			"items": [
+				{
+					"quote": "Rub a few beans between your fingers and smell them before you grind. Try it again when the coffee is wet.",
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"source": "Meet the producers",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-0"
+					},
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"featured": true,
+					"disclosure": "In conversation at the tasting table.",
+					"id": "row-1"
+				},
+				{
+					"quote": "Dark roasts grind more easily. Check the grind again when you change the bag in the hopper.",
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"source": "Coffee shelf",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-1"
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"disclosure": "",
+					"id": "row-2"
+				},
+				{
+					"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"source": "Brew guide",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					},
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"featured": false,
+					"disclosure": "",
+					"id": "row-3"
+				},
+				{
+					"quote": "Rub a few beans between your fingers and smell them before you grind. Try it again when the coffee is wet.",
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"source": "Meet the producers",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-0"
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"disclosure": "In conversation at the tasting table.",
+					"id": "row-4"
+				},
+				{
+					"quote": "Dark roasts grind more easily. Check the grind again when you change the bag in the hopper.",
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"source": "Coffee shelf",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-1"
+					},
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"featured": true,
+					"disclosure": "",
+					"id": "row-5"
+				},
+				{
+					"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"source": "Brew guide",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"disclosure": "",
+					"id": "row-6"
+				},
+				{
+					"quote": "Rub a few beans between your fingers and smell them before you grind. Try it again when the coffee is wet.",
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"source": "Meet the producers",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-0"
+					},
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"featured": false,
+					"disclosure": "In conversation at the tasting table.",
+					"id": "row-7"
+				},
+				{
+					"quote": "Dark roasts grind more easily. Check the grind again when you change the bag in the hopper.",
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"source": "Coffee shelf",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-1"
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"disclosure": "",
+					"id": "row-8"
+				},
+				{
+					"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"source": "Brew guide",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					},
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"featured": true,
+					"disclosure": "",
+					"id": "row-9"
+				},
+				{
+					"quote": "Rub a few beans between your fingers and smell them before you grind. Try it again when the coffee is wet.",
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"source": "Meet the producers",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-0"
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"disclosure": "In conversation at the tasting table.",
+					"id": "row-10"
+				},
+				{
+					"quote": "Dark roasts grind more easily. Check the grind again when you change the bag in the hopper.",
+					"name": "Tomás Lopes",
+					"role": "Roaster",
+					"source": "Coffee shelf",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-1"
+					},
+					"portrait": {
+						"assetId": "@media:ember-roaster",
+						"alt": "Tomás in an orange cap in front of the roaster"
+					},
+					"featured": false,
+					"disclosure": "",
+					"id": "row-11"
+				},
+				{
+					"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"source": "Brew guide",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"disclosure": "",
+					"id": "row-12"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted",
+			"voice": "quote"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "From the tasting table",
+			"lead": "",
+			"items": [
+				{
+					"quote": "MesswerkzeugherstellerverzeichnisMesswerkzeugherstellerverzeichnisMesswerkzeugherstellerverzeichnisMesswerkzeugherstellerverzeichnisMesswerkzeugherstellerverzeichnisMesswerkzeugherstellerverzeichnis",
+					"name": "Nia Moss",
+					"role": "Green coffee buyer",
+					"source": "BetriebsanleitungfürdieKaffeemaschineBetriebsanleitungfürdieKaffeemaschine",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-0"
+					},
+					"portrait": {
+						"assetId": "@media:ember-buyer",
+						"alt": "Nia in a brown apron beside an open sack of green coffee"
+					},
+					"featured": true,
+					"disclosure": ""
+				},
+				{
+					"quote": "Warm the cup first. I fill it with water from the kettle while I set up the dripper.",
+					"name": "Jo Lin",
+					"role": "Brewer",
+					"source": "Brew guide",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/guide-2"
+					},
+					"portrait": {
+						"assetId": "@media:ember-brewer",
+						"alt": "Jo laughing at the tasting bench"
+					},
+					"featured": false,
+					"disclosure": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "pair",
+			"tone": "inverse",
+			"voice": "quote"
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": []
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "default",
+			"voice": "note"
+		}
 	}
 }

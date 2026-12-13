@@ -2,7 +2,7 @@
 	"componentId": "shop.product-details",
 	"contractVersion": 1,
 	"name": "Product details",
-	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns. Four layouts open on the product’s big fact: order on top for clothes, measured for furniture, label for anything sold by its ingredients, counter for anything sold by its taste.",
+	"description": "Sell one product with its pictures, price, options and order controls. Choose a trade opening for fit, size, ingredients, flavour or compatibility. Each also takes your own shop blocks.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -11,7 +11,11 @@
 		"product page",
 		"variants",
 		"add to cart",
-		"ecommerce"
+		"ecommerce",
+		"electronics",
+		"specifications",
+		"compatibility",
+		"audio"
 	],
 	"icon": "package",
 	"properties": {
@@ -62,7 +66,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Shop"
+					"default": "Shop",
+					"maxLength": 180
 				},
 				"link": {
 					"type": "link",
@@ -83,7 +88,8 @@
 			"label": "Breadcrumb name",
 			"default": "Breadcrumb",
 			"group": "Messages",
-			"description": "What screen readers call the breadcrumb."
+			"description": "What screen readers call the breadcrumb.",
+			"maxLength": 140
 		},
 		"optionStyle": {
 			"type": "enum",
@@ -103,7 +109,16 @@
 					"label": "Swatches"
 				}
 			],
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"thumbnails": {
 			"type": "enum",
@@ -119,7 +134,67 @@
 					"label": "Below the picture"
 				}
 			],
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showThumbnails",
+						"equals": false
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "order"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "bay"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "label"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "counter"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "bench"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": "below"
+				}
+			]
 		},
 		"showVendor": {
 			"type": "boolean",
@@ -130,13 +205,31 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
 		},
 		"showQuantity": {
 			"type": "boolean",
 			"label": "Show quantity",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"showDescription": {
 			"type": "boolean",
@@ -148,21 +241,33 @@
 			"label": "Add to cart label",
 			"default": "",
 			"group": "Built-in arrangement",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 140
 		},
 		"statement": {
 			"type": "string",
 			"label": "The big fact",
 			"default": "",
 			"multiline": true,
-			"description": "The one thing this product is chosen by, set very large: its height, its tasting notes, its ingredients, its cloth. Empty: the layout closes up without it."
+			"description": "What to check first, such as a measurement, the cloth, a tasting note or the connection a device takes. Leave blank to omit.",
+			"maxLength": 194
 		},
 		"statementNote": {
 			"type": "string",
 			"label": "Line under the big fact",
 			"default": "",
 			"multiline": true,
-			"description": "What the big fact means, such as “high, the height of a dining chair’s seat”."
+			"description": "Explain the measurement or say which pieces fit together.",
+			"maxLength": 350
 		},
 		"choiceNote": {
 			"type": "string",
@@ -170,7 +275,17 @@
 			"default": "",
 			"multiline": true,
 			"group": "Built-in arrangement",
-			"description": "A sentence right under the options with the fact that decides them, such as the fit, the dimensions or which grind to choose."
+			"description": "A sentence right under the options with the fact that decides them, such as the fit, the dimensions or which grind to choose.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 418
 		},
 		"choicePlacement": {
 			"type": "enum",
@@ -187,13 +302,32 @@
 				}
 			],
 			"group": "Built-in arrangement",
-			"description": "Above the options when it decides the first of them, such as a size guide for a size."
+			"description": "Above the options when it decides the first of them, such as a size guide for a size.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"choiceLinkLabel": {
 			"type": "string",
 			"label": "Help link label",
 			"default": "",
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 140
 		},
 		"choiceLink": {
 			"type": "link",
@@ -203,7 +337,16 @@
 				"target": ""
 			},
 			"group": "Built-in arrangement",
-			"description": "Where the help goes on, such as a size guide."
+			"description": "Where the help goes on, such as a size guide.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"buyNote": {
 			"type": "string",
@@ -211,13 +354,33 @@
 			"default": "Delivery options and costs for your address are shown at checkout.",
 			"multiline": true,
 			"group": "Built-in arrangement",
-			"description": "One line under the buy button. Say only what the store’s own settings say."
+			"description": "One line under the buy button. Say only what the store’s own settings say.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 370
 		},
 		"buyLinkLabel": {
 			"type": "string",
 			"label": "Delivery link label",
 			"default": "",
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 140
 		},
 		"buyLink": {
 			"type": "link",
@@ -227,21 +390,50 @@
 				"target": ""
 			},
 			"group": "Built-in arrangement",
-			"description": "Such as the Delivery and returns page."
+			"description": "Such as the Delivery and returns page.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"soldOutLabel": {
 			"type": "string",
 			"label": "Sold out link label",
 			"default": "",
 			"group": "Built-in arrangement",
-			"description": "Shown when the chosen option is sold out, linking to the last step of the breadcrumb (the product’s category). Empty: no link."
+			"description": "Shown when the chosen option is sold out, linking to the last step of the breadcrumb (the product’s category). Empty: no link.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 140
 		},
 		"soldOutNote": {
 			"type": "string",
 			"label": "Sold out note",
 			"default": "",
 			"group": "Built-in arrangement",
-			"description": "Shown with “Sold out” once none of the product can be bought: what is nearest to it, or who to ask. Empty: none."
+			"description": "Shown with “Sold out” once none of the product can be bought: what is nearest to it, or who to ask. Empty: none.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 290
 		},
 		"nearestLink": {
 			"type": "link",
@@ -251,7 +443,16 @@
 				"target": ""
 			},
 			"group": "Built-in arrangement",
-			"description": "Where the sold out link goes instead of the product’s category."
+			"description": "Where the sold out link goes instead of the product’s category.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"nearestPicture": {
 			"type": "image",
@@ -261,7 +462,16 @@
 				"alt": ""
 			},
 			"group": "Built-in arrangement",
-			"description": "What the sold out link leads to, beside its words. Empty: none."
+			"description": "What the sold out link leads to, beside its words. Empty: none.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"notes": {
 			"type": "list",
@@ -273,7 +483,8 @@
 					"label": "Title",
 					"default": "Care",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 180
 				},
 				"body": {
 					"type": "string",
@@ -285,7 +496,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 140
 				},
 				"link": {
 					"type": "link",
@@ -301,17 +513,17 @@
 				{
 					"id": "note-delivery",
 					"title": "Delivery",
-					"body": "You choose how your order is delivered at checkout, where the options and their cost for your address are shown before you pay."
+					"body": "Enter your address at checkout to see delivery options and costs before you pay."
 				},
 				{
 					"id": "note-returns",
 					"title": "Returns",
-					"body": "Email us with your order number to start a return. Our returns policy, shown at checkout, says how long you have."
+					"body": "Have your order number and the name of the piece handy when you contact the shop about a return."
 				}
 			],
 			"max": 6,
 			"titleField": "title",
-			"description": "Rows that open under the facts: delivery, returns, care.",
+			"description": "Each row needs a title and an answer or a link. Use these for delivery, returns or care instructions.",
 			"sampleDefault": true
 		},
 		"emptyMessage": {
@@ -319,14 +531,16 @@
 			"label": "Nothing found message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 220
 		},
 		"awayTitle": {
 			"type": "string",
 			"label": "Name without a store",
 			"default": "",
 			"group": "Without a store",
-			"description": "The product's name while no store is connected to the site, over the message above, with the picture and the facts. Empty: only the message shows."
+			"description": "The product's name while no store is connected to the site, over the message above, with the picture and the facts. Empty: only the message shows.",
+			"maxLength": 210
 		},
 		"awayPicture": {
 			"type": "image",
@@ -343,21 +557,24 @@
 			"label": "Loading message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 190
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 280
 		},
 		"retryLabel": {
 			"type": "string",
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 140
 		}
 	},
 	"copyFields": [
@@ -857,6 +1074,60 @@
 			"nodeId": "counterFact",
 			"label": "Notes side (Counter)",
 			"styleControls": []
+		},
+		"bench": {
+			"nodeId": "bench",
+			"label": "Test bench",
+			"styleControls": [
+				"background"
+			],
+			"variables": {
+				"benchShare": {
+					"css": "--bench-share",
+					"kind": "number",
+					"label": "Equipment picture width",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Compact"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 7,
+							"label": "Large"
+						}
+					],
+					"description": "Picture width in twelfths next to the specification and order, from tablet up."
+				}
+			}
+		},
+		"benchGallery": {
+			"nodeId": "benchGallery",
+			"label": "Equipment picture",
+			"styleControls": []
+		},
+		"benchHead": {
+			"nodeId": "benchHead",
+			"label": "Equipment heading",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"benchOrder": {
+			"nodeId": "benchOrder",
+			"label": "Equipment controls",
+			"styleControls": []
 		}
 	},
 	"handles": [
@@ -931,16 +1202,28 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Picture and specification",
+			"part": "bench",
+			"variable": "benchShare",
+			"between": [
+				"benchGallery",
+				"benchOrder"
+			],
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"slots": {
 		"gallery": {
 			"label": "Gallery column",
-			"description": "Shown with your own gallery or your own blocks."
+			"description": "Place your gallery here for Your own gallery or Your own blocks. Until then the product pictures stay in view."
 		},
 		"details": {
 			"label": "Details column",
-			"description": "After the description: the product’s facts, above the rows that open. With your own blocks, in place of the built-in controls."
+			"description": "Facts below the description. With Your own blocks, add a price, a variant selector and an Add to cart block here to replace the built-in controls."
 		}
 	},
 	"variantAxes": {
@@ -998,6 +1281,9 @@
 				},
 				"counter": {
 					"label": "Counter, for coffee and drinks"
+				},
+				"bench": {
+					"label": "Test bench, for equipment"
 				}
 			}
 		}

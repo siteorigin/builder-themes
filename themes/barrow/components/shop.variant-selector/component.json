@@ -2,7 +2,7 @@
 	"componentId": "shop.variant-selector",
 	"contractVersion": 1,
 	"name": "Variant selector",
-	"description": "The options of the product in the Product details section around it, as buttons, dropdowns or swatches. Sold-out and unavailable choices say so.",
+	"description": "Size, colour and other choices from Product details. Keep the groups together in one row or stack them, with a link to the right guide above the options.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -16,7 +16,23 @@
 	],
 	"icon": "list-checks",
 	"insertAs": "element",
-	"properties": {},
+	"properties": {
+		"guideLabel": {
+			"type": "string",
+			"label": "Guide link label",
+			"default": "",
+			"maxLength": 100
+		},
+		"guideLink": {
+			"type": "link",
+			"label": "Guide link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "A page that helps someone choose, such as a size chart or a guide to coffee grinds."
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -27,7 +43,8 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"gap"
 			]
 		},
 		"options": {
@@ -75,6 +92,14 @@
 				"width",
 				"height"
 			]
+		},
+		"guide": {
+			"nodeId": "guide",
+			"label": "Guide link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -91,6 +116,19 @@
 				},
 				"swatches": {
 					"label": "Swatches"
+				}
+			}
+		},
+		"layout": {
+			"label": "Option groups",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Stacked"
+				},
+				"row": {
+					"label": "In a row"
 				}
 			}
 		}

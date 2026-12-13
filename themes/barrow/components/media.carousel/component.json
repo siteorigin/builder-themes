@@ -1,8 +1,8 @@
 {
 	"componentId": "media.carousel",
 	"contractVersion": 1,
-	"name": "Carousel",
-	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"name": "Photo carousel",
+	"description": "Browse a group of pictures by touch, arrow keys or the controls below. Use one wide photograph, a row of two or three, or a portrait shelf with a glimpse of the next picture.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -16,19 +16,26 @@
 		"case study",
 		"product tour",
 		"tour",
-		"work"
+		"work",
+		"lookbook",
+		"detail",
+		"range",
+		"shelf",
+		"shop"
 	],
 	"icon": "gallery-horizontal-end",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,7 +73,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 440
 		},
 		"slides": {
 			"type": "list",
@@ -84,7 +92,8 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"maxLength": 260
 				},
 				"link": {
 					"type": "link",
@@ -93,16 +102,91 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"action": {
+					"type": "enum",
+					"label": "When clicked",
+					"default": "link",
+					"options": [
+						{
+							"value": "none",
+							"label": "Nothing"
+						},
+						{
+							"value": "image",
+							"label": "Show full image"
+						},
+						{
+							"value": "link",
+							"label": "Follow link"
+						}
+					]
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 72,
+					"description": "A visible link below the picture. Leave empty to use the caption or the picture’s alternative text."
 				}
 			},
 			"default": [],
 			"max": 24,
 			"titleField": "caption"
+		},
+		"carouselLabel": {
+			"type": "string",
+			"label": "Carousel name",
+			"default": "",
+			"maxLength": 92,
+			"description": "An accessible name to use instead of the heading. Leave empty to use the heading or the site language’s default."
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"group": "Picture",
+			"default": false,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "shape",
+						"equals": "original"
+					}
+				}
+			]
+		},
+		"mat": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Picture ground",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"description": "The space around a picture that fits inside the frame.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "wholePicture",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "shape",
+						"equals": "original"
+					}
+				}
+			],
+			"group": "Picture"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"lead",
+		"slides.caption"
 	],
 	"outline": {
 		"root": {
@@ -182,9 +266,15 @@
 																"$item": "caption"
 															}
 														}
-													]
+													],
+													"action": {
+														"$item": "action"
+													}
 												}
-											]
+											],
+											"when": {
+												"$item": "image"
+											}
 										}
 									]
 								}
@@ -202,7 +292,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -242,9 +334,61 @@
 		"track": {
 			"nodeId": "track",
 			"label": "Slides",
-			"styleControls": [
-				"columnGap"
-			]
+			"styleControls": [],
+			"variables": {
+				"gapScale": {
+					"css": "--slide-spacing",
+					"kind": "number",
+					"label": "Spacing",
+					"min": 0,
+					"max": 200,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Touching"
+						},
+						{
+							"value": 50,
+							"label": "Close"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 200,
+							"label": "Wide"
+						}
+					],
+					"description": "As a percentage of the usual gap. The slides adjust to keep the same number in view."
+				},
+				"peek": {
+					"css": "--slide-peek",
+					"kind": "number",
+					"label": "Next picture on phones",
+					"min": 0,
+					"max": 30,
+					"step": 2,
+					"default": 16,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Full width"
+						},
+						{
+							"value": 16,
+							"label": "Standard"
+						},
+						{
+							"value": 26,
+							"label": "More"
+						}
+					],
+					"description": "Percentage of the row reserved for a glimpse of the next slide. The single-picture layout always uses the full width."
+				}
+			}
 		},
 		"slide": {
 			"nodeId": "slide",
@@ -262,7 +406,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "slides"
 		},
 		"image": {
 			"nodeId": "image",
@@ -273,7 +418,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"objectPosition",
+				"objectFit"
 			],
 			"list": "slides"
 		},
@@ -283,7 +430,27 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "slides"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
+		},
+		"linkLabel": {
+			"nodeId": "linkLabel",
+			"label": "Photo link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "slides"
 		}
 	},
 	"variantAxes": {
@@ -316,8 +483,229 @@
 				},
 				"one-column": {
 					"label": "One at a time"
+				},
+				"shelf": {
+					"label": "Portrait shelf"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "auto",
+			"options": {
+				"auto": {
+					"label": "Layout default"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"wide": {
+					"label": "Wide"
+				},
+				"original": {
+					"label": "Original proportions"
+				}
+			}
+		},
+		"width": {
+			"label": "Width",
+			"prop": "variant_width",
+			"default": "inset",
+			"options": {
+				"inset": {
+					"label": "Content width"
+				},
+				"edge": {
+					"label": "Page edges"
 				}
 			}
 		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"shownWhen": {
+		"slides.caption": {
+			"has": [
+				"slides.image"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"carousel",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"carousel__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"carousel__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"carousel__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"carousel__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"carousel__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"carousel__strip"
+						],
+						"part": "track",
+						"children": [
+							{
+								"tag": "ul",
+								"classes": [
+									"carousel__track"
+								],
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"carousel__slide"
+										],
+										"children": [
+											{
+												"tag": "figure",
+												"classes": [
+													"carousel__figure"
+												],
+												"part": "slide",
+												"children": [
+													{
+														"tag": "figcaption",
+														"classes": [
+															"carousel__caption"
+														],
+														"part": "caption",
+														"rules": {
+															"base": {
+																"textStyle": "text.small",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.84
+															}
+														},
+														"text": {
+															"field": "caption"
+														}
+													}
+												]
+											}
+										],
+										"each": "slides"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

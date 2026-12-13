@@ -2,7 +2,7 @@
 	"componentId": "media.embed",
 	"contractVersion": 1,
 	"name": "Embed",
-	"description": "Content from another site in a sandboxed frame under an optional heading: a booking calendar (Cal.com, Calendly, Acuity, OpenTable), an audio player (Spotify, Bandcamp, Apple Podcasts) or a newsletter form. Paste its HTTPS address or embed code. Visitors see a Show button naming the content and its site; the content loads only when they press it, unless the placement loads it at once.",
+	"description": "Pair a booking calendar, sign-up form or audio player with a short introduction. Paste an HTTPS address or iframe. The sandboxed frame waits for a click unless you choose immediate loading.",
 	"category": "media",
 	"tags": [
 		"embed",
@@ -32,12 +32,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": ""
+			"default": "",
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -75,7 +77,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 520
 		},
 		"url": {
 			"type": "string",
@@ -113,7 +116,7 @@
 					"label": "Fixed height"
 				}
 			],
-			"description": "The frame is as wide as its column. A booking calendar or form usually needs a fixed height."
+			"description": "Use fixed height for a compact player or a calendar. Check the fit on a phone."
 		},
 		"height": {
 			"type": "number",
@@ -122,19 +125,37 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Only for a fixed height. Allow space for the service’s controls on a phone."
 		},
 		"clickToLoad": {
 			"type": "boolean",
 			"label": "Load only when visitors press Show",
 			"default": true,
 			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens."
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Alternative link label",
+			"default": "",
+			"maxLength": 72,
+			"group": "Link"
+		},
+		"link": {
+			"type": "link",
+			"label": "Alternative link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Link",
+			"description": "Give visitors another way to book or listen, such as an email address or a link to the recording."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"linkLabel"
 	],
 	"parts": {
 		"root": {
@@ -154,7 +175,37 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--frame-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide frame"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					],
+					"description": "Twelfths of the space used by the introduction when it sits beside the frame."
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -196,6 +247,15 @@
 			"styleControls": [
 				"maxWidth"
 			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -214,7 +274,156 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Full width"
+				},
+				"beside": {
+					"label": "Beside the introduction"
+				},
+				"reading": {
+					"label": "Reading width"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"embed-section",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"embed-section__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"embed-section__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"embed-section__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"embed-section__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"embed-section__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.78
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"embed-section__info"
+								],
+								"slot": "info"
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"slots": {
+		"info": {
+			"label": "Extra information",
+			"description": "Add session times, a note about booking or a download to the introduction.",
+			"componentIds": [
+				"block.facts",
+				"block.callout",
+				"block.download"
+			],
+			"max": 1
+		}
+	}
 }

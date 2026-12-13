@@ -2,7 +2,7 @@
 	"componentId": "block.audio",
 	"contractVersion": 1,
 	"name": "Compact audio",
-	"description": "One recording in the browser’s own audio player that fills the width it is given, with its title, an artist or subtitle, an optional transcript and an optional download link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Put a recording in a column, with a square sleeve or a wide picture, a title and an optional transcript. Offer a download for a file in Assets.",
 	"category": "media",
 	"tags": [
 		"audio",
@@ -32,14 +32,22 @@
 			"label": "Title",
 			"default": "",
 			"maxLength": 200,
-			"description": "What the recording is, such as “Episode 12: Building with light”. Screen readers name the player with it."
+			"description": "Name the recording. This also names the audio player for screen readers."
 		},
 		"artist": {
 			"type": "string",
 			"label": "Artist or subtitle",
 			"default": "",
 			"maxLength": 200,
-			"description": "Who made it, or a line about it, such as the show’s or the album’s name."
+			"description": "Credit the speaker or give the show, album or series name."
+		},
+		"cover": {
+			"type": "image",
+			"label": "Cover picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
 		},
 		"audio": {
 			"type": "audio",
@@ -47,7 +55,7 @@
 			"default": {
 				"url": ""
 			},
-			"description": "A recording from Assets (MP3, M4A, Ogg, Opus or WAV), or the https:// address of one on the web. The player loads only its length until a visitor presses Play."
+			"description": "Choose an MP3, M4A, Ogg, Opus or WAV file from Assets, or enter an https:// address. The player asks for the length before playback."
 		},
 		"transcript": {
 			"type": "richtext",
@@ -62,6 +70,11 @@
 			"default": "Transcript",
 			"maxLength": 60
 		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with the transcript open",
+			"default": false
+		},
 		"showDownload": {
 			"type": "boolean",
 			"label": "Offer a download",
@@ -72,12 +85,22 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"artist",
-		"transcript"
+		"transcript",
+		"cover"
 	],
 	"parts": {
 		"root": {
@@ -92,7 +115,33 @@
 				"hidden",
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"coverSize": {
+					"css": "--audio-cover",
+					"kind": "number",
+					"label": "Sleeve size",
+					"min": 4,
+					"max": 10,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Small"
+						},
+						{
+							"value": 6,
+							"label": "Standard"
+						},
+						{
+							"value": 10,
+							"label": "Large"
+						}
+					],
+					"description": "Maximum width of a square sleeve in rem. It shrinks to fit a narrow column."
+				}
+			}
 		},
 		"caption": {
 			"nodeId": "caption",
@@ -156,6 +205,19 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"cover": {
+			"nodeId": "cover",
+			"label": "Cover picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
 		}
 	},
 	"variantAxes": {
@@ -172,8 +234,176 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"campaign": {
+					"label": "Campaign"
+				}
+			}
+		},
+		"art": {
+			"label": "Cover picture",
+			"prop": "variant_art",
+			"default": "sleeve",
+			"options": {
+				"sleeve": {
+					"label": "Square sleeve"
+				},
+				"wide": {
+					"label": "Wide picture"
 				}
 			}
 		}
+	},
+	"clippedPictures": [
+		"cover"
+	],
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"so-audio-block"
+		],
+		"part": "root",
+		"rules": {
+			"tone-card": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.surface"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			},
+			"tone-campaign": {
+				"color": {
+					"token": "color.text"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "figcaption",
+				"classes": [
+					"so-audio-block__track"
+				],
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"so-audio-block__caption"
+						],
+						"part": "caption",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"so-audio-block__title"
+								],
+								"part": "title",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "title"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"so-audio-block__artist"
+								],
+								"part": "artist",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"opacity": 0.86
+									}
+								},
+								"text": {
+									"prop": "artist"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"so-audio-block__extras"
+				],
+				"part": "extras",
+				"children": [
+					{
+						"tag": "details",
+						"classes": [
+							"so-audio-block__transcript"
+						],
+						"children": [
+							{
+								"tag": "summary",
+								"classes": [
+									"so-audio-block__summary"
+								],
+								"part": "transcriptLabel",
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"so-audio-block__summary-label"
+										],
+										"text": {
+											"prop": "transcriptLabel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"so-audio-block__transcript-text"
+								],
+								"part": "transcript",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"text": {
+									"prop": "transcript",
+									"rich": true
+								}
+							}
+						]
+					},
+					{
+						"tag": "a",
+						"classes": [
+							"so-audio-block__download"
+						],
+						"part": "download",
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"so-audio-block__download-label"
+								],
+								"text": {
+									"prop": "downloadLabel"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

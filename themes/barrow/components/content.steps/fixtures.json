@@ -149,5 +149,418 @@
 				}
 			}
 		}
+	},
+	"method": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "scale",
+					"title": "Weigh",
+					"description": "Start with 15 g of coffee and 240 g of water for one cup.",
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "droplet",
+					"title": "Rinse",
+					"description": "Run warm water through the paper. Empty the jug, then add the coffee.",
+					"linkLabel": "See the filters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "timer",
+					"title": "Bloom",
+					"description": "Wet the grounds with the first 40 g of water. Wait for half a minute.",
+					"linkLabel": "Read the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "coffee",
+					"title": "Pour",
+					"description": "Pour the remaining water in slow circles. Let it drain and give the jug a swirl.",
+					"linkLabel": "Shop jugs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"marker": "numbers",
+			"tone": "default"
+		}
+	},
+	"cup": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "scale",
+					"title": "Weigh",
+					"description": "Start with 15 g of coffee and 240 g of water for one cup.",
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "droplet",
+					"title": "Rinse",
+					"description": "Run warm water through the paper. Empty the jug, then add the coffee.",
+					"linkLabel": "See the filters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "timer",
+					"title": "Bloom",
+					"description": "Wet the grounds with the first 40 g of water. Wait for half a minute.",
+					"linkLabel": "Read the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "coffee",
+					"title": "Pour",
+					"description": "Pour the remaining water in slow circles. Let it drain and give the jug a swirl.",
+					"linkLabel": "Shop jugs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-3"
+					}
+				}
+			],
+			"actionLabel": "Brew another way",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/brew"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"marker": "icons",
+			"tone": "muted"
+		}
+	},
+	"icon-missing": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"title": "Weigh",
+					"description": "Start with 15 g of coffee and 240 g of water for one cup.",
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "droplet",
+					"title": "Rinse",
+					"description": "Run warm water through the paper. Empty the jug, then add the coffee.",
+					"linkLabel": "See the filters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"marker": "icons",
+			"tone": "default"
+		}
+	},
+	"checklist": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "scale",
+					"title": "Weigh",
+					"description": "Start with 15 g of coffee and 240 g of water for one cup.",
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "droplet",
+					"title": "Rinse",
+					"description": "Run warm water through the paper. Empty the jug, then add the coffee.",
+					"linkLabel": "See the filters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "timer",
+					"title": "Bloom",
+					"description": "Wet the grounds with the first 40 g of water. Wait for half a minute.",
+					"linkLabel": "Read the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "coffee",
+					"title": "Pour",
+					"description": "Pour the remaining water in slow circles. Let it drain and give the jug a swirl.",
+					"linkLabel": "Shop jugs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-3"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"marker": "checklist",
+			"tone": "inverse"
+		}
+	},
+	"checklist-copy": {
+		"props": {
+			"steps": [
+				{
+					"id": "row-1",
+					"icon": "scale",
+					"title": "Weigh",
+					"description": "Start with 15 g of coffee and 240 g of water for one cup.",
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-0"
+					}
+				},
+				{
+					"id": "row-2",
+					"icon": "droplet",
+					"title": "Rinse",
+					"description": "Run warm water through the paper. Empty the jug, then add the coffee.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-1"
+					}
+				},
+				{
+					"id": "row-3",
+					"icon": "timer",
+					"title": "Bloom",
+					"description": "Wet the grounds with the first 40 g of water. Wait for half a minute.",
+					"linkLabel": "Read the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-2"
+					}
+				},
+				{
+					"id": "row-4",
+					"icon": "coffee",
+					"title": "Pour",
+					"description": "Pour the remaining water in slow circles. Let it drain and give the jug a swirl.",
+					"linkLabel": "Shop jugs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-3"
+					}
+				},
+				{
+					"id": "row-5",
+					"icon": "scale",
+					"title": "Weigh",
+					"description": "Start with 15 g of coffee and 240 g of water for one cup.",
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-0"
+					}
+				},
+				{
+					"id": "row-6",
+					"icon": "droplet",
+					"title": "Rinse",
+					"description": "Run warm water through the paper. Empty the jug, then add the coffee.",
+					"linkLabel": "See the filters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-1"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"marker": "checklist",
+			"tone": "muted"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:markerSize": 64
+				}
+			},
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"cleared-middle": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "scale",
+					"title": "Weigh",
+					"description": "Start with 15 g of coffee and 240 g of water for one cup.",
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "droplet",
+					"title": " ",
+					"description": "Run warm water through the paper. Empty the jug, then add the coffee.",
+					"linkLabel": "See the filters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "timer",
+					"title": "Bloom",
+					"description": "Wet the grounds with the first 40 g of water. Wait for half a minute.",
+					"linkLabel": "Read the guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coffee-2"
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "split",
+			"marker": "numbers",
+			"tone": "default"
+		}
+	},
+	"no-link": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "scale",
+					"title": "Weigh",
+					"description": "Start with 15 g of coffee and 240 g of water for one cup.",
+					"linkLabel": "Choose a coffee",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"actionLabel": "Another route",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"marker": "numbers",
+			"tone": "inverse"
+		}
+	},
+	"one-action": {
+		"props": {
+			"steps": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Read the full guide",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"marker": "checklist",
+			"tone": "default"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"steps": [
+				{
+					"id": "one",
+					"title": "زن القهوة",
+					"description": "استخدم ١٥ غراماً من القهوة لكل كوب.",
+					"linkLabel": "اختر القهوة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/beans"
+					}
+				},
+				{
+					"id": "two",
+					"title": "اسكب الماء",
+					"description": "اسكب الماء ببطء على حبوب القهوة المطحونة."
+				}
+			],
+			"heading": "القهوة المقطرة",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "default",
+			"marker": "checklist",
+			"tone": "inverse"
+		},
+		"lang": "ar"
 	}
 }

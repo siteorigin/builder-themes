@@ -1,37 +1,40 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Screenshot hero",
-	"description": "Heading, supporting copy and actions above a large framed picture of the product: a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"name": "Product preview",
+	"description": "Lead with a large picture. Pair two views side by side or slide between matching crops to compare a fit, finish or grind. A title bar can frame a digital product.",
 	"category": "hero",
 	"tags": [
 		"hero",
-		"banner",
-		"screenshot",
 		"product",
-		"app",
-		"software",
-		"dashboard",
+		"photo",
 		"preview",
-		"demo",
-		"intro",
-		"landing"
+		"comparison",
+		"slider",
+		"before and after",
+		"pair",
+		"lookbook",
+		"detail",
+		"screenshot",
+		"window"
 	],
 	"icon": "app-window",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Short label",
+			"default": "The field overshirt",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A headline that says what the product does",
+			"default": "Room for a layer",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -86,16 +89,18 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two on who it is for and what they can do with it.",
+			"default": "Cut straight through the body to sit over a wool jumper. Wear it open or button it up to the chin.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -110,7 +115,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -123,29 +129,167 @@
 		},
 		"image": {
 			"type": "image",
-			"label": "Picture",
+			"label": "First picture",
 			"default": {
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
-			"group": "Picture"
+			"description": "Use one strong picture, or two from the same angle for the sliding comparison.",
+			"group": "Pictures"
 		},
 		"frameTitle": {
 			"type": "string",
 			"label": "Window title",
-			"default": "Window title",
+			"default": "",
 			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty for a bar with only its dots.",
-			"group": "Picture",
-			"sampleDefault": true
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			],
+			"maxLength": 100
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "A caption that says what the picture shows.",
-			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
-			"group": "Picture",
-			"sampleDefault": true
+			"default": "",
+			"description": "A detail to look for in the picture or a note about the two views.",
+			"group": "Pictures",
+			"maxLength": 340
+		},
+		"secondImage": {
+			"type": "image",
+			"label": "Second picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "If one picture is missing the other fills the frame.",
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "view",
+						"equals": "single"
+					}
+				}
+			]
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "wide",
+			"group": "Pictures",
+			"options": [
+				{
+					"value": "wide",
+					"label": "Wide"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "tall",
+					"label": "Portrait"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "view",
+						"equals": "compare"
+					},
+					"value": "square"
+				},
+				{
+					"when": {
+						"axis": "view",
+						"equals": "pair"
+					},
+					"value": "tall"
+				}
+			]
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"group": "Pictures",
+			"default": false
+		},
+		"mat": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Picture ground",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"description": "The space around a picture that fits inside the frame.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "wholePicture",
+						"equals": true
+					}
+				}
+			],
+			"group": "Pictures"
+		},
+		"firstLabel": {
+			"type": "string",
+			"label": "First picture label",
+			"default": "",
+			"maxLength": 60,
+			"group": "Comparison",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "view",
+						"equals": "single"
+					}
+				}
+			]
+		},
+		"secondLabel": {
+			"type": "string",
+			"label": "Second picture label",
+			"default": "",
+			"maxLength": 60,
+			"group": "Comparison",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "view",
+						"equals": "single"
+					}
+				}
+			]
+		},
+		"compareLabel": {
+			"type": "string",
+			"label": "Slider name",
+			"default": "Compare pictures",
+			"maxLength": 90,
+			"group": "Comparison",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "view",
+						"equals": "compare"
+					}
+				}
+			],
+			"description": "A name for the comparison that screen readers announce."
 		}
 	},
 	"copyFields": [
@@ -154,9 +298,10 @@
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
+		"image",
+		"secondImage",
 		"frameTitle",
-		"caption",
-		"image"
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -282,7 +427,8 @@
 				"paddingBlock",
 				"background",
 				"color",
-				"minHeight"
+				"minHeight",
+				"hidden"
 			]
 		},
 		"container": {
@@ -422,11 +568,10 @@
 		},
 		"figure": {
 			"nodeId": "figure",
-			"label": "Screenshot",
+			"label": "Picture and caption",
 			"styleControls": [
 				"width",
 				"maxWidth",
-				"aspectRatio",
 				"columnSpan",
 				"rowGap"
 			]
@@ -437,8 +582,7 @@
 			"styleControls": [
 				"radius",
 				"shadow",
-				"border",
-				"background"
+				"border"
 			]
 		},
 		"chrome": {
@@ -451,15 +595,54 @@
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Picture",
+			"label": "First picture",
 			"styleControls": [
-				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {
 			"nodeId": "caption",
 			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"frameTitle": {
+			"nodeId": "frameTitle",
+			"label": "Window title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Picture area",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"second": {
+			"nodeId": "second",
+			"label": "Second picture",
+			"styleControls": [
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"labels": {
+			"nodeId": "labels",
+			"label": "Picture labels",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -513,29 +696,277 @@
 		"frame": {
 			"label": "Frame",
 			"prop": "variant_frame",
-			"default": "window",
+			"default": "plain",
 			"options": {
-				"window": {
-					"label": "Window"
-				},
 				"plain": {
 					"label": "Plain"
+				},
+				"window": {
+					"label": "Window with title"
+				}
+			}
+		},
+		"view": {
+			"label": "View",
+			"prop": "variant_view",
+			"default": "single",
+			"options": {
+				"single": {
+					"label": "One picture"
+				},
+				"pair": {
+					"label": "Side by side"
+				},
+				"compare": {
+					"label": "Sliding comparison"
 				}
 			}
 		}
 	},
 	"examples": [
 		{
-			"description": "Opening section for a garden centre’s online plant finder, with its screen in the frame",
+			"description": "Compare plunger and espresso grinds using two overhead pictures at the same scale.",
 			"props": {
-				"eyebrow": "Plant finder",
-				"heading": "Tell us about your garden. We’ll tell you what will thrive there.",
-				"lead": "Answer five questions about light, soil and space, and get a planting list you can reserve in store for collection the same day.",
-				"primaryLabel": "Start the plant finder",
-				"secondaryLabel": "Opening hours",
-				"frameTitle": "Plant finder · Results",
-				"caption": "A sample result for a shaded, north-facing border."
+				"eyebrow": "Grind guide",
+				"heading": "From coarse to fine",
+				"lead": "Use the larger grains for a plunger and the finer grind for an espresso machine.",
+				"firstLabel": "Plunger",
+				"secondLabel": "Espresso",
+				"compareLabel": "Compare coffee grinds"
 			}
 		}
-	]
+	],
+	"clippedPictures": [
+		"media",
+		"second"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__intro"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__title"
+								],
+								"part": "title",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"hero__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h1"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__copy"
+								],
+								"part": "copy",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.9
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"hero__figure"
+						],
+						"part": "figure",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__frame"
+								],
+								"part": "frame",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"hero__chrome"
+										],
+										"part": "chrome",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"hero__frame-title"
+												],
+												"part": "frameTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												},
+												"text": {
+													"prop": "frameTitle"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__labels"
+								],
+								"part": "labels",
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								},
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"hero__label"
+										],
+										"text": {
+											"prop": "firstLabel"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"hero__label"
+										],
+										"text": {
+											"prop": "secondLabel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "figcaption",
+								"classes": [
+									"hero__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

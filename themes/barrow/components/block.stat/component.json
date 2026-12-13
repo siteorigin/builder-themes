@@ -1,8 +1,8 @@
 {
 	"componentId": "block.stat",
 	"contractVersion": 1,
-	"name": "Stat card",
-	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Shop figure",
+	"description": "One size, measurement or count. Add its unit, a short note and, for a number with a known limit, a bar.",
 	"category": "social-proof",
 	"tags": [
 		"stat",
@@ -13,33 +13,60 @@
 		"result",
 		"fact",
 		"card",
-		"block"
+		"block",
+		"measure",
+		"composition",
+		"comparison",
+		"mix"
 	],
 	"icon": "chart-no-axes-column",
 	"properties": {
 		"value": {
 			"type": "string",
 			"label": "Value",
-			"default": "0",
-			"sampleDefault": true
+			"default": "61",
+			"sampleDefault": true,
+			"description": "Use a single number, with a decimal point if needed, to show a comparison bar.",
+			"maxLength": 52
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
-			"default": ""
+			"default": "cm",
+			"sampleDefault": true,
+			"maxLength": 36
 		},
 		"label": {
 			"type": "string",
 			"label": "Label",
-			"default": "What this figure measures",
-			"sampleDefault": true
+			"default": "Chest width",
+			"sampleDefault": true,
+			"maxLength": 132
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "Where the figure comes from, or when it was measured.",
+			"default": "Size M, measured flat under the arms.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 260
+		},
+		"maximum": {
+			"type": "number",
+			"label": "Full bar",
+			"min": 0,
+			"max": 1000000000,
+			"default": 100,
+			"description": "Use a plain non-negative number for the value. Ranges, values above this limit or a zero limit leave the bar off.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "mark",
+						"equals": "bar"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -107,7 +134,10 @@
 						"$prop": "footnote"
 					}
 				}
-			]
+			],
+			"when": {
+				"$prop": "value"
+			}
 		}
 	},
 	"parts": {
@@ -129,7 +159,8 @@
 				"transitionDuration",
 				"transitionEasing",
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"hidden"
 			]
 		},
 		"figure": {
@@ -190,6 +221,35 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"mark": {
+			"label": "Measure",
+			"prop": "variant_mark",
+			"default": "rule",
+			"options": {
+				"rule": {
+					"label": "Hairline"
+				},
+				"bar": {
+					"label": "Comparison bar"
+				},
+				"plain": {
+					"label": "Figures only"
+				}
+			}
+		},
+		"size": {
+			"label": "Figure size",
+			"prop": "variant_size",
+			"default": "display",
+			"options": {
+				"display": {
+					"label": "Large"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -203,5 +263,133 @@
 			}
 		}
 	],
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"unit": {
+			"has": [
+				"value"
+			]
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"stat"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.surface"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "dl",
+				"classes": [
+					"stat__figure"
+				],
+				"part": "figure",
+				"children": [
+					{
+						"tag": "dt",
+						"classes": [
+							"stat__label"
+						],
+						"part": "label",
+						"rules": {
+							"base": {
+								"textStyle": "text.body"
+							}
+						},
+						"text": {
+							"prop": "label"
+						}
+					},
+					{
+						"tag": "dd",
+						"classes": [
+							"stat__reading"
+						],
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"stat__value"
+								],
+								"part": "value",
+								"rules": {
+									"base": {
+										"textStyle": "text.stat"
+									},
+									"size-compact": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "value"
+								}
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"stat__unit"
+								],
+								"part": "unit",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "unit"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"stat__footnote"
+				],
+				"part": "footnote",
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						},
+						"opacity": 0.84
+					}
+				},
+				"text": {
+					"prop": "footnote"
+				}
+			}
+		]
+	}
 }

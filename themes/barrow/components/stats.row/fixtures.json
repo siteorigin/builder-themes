@@ -113,5 +113,395 @@
 			"items": [],
 			"note": ""
 		}
+	},
+	"by-the-pot": {
+		"props": {
+			"items": [
+				{
+					"value": "12",
+					"unit": "pots",
+					"label": "250 g bag",
+					"context": "10 g left for the next pot."
+				},
+				{
+					"value": "50",
+					"unit": "pots",
+					"label": "1 kg bag",
+					"context": "An exact fifty doses."
+				}
+			],
+			"eyebrow": "",
+			"heading": "Choose a bag",
+			"note": "At 20 g for a full pot.",
+			"sourceLabel": "How to brew",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted",
+			"mark": "bar",
+			"size": "display"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"lay-flat": {
+		"props": {
+			"items": [
+				{
+					"label": "Chest width",
+					"value": "61",
+					"unit": "cm",
+					"context": "Measured under the arms"
+				},
+				{
+					"label": "Back length",
+					"value": "73",
+					"unit": "cm",
+					"context": "Collar seam to hem"
+				},
+				{
+					"label": "Sleeve",
+					"value": "62",
+					"unit": "cm",
+					"context": "Shoulder seam to cuff"
+				}
+			],
+			"eyebrow": "",
+			"heading": "How the shirt fits",
+			"note": ""
+		},
+		"variants": {
+			"layout": "three-columns",
+			"tone": "default",
+			"mark": "rule",
+			"size": "compact"
+		}
+	},
+	"blend": {
+		"props": {
+			"items": [
+				{
+					"label": "Cotton",
+					"value": "79",
+					"unit": "%",
+					"context": ""
+				},
+				{
+					"label": "Linen",
+					"value": "21",
+					"unit": "%",
+					"context": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": "On the label",
+			"note": ""
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "inverse",
+			"mark": "bar",
+			"size": "display"
+		}
+	},
+	"mixed-units": {
+		"props": {
+			"items": [
+				{
+					"label": "Coffee",
+					"value": "20",
+					"unit": "g",
+					"context": ""
+				},
+				{
+					"label": "Water",
+					"value": "320",
+					"unit": "g",
+					"context": ""
+				},
+				{
+					"label": "Time",
+					"value": "3",
+					"unit": "min",
+					"context": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": "For the filter",
+			"note": ""
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted",
+			"mark": "bar",
+			"size": "compact"
+		}
+	},
+	"eight": {
+		"props": {
+			"items": [
+				{
+					"label": "XS",
+					"value": "52",
+					"unit": "cm",
+					"context": "",
+					"id": "row-1"
+				},
+				{
+					"label": "S",
+					"value": "55",
+					"unit": "cm",
+					"context": "",
+					"id": "row-2"
+				},
+				{
+					"label": "M",
+					"value": "58",
+					"unit": "cm",
+					"context": "",
+					"id": "row-3"
+				},
+				{
+					"label": "L",
+					"value": "61",
+					"unit": "cm",
+					"context": "",
+					"id": "row-4"
+				},
+				{
+					"label": "XL",
+					"value": "64",
+					"unit": "cm",
+					"context": "",
+					"id": "row-5"
+				},
+				{
+					"label": "2XL",
+					"value": "67",
+					"unit": "cm",
+					"context": "",
+					"id": "row-6"
+				},
+				{
+					"label": "3XL",
+					"value": "70",
+					"unit": "cm",
+					"context": "",
+					"id": "row-7"
+				},
+				{
+					"label": "4XL",
+					"value": "73",
+					"unit": "cm",
+					"context": "",
+					"id": "row-8"
+				}
+			],
+			"eyebrow": "",
+			"heading": "Chest width",
+			"note": "",
+			"maximum": 90
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse",
+			"mark": "bar",
+			"size": "display"
+		}
+	},
+	"no-label": {
+		"props": {
+			"items": [
+				{
+					"label": "",
+					"value": "15.5",
+					"unit": "g",
+					"context": ""
+				},
+				{
+					"label": "Water",
+					"value": "248",
+					"unit": "g",
+					"context": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"note": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "muted",
+			"mark": "bar",
+			"size": "compact"
+		}
+	},
+	"out-of-range": {
+		"props": {
+			"items": [
+				{
+					"label": "Coffee",
+					"value": "125",
+					"unit": "g",
+					"context": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": "Choose a bag",
+			"note": "",
+			"maximum": 100
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"mark": "bar",
+			"size": "compact"
+		}
+	},
+	"zero": {
+		"props": {
+			"items": [
+				{
+					"label": "Small bag",
+					"value": "0",
+					"unit": "g",
+					"context": ""
+				},
+				{
+					"label": "Large bag",
+					"value": "20",
+					"unit": "g",
+					"context": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": "Choose a bag",
+			"note": ""
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"mark": "bar",
+			"size": "display"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"items": [
+				{
+					"label": "قهوة",
+					"value": "20",
+					"unit": "غرام",
+					"context": ""
+				},
+				{
+					"label": "ماء",
+					"value": "320",
+					"unit": "غرام",
+					"context": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": "تحضير القهوة",
+			"note": "",
+			"sourceLabel": "طريقة التحضير",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/brew"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse",
+			"mark": "bar",
+			"size": "display"
+		},
+		"lang": "ar"
+	},
+	"long-value": {
+		"props": {
+			"items": [
+				{
+					"label": "Batch",
+					"value": "2026–2027",
+					"unit": "",
+					"context": "On the label"
+				},
+				{
+					"label": "Serial",
+					"value": "0123456789ABCD0123456789ABCD",
+					"unit": "Stück",
+					"context": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": "Read the label",
+			"note": ""
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "default",
+			"mark": "plain",
+			"size": "display"
+		}
+	},
+	"range": {
+		"props": {
+			"items": [
+				{
+					"label": "Espresso",
+					"value": "25–30",
+					"unit": "s",
+					"context": ""
+				},
+				{
+					"label": "Filter",
+					"value": "180",
+					"unit": "s",
+					"context": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": "Choose a bag",
+			"note": ""
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"mark": "bar",
+			"size": "display"
+		}
+	},
+	"cleared": {
+		"props": {
+			"items": [
+				{
+					"label": "Length",
+					"value": "",
+					"unit": "cm",
+					"context": ""
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"note": "",
+			"sourceLabel": "Size guide"
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse",
+			"mark": "plain",
+			"size": "display"
+		}
 	}
 }

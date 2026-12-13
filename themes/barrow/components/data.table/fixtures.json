@@ -2119,5 +2119,994 @@
 				}
 			}
 		}
+	},
+	"fabric": {
+		"props": {
+			"rowHeaders": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		}
+	},
+	"overshirt": {
+		"props": {
+			"heading": "Fit guide",
+			"caption": "Measurements by size",
+			"lead": "Lay the shirt flat with the buttons closed.",
+			"units": "cm",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Size"
+					},
+					{
+						"id": "col_2",
+						"label": "XS"
+					},
+					{
+						"id": "col_3",
+						"label": "S"
+					},
+					{
+						"id": "col_4",
+						"label": "M"
+					},
+					{
+						"id": "col_5",
+						"label": "L"
+					},
+					{
+						"id": "col_6",
+						"label": "XL"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Chest"
+								}
+							],
+							"col_2": [
+								{
+									"text": "56"
+								}
+							],
+							"col_3": [
+								{
+									"text": "58"
+								}
+							],
+							"col_4": [
+								{
+									"text": "61"
+								}
+							],
+							"col_5": [
+								{
+									"text": "64"
+								}
+							],
+							"col_6": [
+								{
+									"text": "67"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Length"
+								}
+							],
+							"col_2": [
+								{
+									"text": "70"
+								}
+							],
+							"col_3": [
+								{
+									"text": "71"
+								}
+							],
+							"col_4": [
+								{
+									"text": "73"
+								}
+							],
+							"col_5": [
+								{
+									"text": "75"
+								}
+							],
+							"col_6": [
+								{
+									"text": "77"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Sleeve"
+								}
+							],
+							"col_2": [
+								{
+									"text": "60"
+								}
+							],
+							"col_3": [
+								{
+									"text": "61"
+								}
+							],
+							"col_4": [
+								{
+									"text": "62"
+								}
+							],
+							"col_5": [
+								{
+									"text": "63"
+								}
+							],
+							"col_6": [
+								{
+									"text": "64"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "run"
+		}
+	},
+	"wide": {
+		"props": {
+			"heading": "Fit guide",
+			"caption": "Measurements by size",
+			"lead": "Lay the shirt flat with the buttons closed.",
+			"units": "cm",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Size"
+					},
+					{
+						"id": "col_2",
+						"label": "Fit 1"
+					},
+					{
+						"id": "col_3",
+						"label": "Fit 2"
+					},
+					{
+						"id": "col_4",
+						"label": "Fit 3"
+					},
+					{
+						"id": "col_5",
+						"label": "Fit 4"
+					},
+					{
+						"id": "col_6",
+						"label": "Fit 5"
+					},
+					{
+						"id": "col_7",
+						"label": "Fit 6"
+					},
+					{
+						"id": "col_8",
+						"label": "Fit 7"
+					},
+					{
+						"id": "col_9",
+						"label": "Fit 8"
+					},
+					{
+						"id": "col_10",
+						"label": "Fit 9"
+					},
+					{
+						"id": "col_11",
+						"label": "Fit 10"
+					},
+					{
+						"id": "col_12",
+						"label": "Fit 11"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Shoulder"
+								}
+							],
+							"col_2": [
+								{
+									"text": "33.5"
+								}
+							],
+							"col_3": [
+								{
+									"text": "34.5"
+								}
+							],
+							"col_4": [
+								{
+									"text": "35.5"
+								}
+							],
+							"col_5": [
+								{
+									"text": "36.5"
+								}
+							],
+							"col_6": [
+								{
+									"text": "37.5"
+								}
+							],
+							"col_7": [
+								{
+									"text": "38.5"
+								}
+							],
+							"col_8": [
+								{
+									"text": "39.5"
+								}
+							],
+							"col_9": [
+								{
+									"text": "40.5"
+								}
+							],
+							"col_10": [
+								{
+									"text": "41.5"
+								}
+							],
+							"col_11": [
+								{
+									"text": "42.5"
+								}
+							],
+							"col_12": [
+								{
+									"text": "43.5"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Chest"
+								}
+							],
+							"col_2": [
+								{
+									"text": "54"
+								}
+							],
+							"col_3": [
+								{
+									"text": "55"
+								}
+							],
+							"col_4": [
+								{
+									"text": "56"
+								}
+							],
+							"col_5": [
+								{
+									"text": "57"
+								}
+							],
+							"col_6": [
+								{
+									"text": "58"
+								}
+							],
+							"col_7": [
+								{
+									"text": "59"
+								}
+							],
+							"col_8": [
+								{
+									"text": "60"
+								}
+							],
+							"col_9": [
+								{
+									"text": "61"
+								}
+							],
+							"col_10": [
+								{
+									"text": "62"
+								}
+							],
+							"col_11": [
+								{
+									"text": "63"
+								}
+							],
+							"col_12": [
+								{
+									"text": "64"
+								}
+							]
+						}
+					}
+				]
+			},
+			"cmLabel": "cm",
+			"inLabel": "in"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "run"
+		}
+	},
+	"inches": {
+		"props": {
+			"heading": "Fit guide",
+			"caption": "Measurements by size",
+			"lead": "Lay the shirt flat with the buttons closed.",
+			"units": "in",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Size"
+					},
+					{
+						"id": "col_2",
+						"label": "S"
+					},
+					{
+						"id": "col_3",
+						"label": "M"
+					},
+					{
+						"id": "col_4",
+						"label": "L"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Chest"
+								}
+							],
+							"col_2": [
+								{
+									"text": "20"
+								}
+							],
+							"col_3": [
+								{
+									"text": "21.5"
+								}
+							],
+							"col_4": [
+								{
+									"text": "23"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Length"
+								}
+							],
+							"col_2": [
+								{
+									"text": "30"
+								}
+							],
+							"col_3": [
+								{
+									"text": "31"
+								}
+							],
+							"col_4": [
+								{
+									"text": "32"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"tone": "campaign",
+			"layout": "run"
+		}
+	},
+	"mixed": {
+		"props": {
+			"heading": "Fit guide",
+			"caption": "Measurements by size",
+			"lead": "Lay the shirt flat with the buttons closed.",
+			"units": "cm",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Size"
+					},
+					{
+						"id": "col_2",
+						"label": "S"
+					},
+					{
+						"id": "col_3",
+						"label": "M"
+					},
+					{
+						"id": "col_4",
+						"label": "L"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Waist"
+								}
+							],
+							"col_2": [
+								{
+									"text": "33–36"
+								}
+							],
+							"col_3": [
+								{
+									"text": "37–40"
+								}
+							],
+							"col_4": [
+								{
+									"text": "41–44"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Length"
+								}
+							],
+							"col_2": [
+								{
+									"text": "62"
+								}
+							],
+							"col_3": [
+								{
+									"text": "64"
+								}
+							],
+							"col_4": [
+								{
+									"text": "66"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "run"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"heading": "جدول المقاسات",
+			"caption": "قياسات القميص",
+			"lead": "",
+			"units": "cm",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "المقاس"
+					},
+					{
+						"id": "col_2",
+						"label": "صغير"
+					},
+					{
+						"id": "col_3",
+						"label": "متوسط"
+					},
+					{
+						"id": "col_4",
+						"label": "كبير"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "العرض"
+								}
+							],
+							"col_2": [
+								{
+									"text": "56"
+								}
+							],
+							"col_3": [
+								{
+									"text": "58"
+								}
+							],
+							"col_4": [
+								{
+									"text": "61"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "الطول"
+								}
+							],
+							"col_2": [
+								{
+									"text": "70"
+								}
+							],
+							"col_3": [
+								{
+									"text": "71"
+								}
+							],
+							"col_4": [
+								{
+									"text": "73"
+								}
+							]
+						}
+					}
+				]
+			},
+			"inLabel": "بوصة",
+			"cmLabel": "سنتيمتر"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "run"
+		},
+		"lang": "ar"
+	},
+	"marks-rtl": {
+		"props": {
+			"heading": "الأقمشة",
+			"lead": "",
+			"caption": "الألوان",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "اللون"
+					},
+					{
+						"id": "col_2",
+						"label": "قطن"
+					},
+					{
+						"id": "col_3",
+						"label": "كتان"
+					},
+					{
+						"id": "col_4",
+						"label": "صوف"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "أبيض"
+								}
+							],
+							"col_2": [
+								{
+									"text": "متوفر",
+									"strong": true
+								}
+							],
+							"col_3": [
+								{
+									"text": ""
+								}
+							],
+							"col_4": [
+								{
+									"text": "متوفر",
+									"strong": true
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "أخضر"
+								}
+							],
+							"col_2": [
+								{
+									"text": ""
+								}
+							],
+							"col_3": [
+								{
+									"text": "متوفر",
+									"strong": true
+								}
+							],
+							"col_4": [
+								{
+									"text": ""
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "marks"
+		},
+		"lang": "ar"
+	},
+	"marks-long": {
+		"props": {
+			"heading": "Yarns by weave",
+			"lead": "",
+			"caption": "",
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Weave"
+					},
+					{
+						"id": "col_2",
+						"label": "Long-staple Egyptian cotton"
+					},
+					{
+						"id": "col_3",
+						"label": "Brushed cotton flannel"
+					},
+					{
+						"id": "col_4",
+						"label": "Worsted wool"
+					},
+					{
+						"id": "col_5",
+						"label": "Merino"
+					},
+					{
+						"id": "col_6",
+						"label": "Boiled wool"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Twill"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_3": [
+								{
+									"text": ""
+								}
+							],
+							"col_4": [
+								{
+									"text": "Yes",
+									"strong": true
+								}
+							],
+							"col_5": [
+								{
+									"text": ""
+								}
+							],
+							"col_6": [
+								{
+									"text": ""
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "marks"
+		}
+	},
+	"long-labels": {
+		"props": {
+			"heading": "Fit guide",
+			"caption": "Measurements by size",
+			"lead": "Lay the shirt flat with the buttons closed.",
+			"units": "cm",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Size"
+					},
+					{
+						"id": "col_2",
+						"label": "XS"
+					},
+					{
+						"id": "col_3",
+						"label": "S"
+					},
+					{
+						"id": "col_4",
+						"label": "M"
+					},
+					{
+						"id": "col_5",
+						"label": "L"
+					},
+					{
+						"id": "col_6",
+						"label": "XL"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Chest"
+								}
+							],
+							"col_2": [
+								{
+									"text": "56"
+								}
+							],
+							"col_3": [
+								{
+									"text": "58"
+								}
+							],
+							"col_4": [
+								{
+									"text": "61"
+								}
+							],
+							"col_5": [
+								{
+									"text": "64"
+								}
+							],
+							"col_6": [
+								{
+									"text": "67"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Length"
+								}
+							],
+							"col_2": [
+								{
+									"text": "70"
+								}
+							],
+							"col_3": [
+								{
+									"text": "71"
+								}
+							],
+							"col_4": [
+								{
+									"text": "73"
+								}
+							],
+							"col_5": [
+								{
+									"text": "75"
+								}
+							],
+							"col_6": [
+								{
+									"text": "77"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Sleeve"
+								}
+							],
+							"col_2": [
+								{
+									"text": "60"
+								}
+							],
+							"col_3": [
+								{
+									"text": "61"
+								}
+							],
+							"col_4": [
+								{
+									"text": "62"
+								}
+							],
+							"col_5": [
+								{
+									"text": "63"
+								}
+							],
+							"col_6": [
+								{
+									"text": "64"
+								}
+							]
+						}
+					}
+				]
+			},
+			"cmLabel": "Centimetres on a measuring tape",
+			"inLabel": "Inches on a measuring tape"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "run"
+		}
+	},
+	"no-copy": {
+		"props": {
+			"eyebrow": " ",
+			"heading": "",
+			"lead": " ",
+			"caption": "",
+			"table": {
+				"columns": [],
+				"rows": []
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"one-size": {
+		"props": {
+			"heading": "Fit guide",
+			"caption": "Measurements by size",
+			"lead": "Lay the shirt flat with the buttons closed.",
+			"units": "cm",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_1",
+						"label": "Length"
+					},
+					{
+						"id": "col_2",
+						"label": "One size"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_1": [
+								{
+									"text": "Adjustable strap"
+								}
+							],
+							"col_2": [
+								{
+									"text": "92.5"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "run"
+		}
 	}
 }

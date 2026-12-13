@@ -1,0 +1,835 @@
+{
+	"componentId": "content.ratio",
+	"contractVersion": 1,
+	"name": "Recipe scale",
+	"description": "Give two amounts for a recipe. Visitors can edit either weight to see how much of the other they need. Show one method at a time or compare up to six.",
+	"category": "content",
+	"tags": [
+		"recipe",
+		"scale",
+		"calculator",
+		"ratio",
+		"measure",
+		"weight",
+		"coffee",
+		"brew",
+		"ingredients"
+	],
+	"icon": "calculator",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 60
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Weigh out a brew",
+			"maxLength": 158,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "",
+			"maxLength": 440,
+			"multiline": true,
+			"group": "Text"
+		},
+		"instructions": {
+			"type": "string",
+			"label": "Instructions for visitors",
+			"default": "Change either weight to scale the recipe. Amounts round to the nearest hundredth.",
+			"maxLength": 220,
+			"description": "Shown with the title or introduction while the calculator is available."
+		},
+		"baseLabel": {
+			"type": "string",
+			"label": "First quantity",
+			"default": "Ground coffee",
+			"maxLength": 80,
+			"description": "Use the same first ingredient or reference for every recipe.",
+			"sampleDefault": true
+		},
+		"unit": {
+			"type": "string",
+			"label": "Unit for both weights",
+			"default": "g",
+			"maxLength": 16,
+			"description": "Use one unit throughout the scale. Clear this field for unitless quantities."
+		},
+		"methods": {
+			"type": "list",
+			"label": "Recipes",
+			"description": "Two weights for each recipe in the same unit. Visitors can change either one to scale the other. The list prints in full.",
+			"titleField": "name",
+			"itemLabel": "Recipe",
+			"min": 0,
+			"max": 6,
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Method",
+					"default": "Pour-over",
+					"maxLength": 72,
+					"required": true,
+					"sampleDefault": true
+				},
+				"base": {
+					"type": "number",
+					"label": "Starting weight",
+					"min": 0.01,
+					"max": 99999.99,
+					"default": 20,
+					"description": "For the first quantity. Use up to two decimal places."
+				},
+				"otherLabel": {
+					"type": "string",
+					"label": "Second quantity",
+					"default": "Water",
+					"maxLength": 80,
+					"required": true,
+					"sampleDefault": true
+				},
+				"other": {
+					"type": "number",
+					"label": "Matching weight",
+					"min": 0.01,
+					"max": 99999.99,
+					"default": 320,
+					"description": "For the second quantity, to two decimal places."
+				},
+				"note": {
+					"type": "string",
+					"label": "Method note",
+					"default": "",
+					"maxLength": 290,
+					"multiline": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 72
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "recipe-1",
+					"name": "Pour-over",
+					"base": 20,
+					"otherLabel": "Water",
+					"other": 320,
+					"note": "Grind medium. Start with twice the weight of the coffee in water. Wait 30 seconds, then pour the rest.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "recipe-2",
+					"name": "French press",
+					"base": 30,
+					"otherLabel": "Water",
+					"other": 450,
+					"note": "Grind coarse. Give the coffee four minutes to steep before pressing.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "recipe-3",
+					"name": "Espresso",
+					"base": 18,
+					"otherLabel": "Espresso in the cup",
+					"other": 36,
+					"note": "Use a dose that fits your basket. Weigh the shot in the cup, with the scale zeroed before the pour.",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sampleDefault": true
+		},
+		"firstMethod": {
+			"type": "number",
+			"label": "Recipe to open first",
+			"min": 1,
+			"max": 6,
+			"default": 1,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "counter"
+					}
+				}
+			]
+		},
+		"showRatio": {
+			"type": "boolean",
+			"label": "Show the ratio beside the method",
+			"default": true,
+			"description": "Uses the two starting weights, reduced to whole parts."
+		},
+		"groupLabel": {
+			"type": "string",
+			"label": "Accessible name of recipe choices",
+			"default": "Method",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "counter"
+					}
+				}
+			],
+			"group": "Labels"
+		},
+		"resetLabel": {
+			"type": "string",
+			"label": "Reset button",
+			"default": "Reset weights",
+			"maxLength": 52,
+			"group": "Labels"
+		},
+		"invalidMessage": {
+			"type": "string",
+			"label": "Message for an invalid weight",
+			"default": "Use up to two decimal places. Both weights must be between 0.01 and 99999.99.",
+			"maxLength": 190,
+			"multiline": true,
+			"group": "Labels"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"instructions",
+		"methods.note",
+		"methods.actionLabel"
+	],
+	"shownWhen": {
+		"methods.actionLabel": {
+			"has": [
+				"methods.actionLink"
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"minHeight",
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"instructions": {
+			"nodeId": "instructions",
+			"label": "Instructions",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"desk": {
+			"nodeId": "desk",
+			"label": "Recipe scale",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"nameShare": {
+					"css": "--ratio-split",
+					"kind": "number",
+					"label": "Method width",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 7,
+							"label": "Wide"
+						}
+					]
+				}
+			}
+		},
+		"selector": {
+			"nodeId": "selector",
+			"label": "Method choices",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"choice": {
+			"nodeId": "choice",
+			"label": "Method choice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			],
+			"list": "methods"
+		},
+		"recipe": {
+			"nodeId": "recipe",
+			"label": "Recipe",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "methods"
+		},
+		"method": {
+			"nodeId": "method",
+			"label": "Method heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "methods"
+		},
+		"pair": {
+			"nodeId": "pair",
+			"label": "Weights",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Quantity",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Quantity label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"amount": {
+			"nodeId": "amount",
+			"label": "Number",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Method note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "methods"
+		},
+		"reset": {
+			"nodeId": "reset",
+			"label": "Reset button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Recipe link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "methods"
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "counter",
+			"options": {
+				"counter": {
+					"label": "Choose a method"
+				},
+				"list": {
+					"label": "All recipes"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"ratio",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"ratio__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"ratio__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"ratio__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"ratio__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"ratio__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"ratio__desk"
+						],
+						"part": "desk",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"ratio__recipes"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"ratio__recipe"
+										],
+										"part": "recipe",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"ratio__title"
+												],
+												"children": [
+													{
+														"tag": "h3",
+														"classes": [
+															"ratio__method"
+														],
+														"part": "method",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "name",
+															"itemHeading": true
+														}
+													}
+												]
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"ratio__balance"
+												],
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"ratio__note"
+														],
+														"part": "note",
+														"rules": {
+															"base": {
+																"textStyle": "text.body",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.84
+															}
+														},
+														"text": {
+															"field": "note"
+														}
+													},
+													{
+														"tag": "div",
+														"classes": [
+															"ratio__actions"
+														],
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"ratio__action"
+																],
+																"part": "action",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.button",
+																		"color": {
+																			"token": "color.brand"
+																		}
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		}
+																	}
+																},
+																"text": {
+																	"field": "actionLabel"
+																}
+															}
+														]
+													}
+												]
+											}
+										],
+										"each": "methods"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "repeat",
+							"id": "recipes",
+							"list": "methods",
+							"children": [
+								{
+									"kind": "element",
+									"tag": "div",
+									"id": "recipe",
+									"when": {
+										"$item": "name"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"tag": "h3",
+											"id": "method",
+											"itemHeading": true,
+											"text": {
+												"$item": "name"
+											}
+										},
+										{
+											"kind": "text",
+											"tag": "p",
+											"id": "note",
+											"text": {
+												"$item": "note"
+											},
+											"when": {
+												"$item": "note"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"label": {
+												"$item": "actionLabel"
+											},
+											"link": {
+												"$item": "actionLink"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "actionLink"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	}
+}

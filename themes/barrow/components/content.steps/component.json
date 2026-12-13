@@ -1,8 +1,8 @@
 {
 	"componentId": "content.steps",
 	"contractVersion": 1,
-	"name": "Process steps",
-	"description": "\"How it works\" steps in order, each with an icon, a title and a short description, in a row joined by a hairline from desktop and a column on phones, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures. Each step can link on, to the products or page it uses.",
+	"name": "Steps and checklist",
+	"description": "Lay out a method or buying guide in order. Choose numbers, icons or a checklist people can tick as they go. Each step can link to a product or page.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -12,7 +12,12 @@
 		"sequence",
 		"onboarding",
 		"what happens next",
-		"stages"
+		"stages",
+		"checklist",
+		"how to",
+		"guide",
+		"recipe",
+		"method"
 	],
 	"icon": "list-ordered",
 	"properties": {
@@ -20,14 +25,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Brew a cup of filter coffee",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -65,10 +72,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Start with a medium grind, a paper filter and a clean jug.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"steps": {
 			"type": "list",
@@ -78,26 +86,30 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "circle-check"
+					"default": "coffee"
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Step",
-					"sampleDefault": true
+					"default": "Rinse the filter",
+					"sampleDefault": true,
+					"maxLength": 105,
+					"required": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Say what happens at this step and what the client gets from it.",
+					"default": "Run warm water through the paper and empty the jug.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 480
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
 					"default": "",
-					"description": "Optional: a route from this step, such as the products it uses."
+					"description": "Optional: a route from this step, such as the products it uses.",
+					"maxLength": 72
 				},
 				"link": {
 					"type": "link",
@@ -111,9 +123,9 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "circle-check",
-					"title": "First step",
-					"description": "A sentence or two about the first step.",
+					"icon": "scale",
+					"title": "Weigh",
+					"description": "Start with 15 g of coffee and 240 g of water for one cup.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -122,9 +134,9 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "circle-check",
-					"title": "Second step",
-					"description": "A sentence or two about the second step.",
+					"icon": "droplet",
+					"title": "Rinse",
+					"description": "Run warm water through the paper. Empty the jug, then add the coffee.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -133,9 +145,9 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "circle-check",
-					"title": "Third step",
-					"description": "A sentence or two about the third step.",
+					"icon": "timer",
+					"title": "Bloom",
+					"description": "Wet the grounds with the first 40 g of water. Wait for half a minute.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -144,9 +156,9 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "circle-check",
-					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step.",
+					"icon": "coffee",
+					"title": "Pour",
+					"description": "Pour the remaining water in slow circles. Let it drain and give the jug a swirl.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -156,14 +168,15 @@
 			],
 			"max": 6,
 			"titleField": "title",
-			"min": 2,
+			"min": 0,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -274,10 +287,13 @@
 													},
 													"appearance": "text",
 													"when": {
-														"$item": "linkLabel"
+														"$item": "link"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "title"
+											}
 										}
 									]
 								}
@@ -294,7 +310,7 @@
 							},
 							"appearance": "text",
 							"when": {
-								"$prop": "actionLabel"
+								"$prop": "actionLink"
 							}
 						}
 					]
@@ -309,7 +325,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -409,6 +427,30 @@
 							"label": "Airy"
 						}
 					]
+				},
+				"markerSize": {
+					"css": "--steps-marker",
+					"kind": "number",
+					"label": "Marker size",
+					"min": 44,
+					"max": 64,
+					"step": 4,
+					"default": 48,
+					"presets": [
+						{
+							"value": 44,
+							"label": "Compact"
+						},
+						{
+							"value": 48,
+							"label": "Standard"
+						},
+						{
+							"value": 64,
+							"label": "Large"
+						}
+					],
+					"description": "Width of a marker in pixels. The space around each number, icon or checkbox grows with it."
 				}
 			}
 		},
@@ -458,6 +500,25 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"stepLink": {
+			"nodeId": "stepLink",
+			"label": "Step link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "steps"
 		}
 	},
 	"handles": [
@@ -503,34 +564,257 @@
 					"label": "Heading beside steps"
 				}
 			}
+		},
+		"marker": {
+			"label": "Step markers",
+			"prop": "variant_marker",
+			"default": "numbers",
+			"options": {
+				"numbers": {
+					"label": "Numbers"
+				},
+				"icons": {
+					"label": "Icons"
+				},
+				"checklist": {
+					"label": "Checklist"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "A physiotherapy clinic's first visit, step by step",
+			"description": "A filter recipe you can tick off while you brew.",
+			"variants": {
+				"layout": "split",
+				"marker": "checklist"
+			},
 			"props": {
-				"eyebrow": "New patients",
-				"heading": "Your first visit, step by step",
-				"lead": "No referral needed. Most first visits are booked within the week.",
+				"heading": "Brew a cup of filter coffee",
 				"steps": [
 					{
-						"icon": "calendar",
-						"title": "Book online or call",
-						"description": "Choose a time that suits you. Early and evening slots on weekdays."
+						"icon": "scale",
+						"title": "Weigh",
+						"description": "Start with 15 g of coffee and 240 g of water for one cup."
 					},
 					{
-						"icon": "mail",
-						"title": "Fill in a short form",
-						"description": "We email it the day before, so your appointment starts with you, not paperwork."
+						"icon": "droplet",
+						"title": "Rinse",
+						"description": "Run warm water through the paper. Empty the jug, then add the coffee."
 					},
 					{
-						"icon": "stethoscope",
-						"title": "Assessment and treatment",
-						"description": "Forty-five minutes: we find the cause, start treatment and agree a plan."
+						"icon": "timer",
+						"title": "Bloom",
+						"description": "Wet the grounds with the first 40 g of water. Wait for half a minute."
+					},
+					{
+						"icon": "coffee",
+						"title": "Pour",
+						"description": "Pour the remaining water in slow circles. Let it drain and give the jug a swirl."
 					}
-				],
-				"actionLabel": "Book a first visit"
+				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"steps.linkLabel": {
+			"has": [
+				"steps.link"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"steps",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"steps__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"steps__rail"
+						],
+						"part": "headingColumn",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"steps__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"steps__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"steps__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"steps__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.84
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "ol",
+						"classes": [
+							"steps__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"steps__step"
+								],
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"steps__body"
+										],
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"steps__title"
+												],
+												"part": "stepTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"steps__text"
+												],
+												"part": "stepText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.84
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										]
+									}
+								]
+							}
+						],
+						"each": "steps"
+					}
+				]
+			}
+		]
+	}
 }

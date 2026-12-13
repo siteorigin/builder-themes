@@ -3,5 +3,30 @@
 		"props": {
 			"showCompareAt": false
 		}
+	},
+	"by-length": {
+		"props": {
+			"unit": "per metre"
+		},
+		"variants": {
+			"size": "default"
+		}
+	},
+	"by-weight": {
+		"props": {
+			"unit": "لكل كيلوغرام"
+		},
+		"variants": {
+			"size": "large"
+		},
+		"lang": "ar"
+	},
+	"long-unit": {
+		"props": {
+			"unit": "for a pair of curtain panels with matching cotton tiebacks"
+		},
+		"variants": {
+			"size": "large"
+		}
 	}
 }

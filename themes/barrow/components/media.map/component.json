@@ -2,7 +2,7 @@
 	"componentId": "media.map",
 	"contractVersion": 1,
 	"name": "Map",
-	"description": "One place on an OpenStreetMap or Google Maps map, under an optional heading, with its address and a Get directions link. Visitors see a drawn placeholder with a Show map button naming the place and the provider; the map loads from the provider only when they press it. Use for a shop, clinic, restaurant or venue’s location.",
+	"description": "Show directions beside opening hours or collection instructions. Enter an address for Google Maps or coordinates for OpenStreetMap. The map only loads when a visitor asks for it.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -24,12 +24,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Find us"
+			"default": "Find us",
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,7 +69,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 520
 		},
 		"provider": {
 			"type": "enum",
@@ -90,7 +93,7 @@
 			"label": "Address",
 			"default": "",
 			"maxLength": 300,
-			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it."
+			"description": "Enter the street address on one line. Google Maps can show it directly. Without coordinates, OpenStreetMap displays the address as text until you set the pin."
 		},
 		"latitude": {
 			"type": "string",
@@ -112,12 +115,30 @@
 			"default": "",
 			"maxLength": 200,
 			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in."
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Contact label",
+			"default": "",
+			"maxLength": 72,
+			"group": "Link"
+		},
+		"link": {
+			"type": "link",
+			"label": "Contact link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Link",
+			"description": "Offer a way to arrange collection, such as an email address."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"linkLabel"
 	],
 	"parts": {
 		"root": {
@@ -137,7 +158,37 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--frame-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide frame"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					],
+					"description": "Twelfths of the space used by the introduction when it sits beside the frame."
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -179,6 +230,24 @@
 			"styleControls": [
 				"maxWidth"
 			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"address": {
+			"nodeId": "address",
+			"label": "Address without a pin",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -197,7 +266,166 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Full width"
+				},
+				"beside": {
+					"label": "Beside the introduction"
+				},
+				"reading": {
+					"label": "Reading width"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"map-section",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"map-section__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"map-section__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"map-section__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"map-section__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"map-section__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.78
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"map-section__info"
+								],
+								"slot": "info"
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"map-section__address"
+						],
+						"part": "address",
+						"text": {
+							"prop": "address"
+						}
+					}
+				]
+			}
+		]
+	},
+	"slots": {
+		"info": {
+			"label": "Before the visit",
+			"description": "Add pickup hours, parking instructions or a floor plan to the introduction.",
+			"componentIds": [
+				"block.facts",
+				"block.callout",
+				"block.download"
+			],
+			"max": 1
+		}
+	}
 }

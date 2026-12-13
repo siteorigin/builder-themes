@@ -2,6 +2,10 @@
 	"no-thumbnails": {
 		"props": {
 			"showThumbnails": false
+		},
+		"variants": {
+			"frame": "portrait",
+			"thumbnails": "below"
 		}
 	},
 	"beside-without-thumbnails": {
@@ -9,7 +13,38 @@
 			"showThumbnails": false
 		},
 		"variants": {
+			"thumbnails": "beside",
+			"frame": "square"
+		}
+	},
+	"wide-object": {
+		"lang": "ar",
+		"props": {
+			"mat": {
+				"token": "color.surface"
+			}
+		},
+		"variants": {
+			"frame": "whole",
 			"thumbnails": "beside"
+		}
+	},
+	"square-frame": {
+		"props": {
+			"mat": {
+				"token": "color.surface-alt"
+			}
+		},
+		"variants": {
+			"frame": "whole",
+			"thumbnails": "below"
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
 		}
 	}
 }

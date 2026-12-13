@@ -2,7 +2,7 @@
 	"componentId": "block.video",
 	"contractVersion": 1,
 	"name": "Compact video",
-	"description": "One video that fills the width it is given, with an optional caption: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Place a short product demonstration in a column, with its own poster, caption and transcript. Choose a wide, square or upright frame for a video file, YouTube or Vimeo.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -25,7 +25,7 @@
 			"label": "Video title",
 			"default": "",
 			"maxLength": 200,
-			"description": "What the video is, such as “Tour of our studio”. Screen readers announce it, and the Play button shows it."
+			"description": "A short name for the video. This is announced to screen readers and shown on the play button for a hosted video."
 		},
 		"url": {
 			"type": "video",
@@ -65,11 +65,34 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"maxLength": 300
+			"maxLength": 300,
+			"description": "A line below the picture, such as a credit or the name of the product shown."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Give the spoken words and describe what happens in the picture. Include captions in your original video too.",
+			"group": "Transcript"
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60,
+			"group": "Transcript"
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with the transcript open",
+			"default": false,
+			"group": "Transcript"
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -91,7 +114,8 @@
 			"label": "Player",
 			"styleControls": [
 				"maxWidth",
-				"aspectRatio"
+				"aspectRatio",
+				"radius"
 			]
 		},
 		"caption": {
@@ -99,6 +123,24 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		}
@@ -117,8 +159,120 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"campaign": {
+					"label": "Campaign"
+				}
+			}
+		},
+		"shape": {
+			"label": "Frame",
+			"prop": "variant_shape",
+			"default": "wide",
+			"options": {
+				"wide": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait"
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"so-video-block"
+		],
+		"part": "root",
+		"rules": {
+			"tone-card": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.surface"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			},
+			"tone-campaign": {
+				"color": {
+					"token": "color.text"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "figure",
+				"classes": [
+					"so-video-block__figure"
+				],
+				"children": [
+					{
+						"tag": "figcaption",
+						"classes": [
+							"so-video-block__caption"
+						],
+						"part": "caption",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"opacity": 0.86
+							}
+						},
+						"text": {
+							"prop": "caption"
+						}
+					}
+				]
+			},
+			{
+				"tag": "details",
+				"classes": [
+					"so-video-block__transcript"
+				],
+				"children": [
+					{
+						"tag": "summary",
+						"classes": [
+							"so-video-block__summary"
+						],
+						"part": "transcriptLabel",
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"so-video-block__label"
+								],
+								"text": {
+									"prop": "transcriptLabel"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"so-video-block__transcript-text"
+						],
+						"part": "transcript",
+						"text": {
+							"prop": "transcript",
+							"rich": true
+						}
+					}
+				]
+			}
+		]
 	}
 }

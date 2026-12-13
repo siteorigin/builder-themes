@@ -1,18 +1,18 @@
 <script>
-	/**
-	 * Downloads: a card listing documents to take away, each a row with a file tile (its format, or a drawn page when
-	 * none is given), its name, size and a line about it. A row with a file is one link that downloads it, marked with
-	 * a downward arrow; from a wide card the rows run in two columns.
-	 */
+	/** Documents download under their library names. A regular link opens a guide online. */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Downloads',
+		heading = 'Fit and care',
 		headingLevel = 'h3',
 		files = [],
+		linkedOnly = false,
 		variant_tone = 'default',
+		variant_layout = 'grid',
+		variant_mark = 'tile',
+		so_oi = undefined,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -23,44 +23,57 @@
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+
+	function visible(item) {
+		return has(item.title) && (!linkedOnly || has(item.file));
+	}
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['download', `download--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(heading)}
+<div class={['download', `download--tone-${variant_tone}`, `download--layout-${variant_layout}`, `download--mark-${variant_mark}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if has(heading) && (!linkedOnly || files.some(visible))}
 		<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['download__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
-	{#if has(files)}
+	{#if files.some(visible)}
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
-				<li class="download__item">
-					<SoLink link={item.file} card="div" class={['download__row', so_o?.row]}>
-						<div class={['download__tile', so_o?.tile]}>
-							{#if has(item.format)}
-								<span data-so-text={so_text?.('files.format', item.id)} class="download__format">{item.format}</span>
-							{:else}
-								<span class="download__page" aria-hidden="true">
-									<span class="download__page-line"></span>
-									<span class="download__page-line"></span>
-									<span class="download__page-line"></span>
-								</span>
+				{#if visible(item)}
+					<li class="download__item">
+						<SoLink link={item.file} card="div" class={['download__row', so_o?.row, so_oi?.[item.id]?.row]}>
+							<div class={['download__tile', so_o?.tile, so_oi?.[item.id]?.tile]}>
+								{#if has(item.format)}
+									<span data-so-text={so_text?.('files.format', item.id)} class={['download__format', so_o?.format, so_oi?.[item.id]?.format]}>{item.format}</span>
+								{:else}
+									<span class="download__page" aria-hidden="true">
+										<span class="download__page-line"></span>
+										<span class="download__page-line"></span>
+										<span class="download__page-line"></span>
+									</span>
+								{/if}
+							</div>
+							<div class="download__text">
+								<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</p>
+								{#if has(item.size)}
+									<p data-so-text={so_text?.('files.size', item.id)} class={['download__size', so_o?.size, so_oi?.[item.id]?.size]}>{item.size}</p>
+								{/if}
+								{#if has(item.description)}
+									<p data-so-text={so_text?.('files.description', item.id)} class={['download__description', so_o?.description, so_oi?.[item.id]?.description]}>{@render prose(item.description)}</p>
+								{/if}
+							</div>
+							{#if has(item.file)}
+								<div class={['download__glyph-line', !item.file?.download && 'download__forward']}>
+									<SoIcon name={item.file?.download ? 'download' : 'arrow-right'} class="download__glyph" />
+								</div>
 							{/if}
-						</div>
-						<div class="download__text">
-							<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>
-							{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
-							{#if has(item.description)}<p data-so-text={so_text?.('files.description', item.id)} class="download__description">{@render prose(item.description)}</p>{/if}
-						</div>
-						{#if has(item.file)}
-							<div class="download__glyph-line"><SoIcon name="arrow-right" class="download__glyph" /></div>
-						{/if}
-					</SoLink>
-				</li>
+						</SoLink>
+					</li>
+				{/if}
 			{/each}
 		</ul>
 	{/if}
 </div>
+
 
 <style>
 	.download {
@@ -69,12 +82,15 @@
 		flex-grow: 1;
 		gap: var(--so-space-md);
 		container-type: inline-size;
+		overflow-wrap: anywhere;
 		width: 100%;
 		padding: var(--so-space-lg);
 		border: var(--so-border-default);
-		border-radius: var(--so-radius-lg);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
+	}
+	:global(:where(html:not([data-so-editing]))) .download:where(:not(:has(*))) {
+		display: none;
 	}
 	/* A transparent edge keeps the card the same size as the bordered one beside it. */
 	.download:where(.download--tone-muted) {
@@ -102,8 +118,8 @@
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xs) var(--so-space-xl);
 	}
-	@container (min-width: 720px) {
-		.download__list {
+	@container (min-width: 45rem) {
+		:where(.download--layout-grid) .download__list:where(:has(.download__item + .download__item)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
@@ -111,13 +127,14 @@
 		display: flex;
 		align-items: start;
 		gap: var(--so-space-md);
-		max-width: 36rem;
+		width: 100%;
 		min-height: 44px;
-		padding-block: var(--so-space-xs);
+		padding-block: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
-	@container (width < 480px) {
+	@container (width < 30rem) {
 		:where(.download__item) :global(.download__row) {
-			gap: var(--so-space-sm);
+			gap: var(--so-space-xs);
 		}
 	}
 
@@ -128,14 +145,29 @@
 		align-items: center;
 		justify-content: end;
 		flex-shrink: 0;
-		width: 44px;
-		height: 52px;
+		width: 3.5rem;
+		min-height: 4rem;
+		padding: var(--so-space-2xs);
 		padding-block-end: var(--so-space-xs);
 		border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, currentColor 3%, transparent);
+	}
+	:where(.download--mark-text) .download__tile {
+		order: 1;
+		width: auto;
+		max-width: 26%;
+		min-height: 1lh;
+		justify-content: center;
+		padding: 0;
+		border: none;
+		background: transparent;
+	}
+	:where(.download--mark-text) .download__tile:where(:has(.download__page)) {
+		display: none;
 	}
 	.download__format {
+		max-width: 100%;
+		text-align: center;
 		color: var(--so-color-brand);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -201,13 +233,15 @@
 	}
 	:where(.download--tone-inverse) .download__size,
 	:where(.download--tone-inverse) .download__description {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+		opacity: 0.84;
 	}
 
-	/* One line of the name tall, so the arrow sits level with its first line; turned to point down. */
+	/* One line of the name tall, so the arrow sits level with its first line. */
 	.download__glyph-line {
 		display: flex;
 		align-items: center;
+		order: 2;
 		flex-shrink: 0;
 		height: 1lh;
 		font-size: var(--so-text-body-size);
@@ -216,11 +250,26 @@
 	:where(.download__glyph-line) :global(.download__glyph) {
 		width: 20px;
 		height: 20px;
-		rotate: 90deg;
 		color: var(--so-color-muted);
 	}
+	:where(.download__forward:dir(rtl)) :global(.download__glyph) {
+		scale: -1 1;
+	}
+	@container (width < 14rem) {
+		:where(.download__item) :global(.download__row) {
+			flex-wrap: wrap;
+		}
+		.download__text {
+			order: 3;
+			flex-basis: 100%;
+		}
+		.download__glyph-line {
+			margin-inline-start: auto;
+		}
+	}
 	:where(.download--tone-inverse .download__glyph-line) :global(.download__glyph) {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+		opacity: 0.84;
 	}
 
 	/* A row with a file is a link: pointing at it or focusing it lights its name and arrow. */

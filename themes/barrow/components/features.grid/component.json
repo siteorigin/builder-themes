@@ -1,8 +1,8 @@
 {
 	"componentId": "features.grid",
 	"contractVersion": 1,
-	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products. Ruled routes lays them out as a ruled index of routes with no boxes, each linked card one target: use it for buying help (sizing, care, delivery) or ways into the shop. Tall pictures, edge to edge, stand two to four portrait pictures side by side across the screen with their words under them: one thing at several moments, such as an order packed, sent and returned.",
+	"name": "Shop features",
+	"description": "Group services in a single panel, set pictures apart or run a row of tall frames to the edge. Choose Ruled routes for a shop directory, or pin an introduction beside a column of entries.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -11,20 +11,27 @@
 		"grid",
 		"benefits",
 		"offerings",
-		"what we do"
+		"what we do",
+		"routes",
+		"directory",
+		"buying help",
+		"care",
+		"frames"
 	],
 	"icon": "layout-grid",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "At the counter",
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -61,9 +68,10 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Find the right fit, make an adjustment or keep a favourite piece in use.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"items": {
 			"type": "list",
@@ -87,20 +95,24 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Service",
-					"sampleDefault": true
+					"default": "Repairs",
+					"sampleDefault": true,
+					"maxLength": 144
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what this service includes and who it is for.",
+					"default": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 480
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 88,
+					"description": "Leave blank to link the title itself."
 				},
 				"link": {
 					"type": "link",
@@ -114,98 +126,122 @@
 			"default": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "ruler",
+					"title": "Fit",
+					"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
-					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "scissors",
+					"title": "Alterations",
+					"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Second card",
-					"description": "A sentence or two about the second card.",
-					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": ""
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "refresh-cw",
+					"title": "Repairs",
+					"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"title": "Third card",
-					"description": "A sentence or two about the third card.",
-					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"icon": "sparkles",
-					"image": {
-						"assetId": null,
-						"alt": ""
 					},
-					"title": "Fourth card",
-					"description": "A sentence or two about the fourth card.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"icon": "sparkles",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"title": "Fifth card",
-					"description": "A sentence or two about the fifth card.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"icon": "sparkles",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					},
-					"title": "Sixth card",
-					"description": "A sentence or two about the sixth card.",
-					"linkLabel": "",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
+					"linkLabel": ""
 				}
 			],
 			"max": 12,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"symbols": {
+			"type": "enum",
+			"label": "Without a picture",
+			"default": "icons",
+			"options": [
+				{
+					"value": "icons",
+					"label": "Use the icon"
+				},
+				{
+					"value": "numbers",
+					"label": "Number each entry"
+				},
+				{
+					"value": "none",
+					"label": "Words only"
+				}
+			],
+			"description": "When a row has some pictures, an icon or number can keep the frames in line."
+		},
+		"pictureMode": {
+			"type": "enum",
+			"label": "Pictures",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Match the group"
+				},
+				{
+					"value": "wide",
+					"label": "Fill the width"
+				},
+				{
+					"value": "mark",
+					"label": "Small marks"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "cards",
+						"equals": "default"
+					}
+				}
+			]
+		},
+		"wholeCard": {
+			"type": "boolean",
+			"label": "Make the whole card a link",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "routes"
+					},
+					"value": true
+				},
+				{
+					"when": {
+						"axis": "cards",
+						"equals": "frames"
+					},
+					"value": true
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -280,13 +316,63 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "cardTitle",
-													"tag": "h3",
-													"text": {
+													"tag": "div",
+													"when": {
 														"$item": "title"
 													},
-													"itemHeading": true
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-title",
+															"tag": "h3",
+															"text": {
+																"$item": "title"
+															},
+															"itemHeading": true,
+															"unless": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "element",
+															"tag": "div",
+															"id": "md-target",
+															"when": {
+																"$item": "link"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-normal-title",
+																	"tag": "h3",
+																	"text": {
+																		"$item": "title"
+																	},
+																	"itemHeading": true,
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																},
+																{
+																	"kind": "link",
+																	"id": "md-linked-title",
+																	"appearance": "plain",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "title"
+																	},
+																	"unless": {
+																		"$item": "linkLabel"
+																	},
+																	"itemHeading": true
+																}
+															]
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -298,7 +384,7 @@
 												},
 												{
 													"kind": "link",
-													"id": "md-link",
+													"id": "action",
 													"link": {
 														"$item": "link"
 													},
@@ -307,7 +393,7 @@
 													},
 													"appearance": "text",
 													"when": {
-														"$item": "linkLabel"
+														"$item": "link"
 													}
 												}
 											]
@@ -328,7 +414,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -407,7 +495,7 @@
 					"css": "--features-ends",
 					"kind": "number",
 					"label": "Tall pictures: first and last width",
-					"description": "With four tall pictures in Four columns, how much of the width the first and the last each take, from tablet up. The two between share the rest.",
+					"description": "With four tall pictures in Four columns, how much of the width the first and the last each take, from tablet up. The two between share the rest. On a tablet the outer pictures stop at 28% to give the middle captions room.",
 					"min": 20,
 					"max": 36,
 					"step": 1,
@@ -469,14 +557,21 @@
 			"label": "Card text",
 			"styleControls": [
 				"color",
-				"maxWidth"
+				"maxWidth",
+				"textStyle"
 			],
 			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
-			"label": "Card picture",
+			"label": "Picture",
 			"styleControls": [
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
 				"height"
 			],
 			"list": "items"
@@ -505,7 +600,26 @@
 				"background",
 				"width",
 				"height"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Card link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"handles": [
@@ -650,7 +764,8 @@
 								},
 								"text": {
 									"prop": "eyebrow"
-								}
+								},
+								"part": "eyebrow"
 							},
 							{
 								"tag": "h2",
@@ -685,7 +800,7 @@
 										"color": {
 											"token": "color.on-inverse"
 										},
-										"opacity": 0.78
+										"opacity": 0.84
 									}
 								},
 								"text": {
@@ -705,6 +820,51 @@
 								"background": {
 									"token": "color.surface"
 								}
+							},
+							"layout-routes": {
+								"background": {
+									"token": "color.background"
+								}
+							},
+							"layout-routes+tone-inverse": {
+								"background": {
+									"token": "color.inverse"
+								}
+							},
+							"layout-routes+tone-muted": {
+								"background": {
+									"token": "color.surface-alt"
+								}
+							},
+							"cards-frames": {
+								"background": {
+									"token": "color.background"
+								}
+							},
+							"cards-frames+tone-inverse": {
+								"background": {
+									"token": "color.inverse"
+								}
+							},
+							"cards-frames+tone-muted": {
+								"background": {
+									"token": "color.surface-alt"
+								}
+							},
+							"cards-pictures": {
+								"background": {
+									"token": "color.background"
+								}
+							},
+							"cards-pictures+tone-inverse": {
+								"background": {
+									"token": "color.inverse"
+								}
+							},
+							"cards-pictures+tone-muted": {
+								"background": {
+									"token": "color.surface-alt"
+								}
 							}
 						},
 						"children": [
@@ -720,6 +880,21 @@
 									"base": {
 										"color": {
 											"token": "color.text"
+										}
+									},
+									"layout-routes+tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"cards-frames+tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									},
+									"cards-pictures+tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
 										}
 									}
 								},
@@ -751,6 +926,24 @@
 												"color": {
 													"token": "color.muted"
 												}
+											},
+											"layout-routes+tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.84
+											},
+											"cards-frames+tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.84
+											},
+											"cards-pictures+tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.84
 											}
 										},
 										"text": {
@@ -767,29 +960,38 @@
 	},
 	"examples": [
 		{
-			"description": "Services of a family dental practice",
+			"description": "Offer ways to get help in a clothes shop.",
 			"props": {
-				"eyebrow": "Northgate Dental",
-				"heading": "Care for the whole family, on one street",
-				"lead": "Check-ups, hygiene and emergency appointments, open until 7pm on Tuesdays and Thursdays.",
+				"heading": "Ask at the counter",
+				"lead": "Bring in a piece or send us a picture first.",
 				"items": [
 					{
-						"icon": "stethoscope",
-						"title": "Check-ups",
-						"description": "A thirty-minute examination, with X-rays when you need them and a written plan before any treatment."
+						"title": "Fit",
+						"icon": "ruler",
+						"description": "Bring a piece you wear often. We’ll measure it with you and compare the cut."
 					},
 					{
-						"icon": "sparkles",
-						"title": "Hygienist visits",
-						"description": "Scale and polish with our hygienist, Monday to Saturday. No referral needed."
+						"title": "Alterations",
+						"icon": "scissors",
+						"description": "Try it on with the shoes or layers you’ll wear. We can pin the new length here."
 					},
 					{
-						"icon": "clock",
-						"title": "Emergency appointments",
-						"description": "Slots kept free every weekday morning for pain, swelling or a broken tooth. Call from 8am."
+						"title": "Repairs",
+						"icon": "refresh-cw",
+						"description": "Bring in the loose button or the split seam. We’ll look at the fabric before suggesting a mend."
 					}
 				]
 			}
 		}
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"cardImage"
 	]
 }

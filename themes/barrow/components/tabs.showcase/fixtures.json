@@ -1,211 +1,332 @@
 {
-	"long-copy": {
+	"swatches": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"tabs": [
 				{
 					"id": "item-1",
-					"label": "First tab",
-					"icon": "pen-tool",
-					"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
 								}
-							]
-						},
-						{
-							"type": "h3",
-							"spans": [
-								{
-									"text": "A subheading inside the text"
-								}
-							]
-						},
-						{
-							"type": "ul",
-							"items": [
-								[
-									{
-										"text": "A first point in a list"
-									}
-								],
-								[
-									{
-										"text": "A second point, a little longer than the first"
-									}
-								],
-								[
-									{
-										"text": "A third point with "
-									},
-									{
-										"text": "a link",
-										"link": {
-											"type": "url",
-											"target": "https://example.com/"
-										}
-									}
-								]
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "Cotton overshirts",
 					"actionLink": {
 						"type": "url",
-						"target": "https://example.com/action"
+						"target": "https://example.com/care-0"
 					},
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
 					}
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
-					"icon": "hammer",
-					"heading": "What the second tab covers",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "Wool jumpers",
 					"actionLink": {
 						"type": "url",
-						"target": "https://example.com/action"
+						"target": "https://example.com/care-1"
 					},
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
 					}
 				},
 				{
 					"id": "item-3",
-					"label": "Third tab",
-					"icon": "shield-check",
-					"heading": "What the third tab covers",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "Wipe it clean",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "Leather belts",
 					"actionLink": {
 						"type": "url",
-						"target": "https://example.com/action"
+						"target": "https://example.com/care-2"
 					},
 					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-4",
-					"label": "Fourth tab",
-					"icon": "pen-tool",
-					"heading": "What the fourth tab covers",
-					"copy": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two about the fourth tab."
-								}
-							]
-						}
-					],
-					"actionLabel": "An action",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"label": "Fifth tab",
-					"icon": "hammer",
-					"heading": "What the fifth tab covers",
-					"copy": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two about the fifth tab."
-								}
-							]
-						}
-					],
-					"actionLabel": "An action",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"label": "Sixth tab",
-					"icon": "shield-check",
-					"heading": "What the sixth tab covers",
-					"copy": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two about the sixth tab."
-								}
-							]
-						}
-					],
-					"actionLabel": "An action",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
 					}
 				}
 			]
+		},
+		"variants": {
+			"navigation": "swatches",
+			"layout": "picture-first",
+			"tone": "default",
+			"frame": "landscape"
 		}
 	},
-	"one-item": {
+	"light": {
 		"props": {
 			"tabs": [
 				{
 					"id": "item-1",
-					"label": "First tab",
-					"icon": "pen-tool",
-					"heading": "What the first tab covers",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
+								}
+							]
+						}
+					],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
+								}
+							]
+						}
+					],
+					"actionLabel": "Wool jumpers",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-1"
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "Wipe it clean",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
+								}
+							]
+						}
+					],
+					"actionLabel": "Leather belts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			],
+			"firstTab": 2
+		},
+		"variants": {
+			"navigation": "labels",
+			"layout": "default",
+			"tone": "muted",
+			"frame": "square"
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"evening": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
+								}
+							]
+						}
+					],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
+								}
+							]
+						}
+					],
+					"actionLabel": "Wool jumpers",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-1"
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "Wipe it clean",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
+								}
+							]
+						}
+					],
+					"actionLabel": "Leather belts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			],
+			"firstTab": 6
+		},
+		"variants": {
+			"navigation": "swatches",
+			"layout": "default",
+			"tone": "inverse",
+			"frame": "portrait"
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"single": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
+								}
+							]
+						}
+					],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				}
+			]
+		},
+		"variants": {
+			"navigation": "swatches",
+			"layout": "picture-first",
+			"tone": "default",
+			"frame": "landscape"
+		}
+	},
+	"plain": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-2",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
 								}
 							]
 						}
@@ -220,7 +341,15 @@
 						"alt": ""
 					}
 				}
-			]
+			],
+			"lead": "",
+			"heading": ""
+		},
+		"variants": {
+			"navigation": "labels",
+			"layout": "default",
+			"tone": "inverse",
+			"frame": "square"
 		}
 	},
 	"no-icons": {
@@ -228,348 +357,135 @@
 			"tabs": [
 				{
 					"id": "item-1",
-					"label": "First tab",
-					"icon": "",
-					"heading": "What the first tab covers",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
 								}
 							]
 						}
 					],
-					"actionLabel": "",
+					"actionLabel": "Cotton overshirts",
 					"actionLink": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/care-0"
 					},
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
 					}
 				},
 				{
 					"id": "item-2",
-					"label": "Second tab",
-					"icon": "",
-					"heading": "What the second tab covers",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "Wool jumpers",
 					"actionLink": {
 						"type": "url",
-						"target": "https://example.com/action"
+						"target": "https://example.com/care-1"
 					},
 					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				}
-			]
-		}
-	},
-	"icons-off": {
-		"props": {
-			"tabIcons": false
-		}
-	},
-	"empty": {
-		"props": {
-			"lead": "",
-			"tabs": []
-		}
-	},
-	"sizes-and-spacing": {
-		"overrides": {
-			"root": {
-				"base": {
-					"paddingBlock": {
-						"token": "space.2xl"
-					},
-					"minHeight": "60rem"
-				}
-			},
-			"container": {
-				"base": {
-					"maxWidth": "1000px",
-					"gap": {
-						"token": "space.3xl"
-					}
-				}
-			},
-			"intro": {
-				"base": {
-					"maxWidth": "500px",
-					"gap": {
-						"token": "space.lg"
-					}
-				}
-			},
-			"heading": {
-				"base": {
-					"maxWidth": "10em"
-				}
-			},
-			"lead": {
-				"base": {
-					"maxWidth": "20em"
-				}
-			},
-			"list": {
-				"base": {
-					"gap": {
-						"token": "space.lg"
-					}
-				}
-			},
-			"tab": {
-				"base": {
-					"paddingBlock": {
-						"token": "space.md"
-					},
-					"paddingInline": {
-						"token": "space.lg"
-					},
-					"minHeight": "64px"
-				}
-			},
-			"panels": {
-				"base": {
-					"paddingBlock": {
-						"token": "space.lg"
-					},
-					"paddingInline": {
-						"token": "space.lg"
-					}
-				}
-			},
-			"panelCopy": {
-				"base": {
-					"rowGap": {
-						"token": "space.lg"
-					}
-				}
-			},
-			"panelTitle": {
-				"base": {
-					"maxWidth": "10em"
-				}
-			},
-			"panelBody": {
-				"base": {
-					"maxWidth": "16em"
-				}
-			},
-			"frame": {
-				"base": {
-					"paddingBlock": {
-						"token": "space.md"
-					},
-					"paddingInline": {
-						"token": "space.md"
-					}
-				}
-			},
-			"image": {
-				"base": {
-					"aspectRatio": "1/1"
-				}
-			}
-		}
-	},
-	"text-tabs-sizes": {
-		"props": {
-			"tabs": [
-				{
-					"id": "item-1",
-					"label": "First tab",
-					"icon": "pen-tool",
-					"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-					"copy": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
-								}
-							]
-						},
-						{
-							"type": "h3",
-							"spans": [
-								{
-									"text": "A subheading inside the text"
-								}
-							]
-						},
-						{
-							"type": "ul",
-							"items": [
-								[
-									{
-										"text": "A first point in a list"
-									}
-								],
-								[
-									{
-										"text": "A second point, a little longer than the first"
-									}
-								],
-								[
-									{
-										"text": "A third point with "
-									},
-									{
-										"text": "a link",
-										"link": {
-											"type": "url",
-											"target": "https://example.com/"
-										}
-									}
-								]
-							]
-						}
-					],
-					"actionLabel": "An action",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-2",
-					"label": "Second tab",
-					"icon": "hammer",
-					"heading": "What the second tab covers",
-					"copy": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two about the second tab."
-								}
-							]
-						}
-					],
-					"actionLabel": "An action",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
 					}
 				},
 				{
 					"id": "item-3",
-					"label": "Third tab",
-					"icon": "shield-check",
-					"heading": "What the third tab covers",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "Wipe it clean",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the third tab."
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "Leather belts",
 					"actionLink": {
 						"type": "url",
-						"target": "https://example.com/action"
+						"target": "https://example.com/care-2"
 					},
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
 					}
-				},
+				}
+			],
+			"tabIcons": false
+		},
+		"variants": {
+			"navigation": "labels",
+			"layout": "picture-first",
+			"tone": "inverse",
+			"frame": "landscape"
+		}
+	},
+	"empty": {
+		"props": {
+			"tabs": [],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"navigation": "labels",
+			"layout": "default",
+			"tone": "muted",
+			"frame": "square"
+		}
+	},
+	"title-only": {
+		"props": {
+			"tabs": []
+		},
+		"variants": {
+			"navigation": "swatches",
+			"layout": "picture-first",
+			"tone": "default",
+			"frame": "landscape"
+		}
+	},
+	"nothing-to-open": {
+		"props": {
+			"tabs": [
 				{
-					"id": "item-4",
-					"label": "Fourth tab",
-					"icon": "pen-tool",
-					"heading": "What the fourth tab covers",
+					"id": "item-2",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the fourth tab."
+									"text": " "
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
+					"actionLabel": "Wool jumpers",
 					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-5",
-					"label": "Fifth tab",
-					"icon": "hammer",
-					"heading": "What the fifth tab covers",
-					"copy": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two about the fifth tab."
-								}
-							]
-						}
-					],
-					"actionLabel": "An action",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				{
-					"id": "item-6",
-					"label": "Sixth tab",
-					"icon": "shield-check",
-					"heading": "What the sixth tab covers",
-					"copy": [
-						{
-							"type": "p",
-							"spans": [
-								{
-									"text": "A sentence or two about the sixth tab."
-								}
-							]
-						}
-					],
-					"actionLabel": "An action",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
+						"type": "none",
+						"target": ""
 					},
 					"image": {
 						"assetId": null,
@@ -578,35 +494,1005 @@
 				}
 			]
 		},
-		"overrides": {
-			"tab": {
-				"base": {
-					"paddingBlock": {
-						"token": "space.md"
+		"variants": {
+			"navigation": "swatches",
+			"layout": "picture-first",
+			"tone": "default",
+			"frame": "landscape"
+		}
+	},
+	"no-text": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "none",
+						"target": ""
 					},
-					"paddingInline": {
-						"token": "space.lg"
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "Wool jumpers",
+					"actionLink": {
+						"type": "none",
+						"target": ""
 					},
-					"minHeight": "64px"
-				}
-			},
-			"panelCopy": {
-				"base": {
-					"rowGap": {
-						"token": "space.lg"
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "Leather belts",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
 					}
 				}
-			},
-			"panelTitle": {
+			]
+		},
+		"variants": {
+			"navigation": "swatches",
+			"layout": "picture-first",
+			"tone": "default",
+			"frame": "landscape"
+		}
+	},
+	"some-pictures": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-2",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "Wipe it clean",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
+								}
+							]
+						}
+					],
+					"actionLabel": "Leather belts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			]
+		},
+		"variants": {
+			"navigation": "swatches",
+			"layout": "picture-first",
+			"tone": "default",
+			"frame": "landscape"
+		}
+	},
+	"no-label": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "",
+					"icon": "",
+					"heading": "",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
+								}
+							]
+						}
+					],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "",
+					"icon": "",
+					"heading": "Air it first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
+								}
+							]
+						}
+					],
+					"actionLabel": "Wool jumpers",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "",
+					"icon": "",
+					"heading": "Wipe it clean",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
+								}
+							]
+						}
+					],
+					"actionLabel": "Leather belts",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			]
+		},
+		"variants": {
+			"navigation": "labels",
+			"layout": "picture-first",
+			"tone": "default",
+			"frame": "landscape"
+		}
+	},
+	"quiet": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
+								}
+							]
+						}
+					],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
+								}
+							]
+						}
+					],
+					"actionLabel": "Wool jumpers",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-1"
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "Wipe it clean",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
+								}
+							]
+						}
+					],
+					"actionLabel": "Leather belts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			],
+			"heading": "",
+			"lead": "",
+			"eyebrow": ""
+		},
+		"variants": {
+			"navigation": "swatches",
+			"layout": "picture-first",
+			"tone": "muted",
+			"frame": "portrait"
+		}
+	},
+	"maximum": {
+		"props": {
+			"tabs": [
+				{
+					"id": "row-1",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
+								}
+							]
+						}
+					],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "row-2",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
+								}
+							]
+						}
+					],
+					"actionLabel": "Wool jumpers",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-1"
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "row-3",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "Wipe it clean",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
+								}
+							]
+						}
+					],
+					"actionLabel": "Leather belts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-4",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
+								}
+							]
+						}
+					],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "row-5",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
+								}
+							]
+						}
+					],
+					"actionLabel": "Wool jumpers",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-1"
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "row-6",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "Wipe it clean",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
+								}
+							]
+						}
+					],
+					"actionLabel": "Leather belts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			],
+			"firstTab": 5,
+			"tabIcons": false
+		},
+		"variants": {
+			"navigation": "swatches",
+			"layout": "default",
+			"tone": "default",
+			"frame": "portrait"
+		}
+	},
+	"narrow": {
+		"props": {
+			"tabs": [
+				{
+					"id": "row-1",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
+								}
+							]
+						}
+					],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "row-2",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
+								}
+							]
+						}
+					],
+					"actionLabel": "Wool jumpers",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-1"
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "row-3",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "Wipe it clean",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
+								}
+							]
+						}
+					],
+					"actionLabel": "Leather belts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-4",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fasten the buttons and wash with similar colours. Hang up while still damp."
+								}
+							]
+						}
+					],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "row-5",
+					"label": "Wool",
+					"icon": "wind",
+					"heading": "Air it first",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Rest the knit between wears. After washing, ease it back into shape and let it dry flat on a towel."
+								}
+							]
+						}
+					],
+					"actionLabel": "Wool jumpers",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-1"
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				}
+			],
+			"firstTab": 3
+		},
+		"variants": {
+			"navigation": "swatches",
+			"layout": "picture-first",
+			"tone": "inverse",
+			"frame": "landscape"
+		},
+		"overrides": {
+			"container": {
 				"base": {
-					"maxWidth": "10em"
+					"maxWidth": "495px"
 				}
 			},
-			"panelBody": {
+			"panels": {
 				"base": {
-					"maxWidth": "16em"
+					"var:copyShare": 6
 				}
 			}
 		}
+	},
+	"long-copy": {
+		"props": {
+			"tabs": [
+				{
+					"id": "row-1",
+					"label": "Unternehmensbekleidungshersteller",
+					"icon": "shirt",
+					"heading": "Wash the whole set together to keep colours even as they fade in the sun",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. "
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "CareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabel"
+								}
+							]
+						}
+					],
+					"actionLabel": "Look up a replacement thread by fibre, weight, finish and shade",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "row-2",
+					"label": "Gebürsteter Stoff aus reiner Baumwolle",
+					"icon": "wind",
+					"heading": "Wash the whole set together to keep colours even as they fade in the sun",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. "
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "CareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabel"
+								}
+							]
+						}
+					],
+					"actionLabel": "Look up a replacement thread by fibre, weight, finish and shade",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-1"
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "row-3",
+					"label": "Coarse blue hopsack and flax",
+					"icon": "droplet",
+					"heading": "Wash the whole set together to keep colours even as they fade in the sun",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. "
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "CareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabel"
+								}
+							]
+						}
+					],
+					"actionLabel": "Look up a replacement thread by fibre, weight, finish and shade",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-4",
+					"label": "Unternehmensbekleidungshersteller",
+					"icon": "shirt",
+					"heading": "Wash the whole set together to keep colours even as they fade in the sun",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. "
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "CareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabel"
+								}
+							]
+						}
+					],
+					"actionLabel": "Look up a replacement thread by fibre, weight, finish and shade",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "row-5",
+					"label": "Gebürsteter Stoff aus reiner Baumwolle",
+					"icon": "wind",
+					"heading": "Wash the whole set together to keep colours even as they fade in the sun",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. "
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "CareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabel"
+								}
+							]
+						}
+					],
+					"actionLabel": "Look up a replacement thread by fibre, weight, finish and shade",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-1"
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "row-6",
+					"label": "Coarse blue hopsack and flax",
+					"icon": "droplet",
+					"heading": "Wash the whole set together to keep colours even as they fade in the sun",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. A little care between wears. "
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "CareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabelCareLabel"
+								}
+							]
+						}
+					],
+					"actionLabel": "Look up a replacement thread by fibre, weight, finish and shade",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			],
+			"heading": "Cotton, wool and leather care for the whole family",
+			"eyebrow": "Fabric library"
+		},
+		"variants": {
+			"navigation": "labels",
+			"layout": "default",
+			"tone": "inverse",
+			"frame": "square"
+		}
+	},
+	"rich": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Cotton",
+					"icon": "shirt",
+					"heading": "Turn it inside out",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Check the label."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "Wash cool."
+									}
+								],
+								[
+									{
+										"text": "Dry flat."
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Cotton overshirts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Leather",
+					"icon": "droplet",
+					"heading": "Wipe it clean",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Brush off dust, wipe with a barely damp cloth and leave the belt to dry away from direct heat."
+								}
+							]
+						}
+					],
+					"actionLabel": "Leather belts",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			]
+		},
+		"variants": {
+			"navigation": "labels",
+			"layout": "picture-first",
+			"tone": "default",
+			"frame": "landscape"
+		}
+	},
+	"rtl": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "القطن",
+					"icon": "shirt",
+					"heading": "اغسله بالماء البارد",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "اقرأ تعليمات العناية على الملصق قبل الغسيل."
+								}
+							]
+						}
+					],
+					"actionLabel": "عرض المجموعة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "الصوف",
+					"icon": "wind",
+					"heading": "جففها على سطح مستو",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "اقرأ تعليمات العناية على الملصق قبل الغسيل."
+								}
+							]
+						}
+					],
+					"actionLabel": "عرض المجموعة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-1"
+					},
+					"image": {
+						"assetId": "@media:alder-knit",
+						"alt": "The folded cuff of an oat merino sweater seen close"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "الجلد",
+					"icon": "droplet",
+					"heading": "نظّف الحزام بقطعة قماش",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "اقرأ تعليمات العناية على الملصق قبل الغسيل."
+								}
+							]
+						}
+					],
+					"actionLabel": "عرض المجموعة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/care-2"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			],
+			"eyebrow": "العناية",
+			"heading": "العناية بالملابس",
+			"lead": "",
+			"firstTab": 2
+		},
+		"variants": {
+			"navigation": "swatches",
+			"layout": "picture-first",
+			"tone": "inverse",
+			"frame": "square"
+		},
+		"lang": "ar"
 	}
 }

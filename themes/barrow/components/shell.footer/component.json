@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "Site name, tagline and social links, up to four titled columns of page links and one of contact details, each hung from one rule, over a small-print row with the copyright and policy links; or, as one row, the name and page links over the small print. Each link’s Column says which column shows it. Its Newsletter sign-up slot holds one Signup form, shown across the footer above the small print on every page that shows the footer: a newsletter sign-up for the whole site goes there, not in a section above the footer.",
+	"description": "Lead with the shop name and optional picture band. Group links in columns, a folding directory or one row. Contact details, social links and small print can follow. The newsletter slot places one sign-up form across the site.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -36,40 +36,91 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer."
+			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
 		},
 		"showSiteName": {
 			"type": "boolean",
 			"label": "Show site name",
 			"default": true,
-			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name."
+			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
 		},
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "A line about what this site is for.",
+			"default": "Clothes and accessories in natural fibres.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 320
 		},
 		"linksHeading": {
 			"type": "string",
 			"label": "Column 1 heading",
-			"default": "Explore"
+			"default": "Explore",
+			"description": "Also names the navigation for screen readers in One row.",
+			"maxLength": 72
 		},
 		"links2Heading": {
 			"type": "string",
 			"label": "Column 2 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			],
+			"maxLength": 72
 		},
 		"links3Heading": {
 			"type": "string",
 			"label": "Column 3 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			],
+			"maxLength": 72
 		},
 		"links4Heading": {
 			"type": "string",
 			"label": "Column 4 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			],
+			"maxLength": 72
 		},
 		"links": {
 			"type": "list",
@@ -80,7 +131,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Page",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -118,12 +170,22 @@
 			"default": [],
 			"max": 32,
 			"titleField": "label",
-			"description": "Up to four columns of page links, each link in the column its Column names, in list order."
+			"description": "Give each page a label and destination. In the directory, a column with a heading opens on demand."
 		},
 		"contactHeading": {
 			"type": "string",
 			"label": "Contact heading",
-			"default": "Contact"
+			"default": "Contact",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			],
+			"maxLength": 72
 		},
 		"contact": {
 			"type": "list",
@@ -133,7 +195,8 @@
 				"label": {
 					"type": "string",
 					"label": "Text shown",
-					"default": ""
+					"default": "",
+					"maxLength": 180
 				},
 				"link": {
 					"type": "link",
@@ -172,14 +235,25 @@
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			],
+			"description": "Include opening hours or an address as plain text. Add a link for email, phone or directions."
 		},
 		"copyright": {
 			"type": "string",
 			"label": "Copyright",
-			"default": "© {year} Site name. All rights reserved.",
+			"default": "© {year} Site name.",
 			"description": "{year} after the © shows the year the site is built in.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"legal": {
 			"type": "list",
@@ -189,7 +263,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Privacy"
+					"default": "Privacy",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -221,7 +296,8 @@
 					"label": "Name",
 					"default": "Instagram",
 					"description": "What screen readers say for the icon, such as “Studio on Instagram”.",
-					"required": true
+					"required": true,
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -244,7 +320,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A long, low picture from edge to edge over the footer, such as a row of what you make. A cut-out with a clear background stands on the campaign colour."
+			"description": "A row of products or a wide photograph on the campaign colour. Use the picture’s Fit control to fill the band with a close-up."
 		}
 	},
 	"copyFields": [
@@ -254,7 +330,8 @@
 		"contactHeading",
 		"links.label",
 		"contact.label",
-		"legal.label"
+		"legal.label",
+		"topPicture"
 	],
 	"parts": {
 		"root": {
@@ -273,14 +350,45 @@
 			"styleControls": [
 				"paddingBlock",
 				"background"
-			]
+			],
+			"variables": {
+				"limit": {
+					"css": "--footer-picture-height",
+					"kind": "number",
+					"label": "Maximum picture height (% of screen width)",
+					"min": 10,
+					"max": 40,
+					"step": 2,
+					"default": 22,
+					"presets": [
+						{
+							"value": 10,
+							"label": "Narrow"
+						},
+						{
+							"value": 22,
+							"label": "Usual"
+						},
+						{
+							"value": 36,
+							"label": "Deep"
+						}
+					],
+					"description": "Limits tall pictures to a band. The band stays between 8rem and 24rem high when a picture needs the room."
+				}
+			}
 		},
 		"topPicture": {
 			"nodeId": "topPicture",
 			"label": "Picture along the top",
 			"styleControls": [
 				"aspectRatio",
-				"objectPosition"
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"container": {
@@ -365,6 +473,24 @@
 				"fontWeight",
 				"color"
 			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Group headings",
+			"styleControls": [
+				"textStyle",
+				"fontWeight",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"legal": {
+			"nodeId": "legal",
+			"label": "Policy links",
+			"styleControls": [
+				"gap",
+				"textStyle"
+			]
 		}
 	},
 	"slots": {
@@ -404,6 +530,9 @@
 				},
 				"minimal": {
 					"label": "One row"
+				},
+				"directory": {
+					"label": "Folding directory"
 				}
 			}
 		}
@@ -469,37 +598,45 @@
 			}
 		},
 		{
-			"description": "A software product’s footer with three titled columns of links and its policies",
+			"description": "A clothing shop with order help first, followed by collections and the studio.",
 			"props": {
-				"siteName": "Ledgerly",
-				"tagline": "Bookkeeping for small teams, from invoices to year-end.",
-				"linksHeading": "Product",
-				"links2Heading": "Company",
-				"links3Heading": "Help",
+				"siteName": "Alder Thread",
+				"tagline": "Cotton, linen and wool for everyday wear.",
+				"linksHeading": "Orders and help",
+				"links2Heading": "Shop",
+				"links3Heading": "Studio",
 				"links": [
 					{
-						"label": "Features",
+						"label": "Size and care",
 						"link": {
 							"type": "url",
-							"target": "/features/"
+							"target": "/size-and-care/"
 						},
 						"column": "1"
 					},
 					{
-						"label": "Pricing",
+						"label": "Delivery and returns",
 						"link": {
 							"type": "url",
-							"target": "/pricing/"
+							"target": "/delivery-and-returns/"
 						},
 						"column": "1"
 					},
 					{
-						"label": "Integrations",
+						"label": "Workwear",
 						"link": {
 							"type": "url",
-							"target": "/integrations/"
+							"target": "/workwear/"
 						},
-						"column": "1"
+						"column": "2"
+					},
+					{
+						"label": "Knitwear",
+						"link": {
+							"type": "url",
+							"target": "/knitwear/"
+						},
+						"column": "2"
 					},
 					{
 						"label": "About",
@@ -507,42 +644,10 @@
 							"type": "url",
 							"target": "/about/"
 						},
-						"column": "2"
-					},
-					{
-						"label": "Careers",
-						"link": {
-							"type": "url",
-							"target": "/careers/"
-						},
-						"column": "2"
-					},
-					{
-						"label": "Press",
-						"link": {
-							"type": "url",
-							"target": "/press/"
-						},
-						"column": "2"
-					},
-					{
-						"label": "Help centre",
-						"link": {
-							"type": "url",
-							"target": "/help/"
-						},
 						"column": "3"
 					},
 					{
-						"label": "Status",
-						"link": {
-							"type": "url",
-							"target": "/status/"
-						},
-						"column": "3"
-					},
-					{
-						"label": "Contact us",
+						"label": "Contact",
 						"link": {
 							"type": "url",
 							"target": "/contact/"
@@ -551,7 +656,7 @@
 					}
 				],
 				"contact": [],
-				"copyright": "© {year} Ledgerly.",
+				"copyright": "© {year} Alder Thread.",
 				"legal": [
 					{
 						"label": "Privacy",
@@ -559,16 +664,12 @@
 							"type": "url",
 							"target": "/privacy/"
 						}
-					},
-					{
-						"label": "Terms",
-						"link": {
-							"type": "url",
-							"target": "/terms/"
-						}
 					}
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"topPicture"
 	]
 }

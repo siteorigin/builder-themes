@@ -3,7 +3,61 @@
 		"props": {
 			"eyebrow": "Short label",
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		}
 	},
 	"options": {
@@ -16,7 +70,87 @@
 			"showAuthor": false,
 			"showCategories": false,
 			"showReadMore": true,
-			"readMoreLabel": "Continue reading"
+			"readMoreLabel": "Continue reading",
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "row-5",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-6",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				}
+			]
 		}
 	},
 	"four-columns": {
@@ -24,7 +158,113 @@
 			"count": 8,
 			"columns": "4",
 			"imageShape": "3/4",
-			"showReadMore": true
+			"showReadMore": true,
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "row-5",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-6",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				},
+				{
+					"id": "row-7",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-8",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				}
+			]
 		}
 	},
 	"filtered": {
@@ -46,7 +286,61 @@
 		"props": {
 			"eyebrow": "Short label",
 			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section and says who it is for."
+			"lead": "A sentence or two that introduces this section and says who it is for.",
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		},
 		"overrides": {
 			"root": {
@@ -128,7 +422,61 @@
 		"props": {
 			"eyebrow": "Short label",
 			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section and says who it is for."
+			"lead": "A sentence or two that introduces this section and says who it is for.",
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		},
 		"variants": {
 			"layout": "text"
@@ -163,7 +511,61 @@
 		"props": {
 			"eyebrow": "Short label",
 			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section and says who it is for."
+			"lead": "A sentence or two that introduces this section and says who it is for.",
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		},
 		"variants": {
 			"layout": "text"
@@ -180,7 +582,61 @@
 		"props": {
 			"eyebrow": "Short label",
 			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section and says who it is for."
+			"lead": "A sentence or two that introduces this section and says who it is for.",
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		},
 		"variants": {
 			"layout": "text"
@@ -203,6 +659,62 @@
 					"var:leadPictureShare": 4
 				}
 			}
+		},
+		"props": {
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		}
 	},
 	"featured-wide-picture": {
@@ -215,6 +727,62 @@
 					"var:leadPictureShare": 8
 				}
 			}
+		},
+		"props": {
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		}
 	},
 	"side-narrow-picture": {
@@ -227,6 +795,62 @@
 					"var:pictureShare": 3
 				}
 			}
+		},
+		"props": {
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		}
 	},
 	"side-wide-picture": {
@@ -239,6 +863,62 @@
 					"var:pictureShare": 7
 				}
 			}
+		},
+		"props": {
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		}
 	},
 	"small-thumbnails": {
@@ -251,6 +931,62 @@
 					"var:thumbnailScale": 75
 				}
 			}
+		},
+		"props": {
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		}
 	},
 	"large-thumbnails": {
@@ -263,6 +999,62 @@
 					"var:thumbnailScale": 150
 				}
 			}
+		},
+		"props": {
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		}
 	},
 	"masonry-compact": {
@@ -275,6 +1067,62 @@
 					"var:masonrySpacing": 50
 				}
 			}
+		},
+		"props": {
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
 		}
 	},
 	"masonry-airy": {
@@ -287,6 +1135,1738 @@
 					"var:masonrySpacing": 150
 				}
 			}
+		},
+		"props": {
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
+		}
+	},
+	"from-the-shop": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Fit and care",
+			"lead": "A few things we show people in the fitting room.",
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "grid"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"eyebrow": "دليل المتجر",
+			"heading": "من الورشة",
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ المزيد",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "قياس القميص",
+					"excerpt": "قارن القياسات بقميص تملكه.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "تجفيف الصوف",
+					"excerpt": "استخدم منشفة جافة وضعها على سطح مستو.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "إصلاح الأزرار",
+					"excerpt": "أرسل إلينا صورة للزر المكسور.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "shelf"
+		},
+		"lang": "ar"
+	},
+	"one-no-photo": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Fit and care",
+			"lead": "A few things we show people in the fitting room.",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "standard"
+		}
+	},
+	"no-link": {
+		"props": {
+			"heading": "Shop care notes",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "grid"
+		}
+	},
+	"long-word": {
+		"props": {
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-2",
+					"title": "Stoffzusammensetzungskennzeichnung",
+					"excerpt": "Für Baumwollkleidungsstücke und Naturfaserwaschmittel.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "image-right"
+		}
+	},
+	"untitled": {
+		"props": {
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "  ",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "grid"
+		}
+	},
+	"one-note": {
+		"props": {
+			"showReadMore": true,
+			"readMoreLabel": "",
+			"showDate": false,
+			"showAuthor": false,
+			"showExcerpt": false,
+			"fallback": [
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"linen": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Fit and care",
+			"lead": "A few things we show people in the fitting room.",
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"count": 2,
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "image-left"
+		}
+	},
+	"portrait": {
+		"props": {
+			"heading": "In the workroom",
+			"imageShape": "4/5",
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "image-right"
+		}
+	},
+	"shelf": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Fit and care",
+			"lead": "A few things we show people in the fitting room.",
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "shelf"
+		}
+	},
+	"shelf-full": {
+		"props": {
+			"count": 24,
+			"columns": "4",
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "row-5",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-6",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				},
+				{
+					"id": "row-7",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-8",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-9",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-10",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "row-11",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-12",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				},
+				{
+					"id": "row-13",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-14",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-15",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-16",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "row-17",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-18",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				},
+				{
+					"id": "row-19",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-20",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-21",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-22",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "row-23",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-24",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "shelf"
+		}
+	},
+	"shelf-partial": {
+		"props": {
+			"columns": "4",
+			"count": 2,
+			"imageShape": "1/1",
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "shelf"
+		}
+	},
+	"shelf-one": {
+		"props": {
+			"eyebrow": "From the shop",
+			"heading": "Fit and care",
+			"lead": "A few things we show people in the fitting room.",
+			"count": 1,
+			"columns": "3",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "shelf"
+		}
+	},
+	"shelf-odd": {
+		"props": {
+			"columns": "3",
+			"count": 5,
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "note-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "note-5",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "shelf"
+		}
+	},
+	"image-crops": {
+		"props": {
+			"imageShape": "3/4",
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "alternating"
+		}
+	},
+	"two-notes": {
+		"props": {
+			"count": 2,
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "featured"
+		}
+	},
+	"all-entries": {
+		"props": {
+			"count": 24,
+			"columns": "4",
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"fallback": [
+				{
+					"id": "row-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "row-5",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-6",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				},
+				{
+					"id": "row-7",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-8",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-9",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-10",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "row-11",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-12",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				},
+				{
+					"id": "row-13",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-14",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-15",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-16",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "row-17",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-18",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				},
+				{
+					"id": "row-19",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "row-20",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "row-21",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "row-22",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "row-23",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "row-24",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "masonry"
+		}
+	},
+	"one-column": {
+		"props": {
+			"imageShape": "4/3",
+			"showDate": false,
+			"showAuthor": false,
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "standard"
+		}
+	},
+	"square-grid": {
+		"props": {
+			"imageShape": "1/1",
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"archiveLabel": "Missing destination",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"eyebrow": "From the shop",
+			"heading": "Fit and care",
+			"lead": "A few things we show people in the fitting room.",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "text"
+		}
+	},
+	"two-columns": {
+		"props": {
+			"columns": "4",
+			"count": 2,
+			"archiveLabel": "All care notes",
+			"archiveLink": {
+				"type": "url",
+				"target": "https://example.com/journal"
+			},
+			"showReadMore": true,
+			"showDate": false,
+			"showAuthor": false,
+			"showExcerpt": false,
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		}
+	},
+	"wide-crop": {
+		"props": {
+			"columns": "2",
+			"count": 6,
+			"imageShape": "16/9",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "note-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				},
+				{
+					"id": "note-5",
+					"title": "Caring for leather",
+					"excerpt": "A soft cloth and a cool spot away from a radiator.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-4"
+					},
+					"image": {
+						"assetId": "@media:alder-leather",
+						"alt": "Brown belt leather seen close, with an edge and a row of stitching"
+					}
+				},
+				{
+					"id": "note-6",
+					"title": "Three layers",
+					"excerpt": "Which size to choose if you wear a sweater under your overshirt.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-5"
+					},
+					"image": {
+						"assetId": "@media:alder-campaign",
+						"alt": "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "grid"
+		}
+	},
+	"rooms": {
+		"props": {
+			"columns": "4",
+			"count": 4,
+			"imageShape": "3/2",
+			"showReadMore": true,
+			"readMoreLabel": "Read the guide",
+			"fallback": [
+				{
+					"id": "note-1",
+					"title": "How a shirt should fit",
+					"excerpt": "Fasten the buttons and reach forward. Here’s how to check the shoulders and the sleeve length.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-0"
+					},
+					"image": {
+						"assetId": "@media:alder-behind",
+						"alt": "The olive field overshirt from behind, both arms reaching forward"
+					}
+				},
+				{
+					"id": "note-2",
+					"title": "Drying wool",
+					"excerpt": "Why a towel and a flat surface work better than a washing line.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-1"
+					},
+					"image": {
+						"assetId": "@media:alder-flat",
+						"alt": "Two hands smoothing the sleeve of an oat merino sweater laid flat on a grey towel"
+					}
+				},
+				{
+					"id": "note-3",
+					"title": "A button comes loose",
+					"excerpt": "Three details to include in your note to the workroom.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-2"
+					},
+					"image": {
+						"assetId": "@media:alder-mend",
+						"alt": "Two hands sewing a dark button back onto the pocket of an olive overshirt"
+					}
+				},
+				{
+					"id": "note-4",
+					"title": "At the line",
+					"excerpt": "Start with the cuffs if you like a smooth finish.",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/note-3"
+					},
+					"image": {
+						"assetId": "@media:alder-line",
+						"alt": "The olive field overshirt drying on a wooden hanger hooked over a rope line, a hedge in shade behind it"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "grid"
 		}
 	}
 }

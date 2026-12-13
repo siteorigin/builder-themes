@@ -1,8 +1,8 @@
 {
 	"componentId": "features.alternating",
 	"contractVersion": 1,
-	"name": "Alternating features",
-	"description": "A tour of features or services under one heading: each row a short title and text beside a large picture, the picture swapping sides from row to row on wide screens. Each row says which side its picture takes.",
+	"name": "Picture rows",
+	"description": "Put a story, service or item from the collection beside each picture. Alternate sides automatically, choose them yourself or join the pictures to the page edges.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -14,7 +14,13 @@
 		"photo",
 		"rows",
 		"how it works",
-		"split"
+		"split",
+		"editorial",
+		"collection",
+		"process",
+		"making",
+		"alternating",
+		"story"
 	],
 	"icon": "arrow-left-right",
 	"properties": {
@@ -22,14 +28,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Back in use",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,10 +75,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "A loose button is a good place to start mending.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"items": {
 			"type": "list",
@@ -80,21 +89,24 @@
 				"eyebrow": {
 					"type": "string",
 					"label": "Eyebrow",
-					"default": ""
+					"default": "",
+					"maxLength": 68
 				},
 				"title": {
 					"type": "string",
 					"label": "Title",
-					"default": "Feature",
+					"default": "Save the button",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 156
 				},
 				"text": {
 					"type": "string",
 					"label": "Text",
-					"default": "Say what this is and why it matters, in two or three sentences.",
+					"default": "Follow the path of the old stitches. Secure the thread on the inside and check that the button still slips through.",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 670
 				},
 				"image": {
 					"type": "image",
@@ -107,8 +119,12 @@
 				"side": {
 					"type": "enum",
 					"label": "Picture side",
-					"default": "end",
+					"default": "alternate",
 					"options": [
+						{
+							"value": "alternate",
+							"label": "Alternate automatically"
+						},
 						{
 							"value": "end",
 							"label": "After the text"
@@ -118,12 +134,13 @@
 							"label": "Before the text"
 						}
 					],
-					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
+					"description": "The first picture starts before the words. Set a side here to keep an individual row in place."
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 88
 				},
 				"link": {
 					"type": "link",
@@ -136,15 +153,15 @@
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"eyebrow": "Short label",
-					"title": "First row",
-					"text": "A sentence or two about the first row.",
+					"id": "row-1",
+					"eyebrow": "Look",
+					"title": "Start at the seam",
+					"text": "A loose end can be a broken thread or a tear. Check both sides of the cloth before pulling it.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
+					"side": "alternate",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -152,15 +169,15 @@
 					}
 				},
 				{
-					"id": "item-2",
-					"eyebrow": "Short label",
-					"title": "Second row",
-					"text": "A sentence or two about the second row.",
+					"id": "row-2",
+					"eyebrow": "Prepare",
+					"title": "Find a match",
+					"text": "Choose thread against the cloth in daylight. A spare button may be sewn into the care label.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "start",
+					"side": "alternate",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -168,15 +185,15 @@
 					}
 				},
 				{
-					"id": "item-3",
-					"eyebrow": "Short label",
-					"title": "Third row",
-					"text": "A sentence or two about the third row.",
+					"id": "row-3",
+					"eyebrow": "Mend",
+					"title": "Save the button",
+					"text": "Follow the path of the old stitches. Secure the thread on the inside and check that the button still slips through.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"side": "end",
+					"side": "alternate",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -188,6 +205,30 @@
 			"titleField": "title",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"phoneOrder": {
+			"type": "enum",
+			"label": "On narrow screens",
+			"default": "copy",
+			"options": [
+				{
+					"value": "copy",
+					"label": "Words first"
+				},
+				{
+					"value": "picture",
+					"label": "Picture first"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "edge"
+					},
+					"value": "picture"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -269,7 +310,7 @@
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-eyebrow",
+															"id": "rowEyebrow",
 															"tag": "p",
 															"text": {
 																"$item": "eyebrow"
@@ -294,7 +335,7 @@
 														},
 														{
 															"kind": "link",
-															"id": "md-link",
+															"id": "action",
 															"link": {
 																"$item": "link"
 															},
@@ -303,7 +344,7 @@
 															},
 															"appearance": "text",
 															"when": {
-																"$item": "linkLabel"
+																"$item": "link"
 															}
 														}
 													]
@@ -326,7 +367,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -412,7 +455,8 @@
 			"nodeId": "rowCopy",
 			"label": "Row copy",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"gap"
 			],
 			"list": "items"
 		},
@@ -438,11 +482,52 @@
 		},
 		"rowImage": {
 			"nodeId": "rowImage",
-			"label": "Row image",
+			"label": "Picture",
 			"styleControls": [
-				"objectPosition",
 				"aspectRatio",
-				"objectFit"
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"rowEyebrow": {
+			"nodeId": "rowEyebrow",
+			"label": "Row eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"background",
+				"radius"
+			],
+			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Row link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -477,38 +562,272 @@
 				},
 				"wide": {
 					"label": "Wide"
+				},
+				"portrait": {
+					"label": "Tall (4:5)"
+				}
+			}
+		},
+		"layout": {
+			"label": "Width",
+			"prop": "variant_layout",
+			"default": "inset",
+			"options": {
+				"inset": {
+					"label": "Inset pictures"
+				},
+				"edge": {
+					"label": "To the edge"
 				}
 			}
 		}
 	},
 	"examples": [
 		{
-			"description": "A physiotherapy clinic walking a new patient through a course of treatment",
+			"description": "Show how a shop mends a piece of clothing.",
 			"props": {
-				"eyebrow": "New patients",
-				"heading": "What a course of treatment looks like",
-				"lead": "No referral needed. Most people need four to six sessions.",
+				"heading": "Back in use",
 				"items": [
 					{
-						"eyebrow": "Week one",
-						"title": "An assessment that finds the cause",
-						"text": "Forty-five minutes on how the pain started, how you move and what makes it worse, then treatment the same day.",
-						"side": "end"
+						"eyebrow": "Look",
+						"title": "Start at the seam",
+						"text": "A loose end can be a broken thread or a tear. Check both sides of the cloth before pulling it."
 					},
 					{
-						"eyebrow": "Weeks two to four",
-						"title": "Hands-on treatment and a plan for home",
-						"text": "Each session builds on the last, with a few exercises to do between visits, shown on video so you can follow them.",
-						"side": "start"
+						"eyebrow": "Prepare",
+						"title": "Find a match",
+						"text": "Choose thread against the cloth in daylight. A spare button may be sewn into the care label."
 					},
 					{
-						"eyebrow": "Afterwards",
-						"title": "A check-in a month later",
-						"text": "A short call to see how you are getting on, at no charge, and a session booked only if you need one.",
-						"side": "end"
+						"eyebrow": "Mend",
+						"title": "Save the button",
+						"text": "Follow the path of the old stitches. Secure the thread on the inside and check that the button still slips through."
 					}
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"rowImage"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"alternating",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"alternating__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"alternating__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"alternating__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"alternating__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"alternating__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"alternating__rows"
+						],
+						"part": "rows",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"alternating__row"
+								],
+								"part": "row",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"alternating__side"
+										],
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"alternating__copy"
+												],
+												"part": "rowCopy",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"alternating__row-eyebrow"
+														],
+														"part": "rowEyebrow",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.brand"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.accent"
+																}
+															}
+														},
+														"text": {
+															"field": "eyebrow"
+														}
+													},
+													{
+														"tag": "h3",
+														"classes": [
+															"alternating__title"
+														],
+														"part": "rowTitle",
+														"rules": {
+															"base": {
+																"textStyle": "text.h2"
+															}
+														},
+														"text": {
+															"field": "title",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"alternating__text"
+														],
+														"part": "rowText",
+														"rules": {
+															"base": {
+																"textStyle": "text.lead",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.84
+															}
+														},
+														"text": {
+															"field": "text"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						],
+						"each": "items"
+					}
+				]
+			}
+		]
+	}
 }

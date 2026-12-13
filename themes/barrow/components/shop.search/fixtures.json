@@ -155,5 +155,57 @@
 		"variants": {
 			"arrangement": "rail"
 		}
+	},
+	"kitchenware": {
+		"props": {
+			"heading": "Find a piece for your kitchen",
+			"placeholder": "For example, a serving bowl"
+		},
+		"variants": {
+			"layout": "results",
+			"tone": "muted",
+			"arrangement": "wide"
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"props": {
+			"heading": "البحث عن المنتجات",
+			"label": "كلمات البحث",
+			"placeholder": "ابحث في المتجر",
+			"unavailableMessage": "المتجر غير متاح حالياً.",
+			"submitLabel": "بحث"
+		},
+		"variants": {
+			"tone": "campaign",
+			"layout": "suggestions",
+			"arrangement": "stacked"
+		}
+	},
+	"long-button": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"label": "Search the whole shop, including clothing, accessories and homeware",
+			"submitLabel": "Show all matching items in this collection",
+			"pageSize": 48
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "results",
+			"arrangement": "rail"
+		}
+	},
+	"empty-label": {
+		"props": {
+			"label": "  ",
+			"submitLabel": "   ",
+			"pageSize": 1
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "results",
+			"arrangement": "centred"
+		}
 	}
 }

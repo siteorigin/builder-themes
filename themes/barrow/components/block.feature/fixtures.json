@@ -35,5 +35,172 @@
 				}
 			}
 		}
+	},
+	"cotton": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-twill",
+				"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+			},
+			"badge": "Fabric",
+			"title": "Cotton twill",
+			"description": "Look for the diagonal ridge running across the cloth.",
+			"linkLabel": "Care guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/care"
+			}
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default",
+			"shape": "portrait"
+		}
+	},
+	"detail": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-twill",
+				"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+			},
+			"badge": "Fabric",
+			"title": "Cotton twill",
+			"description": "Look for the diagonal ridge running across the cloth.",
+			"linkLabel": "Care guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/care"
+			},
+			"wholeCard": false
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "muted",
+			"shape": "square"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:share": 25
+				}
+			}
+		}
+	},
+	"panel": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-story",
+				"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+			},
+			"badge": "Threads and swatches",
+			"title": "In the workroom",
+			"description": "Look for the diagonal ridge running across the cloth.",
+			"linkLabel": "Care guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/care"
+			}
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "inverse",
+			"shape": "wide"
+		}
+	},
+	"no-icon": {
+		"props": {
+			"showIcon": false,
+			"linkLabel": "Unused",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "muted",
+			"shape": "portrait"
+		}
+	},
+	"long-badge": {
+		"props": {
+			"badge": "Available at the repair counter by appointment",
+			"title": "Trouser hems",
+			"linkLabel": "Write to the store",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "muted",
+			"shape": "portrait"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"badge": "للمتجر فقط",
+			"title": "خدمة الإصلاح",
+			"description": "أحضر القطعة معك لنسعد بمساعدتك. السبت ١٠:٠٠–١٦:٣٠",
+			"linkLabel": "أوقات المتجر",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/hours"
+			}
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "inverse",
+			"shape": "square"
+		},
+		"lang": "ar"
+	},
+	"picture-alone": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-shirt",
+				"alt": "A pale blue-grey linen button-up shirt, laid flat on a neutral ground"
+			},
+			"title": "",
+			"description": "",
+			"badge": ""
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "default",
+			"shape": "portrait"
+		}
+	},
+	"only-link": {
+		"props": {
+			"title": "",
+			"description": "",
+			"badge": "",
+			"showIcon": false,
+			"linkLabel": "Size guide",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/guide"
+			}
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default",
+			"shape": "portrait"
+		}
+	},
+	"cleared": {
+		"props": {
+			"title": "",
+			"description": "",
+			"badge": "",
+			"linkLabel": "Buy now"
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default",
+			"shape": "portrait"
+		}
 	}
 }

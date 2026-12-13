@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
-	"name": "Pricing comparison",
-	"description": "Two to four plans compared feature by feature: each row a check, a dash or a short note per plan, with the recommended plan highlighted. There is no checkout.",
+	"name": "Compare products or plans",
+	"description": "Line up as many as four options. Compare what comes with each, mark a recommendation, and let shoppers see just the differences. Product prices stay on the shop page.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -14,7 +14,11 @@
 		"matrix",
 		"features",
 		"tiers",
-		"membership"
+		"membership",
+		"shop",
+		"compare products",
+		"specifications",
+		"differences"
 	],
 	"icon": "table",
 	"properties": {
@@ -22,14 +26,16 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
+			"default": "Which workshop suits you?",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -67,37 +73,42 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what every plan has in common.",
+			"default": "Compare the space, tools and time with a maker in each membership.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"planOne": {
 			"type": "object",
-			"label": "First plan",
+			"label": "Option 1",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Consultation",
-					"sampleDefault": true
+					"default": "At home",
+					"sampleDefault": true,
+					"maxLength": 74
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$350",
-					"sampleDefault": true
+					"default": "£8",
+					"sampleDefault": true,
+					"maxLength": 40
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "One session",
-					"sampleDefault": true
+					"default": "per month",
+					"sampleDefault": true,
+					"maxLength": 70
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 68
 				},
 				"actionLink": {
 					"type": "link",
@@ -106,46 +117,62 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			},
 			"default": {
-				"name": "Plan one",
-				"price": "$20",
+				"name": "At home",
+				"price": "£8",
 				"period": "per month",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
 					"target": ""
+				},
+				"image": {
+					"assetId": null,
+					"alt": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the name to remove this column and its feature values.",
 			"group": "Plans"
 		},
 		"planTwo": {
 			"type": "object",
-			"label": "Second plan",
+			"label": "Option 2",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Design",
-					"sampleDefault": true
+					"default": "Workshop",
+					"sampleDefault": true,
+					"maxLength": 74
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$4,800",
-					"sampleDefault": true
+					"default": "£24",
+					"sampleDefault": true,
+					"maxLength": 40
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "From, per project"
+					"default": "per month",
+					"maxLength": 70
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 68
 				},
 				"actionLink": {
 					"type": "link",
@@ -154,46 +181,62 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			},
 			"default": {
-				"name": "Plan two",
-				"price": "$40",
+				"name": "Workshop",
+				"price": "£24",
 				"period": "per month",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
 					"target": ""
+				},
+				"image": {
+					"assetId": null,
+					"alt": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Clear the name to remove this column and its feature values.",
 			"group": "Plans"
 		},
 		"planThree": {
 			"type": "object",
-			"label": "Third plan",
+			"label": "Option 3",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Full service",
-					"sampleDefault": true
+					"default": "One to one",
+					"sampleDefault": true,
+					"maxLength": 74
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Custom"
+					"default": "£48",
+					"maxLength": 40
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "Quoted after the visit",
-					"sampleDefault": true
+					"default": "per month",
+					"sampleDefault": true,
+					"maxLength": 70
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 68
 				},
 				"actionLink": {
 					"type": "link",
@@ -202,44 +245,60 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
 				}
 			},
 			"default": {
-				"name": "Plan three",
-				"price": "Custom",
+				"name": "One to one",
+				"price": "£48",
 				"period": "per month",
 				"actionLabel": "",
 				"actionLink": {
 					"type": "none",
 					"target": ""
+				},
+				"image": {
+					"assetId": null,
+					"alt": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Clear the name to remove this column and its feature values.",
 			"group": "Plans"
 		},
 		"planFour": {
 			"type": "object",
-			"label": "Fourth plan",
+			"label": "Option 4",
 			"fields": {
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": ""
+					"default": "",
+					"maxLength": 74
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": ""
+					"default": "",
+					"maxLength": 40
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": ""
+					"default": "",
+					"maxLength": 70
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 68
 				},
 				"actionLink": {
 					"type": "link",
@@ -247,6 +306,14 @@
 					"default": {
 						"type": "none",
 						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
 					}
 				}
 			},
@@ -258,9 +325,13 @@
 				"actionLink": {
 					"type": "none",
 					"target": ""
+				},
+				"image": {
+					"assetId": null,
+					"alt": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Clear the name to remove this column and its feature values.",
 			"group": "Plans"
 		},
 		"highlightLabel": {
@@ -268,7 +339,8 @@
 			"label": "Recommended label",
 			"default": "Recommended",
 			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"group": "Plans",
+			"maxLength": 50
 		},
 		"features": {
 			"type": "list",
@@ -278,14 +350,16 @@
 				"feature": {
 					"type": "string",
 					"label": "Feature",
-					"default": "A feature",
+					"default": "Tools provided",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 128
 				},
 				"detail": {
 					"type": "string",
 					"label": "Detail",
-					"default": ""
+					"default": "",
+					"maxLength": 240
 				},
 				"one": {
 					"type": "enum",
@@ -309,7 +383,8 @@
 				"oneNote": {
 					"type": "string",
 					"label": "First plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 140
 				},
 				"two": {
 					"type": "enum",
@@ -333,7 +408,8 @@
 				"twoNote": {
 					"type": "string",
 					"label": "Second plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 140
 				},
 				"three": {
 					"type": "enum",
@@ -357,7 +433,8 @@
 				"threeNote": {
 					"type": "string",
 					"label": "Third plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 140
 				},
 				"four": {
 					"type": "enum",
@@ -381,113 +458,75 @@
 				"fourNote": {
 					"type": "string",
 					"label": "Fourth plan note",
-					"default": ""
+					"default": "",
+					"maxLength": 140
 				}
 			},
 			"default": [
 				{
-					"id": "item-1",
-					"feature": "First feature",
-					"detail": "A short line on what this feature covers",
+					"id": "item-0",
+					"feature": "Mending kit",
+					"detail": "Needles, thread and spare fabric.",
 					"one": "included",
 					"oneNote": "",
 					"two": "included",
 					"twoNote": "",
 					"three": "included",
 					"threeNote": "",
-					"four": "text",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "item-1",
+					"feature": "New stitch each month",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
 					"fourNote": ""
 				},
 				{
 					"id": "item-2",
-					"feature": "Second feature",
+					"feature": "Cutting table",
 					"detail": "",
-					"one": "included",
+					"one": "excluded",
 					"oneNote": "",
 					"two": "included",
 					"twoNote": "",
 					"three": "included",
 					"threeNote": "",
-					"four": "text",
+					"four": "included",
 					"fourNote": ""
 				},
 				{
 					"id": "item-3",
-					"feature": "Third feature",
+					"feature": "Workshop machines",
 					"detail": "",
 					"one": "excluded",
 					"oneNote": "",
-					"two": "included",
+					"two": "excluded",
 					"twoNote": "",
 					"three": "included",
 					"threeNote": "",
-					"four": "text",
+					"four": "included",
 					"fourNote": ""
 				},
 				{
 					"id": "item-4",
-					"feature": "Fourth feature",
+					"feature": "Where we meet",
 					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-5",
-					"feature": "Fifth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
+					"one": "text",
+					"oneNote": "At home",
 					"two": "text",
-					"twoNote": "A note",
+					"twoNote": "Shared studio",
 					"three": "text",
-					"threeNote": "A note",
+					"threeNote": "With a maker",
 					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-6",
-					"feature": "Sixth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "included",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-7",
-					"feature": "Seventh feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "A note",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
-				},
-				{
-					"id": "item-8",
-					"feature": "Eighth feature",
-					"detail": "",
-					"one": "excluded",
-					"oneNote": "",
-					"two": "excluded",
-					"twoNote": "",
-					"three": "included",
-					"threeNote": "",
-					"four": "text",
-					"fourNote": ""
+					"fourNote": "Your own group"
 				}
 			],
 			"max": 30,
@@ -499,23 +538,38 @@
 			"label": "Included, for screen readers",
 			"default": "Included",
 			"description": "What screen readers say for a check.",
-			"group": "Labels"
+			"group": "Labels",
+			"maxLength": 52
 		},
 		"excludedLabel": {
 			"type": "string",
 			"label": "Not included, for screen readers",
 			"default": "Not included",
 			"description": "What screen readers say for a dash.",
-			"group": "Labels"
+			"group": "Labels",
+			"maxLength": 52
 		},
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "A short note on what the prices leave out.",
+			"default": "Bring the piece you want to work on. We’ll help you choose a thread to match.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 260
+		},
+		"filterLabel": {
+			"type": "string",
+			"label": "Differences filter",
+			"default": "Show differences only",
+			"maxLength": 100,
+			"description": "Clear to remove the filter. It also disappears if all rows match or all rows differ."
+		},
+		"initialDifferences": {
+			"type": "boolean",
+			"label": "Start with differences only",
+			"default": false
 		}
 	},
 	"copyFields": [
@@ -555,10 +609,14 @@
 									"appearance": "secondary",
 									"when": {
 										"$prop": "planOne",
-										"field": "actionLabel"
+										"field": "actionLink"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -579,10 +637,14 @@
 									"appearance": "secondary",
 									"when": {
 										"$prop": "planTwo",
-										"field": "actionLabel"
+										"field": "actionLink"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -607,7 +669,7 @@
 									"appearance": "secondary",
 									"when": {
 										"$prop": "planThree",
-										"field": "actionLabel"
+										"field": "actionLink"
 									}
 								}
 							]
@@ -635,7 +697,7 @@
 									"appearance": "secondary",
 									"when": {
 										"$prop": "planFour",
-										"field": "actionLabel"
+										"field": "actionLink"
 									}
 								}
 							]
@@ -652,7 +714,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -776,6 +840,80 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"flag": {
+			"nodeId": "flag",
+			"label": "Highlight label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Option name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Feature detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "features"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"filter": {
+			"nodeId": "filter",
+			"label": "Differences filter",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"gap"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
 		}
 	},
 	"variantAxes": {
@@ -796,7 +934,7 @@
 			}
 		},
 		"highlight": {
-			"label": "Recommended plan",
+			"label": "Highlighted column",
 			"prop": "variant_highlight",
 			"default": "two",
 			"options": {
@@ -816,95 +954,93 @@
 					"label": "Fourth plan"
 				}
 			}
+		},
+		"marks": {
+			"label": "Availability",
+			"prop": "variant_marks",
+			"default": "icons",
+			"options": {
+				"icons": {
+					"label": "Check and dash"
+				},
+				"words": {
+					"label": "Words"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "A dog groomer’s three packages compared",
+			"description": "Highlight the space and tools a shared studio gives you.",
 			"props": {
-				"eyebrow": "Grooming",
-				"heading": "Pick the groom your dog needs",
-				"lead": "Prices are for small dogs. Medium dogs add $15 and large dogs $30; we’ll confirm when you book.",
-				"planOne": {
-					"name": "Bath and tidy",
-					"price": "$45",
-					"period": "Small dogs",
-					"actionLabel": "Book a bath",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				"planTwo": {
-					"name": "Full groom",
-					"price": "$75",
-					"period": "Small dogs",
-					"actionLabel": "Book a groom",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				"planThree": {
-					"name": "Hand strip",
-					"price": "$110",
-					"period": "Wire coats",
-					"actionLabel": "Ask about hand stripping",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					}
-				},
-				"highlightLabel": "Our usual",
+				"heading": "Which workshop suits you?",
 				"features": [
 					{
-						"id": "g1",
-						"feature": "Bath, blow-dry, nails and ears",
+						"feature": "Mending kit",
+						"detail": "Needles, thread and spare fabric.",
+						"one": "included",
+						"oneNote": "",
+						"two": "included",
+						"twoNote": "",
+						"three": "included",
+						"threeNote": "",
+						"four": "included",
+						"fourNote": ""
+					},
+					{
+						"feature": "New stitch each month",
 						"detail": "",
 						"one": "included",
 						"oneNote": "",
 						"two": "included",
 						"twoNote": "",
 						"three": "included",
-						"threeNote": ""
+						"threeNote": "",
+						"four": "included",
+						"fourNote": ""
 					},
 					{
-						"id": "g2",
-						"feature": "Haircut",
+						"feature": "Cutting table",
 						"detail": "",
-						"one": "text",
-						"oneNote": "Face and feet tidy",
+						"one": "excluded",
+						"oneNote": "",
 						"two": "included",
 						"twoNote": "",
-						"three": "excluded",
-						"threeNote": "Coat is stripped by hand"
+						"three": "included",
+						"threeNote": "",
+						"four": "included",
+						"fourNote": ""
 					},
 					{
-						"id": "g3",
-						"feature": "Hand stripping",
+						"feature": "Workshop machines",
 						"detail": "",
 						"one": "excluded",
 						"oneNote": "",
 						"two": "excluded",
 						"twoNote": "",
 						"three": "included",
-						"threeNote": ""
+						"threeNote": "",
+						"four": "included",
+						"fourNote": ""
 					},
 					{
-						"id": "g4",
-						"feature": "Time on the table",
+						"feature": "Where we meet",
 						"detail": "",
 						"one": "text",
-						"oneNote": "1 hour",
+						"oneNote": "At home",
 						"two": "text",
-						"twoNote": "2 hours",
+						"twoNote": "Shared studio",
 						"three": "text",
-						"threeNote": "2–3 hours"
+						"threeNote": "With a maker",
+						"four": "text",
+						"fourNote": "Your own group"
 					}
-				],
-				"note": "Every dog gets a quiet room and a break between stages."
+				]
 			}
 		}
 	],
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"picture"
+	]
 }

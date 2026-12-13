@@ -2,7 +2,7 @@
 	"componentId": "block.table",
 	"contractVersion": 1,
 	"name": "Table",
-	"description": "A table with named columns and an optional caption, such as a price list, a timetable or a comparison, with no heading or section of its own. Every cell keeps its column header, and a wide table scrolls sideways on a phone. A block: it goes inside a column, a grid cell or a component’s slot, or into a design that supplies the heading and spacing around it.",
+	"description": "Set a small comparison or set of measurements in a column, beside a picture or in a product guide. Give it a caption when there is no heading nearby.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is.",
+			"maxLength": 200
 		},
 		"table": {
 			"type": "table",
@@ -31,36 +32,35 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Item"
+						"id": "col_1",
+						"label": "Cloth"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "col_2",
+						"label": "Wash"
 					},
 					{
-						"id": "col_price",
-						"label": "Price",
-						"align": "end"
+						"id": "col_3",
+						"label": "Dry"
 					}
 				],
 				"rows": [
 					{
 						"id": "row_1",
 						"cells": {
-							"col_item": [
+							"col_1": [
 								{
-									"text": "First item"
+									"text": "Cotton"
 								}
 							],
-							"col_when": [
+							"col_2": [
 								{
-									"text": "Mondays"
+									"text": "Cool with similar colours"
 								}
 							],
-							"col_price": [
+							"col_3": [
 								{
-									"text": "$10"
+									"text": "Hang in the shade"
 								}
 							]
 						}
@@ -68,19 +68,19 @@
 					{
 						"id": "row_2",
 						"cells": {
-							"col_item": [
+							"col_1": [
 								{
-									"text": "Second item"
+									"text": "Linen"
 								}
 							],
-							"col_when": [
+							"col_2": [
 								{
-									"text": "Wednesdays"
+									"text": "Gentle cycle"
 								}
 							],
-							"col_price": [
+							"col_3": [
 								{
-									"text": "$20"
+									"text": "Line dry"
 								}
 							]
 						}
@@ -88,19 +88,19 @@
 					{
 						"id": "row_3",
 						"cells": {
-							"col_item": [
+							"col_1": [
 								{
-									"text": "Third item"
+									"text": "Wool"
 								}
 							],
-							"col_when": [
+							"col_2": [
 								{
-									"text": "Saturdays"
+									"text": "By hand"
 								}
 							],
-							"col_price": [
+							"col_3": [
 								{
-									"text": "$40"
+									"text": "Reshape and dry flat"
 								}
 							]
 						}
@@ -127,7 +127,8 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"maxWidth"
+				"maxWidth",
+				"hidden"
 			]
 		},
 		"table": {
@@ -194,90 +195,88 @@
 	},
 	"examples": [
 		{
-			"description": "A dental practice’s opening hours, each day naming its row",
+			"description": "Care instructions by fabric.",
 			"props": {
-				"caption": "Opening hours",
-				"rowHeaders": true,
 				"table": {
 					"columns": [
 						{
-							"id": "col_day",
-							"label": "Day"
+							"id": "col_1",
+							"label": "Cloth"
 						},
 						{
-							"id": "col_open",
-							"label": "Opens",
-							"align": "end"
+							"id": "col_2",
+							"label": "Wash"
 						},
 						{
-							"id": "col_close",
-							"label": "Closes",
-							"align": "end"
+							"id": "col_3",
+							"label": "Dry"
 						}
 					],
 					"rows": [
 						{
-							"id": "row_weekdays",
+							"id": "row_1",
 							"cells": {
-								"col_day": [
+								"col_1": [
 									{
-										"text": "Monday to Thursday"
+										"text": "Cotton"
 									}
 								],
-								"col_open": [
+								"col_2": [
 									{
-										"text": "8am"
+										"text": "Cool with similar colours"
 									}
 								],
-								"col_close": [
+								"col_3": [
 									{
-										"text": "8pm"
+										"text": "Hang in the shade"
 									}
 								]
 							}
 						},
 						{
-							"id": "row_friday",
+							"id": "row_2",
 							"cells": {
-								"col_day": [
+								"col_1": [
 									{
-										"text": "Friday"
+										"text": "Linen"
 									}
 								],
-								"col_open": [
+								"col_2": [
 									{
-										"text": "8am"
+										"text": "Gentle cycle"
 									}
 								],
-								"col_close": [
+								"col_3": [
 									{
-										"text": "5pm"
+										"text": "Line dry"
 									}
 								]
 							}
 						},
 						{
-							"id": "row_saturday",
+							"id": "row_3",
 							"cells": {
-								"col_day": [
+								"col_1": [
 									{
-										"text": "Saturday"
+										"text": "Wool"
 									}
 								],
-								"col_open": [
+								"col_2": [
 									{
-										"text": "9am"
+										"text": "By hand"
 									}
 								],
-								"col_close": [
+								"col_3": [
 									{
-										"text": "1pm"
+										"text": "Reshape and dry flat"
 									}
 								]
 							}
 						}
 					]
-				}
+				},
+				"caption": "Care by fabric",
+				"rowHeaders": true
 			}
 		}
 	],

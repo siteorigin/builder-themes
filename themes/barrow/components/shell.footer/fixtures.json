@@ -1,80 +1,98 @@
 {
 	"full": {
 		"props": {
-			"linksHeading": "Pages",
-			"links2Heading": "More pages",
-			"links3Heading": "Help",
-			"links4Heading": "Policies",
+			"linksHeading": "Orders and help",
+			"links2Heading": "Shop",
+			"links3Heading": "Studio",
+			"links4Heading": "Visit",
 			"links": [
 				{
-					"id": "l1",
+					"id": "order0",
+					"label": "Delivery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "order1",
+					"label": "Size and care",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "order2",
+					"label": "Exchanges",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "shop0",
+					"label": "Workwear",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop0"
+					},
+					"column": "2"
+				},
+				{
+					"id": "shop1",
+					"label": "Knitwear",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop1"
+					},
+					"column": "2"
+				},
+				{
+					"id": "shop2",
+					"label": "Accessories",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop2"
+					},
+					"column": "2"
+				},
+				{
+					"id": "studio0",
 					"label": "About",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/about"
-					},
-					"column": "1"
-				},
-				{
-					"id": "l2",
-					"label": "Services",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/services"
-					},
-					"column": "1"
-				},
-				{
-					"id": "l3",
-					"label": "Work",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/work"
-					},
-					"column": "1"
-				},
-				{
-					"id": "l4",
-					"label": "News",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/news"
-					},
-					"column": "2"
-				},
-				{
-					"id": "l5",
-					"label": "Events",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/events"
-					},
-					"column": "2"
-				},
-				{
-					"id": "l6",
-					"label": "Questions",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/questions"
+						"target": "https://example.com/studio0"
 					},
 					"column": "3"
 				},
 				{
-					"id": "l7",
-					"label": "Contact",
+					"id": "studio1",
+					"label": "Field notes",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/contact"
+						"target": "https://example.com/studio1"
 					},
 					"column": "3"
 				},
 				{
-					"id": "l8",
-					"label": "Accessibility",
+					"id": "visit0",
+					"label": "Book a fitting",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/accessibility"
+						"target": "https://example.com/visit0"
+					},
+					"column": "4"
+				},
+				{
+					"id": "visit1",
+					"label": "Find a store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit1"
 					},
 					"column": "4"
 				}
@@ -159,7 +177,14 @@
 						"target": "https://www.linkedin.com/"
 					}
 				}
-			]
+			],
+			"siteName": "Alder Thread",
+			"tagline": "Cotton, linen and wool for everyday wear.",
+			"copyright": "© {year} Alder Thread."
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
 		}
 	},
 	"light": {
@@ -207,7 +232,8 @@
 	},
 	"one-row": {
 		"variants": {
-			"layout": "minimal"
+			"layout": "minimal",
+			"tone": "light"
 		},
 		"props": {
 			"linksHeading": "Pages",
@@ -267,7 +293,10 @@
 						"target": "https://example.com/terms"
 					}
 				}
-			]
+			],
+			"siteName": "Alder Thread",
+			"tagline": "Cotton, linen and wool for everyday wear.",
+			"copyright": "© {year} Alder Thread."
 		}
 	},
 	"current-page": {
@@ -294,8 +323,8 @@
 	},
 	"long-copy": {
 		"props": {
-			"siteName": "A much longer site name that runs over two lines on a phone",
-			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"siteName": "The North Market Clothing Workshop",
+			"tagline": "For orders collected at the workroom, take the lift to the third floor and turn left. Bring your order number and a bag large enough to carry the parcel home.",
 			"linksHeading": "A longer column heading that wraps",
 			"contactHeading": "A longer heading for the contact details",
 			"links": [
@@ -334,7 +363,7 @@
 					}
 				}
 			],
-			"copyright": "© {year} A much longer site name that runs over two lines on a phone. All rights reserved.",
+			"copyright": "© {year} The North Market Clothing Workshop. Photographs and drawings by the workshop.",
 			"legal": [
 				{
 					"id": "p1",
@@ -852,14 +881,17 @@
 			],
 			"topPicture": {
 				"assetId": "@media:ember-roast-line",
-				"alt": "A sample picture"
-			}
+				"alt": "Fourteen coffee beans from green to dark roast"
+			},
+			"siteName": "The North Market Clothing Workshop",
+			"tagline": "For orders collected at the workroom, take the lift to the third floor and turn left. Bring your order number and a bag large enough to carry the parcel home.",
+			"copyright": "© {year} The North Market Clothing Workshop. Photographs and drawings by the workshop."
 		}
 	},
 	"picture-along-the-top-long": {
 		"props": {
-			"siteName": "A much longer site name that runs over two lines on a phone",
-			"tagline": "A longer passage that runs to three or four sentences, to show how the footer holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"siteName": "The North Market Clothing Workshop",
+			"tagline": "For orders collected at the workroom, take the lift to the third floor and turn left. Bring your order number and a bag large enough to carry the parcel home.",
 			"linksHeading": "A longer column heading that wraps",
 			"contactHeading": "A longer heading for the contact details",
 			"links": [
@@ -898,7 +930,7 @@
 					}
 				}
 			],
-			"copyright": "© {year} A much longer site name that runs over two lines on a phone. All rights reserved.",
+			"copyright": "© {year} The North Market Clothing Workshop. Photographs and drawings by the workshop.",
 			"legal": [
 				{
 					"id": "p1",
@@ -911,7 +943,7 @@
 			],
 			"topPicture": {
 				"assetId": "@media:ember-roast-line",
-				"alt": "A sample picture"
+				"alt": "Fourteen coffee beans from green to dark roast"
 			}
 		},
 		"overrides": {
@@ -994,8 +1026,927 @@
 			],
 			"topPicture": {
 				"assetId": "@media:ember-roast-line",
-				"alt": "A sample picture"
+				"alt": "Fourteen coffee beans from green to dark roast"
+			},
+			"siteName": "The North Market Clothing Workshop",
+			"tagline": "For orders collected at the workroom, take the lift to the third floor and turn left. Bring your order number and a bag large enough to carry the parcel home.",
+			"copyright": "© {year} The North Market Clothing Workshop. Photographs and drawings by the workshop."
+		}
+	},
+	"directory": {
+		"variants": {
+			"layout": "directory",
+			"tone": "campaign"
+		},
+		"props": {
+			"siteName": "Alder Thread",
+			"tagline": "Cotton, linen and wool for everyday wear.",
+			"copyright": "© {year} Alder Thread.",
+			"linksHeading": "Orders and help",
+			"links2Heading": "Shop",
+			"links3Heading": "Studio",
+			"links4Heading": "Visit",
+			"links": [
+				{
+					"id": "order0",
+					"label": "Delivery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "order1",
+					"label": "Size and care",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "order2",
+					"label": "Exchanges",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "shop0",
+					"label": "Workwear",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop0"
+					},
+					"column": "2"
+				},
+				{
+					"id": "shop1",
+					"label": "Knitwear",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop1"
+					},
+					"column": "2"
+				},
+				{
+					"id": "shop2",
+					"label": "Accessories",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop2"
+					},
+					"column": "2"
+				},
+				{
+					"id": "studio0",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/studio0"
+					},
+					"column": "3"
+				},
+				{
+					"id": "studio1",
+					"label": "Field notes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/studio1"
+					},
+					"column": "3"
+				},
+				{
+					"id": "visit0",
+					"label": "Book a fitting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit0"
+					},
+					"column": "4"
+				},
+				{
+					"id": "visit1",
+					"label": "Find a store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit1"
+					},
+					"column": "4"
+				}
+			],
+			"contactHeading": "Workroom",
+			"contact": [
+				{
+					"id": "c1",
+					"label": "Market Hall, third floor"
+				},
+				{
+					"id": "c2",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "legal0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/legal0"
+					}
+				},
+				{
+					"id": "legal1",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/legal1"
+					}
+				}
+			]
+		}
+	},
+	"unlabelled-group": {
+		"variants": {
+			"layout": "directory",
+			"tone": "default"
+		},
+		"props": {
+			"siteName": "Alder Thread",
+			"tagline": "Cotton, linen and wool for everyday wear.",
+			"copyright": "",
+			"linksHeading": "",
+			"links": [
+				{
+					"id": "shop0",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop0"
+					}
+				},
+				{
+					"id": "shop1",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop1"
+					}
+				}
+			],
+			"contact": []
+		}
+	},
+	"directory-arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "directory",
+			"tone": "light"
+		},
+		"props": {
+			"siteName": "خيوط الكتان",
+			"tagline": "ملابس من القطن والصوف والكتان.",
+			"copyright": "© {year} خيوط الكتان",
+			"linksHeading": "التوصيل والاسترجاع",
+			"links2Heading": "المتجر",
+			"links": [
+				{
+					"id": "order0",
+					"label": "مواعيد التوصيل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "order1",
+					"label": "سياسة الإرجاع",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/order1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "shop0",
+					"label": "القمصان",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop0"
+					},
+					"column": "2"
+				},
+				{
+					"id": "shop1",
+					"label": "الأوشحة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop1"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "legal0",
+					"label": "الخصوصية",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/legal0"
+					}
+				},
+				{
+					"id": "legal1",
+					"label": "الشروط",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/legal1"
+					}
+				}
+			],
+			"contact": []
+		}
+	},
+	"portrait": {
+		"variants": {
+			"layout": "minimal",
+			"tone": "campaign"
+		},
+		"props": {
+			"siteName": "Alder Thread",
+			"tagline": "Cotton, linen and wool for everyday wear.",
+			"copyright": "© {year} Alder Thread.",
+			"topPicture": {
+				"assetId": "@media:alder-behind",
+				"alt": "Back of an olive overshirt, with the wearer reaching forward"
+			},
+			"links": [
+				{
+					"id": "l0",
+					"label": "Fit guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/l0"
+					}
+				},
+				{
+					"id": "l1",
+					"label": "Care",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/l1"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/l2"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"strip": {
+				"base": {
+					"var:limit": 36
+				}
 			}
+		}
+	},
+	"detail": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"siteName": "Kindred",
+			"tagline": "A cleanser and a cream for your daily routine.",
+			"copyright": "",
+			"topPicture": {
+				"assetId": "@media:kindred-two",
+				"alt": "Pale green cleanser and a jar of cream on a glass shelf"
+			},
+			"contact": [],
+			"links": [
+				{
+					"id": "l0",
+					"label": "Cleansers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/l0"
+					}
+				},
+				{
+					"id": "l1",
+					"label": "Moisturisers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/l1"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Ingredients",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/l2"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"strip": {
+				"base": {
+					"var:limit": 10
+				}
+			},
+			"topPicture": {
+				"base": {
+					"objectFit": "cover",
+					"objectPosition": "50% 60%"
+				}
+			}
+		}
+	},
+	"policies-only": {
+		"props": {
+			"siteName": "",
+			"tagline": "",
+			"contact": [],
+			"links": [],
+			"legal": [
+				{
+					"id": "l0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/l0"
+					}
+				},
+				{
+					"id": "l1",
+					"label": "Cookie preferences",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/l1"
+					}
+				}
+			],
+			"copyright": "© {year} Market Hall Ltd"
+		}
+	},
+	"drafts": {
+		"props": {
+			"siteName": "",
+			"tagline": " ",
+			"contact": [
+				{
+					"id": "plain",
+					"label": "Open Tuesday to Saturday"
+				},
+				{
+					"id": "blank",
+					"label": ""
+				}
+			],
+			"legal": [
+				{
+					"id": "privacy",
+					"label": "Privacy"
+				}
+			],
+			"copyright": "",
+			"links": [
+				{
+					"id": "first",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/desk"
+					}
+				},
+				{
+					"id": "last",
+					"label": "Pending"
+				}
+			],
+			"social": [
+				{
+					"id": "draft",
+					"icon": "instagram",
+					"label": "Instagram"
+				}
+			]
+		}
+	},
+	"all-columns": {
+		"props": {
+			"siteName": "Market Hall",
+			"tagline": "The workroom at Market Hall",
+			"copyright": "© {year} Market Hall.",
+			"showLogo": true,
+			"showSiteName": false,
+			"logo": {
+				"assetId": "@media:form-gap",
+				"alt": "Market Hall"
+			},
+			"linksHeading": "Shop",
+			"links2Heading": "Help with orders",
+			"links3Heading": "Market Hall",
+			"links4Heading": "Visit",
+			"links": [
+				{
+					"id": "c00",
+					"label": "Shirts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c00"
+					},
+					"column": "1"
+				},
+				{
+					"id": "c01",
+					"label": "Trousers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c01"
+					},
+					"column": "1"
+				},
+				{
+					"id": "c02",
+					"label": "Skirts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c02"
+					},
+					"column": "1"
+				},
+				{
+					"id": "c03",
+					"label": "Trench coats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c03"
+					},
+					"column": "1"
+				},
+				{
+					"id": "c04",
+					"label": "Knitwear",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c04"
+					},
+					"column": "1"
+				},
+				{
+					"id": "c05",
+					"label": "Scarves",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c05"
+					},
+					"column": "1"
+				},
+				{
+					"id": "c06",
+					"label": "Bags",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c06"
+					},
+					"column": "1"
+				},
+				{
+					"id": "c07",
+					"label": "Accessories",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c07"
+					},
+					"column": "1"
+				},
+				{
+					"id": "c10",
+					"label": "Orders",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c10"
+					},
+					"column": "2"
+				},
+				{
+					"id": "c11",
+					"label": "Delivery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c11"
+					},
+					"column": "2"
+				},
+				{
+					"id": "c12",
+					"label": "Collection",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c12"
+					},
+					"column": "2"
+				},
+				{
+					"id": "c13",
+					"label": "Fit guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c13"
+					},
+					"column": "2"
+				},
+				{
+					"id": "c14",
+					"label": "Care",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c14"
+					},
+					"column": "2"
+				},
+				{
+					"id": "c15",
+					"label": "Repairs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c15"
+					},
+					"column": "2"
+				},
+				{
+					"id": "c16",
+					"label": "Exchanges",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c16"
+					},
+					"column": "2"
+				},
+				{
+					"id": "c17",
+					"label": "Returns",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c17"
+					},
+					"column": "2"
+				},
+				{
+					"id": "c20",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c20"
+					},
+					"column": "3"
+				},
+				{
+					"id": "c21",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c21"
+					},
+					"column": "3"
+				},
+				{
+					"id": "c22",
+					"label": "Press",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c22"
+					},
+					"column": "3"
+				},
+				{
+					"id": "c23",
+					"label": "Wholesale",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c23"
+					},
+					"column": "3"
+				},
+				{
+					"id": "c24",
+					"label": "Jobs",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c24"
+					},
+					"column": "3"
+				},
+				{
+					"id": "c25",
+					"label": "Stories",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c25"
+					},
+					"column": "3"
+				},
+				{
+					"id": "c26",
+					"label": "Newsletter",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c26"
+					},
+					"column": "3"
+				},
+				{
+					"id": "c27",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c27"
+					},
+					"column": "3"
+				},
+				{
+					"id": "c30",
+					"label": "Market Hall",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c30"
+					},
+					"column": "4"
+				},
+				{
+					"id": "c31",
+					"label": "The workroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c31"
+					},
+					"column": "4"
+				},
+				{
+					"id": "c32",
+					"label": "Lookbook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c32"
+					},
+					"column": "4"
+				},
+				{
+					"id": "c33",
+					"label": "Stockists",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c33"
+					},
+					"column": "4"
+				},
+				{
+					"id": "c34",
+					"label": "Custom fitting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c34"
+					},
+					"column": "4"
+				},
+				{
+					"id": "c35",
+					"label": "Swatch library",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c35"
+					},
+					"column": "4"
+				},
+				{
+					"id": "c36",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c36"
+					},
+					"column": "4"
+				},
+				{
+					"id": "c37",
+					"label": "Guided visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c37"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "a0",
+					"label": "Studio 22"
+				},
+				{
+					"id": "a1",
+					"label": "Market Hall"
+				},
+				{
+					"id": "a2",
+					"label": "Main Square"
+				},
+				{
+					"id": "a3",
+					"label": "Tuesday to Saturday"
+				},
+				{
+					"id": "a4",
+					"label": "10 am to 4 pm"
+				},
+				{
+					"id": "a5",
+					"label": "Third floor"
+				},
+				{
+					"id": "a6",
+					"label": "Lift at the side entrance"
+				},
+				{
+					"id": "a7",
+					"label": "Ask for the workroom"
+				}
+			],
+			"legal": [
+				{
+					"id": "policy0",
+					"label": "Terms of use",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy0"
+					}
+				},
+				{
+					"id": "policy1",
+					"label": "Returns policy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy1"
+					}
+				},
+				{
+					"id": "policy2",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy2"
+					}
+				},
+				{
+					"id": "policy3",
+					"label": "Data choices",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy3"
+					}
+				},
+				{
+					"id": "policy4",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy4"
+					}
+				},
+				{
+					"id": "policy5",
+					"label": "Copyright",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/policy5"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s0",
+					"label": "Market Hall on instagram",
+					"icon": "instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s1",
+					"label": "Market Hall on linkedin",
+					"icon": "linkedin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/linkedin"
+					}
+				},
+				{
+					"id": "s2",
+					"label": "Market Hall on facebook",
+					"icon": "facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				},
+				{
+					"id": "s3",
+					"label": "Market Hall on youtube",
+					"icon": "youtube",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/youtube"
+					}
+				},
+				{
+					"id": "s4",
+					"label": "Market Hall on pinterest",
+					"icon": "pinterest",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pinterest"
+					}
+				},
+				{
+					"id": "s5",
+					"label": "Market Hall on tiktok",
+					"icon": "tiktok",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tiktok"
+					}
+				},
+				{
+					"id": "s6",
+					"label": "Market Hall on bluesky",
+					"icon": "bluesky",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bluesky"
+					}
+				},
+				{
+					"id": "s7",
+					"label": "Market Hall on threads",
+					"icon": "threads",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/threads"
+					}
+				},
+				{
+					"id": "s8",
+					"label": "Market Hall on vimeo",
+					"icon": "vimeo",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/vimeo"
+					}
+				},
+				{
+					"id": "s9",
+					"label": "Market Hall on etsy",
+					"icon": "etsy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/etsy"
+					}
+				},
+				{
+					"id": "s10",
+					"label": "Market Hall on spotify",
+					"icon": "spotify",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/spotify"
+					}
+				},
+				{
+					"id": "s11",
+					"label": "Market Hall on substack",
+					"icon": "substack",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/substack"
+					}
+				}
+			]
 		}
 	}
 }

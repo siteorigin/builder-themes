@@ -1,11 +1,7 @@
 <script>
 	/**
-	 * Footer: the site's name and tagline with its social links, then up to four titled columns of page links (each link
-	 * in the column its `column` names) and one of contact details, each under a hairline, and a bottom row for the
-	 * copyright and legal links. "One row" sets the name beside a single row of every link instead. Dark by default.
-	 * With "Show logo" the site's logo stands beside the name, or in its place with "Show site name" off. A Signup form in
-	 * the Newsletter sign-up slot stands across the footer above the small print, on every page that shows the footer.
-	 * A long, low picture can run along its top edge, on the campaign ground.
+	 * The name, page links, contact details and small print, with an optional picture and sign-up form.
+	 * A long menu can fold into a directory. One row keeps just the page links beside the name.
 	 */
 	import { page } from '$app/state';
 	import { has } from '../runtime/util.js';
@@ -18,7 +14,7 @@
 		showLogo = false,
 		logo = null,
 		showSiteName = true,
-		tagline = 'A line about what this site is for.',
+		tagline = 'Clothes and accessories in natural fibres.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',
@@ -26,10 +22,10 @@
 		links = [],
 		contactHeading = 'Contact',
 		contact = [],
-		copyright = `© ${new Date().getFullYear()} Site name. All rights reserved.`,
+		copyright = `© ${new Date().getFullYear()} Site name.`,
 		legal = [],
 		social = [],
-		topPicture = { assetId: null, alt: '' },
+		topPicture = { src: null, alt: '' },
 		slot_newsletter = undefined,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -45,19 +41,23 @@
 	/** Whether a link goes to the page being shown, as the header marks its own. */
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && (link.href.length > 1 && link.href.endsWith('/') ? link.href.slice(0, -1) : link.href) === current;
 
-	/**
-	 * The columns of page links the footer shows: each column that has links, in order, under its heading and named by
-	 * it for screen readers (by its number while it has none). A link without a column of its own is in the first.
-	 * "One row" shows every link in one row, in list order, named by the first column's heading.
-	 */
+	// A contact line can be an address or opening time. Only the navigation, policies and icons need destinations.
+	const labelled = (rows) => (Array.isArray(rows) ? rows.filter((item) => has(item?.label)) : []);
+	const linked = (rows) => labelled(rows).filter((item) => has(item.link));
+	const contacts = $derived(variant_layout === 'minimal' ? [] : labelled(contact));
+	const policies = $derived(linked(legal));
+	const profiles = $derived(linked(social).filter((item) => has(item.icon)));
+	const directory = $derived(variant_layout === 'directory');
+
+	// An unspecified column means the first one. One row keeps every link in list order.
 	const columns = $derived.by(() => {
 		const all = [
-			{ key: '1', heading: linksHeading, name: 'Explore' },
-			{ key: '2', heading: links2Heading, name: 'Links, column 2' },
-			{ key: '3', heading: links3Heading, name: 'Links, column 3' },
-			{ key: '4', heading: links4Heading, name: 'Links, column 4' }
+			{ key: '1', heading: linksHeading },
+			{ key: '2', heading: links2Heading },
+			{ key: '3', heading: links3Heading },
+			{ key: '4', heading: links4Heading }
 		];
-		const items = Array.isArray(links) ? links : [];
+		const items = linked(links);
 		if (variant_layout === 'minimal') return items.length ? [{ ...all[0], items }] : [];
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
@@ -67,81 +67,108 @@
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
 	const nameHidden = $derived(logoShown && named && !showSiteName);
+	const identity = $derived(logoShown || named || has(tagline) || profiles.length > 0);
 	/** How many groups of links stand beside the brand: the columns, and the contact details. */
-	const groups = $derived(columns.length + (has(contact) ? 1 : 0));
+	const groups = $derived(columns.length + (contacts.length ? 1 : 0));
+	const smallPrint = $derived(has(copyright) || policies.length > 0);
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && ['footer--columns', `footer--groups-${groups}`], so_o?.root, className]} id={so_id} data-search-ignore>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && 'footer--columns', groups > 1 && `footer--groups-${groups}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	{#if has(topPicture)}
 		<div class={['footer__strip', so_o?.strip]}>
 			<SoImage image={topPicture} sizes="100vw" frame={so_px?.topPicture} class={['footer__strip-picture', so_o?.topPicture]} />
 		</div>
 	{/if}
 	<div class={['footer__inner', so_o?.container]}>
-		<div class={['footer__top', so_o?.columns]}>
-			<div class={['footer__brand', so_o?.identity]}>
-				{#if logoShown}
-					<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
-						<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
-						<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+		{#if identity || groups}
+			<div class={['footer__top', so_o?.columns]}>
+				{#if identity}
+					<div class={['footer__brand', so_o?.identity]}>
+						{#if logoShown}
+							<div class={['footer__lockup', (!named || nameHidden) && 'footer__lockup--alone']}>
+								<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
+								{#if named}<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>{/if}
+							</div>
+						{:else if named}
+							<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+						{/if}
+						{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
+						{#if profiles.length}
+							<ul class="footer__social">
+								{#each profiles as item (item.id)}
+									<li class="footer__social-item">
+										<SoLink link={item.link} card="span" class="footer__social-link" aria-label={item.label}>
+											<SoIcon name={item.icon} class="footer__social-icon" />
+										</SoLink>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					</div>
+				{/if}
+				{#if directory && columns.length}
+					<div class="footer__directory">
+						{#each columns as column (column.key)}
+							{#if has(column.heading)}
+								<details class="footer__fold">
+									<summary class="footer__toggle">{@render heading(column)}</summary>
+									{@render pageLinks(column)}
+								</details>
+							{:else}
+								{@render pageLinks(column)}
+							{/if}
+						{/each}
 					</div>
 				{:else}
-					<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+					{#each columns as column (column.key)}
+						<nav class="footer__group footer__explore" aria-label={has(column.heading) ? column.heading : undefined}>
+							{#if variant_layout !== 'minimal' && has(column.heading)}{@render heading(column)}{/if}
+							{@render pageLinks(column)}
+						</nav>
+					{/each}
 				{/if}
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
-				{#if has(social)}
-					<ul class="footer__social">
-						{#each social as item (item.id)}
-							{#if has(item.link)}
-								<li class="footer__social-item">
-									<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-										<SoIcon name={item.icon} class="footer__social-icon" />
-									</SoLink>
-								</li>
-							{/if}
+				{#if contacts.length}
+					<div class="footer__group footer__contact">
+						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class={['footer__heading', so_o?.heading]}>{contactHeading}</h2>{/if}
+						<ul class={['footer__list', so_o?.linkList]}>
+							{#each contacts as item (item.id)}
+								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
+			</div>
+		{/if}
+		{@render slot_newsletter?.()}
+		{#if smallPrint}
+			<div class="footer__bottom">
+				{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
+				{#if policies.length}
+					<ul class={['footer__legal', so_o?.legal]}>
+						{#each policies as item (item.id)}
+							<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
 					</ul>
 				{/if}
 			</div>
-			{#each columns as column (column.key)}
-				<nav class="footer__group footer__explore" aria-label={has(column.heading) ? column.heading : column.name}>
-					{#if has(column.heading)}
-						{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
-						{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
-						{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
-						{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
-					{/if}
-					<ul class={['footer__list', so_o?.linkList]}>
-						{#each column.items as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-						{/each}
-					</ul>
-				</nav>
-			{/each}
-			{#if has(contact)}
-				<div class="footer__group footer__contact">
-					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-					<ul class={['footer__list', so_o?.linkList]}>
-						{#each contact as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-						{/each}
-					</ul>
-				</div>
-			{/if}
-		</div>
-		{@render slot_newsletter?.()}
-		<div class="footer__bottom">
-			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-			{#if has(legal)}
-				<ul class="footer__legal">
-					{#each legal as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
-			{/if}
-		</div>
+		{/if}
 	</div>
 </footer>
+
+{#snippet heading(column)}
+	{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class={['footer__heading', so_o?.heading]}>{linksHeading}</h2>
+	{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class={['footer__heading', so_o?.heading]}>{links2Heading}</h2>
+	{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class={['footer__heading', so_o?.heading]}>{links3Heading}</h2>
+	{:else}<h2 data-so-text={so_text?.('links4Heading')} class={['footer__heading', so_o?.heading]}>{links4Heading}</h2>{/if}
+{/snippet}
+
+{#snippet pageLinks(column)}
+	<ul class={['footer__list', so_o?.linkList]}>
+		{#each column.items as item (item.id)}
+			<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+		{/each}
+	</ul>
+{/snippet}
 
 <style>
 	/* Dark by default: what is drawn straight on it (focus rings, links) takes its light ink. */
@@ -166,30 +193,31 @@
 		--so-surface-ink-secondary-edge: initial;
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
-	}
-	.footer:where(.footer--tone-light, .footer--tone-campaign) {
 		--footer-quiet: 86%;
 	}
 	.footer:where(.footer--tone-campaign) {
 		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 	.footer:where(.footer--layout-minimal) {
-		padding-block-start: var(--so-space-3xl);
+		padding-block-start: var(--so-space-2xl);
 	}
 
 	/* The picture along the top: the footer starts with it, edge to edge, whole at every width, with a little of the
 	   campaign ground above and below it. A cut-out stands straight on that ground. */
 	.footer__strip {
+		--footer-picture-height: 22;
+		overflow: hidden;
 		margin-block-end: var(--so-space-section);
 		margin-inline: calc(-1 * var(--so-container-gutter));
-		padding-block: clamp(0.5rem, 1.4vw, 1.5rem);
+		padding-block: clamp(var(--so-space-xs), 1.4vw, var(--so-space-lg));
 		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 	:where(.footer__strip) :global(.footer__strip-picture) {
 		display: block;
 		width: 100%;
 		height: auto;
-		object-fit: cover;
+		max-height: clamp(8rem, calc(var(--footer-picture-height) * 1vw), 24rem);
+		object-fit: contain;
 	}
 
 	.footer__inner {
@@ -200,7 +228,7 @@
 		margin-inline: auto;
 	}
 
-	/* Columns, each under a hairline in the text's colour; the brand takes the first row on a tablet. */
+	/* The shop name spans the columns. A single hairline separates the small print. */
 	.footer__top {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -223,9 +251,7 @@
 		min-width: 0;
 	}
 	:where(.footer--layout-minimal) .footer__brand {
-		max-width: 28em;
-		padding-block-start: 0;
-		border-block-start: none;
+		max-width: min(100%, 28em);
 	}
 	.footer__name {
 		font-family: var(--so-text-display-family);
@@ -243,6 +269,7 @@
 	/* The logo stands level with the name, at about the height of its first line; shown alone it is a little taller.
 	   In a brand column too narrow for both, the name moves under the logo rather than squeezing beside it. */
 	.footer__lockup {
+		max-width: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -269,7 +296,8 @@
 	}
 
 	.footer__tagline {
-		max-width: 22em;
+		max-width: min(100%, 22em);
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -283,7 +311,7 @@
 	.footer__social {
 		display: flex;
 		flex-wrap: wrap;
-		margin-inline: -12px;
+		margin-inline: calc(-1 * var(--so-space-sm));
 	}
 	.footer__social-item {
 		display: flex;
@@ -307,23 +335,15 @@
 	}
 
 	.footer__group {
+		max-width: 100%;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		min-width: 0;
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid currentColor;
-	}
-	:where(.footer--layout-minimal) .footer__group {
-		padding-block-start: 0;
-		border-block-start: none;
-	}
-	/* One row has no room for the contact column or the links' heading (the links keep it as their name). */
-	:where(.footer--layout-minimal) .footer__contact,
-	:where(.footer--layout-minimal) .footer__heading {
-		display: none;
 	}
 	.footer__heading {
+		min-width: 0;
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-h3-line-height);
@@ -332,6 +352,7 @@
 		text-transform: var(--so-text-h3-transform, none);
 	}
 	.footer__list {
+		max-width: 100%;
 		display: flex;
 		flex-direction: column;
 		overflow-wrap: anywhere;
@@ -377,14 +398,16 @@
 		gap: var(--so-space-xs) var(--so-space-xl);
 		margin-block-start: var(--so-space-2xl);
 		padding-block-start: var(--so-space-xl);
+		flex-wrap: wrap;
 		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 	}
 	:where(.footer--layout-minimal) .footer__bottom {
 		margin-block-start: var(--so-space-xl);
 	}
 	.footer__copyright {
-		flex-shrink: 0;
-		max-width: 30em;
+		min-width: 0;
+		max-width: min(100%, 30em);
+		overflow-wrap: anywhere;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -395,6 +418,8 @@
 		color: color-mix(in srgb, currentColor var(--footer-quiet, 72%), transparent);
 	}
 	.footer__legal {
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: end;
@@ -414,7 +439,8 @@
 			display: flex;
 			align-items: center;
 			min-width: 44px;
-			padding-block: var(--so-space-sm);
+			min-height: 44px;
+			padding-block: var(--so-space-xs);
 		}
 		:where(.footer__legal, .footer--layout-minimal .footer__list) :global(.footer__link) {
 			justify-content: center;
@@ -431,9 +457,6 @@
 	}
 
 	@media (max-width: 767.98px) {
-		.footer:where(.footer--layout-minimal) {
-			padding-block-start: var(--so-space-2xl);
-		}
 		.footer__top {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -507,17 +530,17 @@
 			align-items: end;
 			justify-content: space-between;
 			column-gap: var(--so-space-2xl);
-			padding-block-end: var(--so-space-md);
+			padding-block-end: var(--so-space-sm);
 		}
 		.footer__group {
-			gap: var(--so-space-md);
+			gap: var(--so-space-sm);
 		}
 		:where(.footer--layout-default) .footer__list {
 			gap: var(--so-space-sm);
 		}
 		:where(.footer--layout-minimal) .footer__explore {
 			flex: 1 1 0;
-			min-width: 16rem;
+			min-width: min(100%, 16rem);
 		}
 	}
 	/* Under a finger on a desktop-wide screen (a tablet held across) each link is a full touch target too, the targets
@@ -557,36 +580,27 @@
 	@media print {
 		:where(.footer__inner) :global(.so-form),
 		.footer__social,
+		.footer__directory,
 		.footer__explore,
 		.footer__legal {
 			display: none;
 		}
 	}
 
-	/* Barrow's footer is a shop's utility footer, not a set of ruled columns: the groups stand on the ground with no
-	   rule over each, headed by small spaced labels a step quieter than their links, and the brand reads as the shop's
-	   name, not a heading. One quiet hairline above the small print is the only line. */
-	.footer__brand,
-	.footer__group {
-		padding-block-start: 0;
-		border-block-start: none;
-	}
 	/* A link is a name or an address, never hyphenated: an email split as "ex-ample" reads as a different address. */
 	:where(.footer__list) :global(.footer__link) {
 		hyphens: manual;
 	}
-	@media (max-width: 767.98px) {
-		.footer__top {
-			row-gap: var(--so-space-xl);
-		}
-		/* A last group left alone on its row takes the whole row, so an email in it has room to stay on one line. */
-		:where(.footer--columns .footer__top) > .footer__group:where(:last-child:nth-child(even)) {
-			grid-column: 1 / -1;
-		}
+	:where(.footer__top, .footer__bottom) :global(.footer__link:where([aria-current="page"])) {
+		color: inherit;
+		text-decoration: underline;
+		text-underline-offset: 0.22em;
+	}
+	:where(.footer__list, .footer__legal) > li {
+		min-width: 0;
+		max-width: 100%;
 	}
 
-	/* On a phone the footer stays in proportion to a short page: closer rows, and a third group under the first two lays
-	   its links across the width. */
 	@media (max-width: 767.98px) {
 		.footer {
 			padding-block: var(--so-space-xl) var(--so-space-lg);
@@ -594,14 +608,102 @@
 		.footer__top:where(:not(.footer--layout-minimal *)) {
 			row-gap: var(--so-space-lg);
 		}
-		.footer__group:where(:nth-child(4):last-child) {
+		/* An unpaired group spans the row. The shop email then has room beside its page links. */
+		:where(.footer--columns .footer__top) > .footer__group:where(:last-child:nth-child(odd of .footer__group)) {
 			grid-column: 1 / -1;
 		}
-		.footer__list:where(.footer__group:nth-child(4):last-child *) {
+		.footer__list:where(.footer--layout-default .footer__group:nth-child(3 of .footer__group):last-child *) {
 			flex-direction: row;
 			flex-wrap: wrap;
 			column-gap: var(--so-space-lg);
 		}
+	}
+
+	/* In a long directory only the named groups fold. A page link under a cleared heading stays in reach. */
+	:where(.footer--layout-directory) .footer__top {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.footer__directory {
+		min-width: 0;
+	}
+	.footer__fold {
+		border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+	}
+	:where(.footer__directory) > .footer__list:where(:not(:first-child)) {
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+	}
+	.footer__toggle {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--so-space-sm);
+		min-height: 48px;
+		padding-block: var(--so-space-sm);
+		list-style: none;
+		cursor: pointer;
+	}
+	.footer__toggle:where(:focus-visible) {
+		outline: 2px solid currentColor;
+		outline-offset: 2px;
+	}
+	.footer__toggle::-webkit-details-marker {
+		display: none;
+	}
+	.footer__toggle::after {
+		content: '';
+		flex: none;
+		width: 0.5em;
+		height: 0.5em;
+		margin-inline-end: var(--so-space-xs);
+		border-inline-end: 2px solid;
+		border-block-end: 2px solid;
+		transform: translateY(-0.125em) rotate(45deg);
+	}
+	.footer__toggle:where(:dir(rtl))::after {
+		transform: translateY(-0.125em) rotate(-45deg);
+	}
+	:where(.footer__fold[open]) > .footer__toggle::after {
+		scale: -1;
+	}
+	:where(.footer--layout-directory) .footer__list {
+		padding-block-end: var(--so-space-sm);
+	}
+	@media (min-width: 768px) {
+		:where(.footer--layout-directory) .footer__top:where(:has(.footer__directory):has(.footer__brand, .footer__contact)) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+		:where(.footer--layout-directory) .footer__brand,
+		:where(.footer--layout-directory) .footer__contact {
+			grid-column: 1;
+		}
+		:where(.footer--layout-directory .footer__top:has(.footer__brand, .footer__contact)) .footer__directory {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		/* Opening a long directory must leave the contact details under the shop name. */
+		:where(.footer--layout-directory) .footer__top:where(:has(.footer__directory):has(.footer__brand):has(.footer__contact)) {
+			grid-template-rows: min-content 1fr;
+		}
+		:where(.footer--layout-directory .footer__top:has(.footer__brand):has(.footer__contact)) .footer__directory {
+			grid-row: 1 / span 2;
+		}
+	}
+	@media (min-width: 1024px) and (pointer: fine) {
+		:where(.footer--layout-directory) .footer__list {
+			gap: var(--so-space-sm);
+		}
+	}
+	.footer__bottom:where(:first-child) {
+		margin-block-start: 0;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.footer__inner) :global(.so-form:where(:first-child)) {
+		margin-block-start: 0;
+	}
+	.footer:where(:not(:has(.footer__strip, .footer__inner > *))) {
+		padding-block: 0;
 	}
 
 	/* With a picture along its top the footer starts at the picture, and its words keep their distance from that. */
@@ -609,7 +711,7 @@
 		padding-block-start: 0;
 	}
 	.footer__strip:where(.footer--layout-minimal > *) {
-		margin-block-end: var(--so-space-3xl);
+		margin-block-end: var(--so-space-2xl);
 	}
 	@media (max-width: 767.98px) {
 		.footer__strip {

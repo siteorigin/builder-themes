@@ -38,9 +38,9 @@ import {
   signupBand,
   shelf,
   shopFooter,
-  shopHeader,
-  table
+  shopHeader
 } from './shared';
+import { table } from '../defaults';
 import type { ProductLook } from './shared';
 
 const img = (id: string, alt: string) => ({ assetId: sampleRef(id), alt });
@@ -233,12 +233,12 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Using the routine',
-          lead: '',
+          lead: '', initial: 'first',
           items: [
             { question: 'Do I need every step?', answer: para('No. Start with a cleanser and a moisturiser, and add the others when you want to.') },
             { question: 'Can I use these on sensitive skin?', answer: para('Each product page lists every ingredient. Check the list against anything you know bothers your skin, and patch test first. For specific concerns, speak to a doctor or pharmacist.') }
           ]
-        })
+        }, { variant: { layout: 'stacked' } })
       ]),
       kitPage({ key: 'ingredients', title: 'Ingredients', route: '/ingredients/', description: 'How to read an ingredient list, and the lists at {siteName}.' }, (b) => [
         // Every product against the ingredients people ask about, read off the lists on the product pages: change both together.
@@ -272,14 +272,15 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         // What the shop makes things from, the width of the page, under what it says about them.
         b.place('intro.page', { eyebrow: '', heading: 'We write the label first, then make what it says', lead: '{siteName} makes a few skin and body care products and says what is in each.', image: STUDY }, { variant: { layout: 'panorama' }, overrides: { media: { base: { objectPosition: '50% 50%' } } } }),
         b.place('features.alternating', {
+          phoneOrder: 'copy',
           eyebrow: '',
           heading: '',
           lead: '',
           items: [
-            { eyebrow: '', title: 'Few products, used well', text: 'We would rather make a few products we use ourselves than a long range. Each one is made in small batches and tested for how it feels before it is sold.', image: STORY, side: 'start', linkLabel: 'See the range', link: SHOP_LINK },
+            { eyebrow: '', title: 'Few products, used well', text: 'We work with a short list of products. At the bench we try a small batch, spread it on the back of a hand and take notes on the texture.', image: STORY, side: 'start', linkLabel: 'See the range', link: SHOP_LINK },
             { eyebrow: '', title: 'Every ingredient, every time', text: 'The full list is on the product page and on the pack. If the two ever differ, go by the pack. Most of the packs are glass or aluminium.', image: TEXTURE, side: 'end', linkLabel: 'Ingredients', link: pageLink('ingredients') }
           ]
-        }, { variant: { tone: 'muted', shape: 'square' } })
+        }, { variant: { tone: 'muted', shape: 'square', layout: 'edge' }, overrides: { rows: { base: { 'var:copyShare': 6 } } } })
       ]),
       kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
         // The parcel as it arrives, half the page, and where to write.

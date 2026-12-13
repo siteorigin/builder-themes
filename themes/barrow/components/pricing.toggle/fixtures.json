@@ -304,5 +304,1556 @@
 			"lead": "",
 			"plans": []
 		}
+	},
+	"shelf": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
+					"badge": "",
+					"monthlyPrice": "£48",
+					"monthlyNote": "per month",
+					"annualPrice": "£528",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session with a pattern cutter"
+									}
+								],
+								[
+									{
+										"text": "Time on a workshop machine"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a maker",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
+	},
+	"rows": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
+					"badge": "",
+					"monthlyPrice": "£48",
+					"monthlyNote": "per month",
+					"annualPrice": "£528",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session with a pattern cutter"
+									}
+								],
+								[
+									{
+										"text": "Time on a workshop machine"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a maker",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"four": {
+		"props": {
+			"plans": [
+				{
+					"id": "row-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
+					"badge": "",
+					"monthlyPrice": "£48",
+					"monthlyNote": "per month",
+					"annualPrice": "£528",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session with a pattern cutter"
+									}
+								],
+								[
+									{
+										"text": "Time on a workshop machine"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a maker",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "inverse"
+		}
+	},
+	"six": {
+		"props": {
+			"plans": [
+				{
+					"id": "row-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "row-2",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-3",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
+					"badge": "",
+					"monthlyPrice": "£48",
+					"monthlyNote": "per month",
+					"annualPrice": "£528",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session with a pattern cutter"
+									}
+								],
+								[
+									{
+										"text": "Time on a workshop machine"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a maker",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				},
+				{
+					"id": "row-4",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "row-5",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "row-6",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
+					"badge": "",
+					"monthlyPrice": "£48",
+					"monthlyNote": "per month",
+					"annualPrice": "£528",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session with a pattern cutter"
+									}
+								],
+								[
+									{
+										"text": "Time on a workshop machine"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a maker",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"single": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-2",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "default"
+		}
+	},
+	"cleared": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": " ",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"no-action": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Workshop",
+					"description": "",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
+	},
+	"unpriced": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
+	},
+	"long-name": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "A new hem for a full-length skirt, cut on the bias and finished by hand",
+					"description": "Small repairs by hand.",
+					"badge": "Appointments on the first Saturday",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask the workshop about repairing your favourite piece",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "إصلاح بسيط",
+					"description": "أحضر القطعة معك أو أرسل لنا صورة للجزء الذي تريد إصلاحه.",
+					"badge": "",
+					"monthlyPrice": "١٢ د.إ",
+					"monthlyNote": "كل شهر",
+					"annualPrice": "١٣٢ د.إ",
+					"annualNote": "كل سنة",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "اختيار لون الخيط"
+									}
+								],
+								[
+									{
+										"text": "تجربة القطعة بعد الإصلاح"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "راسلنا",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "تغيير القياس",
+					"description": "أحضر القطعة معك أو أرسل لنا صورة للجزء الذي تريد إصلاحه.",
+					"badge": "في المتجر",
+					"monthlyPrice": "١٢ د.إ",
+					"monthlyNote": "كل شهر",
+					"annualPrice": "١٣٢ د.إ",
+					"annualNote": "كل سنة",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "اختيار لون الخيط"
+									}
+								],
+								[
+									{
+										"text": "تجربة القطعة بعد الإصلاح"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "راسلنا",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				}
+			],
+			"heading": "ورشة التصليح",
+			"lead": "",
+			"monthlyLabel": "شهرياً",
+			"annualLabel": "سنوياً",
+			"switchLabel": "المدة"
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"annual": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
+					"badge": "",
+					"monthlyPrice": "£48",
+					"monthlyNote": "per month",
+					"annualPrice": "£528",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session with a pattern cutter"
+									}
+								],
+								[
+									{
+										"text": "Time on a workshop machine"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a maker",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			],
+			"initialPeriod": "annual"
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "muted"
+		}
+	},
+	"missing-fee": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "£528",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session with a pattern cutter"
+									}
+								],
+								[
+									{
+										"text": "Time on a workshop machine"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a maker",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			],
+			"initialPeriod": "annual"
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
+		}
+	},
+	"year-only": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
+					"badge": "",
+					"monthlyPrice": "",
+					"monthlyNote": "per month",
+					"annualPrice": "£528",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session with a pattern cutter"
+									}
+								],
+								[
+									{
+										"text": "Time on a workshop machine"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a maker",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"long-periods": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": "@media:alder-measure",
+						"alt": "Two hands holding a cloth measuring tape straight across the chest of an olive overshirt laid flat"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
+					"badge": "",
+					"monthlyPrice": "£48",
+					"monthlyNote": "per month",
+					"annualPrice": "£528",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session with a pattern cutter"
+									}
+								],
+								[
+									{
+										"text": "Time on a workshop machine"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a maker",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			],
+			"monthlyLabel": "Pay at the beginning of every month",
+			"annualLabel": "Pay for the whole year when you sign up"
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
+	},
+	"one-missing": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "At home",
+					"description": "Small repairs by hand.",
+					"badge": "",
+					"monthlyPrice": "£8",
+					"monthlyNote": "per month",
+					"annualPrice": "£88",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A mending kit to get started"
+									}
+								],
+								[
+									{
+										"text": "A new stitch to practise each month"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about home membership",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment0"
+					},
+					"image": {
+						"assetId": "@media:alder-twill",
+						"alt": "Olive cotton twill seen close, with a felled seam and a dark button"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Workshop",
+					"description": "Bring a repair to the studio.",
+					"badge": "In person",
+					"monthlyPrice": "£24",
+					"monthlyNote": "per month",
+					"annualPrice": "£264",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Access to the cutting table"
+									}
+								],
+								[
+									{
+										"text": "Needles and thread at the bench"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Visit the workshop",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "One to one",
+					"description": "Work on a project with a maker.",
+					"badge": "",
+					"monthlyPrice": "£48",
+					"monthlyNote": "per month",
+					"annualPrice": "£528",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A session with a pattern cutter"
+									}
+								],
+								[
+									{
+										"text": "Time on a workshop machine"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Meet a maker",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/appointment2"
+					},
+					"image": {
+						"assetId": "@media:alder-story",
+						"alt": "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "shelf",
+			"tone": "default"
+		}
 	}
 }

@@ -1,12 +1,13 @@
 <script>
 	/**
 	 * Section: an empty band with one content area, for an author's own headings, text, pictures and components. Its
-	 * options choose the ground, the room above and below, how wide the content runs, how tall the band stands, and
+	 * options choose a stack, a shelf or a spaced grid, the ground, the width and height of the band, and
 	 * where the content sits in a band taller than it (at its top, in its middle or at its foot), whether a named
 	 * height or a Min height in its styles makes the room.
 	 */
 	let {
 		variant_tone = 'default',
+		variant_layout = 'stack',
 		variant_spacing = 'default',
 		variant_width = 'default',
 		variant_height = 'default',
@@ -26,6 +27,7 @@
 		'section',
 		'so-section',
 		`section--tone-${variant_tone}`,
+		`section--layout-${variant_layout}`,
 		`section--spacing-${variant_spacing}`,
 		`section--width-${variant_width}`,
 		`section--height-${variant_height}`,
@@ -71,6 +73,17 @@
 		padding-block: 0;
 	}
 
+	/* A shelf can sit as close to the next row of goods as the pieces on that shelf sit to one another. */
+	.section:where(.section--spacing-shelf) {
+		padding-block: var(--so-space-shelf-gap, var(--so-space-xs));
+	}
+
+	/* An inset notice keeps its ground inside the same edges as a row of products. */
+	.section:where(.section--width-inset) {
+		max-width: min(var(--so-container-content), 100% - 2 * var(--so-container-gutter));
+		margin-inline: auto;
+	}
+
 	/* Full width runs edge to edge: no gutter, no measure. */
 	.section:where(.section--width-full) {
 		padding-inline: 0;
@@ -108,12 +121,24 @@
 	}
 
 	.section__inner {
+		--section-tile: 18;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* One block fills the shelf. More wrap as soon as each would have less than its preferred width. */
+	:where(.section--layout-shelf, .section--layout-grid) > .section__inner {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--section-tile) * 1rem), 1fr));
+	}
+	:where(.section--layout-shelf) > .section__inner {
+		gap: var(--so-space-shelf-gap, var(--so-space-xs));
+	}
+	:where(.section--layout-shelf, .section--layout-grid) > .section__inner > :global(:where(*)) {
+		min-width: 0;
 	}
 	:where(.section--width-reading) > .section__inner {
 		max-width: var(--so-container-reading);

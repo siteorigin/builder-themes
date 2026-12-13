@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.split",
 	"contractVersion": 1,
-	"name": "Split hero",
-	"description": "The shop front: a heading, supporting copy and one way into the shop with a picture that runs to the screen's edge. The picture sits last or first, carries the copy on its calm side, or sits under the copy beside a wall of products. Add a product grid (Shelf or On the picture) to its Products area to sell from the first screen.",
+	"name": "Shop front",
+	"description": "Join a campaign picture to the shop. Place the words on the picture or beside it, pair it with a product wall or set a title over tall bays. Add the matching shelf in Products. The order on a phone can be chosen independently.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -18,16 +18,18 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Workwear",
+			"default": "New in",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Cotton workwear and wool layers, made to last",
+			"default": "Work shirts and wool layers",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -82,16 +84,18 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A twill overshirt, a merino crew and the trousers that go with them, each shown with its price, sizes and fabric.",
+			"default": "An overshirt in cotton twill, a fine merino crew and straight-leg trousers.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -106,7 +110,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -126,6 +131,140 @@
 			},
 			"group": "Media",
 			"description": "In Title over tall bays it shows only until there are products. After that, set the Campaign picture on the Product grid."
+		},
+		"phoneOrder": {
+			"type": "enum",
+			"label": "Order on a phone",
+			"group": "Media",
+			"default": "picture",
+			"options": [
+				{
+					"value": "picture",
+					"label": "Picture, title, products"
+				},
+				{
+					"value": "title",
+					"label": "Title, picture, products"
+				},
+				{
+					"value": "products",
+					"label": "Title, products, picture"
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "wall"
+					},
+					"value": "title"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					},
+					"value": "title"
+				}
+			]
+		},
+		"wholePicture": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"default": false,
+			"group": "Media",
+			"description": "Fit a product, diagram or package in the frame without cropping its edges."
+		},
+		"mat": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Picture ground",
+			"default": {
+				"token": "color.surface-alt"
+			},
+			"description": "The space around a picture that fits inside the frame.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "wholePicture",
+						"equals": true
+					}
+				}
+			],
+			"group": "Media"
+		},
+		"pictureLabel": {
+			"type": "string",
+			"label": "Picture link label",
+			"default": "",
+			"maxLength": 56,
+			"group": "Picture link",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "stage"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					}
+				}
+			]
+		},
+		"pictureLink": {
+			"type": "link",
+			"label": "Link to the item shown",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Picture link",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "stage"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "bays"
+					}
+				}
+			],
+			"description": "Put a small link in the corner of the photograph. Choose a product different from the main action."
+		},
+		"fullShelf": {
+			"type": "boolean",
+			"label": "Run products under the whole opening",
+			"group": "Media",
+			"default": false,
+			"description": "On wide screens, take the shelf under both the picture and the title. Otherwise it sits under the title alone.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-start"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -134,7 +273,8 @@
 		"lead",
 		"primaryLabel",
 		"secondaryLabel",
-		"image"
+		"image",
+		"pictureLabel"
 	],
 	"parts": {
 		"root": {
@@ -144,7 +284,8 @@
 				"paddingBlock",
 				"background",
 				"color",
-				"minHeight"
+				"minHeight",
+				"hidden"
 			]
 		},
 		"container": {
@@ -352,26 +493,6 @@
 							"label": "Full"
 						}
 					]
-				},
-				"pictureLast": {
-					"css": "--hero-picture-last",
-					"kind": "number",
-					"label": "Picture’s place on a phone",
-					"description": "Product wall: whether the picture stands before the products on a phone (0) or after them (1), so the products are met first.",
-					"min": 0,
-					"max": 1,
-					"step": 1,
-					"default": 0,
-					"presets": [
-						{
-							"value": 0,
-							"label": "Before the products"
-						},
-						{
-							"value": 1,
-							"label": "After the products"
-						}
-					]
 				}
 			}
 		},
@@ -383,12 +504,16 @@
 				"objectPosition",
 				"parallax",
 				"radius",
-				"shadow"
+				"shadow",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"products": {
 			"nodeId": "products",
-			"label": "Products",
+			"label": "Products or details",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -403,16 +528,31 @@
 			"nodeId": "wallPicture",
 			"label": "Picture side (Product wall)",
 			"styleControls": []
+		},
+		"ticket": {
+			"nodeId": "ticket",
+			"label": "Picture link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"radius",
+				"paddingInline",
+				"paddingBlock",
+				"maxWidth"
+			]
 		}
 	},
 	"slots": {
 		"products": {
-			"label": "Products",
-			"description": "Products in the opening itself: a Product grid as a Shelf under the copy, as the wall, in Tall bays, or one or two On the picture. Or Key facts about them.",
+			"label": "Products or details",
+			"description": "Put a shelf below the title or run it under the whole opening. A single product or key facts fit here too. Pair Tall bays with the same layout on the product grid. On stage, choose On the picture.",
 			"componentIds": [
 				"shop.product-grid",
+				"shop.product-card",
 				"block.facts"
-			]
+			],
+			"max": 1
 		}
 	},
 	"handles": [
@@ -573,6 +713,9 @@
 								"rules": {
 									"base": {
 										"textStyle": "text.display"
+									},
+									"height-story": {
+										"textStyle": "text.h1"
 									}
 								},
 								"text": {
@@ -598,6 +741,12 @@
 											"token": "color.on-inverse"
 										},
 										"opacity": 0.84
+									},
+									"tone-muted": {
+										"color": {
+											"token": "color.text"
+										},
+										"opacity": 0.86
 									}
 								},
 								"text": {
@@ -617,5 +766,8 @@
 				]
 			}
 		]
-	}
+	},
+	"clippedPictures": [
+		"media"
+	]
 }

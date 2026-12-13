@@ -3,7 +3,7 @@
 		"props": {
 			"showVendor": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"buttonLabel": "Add to my bag"
 		}
 	},
 	"dropdowns-and-no-extras": {
@@ -63,7 +63,7 @@
 				{
 					"component": "shop.purchase",
 					"props": {
-						"buttonLabel": "A button label"
+						"buttonLabel": "Add to cart"
 					}
 				}
 			]
@@ -986,6 +986,496 @@
 					"maxWidth": "260px"
 				}
 			}
+		}
+	},
+	"separate-choices": {
+		"props": {
+			"showDescription": false
+		},
+		"variants": {
+			"layout": "split",
+			"content": "blocks",
+			"tone": "muted"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"variants": {
+						"thumbnails": "beside",
+						"frame": "whole"
+					},
+					"props": {
+						"mat": {
+							"token": "color.surface-alt"
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"unit": "per pair"
+					},
+					"variants": {
+						"size": "large"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"props": {
+						"guideLabel": "Compare the measurements",
+						"guideLink": {
+							"type": "url",
+							"target": "https://example.com/measure"
+						}
+					},
+					"variants": {
+						"presentation": "swatches",
+						"layout": "row"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add the selected size and colour to my bag"
+					},
+					"variants": {
+						"layout": "stacked"
+					},
+					"slots": {
+						"after": [
+							{
+								"kind": "text",
+								"tag": "p",
+								"text": "See delivery options for your address at checkout."
+							}
+						]
+					}
+				}
+			]
+		}
+	},
+	"own-blocks-rtl": {
+		"lang": "ar",
+		"props": {
+			"showDescription": false,
+			"notes": []
+		},
+		"variants": {
+			"layout": "split",
+			"content": "blocks",
+			"tone": "inverse"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"variants": {
+						"frame": "square",
+						"thumbnails": "below"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"unit": "للقطعة الواحدة"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"props": {
+						"guideLabel": "اعرف مقاسك",
+						"guideLink": {
+							"type": "url",
+							"target": "https://example.com/size"
+						}
+					},
+					"variants": {
+						"presentation": "dropdowns",
+						"layout": "row"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"quantityLabel": "عدد القطع",
+						"buttonLabel": "أضف إلى السلة"
+					}
+				}
+			]
+		}
+	},
+	"all-answers": {
+		"props": {
+			"awayTitle": "Heavy cotton work shirt",
+			"emptyMessage": "The shop is offline.",
+			"notes": [
+				{
+					"id": "size",
+					"title": "Which size should I order?",
+					"body": "Button a shirt that fits and lay it flat. Compare the width across the chest with the garment measurements.",
+					"linkLabel": "Check measurements",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/measurements"
+					}
+				},
+				{
+					"id": "fit",
+					"title": "Fit",
+					"body": "Cut straight through the back with space for a light knit."
+				},
+				{
+					"id": "cotton",
+					"title": "Cloth",
+					"body": "The cotton twill is washed after sewing."
+				},
+				{
+					"id": "care",
+					"title": "Care",
+					"body": "Wash inside out with similar colours. Smooth the collar and cuffs while damp."
+				},
+				{
+					"id": "delivery",
+					"title": "Delivery",
+					"body": "",
+					"linkLabel": "Delivery options",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/delivery"
+					}
+				},
+				{
+					"id": "returns",
+					"title": "Returns",
+					"body": "Use your order number when writing to us."
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "default",
+			"content": "built-in"
+		}
+	},
+	"unfinished-answers": {
+		"props": {
+			"awayTitle": "Work shirt",
+			"emptyMessage": "The shop is offline.",
+			"notes": [
+				{
+					"id": "one",
+					"title": "",
+					"body": "An answer without a title."
+				},
+				{
+					"id": "two",
+					"title": "Care",
+					"body": "",
+					"linkLabel": "Read the care guide"
+				}
+			],
+			"buyNote": "",
+			"buyLinkLabel": "Returns",
+			"choiceLinkLabel": "Check the fit"
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		}
+	},
+	"one-answer": {
+		"props": {
+			"notes": [
+				{
+					"id": "details",
+					"title": "Before the first wash",
+					"body": "Turn the shirt inside out and undo the buttons."
+				}
+			],
+			"statementNote": "Check the inside seam for the fibre content."
+		},
+		"variants": {
+			"layout": "label",
+			"tone": "default"
+		}
+	},
+	"full-trail": {
+		"props": {
+			"trail": [
+				{
+					"id": "shop",
+					"label": "All clothing",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				},
+				{
+					"id": "shirts",
+					"label": "Work shirts and overshirts",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shirts"
+					}
+				},
+				{
+					"id": "layers",
+					"label": "Cotton outer layers and light jackets with patch pockets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/layers"
+					}
+				}
+			],
+			"awayTitle": "Cotton twill overshirt",
+			"emptyMessage": "Ordering is currently unavailable."
+		},
+		"variants": {
+			"layout": "order",
+			"tone": "muted"
+		}
+	},
+	"single-step": {
+		"props": {
+			"trail": [
+				{
+					"id": "shop",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/shop"
+					}
+				}
+			],
+			"awayTitle": "Heavy cotton jersey",
+			"emptyMessage": "Ordering is currently unavailable."
+		},
+		"variants": {
+			"layout": "counter",
+			"tone": "inverse"
+		}
+	},
+	"equipment": {
+		"props": {
+			"statement": "3.5 mm",
+			"statementNote": "A stereo plug for the headphone socket on your player.",
+			"choicePlacement": "before",
+			"choiceNote": "The short cable fits a pocket player. Choose the longer lead for a desk.",
+			"choiceLinkLabel": "Check the connection",
+			"choiceLink": {
+				"type": "url",
+				"target": "https://example.com/connection"
+			},
+			"awayTitle": "Monitor headphones",
+			"awayPicture": {
+				"assetId": "@media:relay-monitor",
+				"alt": "Powder-blue over-ear headphones with brushed aluminium cups and dark navy cushions"
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "bench",
+			"tone": "default",
+			"content": "built-in"
+		},
+		"overrides": {
+			"bench": {
+				"base": {
+					"var:benchShare": 5
+				}
+			}
+		}
+	},
+	"equipment-wide": {
+		"props": {
+			"statement": "Replacement cushions for the original closed-back studio monitor headphones",
+			"statementNote": "Measure the ear cup first. Look for the oval opening and the groove all the way around its edge.",
+			"choicePlacement": "before",
+			"choiceNote": "The short cable fits a pocket player. Choose the longer lead for a desk.",
+			"choiceLinkLabel": "Check the connection",
+			"choiceLink": {
+				"type": "url",
+				"target": "https://example.com/connection"
+			},
+			"awayTitle": "Replacement pads for the over-ear studio monitors",
+			"awayPicture": {
+				"assetId": "@media:relay-pads",
+				"alt": "A pair of oval replacement ear cushions in dark navy velour"
+			},
+			"emptyMessage": "The online shop is unavailable right now.",
+			"optionStyle": "dropdowns"
+		},
+		"variants": {
+			"layout": "bench",
+			"tone": "inverse",
+			"content": "built-in"
+		},
+		"overrides": {
+			"bench": {
+				"base": {
+					"var:benchShare": 7
+				}
+			}
+		}
+	},
+	"equipment-small": {
+		"props": {
+			"statement": "3.5 mm",
+			"statementNote": "A stereo plug for the headphone socket on your player.",
+			"choicePlacement": "before",
+			"choiceNote": "The short cable fits a pocket player. Choose the longer lead for a desk.",
+			"choiceLinkLabel": "Check the connection",
+			"choiceLink": {
+				"type": "url",
+				"target": "https://example.com/connection"
+			},
+			"awayTitle": "Monitor headphones",
+			"awayPicture": {
+				"assetId": "@media:relay-jack",
+				"alt": "The two black rings on a stereo plug beside the headphone socket of a silver tape player"
+			},
+			"emptyMessage": "The online shop is unavailable right now.",
+			"showQuantity": false,
+			"showThumbnails": false
+		},
+		"variants": {
+			"layout": "bench",
+			"tone": "muted",
+			"content": "built-in"
+		},
+		"overrides": {
+			"bench": {
+				"base": {
+					"var:benchShare": 4
+				}
+			}
+		}
+	},
+	"equipment-no-fact": {
+		"props": {
+			"statement": "",
+			"statementNote": "",
+			"choicePlacement": "before",
+			"choiceNote": "",
+			"choiceLinkLabel": "",
+			"choiceLink": {
+				"type": "url",
+				"target": "https://example.com/connection"
+			},
+			"awayTitle": "Monitor headphones",
+			"awayPicture": {
+				"assetId": "@media:relay-monitor",
+				"alt": "Powder-blue over-ear headphones with brushed aluminium cups and dark navy cushions"
+			},
+			"emptyMessage": "The online shop is unavailable right now.",
+			"notes": []
+		},
+		"variants": {
+			"layout": "bench",
+			"tone": "default",
+			"content": "built-in"
+		},
+		"overrides": {
+			"bench": {
+				"base": {
+					"var:benchShare": 5
+				}
+			}
+		}
+	},
+	"equipment-no-picture": {
+		"props": {
+			"statement": "Wireless",
+			"statementNote": "A stereo plug for the headphone socket on your player.",
+			"choicePlacement": "before",
+			"choiceNote": "The short cable fits a pocket player. Choose the longer lead for a desk.",
+			"choiceLinkLabel": "Check the connection",
+			"choiceLink": {
+				"type": "url",
+				"target": "https://example.com/connection"
+			},
+			"awayTitle": "Wireless headphones with inductive charging",
+			"awayPicture": {
+				"assetId": null,
+				"alt": ""
+			},
+			"emptyMessage": "The online shop is unavailable right now."
+		},
+		"variants": {
+			"layout": "bench",
+			"tone": "default",
+			"content": "built-in"
+		},
+		"overrides": {
+			"bench": {
+				"base": {
+					"var:benchShare": 6
+				}
+			}
+		}
+	},
+	"equipment-rtl": {
+		"lang": "ar",
+		"props": {
+			"showDescription": false,
+			"notes": [],
+			"awayPicture": {
+				"assetId": "@media:relay-deck",
+				"alt": "A silver cassette player with a tape behind a clear window and an orange play key"
+			},
+			"awayTitle": "مشغل شرائط محمول",
+			"statement": "٣٫٥ ملم",
+			"statementNote": "وصلة ستيريو لسماعات الرأس."
+		},
+		"variants": {
+			"layout": "bench",
+			"content": "blocks",
+			"tone": "inverse"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"variants": {
+						"frame": "square",
+						"thumbnails": "below"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"unit": "للقطعة الواحدة"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"props": {
+						"guideLabel": "اعرف مقاسك",
+						"guideLink": {
+							"type": "url",
+							"target": "https://example.com/size"
+						}
+					},
+					"variants": {
+						"presentation": "dropdowns",
+						"layout": "row"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"quantityLabel": "عدد القطع",
+						"buttonLabel": "أضف إلى السلة"
+					}
+				}
+			]
 		}
 	}
 }

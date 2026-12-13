@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
-	"name": "Pricing",
-	"description": "Simple static pricing plans with features and a call to action, the recommended plan lifted. There is no checkout.",
+	"name": "Service plans",
+	"description": "Show services or packages on a shelf or in rows. Pair each fee or quotation with the work it covers and an optional enquiry link.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -10,20 +10,26 @@
 		"packages",
 		"rates",
 		"fees",
-		"cost"
+		"cost",
+		"service",
+		"package",
+		"workshop",
+		"repair"
 	],
 	"icon": "tag",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "At the repair bench",
+			"sampleDefault": true,
+			"maxLength": 158
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,9 +66,10 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence or two that introduces this section and says who it is for.",
+			"default": "Show us the worn spot or tell us what you want to change. We’ll confirm the cost before cutting or stitching.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"plans": {
 			"type": "list",
@@ -72,44 +79,53 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
-					"default": "Plan",
-					"sampleDefault": true
+					"default": "Repair",
+					"sampleDefault": true,
+					"maxLength": 80,
+					"required": true
 				},
 				"pricePrefix": {
 					"type": "string",
 					"label": "Before the price",
 					"default": "",
-					"description": "A word before the amount, such as From, for a price that starts there."
+					"description": "A word before the amount, such as From, for a price that starts there.",
+					"maxLength": 48
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$0",
-					"sampleDefault": true
+					"default": "By quote",
+					"sampleDefault": true,
+					"maxLength": 48,
+					"description": "A fee or a phrase such as “By quote”. Leave this empty to hide the price line."
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "",
-					"description": "What the price covers, such as per month or one visit."
+					"description": "What the price covers, such as per month or one visit.",
+					"maxLength": 48
 				},
 				"priceNote": {
 					"type": "string",
 					"label": "Price note",
 					"default": "",
-					"description": "A short qualifier after the period, such as plus GST or billed yearly."
+					"description": "A short qualifier after the period, such as plus GST or billed yearly.",
+					"maxLength": 110
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 310
 				},
 				"badge": {
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan."
+					"description": "A short label such as Recommended. The plan with one is lifted and gets the filled button: give it to one plan.",
+					"maxLength": 40
 				},
 				"features": {
 					"type": "richtext",
@@ -120,7 +136,7 @@
 							"items": [
 								[
 									{
-										"text": "A feature"
+										"text": "Match thread to the cloth"
 									}
 								]
 							]
@@ -133,7 +149,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 72
 				},
 				"actionLink": {
 					"type": "link",
@@ -142,117 +159,124 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "For a picture shelf use the same crop for each service, or leave all the pictures out."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
-					"name": "First plan",
-					"price": "$20",
-					"period": "per month",
-					"description": "A sentence or two about the first plan.",
+					"name": "Mend",
+					"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
 					"badge": "",
+					"price": "Small repairs",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Patch or reinforce a seam"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Match the thread to the cloth"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
 					"id": "item-2",
-					"name": "Second plan",
-					"price": "$40",
-					"period": "per month",
-					"description": "A sentence or two about the second plan.",
-					"badge": "Recommended",
+					"name": "Alter",
+					"description": "Bring the shoes or underlayers you plan to wear with it.",
+					"badge": "Try it on",
+					"price": "By fitting",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Pin the new hem in person"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
-									}
-								],
-								[
-									{
-										"text": "Fourth feature"
+										"text": "Adjust sleeves or trouser legs"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
 					"id": "item-3",
-					"name": "Third plan",
-					"price": "By quote",
-					"period": "",
-					"description": "A sentence or two about the third plan.",
+					"name": "Rework",
+					"description": "Give a piece you have stopped wearing a different job.",
 					"badge": "",
+					"price": "By quote",
+					"pricePrefix": "",
+					"period": "",
+					"priceNote": "",
 					"features": [
 						{
 							"type": "check",
 							"items": [
 								[
 									{
-										"text": "First feature"
+										"text": "Talk through a new shape"
 									}
 								],
 								[
 									{
-										"text": "Second feature"
-									}
-								],
-								[
-									{
-										"text": "Third feature"
+										"text": "Keep usable fabric and trims"
 									}
 								]
 							]
 						}
 					],
-					"actionLabel": "Choose this plan",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@example.com"
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
 					}
 				}
 			],
@@ -398,7 +422,10 @@
 																"$item": "priceNote"
 															}
 														}
-													]
+													],
+													"when": {
+														"$item": "price"
+													}
 												},
 												{
 													"kind": "rich",
@@ -418,10 +445,13 @@
 													},
 													"appearance": "secondary",
 													"when": {
-														"$item": "actionLabel"
+														"$item": "actionLink"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "name"
+											}
 										}
 									]
 								}
@@ -439,7 +469,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"hidden"
 			]
 		},
 		"container": {
@@ -481,10 +513,6 @@
 			"label": "Grid",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"columnGap"
 			]
 		},
@@ -498,7 +526,6 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
 				"translateX",
 				"translateY",
 				"scale",
@@ -526,6 +553,76 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"features": {
+			"nodeId": "features",
+			"label": "Included work",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Frame",
+			"styleControls": [
+				"aspectRatio"
+			],
+			"list": "plans"
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"objectPosition",
+				"objectFit",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "plans"
 		}
 	},
 	"variantAxes": {
@@ -544,41 +641,399 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "shelf",
+			"options": {
+				"shelf": {
+					"label": "Side by side"
+				},
+				"rows": {
+					"label": "Service rows"
+				}
+			}
 		}
 	},
 	"examples": [
 		{
-			"description": "Two lawn-care plans for a garden service",
+			"description": "List what visitors can bring to a repair counter.",
+			"variants": {
+				"layout": "rows"
+			},
 			"props": {
-				"eyebrow": "Garden care",
-				"heading": "A tidy garden, every fortnight",
+				"heading": "At the repair bench",
 				"plans": [
 					{
-						"name": "Lawn",
-						"price": "$45",
-						"period": "per visit",
-						"description": "Mowing, edging and clippings taken away.",
+						"name": "Mend",
+						"description": "A cuff has worn through, a pocket has torn or a button has gone missing.",
+						"badge": "",
+						"price": "Small repairs",
+						"pricePrefix": "",
+						"period": "",
+						"priceNote": "",
 						"features": [
-							"Fortnightly visits",
-							"Edges trimmed"
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "Patch or reinforce a seam"
+										}
+									],
+									[
+										{
+											"text": "Match the thread to the cloth"
+										}
+									]
+								]
+							}
 						],
-						"actionLabel": "Book a first visit"
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
 					},
 					{
-						"name": "Lawn and beds",
-						"price": "$70",
-						"period": "per visit",
-						"description": "The lawn, plus weeding and pruning.",
-						"badge": "Recommended",
+						"name": "Alter",
+						"description": "Bring the shoes or underlayers you plan to wear with it.",
+						"badge": "Try it on",
+						"price": "By fitting",
+						"pricePrefix": "",
+						"period": "",
+						"priceNote": "",
 						"features": [
-							"Everything in Lawn",
-							"Beds weeded",
-							"Seasonal pruning"
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "Pin the new hem in person"
+										}
+									],
+									[
+										{
+											"text": "Adjust sleeves or trouser legs"
+										}
+									]
+								]
+							}
 						],
-						"actionLabel": "Book a first visit"
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"name": "Rework",
+						"description": "Give a piece you have stopped wearing a different job.",
+						"badge": "",
+						"price": "By quote",
+						"pricePrefix": "",
+						"period": "",
+						"priceNote": "",
+						"features": [
+							{
+								"type": "check",
+								"items": [
+									[
+										{
+											"text": "Talk through a new shape"
+										}
+									],
+									[
+										{
+											"text": "Keep usable fabric and trims"
+										}
+									]
+								]
+							}
+						],
+						"actionLabel": "",
+						"actionLink": {
+							"type": "none",
+							"target": ""
+						}
 					}
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"plans.actionLabel": {
+			"has": [
+				"plans.actionLink"
+			]
+		},
+		"plans.pricePrefix": {
+			"has": [
+				"plans.price"
+			]
+		},
+		"plans.period": {
+			"has": [
+				"plans.price"
+			]
+		},
+		"plans.priceNote": {
+			"has": [
+				"plans.price"
+			]
+		}
+	},
+	"clippedPictures": [
+		"picture"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"pricing",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"color": {
+					"token": "color.text"
+				},
+				"background": {
+					"token": "color.background"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"color": {
+					"token": "color.on-inverse"
+				},
+				"background": {
+					"token": "color.inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"pricing__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"pricing__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"pricing__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"pricing__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"pricing__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.84
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"pricing__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"pricing__plan",
+									"so-surface"
+								],
+								"part": "plan",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.text"
+										},
+										"background": {
+											"token": "color.surface"
+										}
+									}
+								},
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"pricing__details"
+										],
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"pricing__title"
+												],
+												"children": [
+													{
+														"tag": "h3",
+														"classes": [
+															"pricing__name"
+														],
+														"part": "name",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "name",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"pricing__badge"
+														],
+														"part": "badge",
+														"rules": {
+															"base": {
+																"textStyle": "text.eyebrow",
+																"color": {
+																	"token": "color.on-brand"
+																},
+																"background": {
+																	"token": "color.brand"
+																}
+															}
+														},
+														"text": {
+															"field": "badge"
+														}
+													}
+												]
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"pricing__description"
+												],
+												"part": "description",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										]
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"pricing__cost"
+										],
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"pricing__price"
+												],
+												"part": "price",
+												"rules": {
+													"base": {
+														"textStyle": "text.h2",
+														"color": {
+															"token": "color.text"
+														}
+													}
+												},
+												"text": {
+													"field": "price"
+												}
+											}
+										]
+									}
+								],
+								"each": "plans"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }
