@@ -30,7 +30,7 @@ const enquire = { primaryLabel: 'Enquire', primaryLink: pageLink('contact'), sec
 const PICTURES = [
   { image: sampleImage('ph-estuary-1'), caption: 'First light, low tide.', action: 'image' },
   { image: sampleImage('ar-long-1'), caption: 'A long house in a meadow.', action: 'image' },
-  { image: sampleImage('in-kitchen-1'), caption: 'A kitchen in oak and stone.', action: 'image' },
+  { image: sampleImage('in-kitchen-1'), caption: 'A kitchen in one oak.', action: 'image' },
   { image: sampleImage('ac-tide-1'), caption: 'Gouache and linocut on paper.', action: 'image' }
 ];
 

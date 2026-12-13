@@ -410,20 +410,20 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             publishedAt: '2026-06-20',
             draft: false,
             excerpt: 'A long-running personal series on an estuary at the turn of the tide.',
-            featuredImage: sampleRef('ph-estuary-pano'),
+            featuredImage: sampleRef('ph-mud-prints'),
             values: {
-              before: sampleImage('ph-estuary-1'),
-              beforeNote: 'First light, low tide.',
-              after: sampleImage('ph-estuary-2'),
-              afterNote: 'A rowing boat left on the mud.',
+              before: sampleImage('ph-estuary-2'),
+              beforeNote: 'A rowing boat left on the mud.',
+              after: sampleImage('ph-boat-high'),
+              afterNote: 'Six hours later. Neither of us had moved.',
               place: 'The estuary, north coast',
               year: '2025 to now',
               status: statusValue('Ongoing'),
               facts: facts([['Place', 'The estuary, north coast'], ['Type', 'Personal project, landscape'], ['Years', '2025 to now'], ['Prints', 'Available on request'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
-                ['ph-estuary-1', 'First light, low tide.'],
+                ['ph-mud-prints', 'Out as far as the mud allows, looking back.'],
                 ['ph-estuary-2', 'A rowing boat left on the mud.'],
-                ['ph-estuary-pano', 'Dusk, looking out along the channel.']
+                ['ph-boat-high', 'Six hours later. Neither of us had moved.']
               ])
             },
             body: 'I walk out as far as the mud allows and take a picture looking back. There are days when the whole distance between one season and the next is a few steps.\n\nPrints are made to order on matte cotton paper.'

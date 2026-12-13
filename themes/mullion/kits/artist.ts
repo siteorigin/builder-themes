@@ -188,10 +188,10 @@ export const ARTIST_KIT: SiteKit = siteKit(
           eyebrow: 'About',
           heading: 'Rowan Vale',
           lead: 'An illustrator and printmaker working in layers.',
-          image: sampleImage('ac-portrait', 'The artist at a worktable with paint on their hands'),
-          captionTitle: 'At the worktable',
+          image: sampleImage('ac-self', 'A self-portrait as a carved and painted print: a person with tousled dark hair looking straight out, a carving tool in one hand, a sea cliff in the window behind'),
+          captionTitle: 'Self-portrait',
           captionLink: NO_LINK,
-          caption: 'Painting over a first impression'
+          caption: 'From a mirror on the worktable'
         }, { variant: { layout: 'wall', mat: 'mat' } }),
         b.place('content.text', {
           eyebrow: '',
@@ -379,7 +379,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               width: 25,
               height: 25,
               facts: tombstone('Gouache and linocut on paper', '25 × 25 cm', '2025', 'Available'),
-              pictures: shots([['ac-weather-1', 'Small Cloud, Field, 2025.']])
+              pictures: shots([['ac-weather-1', 'Small Cloud, Field, 2025.'], ['ac-cloud-block', 'The block it was printed from, the other way round, as blocks are.']])
             },
             body: 'The smallest piece, and the quietest: a study in leaving most of the paper alone.'
           },

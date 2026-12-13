@@ -336,6 +336,10 @@
 			font-size: calc(var(--so-text-display-size) * 1.3);
 			line-height: 1;
 		}
+		/* The action belongs to the picture: close under its caption. */
+		:where(.hero--width-full:not(.hero--layout-centered):has(.hero__figure) .hero__intro:not(:has(.hero__lead, .hero__eyebrow))) .hero__copy {
+			margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
+		}
 	}
 	@media (min-width: 768px) {
 		.hero__frame {

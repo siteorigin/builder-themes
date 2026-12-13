@@ -334,7 +334,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               year: '2026',
               status: CONCEPT,
               facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Extension'], ['Materials', 'Brick, lime plaster, steel-framed glazing'], ['Area', 'About 28 square metres'], ['Role', 'Fieldline, concept design']]),
-              pictures: shots([['ar-court-2', 'Inside the courtyard room.']])
+              pictures: shots([['ar-court-rain', 'A shower, from the table in the old house.']])
             },
             body: 'We left a piece of the garden open to the sky and wrapped the kitchen and dining room around it. From the table in the old house you can watch a shower darken the leaves.'
           },

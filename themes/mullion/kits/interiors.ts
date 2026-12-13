@@ -29,7 +29,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
   {
     id: 'mullion-interiors',
     name: 'Interior designer',
-    description: 'For an interior designer or decorator: opens on a room and a closer view of it on a deep umber ground, then selected interiors with a page for each, the materials up close, services with a page each, the approach in four steps, an about page and an enquiry form.',
+    description: 'For an interior designer or decorator: opens on two rooms and the chair in each on a deep umber ground, then selected interiors with a page for each, the materials up close, services with a page each, the approach in four steps, an about page and an enquiry form.',
     variation: 'clay',
     siteTypes: ['portfolio', 'business'],
     tags: ['interior designer', 'interior design', 'interiors', 'decorator', 'home renovation', 'kitchen design', 'residential', 'portfolio'],
@@ -48,8 +48,8 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           captionTitle: 'Blue Landing',
           captionLink: NO_LINK,
           caption: 'Concept interior, 2026',
-          detail: sampleImage('in-landing-2', 'The oxblood red handrail against white plaster and the cobalt wall'),
-          detailCaption: 'Oxblood steel against cobalt limewash'
+          detail: sampleImage('in-pink-seat', 'A worn dark green armchair against a rose pink wall, half in sun'),
+          detailCaption: 'Reading Room, one pink and one green chair'
         }),
         // The rooms come straight after the opening room: one large, then two more as a pair.
         b.place('blog.posts', {
@@ -194,7 +194,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           images: [
-            { id: 'p-1', image: sampleImage('in-person', 'The designer in a bright room'), caption: 'The other side of the board.', action: 'none' },
+            { id: 'p-1', image: sampleImage('in-over-board', 'The designer looking over the top edge of a tall cobalt board in a brick street, only eyes, hair and two painted hands showing'), caption: 'The other side of the board.', action: 'none' },
             { id: 'p-2', image: sampleImage('in-boards', 'Tall painted sample boards in cobalt, oxblood, apricot and bone leaning against a white wall'), caption: 'Where the board was going: this season’s colours.', action: 'none' }
           ]
         }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
@@ -204,7 +204,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           lead: '',
           images: [
             { id: 'g-1', image: sampleImage('in-bedroom-1', 'A bed built into a deep alcove painted orange inside, in a bare white room'), caption: 'Guest Bedroom. The colour stops where the bed does.', action: 'image' },
-            { id: 'g-2', image: sampleImage('in-kitchen-2', 'An oak cabinet door with a brass pull beside the edge of a stone worktop'), caption: 'The Oak Kitchen. The pull was chosen first.', action: 'image' }
+            { id: 'g-2', image: sampleImage('in-kitchen-2', 'A flush oak door in an oak wall, the grain running straight across both, with one small round brass pull'), caption: 'The Oak Kitchen. The pull was chosen first.', action: 'image' }
           ]
         }, { variant: { layout: 'staggered' } })
       ]),
@@ -334,43 +334,43 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             terms: { categories: ['kitchens'] },
             publishedAt: '2026-08-12',
             draft: false,
-            excerpt: 'A family kitchen in oak and pale stone, planned around one long window.',
+            excerpt: 'A family kitchen made from one timber, floor, walls, ceiling and doors.',
             featuredImage: sampleRef('in-kitchen-1'),
             values: {
               place: 'Family house, rear of the ground floor',
               year: '2026',
               status: CONCEPT,
-              finishes: finishes([['oak', 'Oak, the doors and the table', 58], ['chalk', 'Plaster, the walls', 26], ['stone', 'Honed limestone, the worktop', 14], ['brass', 'Brass, the pulls and the tap', 2]]),
-              ...band('oak', 'chalk', 'brass'),
+              finishes: finishes([['oak', 'Oak, the floor, walls, ceiling, doors and table', 88], ['stone', 'Honed limestone, the worktop', 10], ['brass', 'Brass, the pulls and the tap', 2]]),
+              ...band('oak', 'stone', 'brass'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Role', 'Stillform, interior design']]),
               view: 'The kitchen in morning light.',
               pictures: shots([
-                ['in-kitchen-2', 'An oak door with a brass pull, beside the stone worktop.']
+                ['in-kitchen-2', 'A door in the wall. Only the gap and the pull give it away.']
               ])
             },
-            body: 'The sink sits under the window and the hob on the wall beside it; everything else is stored behind oak doors. A simple plan, made warm by the detail of the handles and the edge of the stone.'
+            body: 'Oak was the only colour the family could agree on, so we used nothing else. The grain runs the same way through the floor, the walls and the doors, and the one long window does the rest.'
           },
           {
             title: 'Reading Room',
             terms: { categories: ['living'] },
             publishedAt: '2026-10-20',
             draft: false,
-            excerpt: 'Shelves, an armchair and a lamp.',
+            excerpt: 'A box room painted one pink all over, with one green chair.',
             featuredImage: sampleRef('in-reading-1'),
             values: {
               place: 'Upstairs box room, terraced house',
               year: '2026',
               status: CONCEPT,
-              finishes: finishes([['oak', 'Oak, the shelves', 64], ['wool', 'Wool, the chair and the rug', 26], ['ceramic', 'Stoneware, the bowls', 10]]),
-              ...band('oak', 'wool', 'ceramic'),
+              finishes: finishes([['pink', 'Rose pink paint, everything that stays still', 84], ['moss', 'Moss green wool, the chair', 16]]),
+              mainFinish: sampleImage('in-finish-pink'),
+              secondFinish: sampleImage('in-finish-moss'),
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Role', 'Stillform, interior design']]),
-              view: 'The room in the evening.',
+              view: 'The room at about three in the afternoon.',
               pictures: shots([
-                ['in-reading-2', 'Books and a ceramic bowl on the shelves.'],
-                ['in-reading-3', 'The chair and a side table by the window.']
+                ['in-reading-3', 'Somebody has just got up.']
               ])
             },
-            body: 'A study for a room whose only job is to be sat in. The shelves are built in, the lamp is low, and the chair sits beside the window.'
+            body: 'A study for a room whose only job is to be sat in. The shelves, the ceiling and the floor are one colour, so the corners disappear and the room feels larger than it is. There is one chair because there is one reader.'
           },
           {
             title: 'Studio Office',

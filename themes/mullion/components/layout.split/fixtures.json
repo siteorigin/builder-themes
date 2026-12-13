@@ -1358,7 +1358,7 @@
 					"kind": "image",
 					"image": {
 						"assetId": "@media:in-kitchen-1",
-						"alt": "A calm kitchen with timber cabinets and a stone worktop"
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
 					},
 					"styles": {
 						"base": {
@@ -1477,7 +1477,7 @@
 					"kind": "image",
 					"image": {
 						"assetId": "@media:in-kitchen-1",
-						"alt": "A calm kitchen with timber cabinets and a stone worktop"
+						"alt": "A kitchen with floor, walls, ceiling, doors and table all in one pale oak, and a long low window over a stone worktop"
 					},
 					"styles": {
 						"base": {
