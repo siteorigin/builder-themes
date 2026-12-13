@@ -1,9 +1,6 @@
 <script>
-	/**
-	 * Content with image, plain: a large picture, then an eyebrow, a heading, rich text, a list of check-marked points
-	 * and up to two actions (the picture after them with Image last). It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 */
+	/** Picture and story. The first two layouts share the site grid and split handle.
+	 * A wide picture can run across the whole grid above or below a shorter line of text. */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
@@ -21,6 +18,13 @@
 		actionLink = null,
 		linkLabel = '',
 		link = null,
+		caption = '',
+		pictureFormat = 'default',
+		pictureFrame = 'default',
+		mobileOrder = 'default',
+		marker = 'check',
+		actionStyle = 'primary',
+		so_editing = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -32,48 +36,70 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	const pictured = $derived(has(image) || so_editing);
+	const button = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const more = $derived(has(linkLabel) && (has(link) || so_editing));
+	const worded = $derived(has(heading) && (has(body) || has(points) || button || more));
+	const stacked = $derived(variant_layout === 'stack' || variant_layout === 'stack-end');
+	const first = $derived(stacked ? variant_layout === 'stack' : mobileOrder === 'first' || (mobileOrder === 'default' && variant_layout === 'default'));
 </script>
 
-{#snippet picture()}
-	<figure class={['media__frame', so_o?.frame]}>
-		<SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} />
-	</figure>
-{/snippet}
-
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	class={[
+		'media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`,
+		`media--shape-${pictureFormat}`, `media--frame-${pictureFrame}`, `media--mark-${marker}`,
+		first && 'media--first', stacked && 'media--stacked', !pictured && 'media--words',
+		!pictured && worded && 'media--split', !so_editing && 'media--site', so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		{#if variant_layout !== 'media-end'}{@render picture()}{/if}
-		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-			{#if has(points)}
-				<ul class={['media__points', so_o?.points]}>
-					{#each points as point (point.id)}
-						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			{#if has(actionLabel) || has(linkLabel)}
-				<div class={['media__actions', so_o?.actions]}>
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
-					{/if}
-					{#if has(linkLabel)}
-						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
-					{/if}
+		{#if so_editing || has(eyebrow) || has(heading) || has(body) || has(points) || button || more}
+			<div class={['media__content', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+				{#if has(points)}
+					<ul class={['media__points', so_o?.points]}>
+						{#each points as item, i (item.id)}
+							{#if has(item.text)}
+								<li class="media__point">
+									{#if marker !== 'none'}
+										<span aria-hidden="true" class={['media__mark', so_o?.mark, so_oi?.[item.id]?.mark]}>
+											{#if marker === 'check'}<SoIcon name="check" />{:else if marker === 'number'}{i + 1}{:else}–{/if}
+										</span>
+									{/if}
+									<span class={['media__point-text', so_o?.pointText, so_oi?.[item.id]?.pointText]} data-so-text={so_text?.('points.text', item.id)}>{item.text}</span>
+								</li>
+							{/if}
+						{/each}
+					</ul>
+				{/if}
+				{#if button || more}
+					<div class={['media__actions', so_o?.actions]}>
+						{#if button}
+							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle} class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+						{/if}
+						{#if more}
+							<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
+		{#if pictured}
+			<figure class={['media__frame', so_o?.frame]}>
+				<div class="media__crop">
+					<SoImage {image} eager={so_eager} sizes={stacked ? '100vw' : '(min-width: 1280px) 800px, (min-width: 1024px) 65vw, 100vw'} class={['media__image', so_o?.media]} />
 				</div>
-			{/if}
-		</div>
-		{#if variant_layout === 'media-end'}{@render picture()}{/if}
+				{#if has(caption)}
+					<figcaption data-so-text={so_text?.('caption')} class={['media__caption', so_o?.caption]}>{caption}</figcaption>
+				{/if}
+			</figure>
+		{/if}
 	</div>
 </section>
 

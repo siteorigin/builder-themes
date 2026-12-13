@@ -26,8 +26,8 @@
 	},
 	"content.media": {
 		"check": "static",
-		"shipped": "e45db55704ebdf3f4e25eaa4d0d1e96fc25b5decab15e7c9875e894627135371",
-		"unmarked": "e5067e6e0135959916856d837182ff12108cdf47acd9ccbda49bed05e3a97ae2"
+		"shipped": "f72fb1ca15a32ba41e03552e5f9dc93c3583d3718a307f47d56fbef4863a4db0",
+		"unmarked": "46f24a5fd79eeaada22fa7558083503de19b272f2fe39fe8db4db1761a3af866"
 	},
 	"content.steps": {
 		"check": "static",
