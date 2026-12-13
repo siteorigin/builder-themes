@@ -20,5 +20,64 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"with-link": {
+		"props": {
+			"heading": "From the job book",
+			"showReadMore": true,
+			"readMoreLabel": "Read the full job sheet",
+			"showAuthor": false,
+			"showDate": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "image-right"
+		}
+	},
+	"text-only": {
+		"props": {
+			"showImage": false,
+			"showCategories": false,
+			"showAuthor": false,
+			"showDate": false,
+			"showExcerpt": false
+		}
+	},
+	"small-picture": {
+		"props": {
+			"showReadMore": true
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"large-picture": {
+		"variants": {
+			"layout": "image-right",
+			"tone": "muted"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أعمالنا",
+			"heading": "من دفتر العمل",
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ المزيد عن هذا المشروع"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }
