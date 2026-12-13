@@ -293,7 +293,7 @@
 		.team__member:where(.team--layout-default *):where(:only-child) {
 			flex-direction: row;
 			align-items: end;
-			gap: var(--so-grid-gutter);
+			gap: var(--so-space-lg);
 		}
 		.team__frame:where(.team--layout-default .team__member:only-child *) {
 			flex: 0 0 min(50%, 26rem);
