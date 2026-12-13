@@ -182,12 +182,12 @@
 		width: 0.38em;
 		height: 0.38em;
 		border-top: 1px solid;
-		border-right: 1px solid;
+		border-inline-end: 1px solid;
 		transform: rotate(45deg);
 		margin-inline-start: var(--so-space-2xs);
 	}
 	.intro__crumb:where(:not(:last-child):dir(rtl))::after {
-		transform: rotate(-135deg);
+		transform: rotate(-45deg);
 	}
 	.intro__crumb-link {
 		display: inline-flex;
