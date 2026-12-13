@@ -172,5 +172,113 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"note": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"nextImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"firstNote": "Left behind",
+			"nextNote": "Also left behind"
+		}
+	},
+	"next-only": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "",
+			"note": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"firstNote": "Going in.",
+			"nextImage": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three swimmers laughing in the water"
+			},
+			"nextNote": "Ten minutes later, a few seconds after the joke.",
+			"link": {
+				"type": "none"
+			}
+		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Cold Water",
+			"note": "Harbour steps, 2025",
+			"image": {
+				"assetId": "@media:ph-swim-2",
+				"alt": "Three swimmers going down harbour steps"
+			},
+			"firstNote": "Going in.",
+			"nextImage": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three swimmers laughing in the water"
+			},
+			"nextNote": "Ten minutes later, a few seconds after the joke.",
+			"link": {
+				"type": "none"
+			}
+		}
+	},
+	"no-captions": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Cold Water",
+			"note": "Harbour steps, 2025",
+			"image": {
+				"assetId": "@media:ph-swim-2",
+				"alt": "Three swimmers going down harbour steps"
+			},
+			"firstNote": "",
+			"nextImage": {
+				"assetId": "@media:ph-swim",
+				"alt": "Three swimmers laughing in the water"
+			},
+			"nextNote": "",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "في الماء البارد",
+			"note": "عند المرفأ",
+			"image": {
+				"assetId": "@media:ph-swim-2",
+				"alt": "ثلاث سباحات على السلم"
+			},
+			"nextImage": {
+				"assetId": "@media:ph-swim",
+				"alt": "ثلاث سباحات يضحكن في الماء"
+			},
+			"firstNote": "قبل السباحة.",
+			"nextNote": "بعد عشر دقائق.",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
 	}
 }

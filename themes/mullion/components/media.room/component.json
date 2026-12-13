@@ -2,7 +2,7 @@
 	"componentId": "media.room",
 	"contractVersion": 1,
 	"name": "Room and its finishes",
-	"description": "One room as a band across the window: its picture, then up to three of its finishes side by side, the main one broad, the second narrower and the accent a sliver, with the room’s name and place under them. Several under each other make an index that is read by colour.",
+	"description": "A room and up to three material samples share one band. Set the width of each finish to show which colour leads and which is the accent.",
 	"category": "media",
 	"tags": [
 		"room",
@@ -30,7 +30,8 @@
 			"default": {
 				"assetId": null,
 				"alt": ""
-			}
+			},
+			"description": "Describe the colour or texture in the alternative text if it adds something to the picture."
 		},
 		"secondFinish": {
 			"type": "image",
@@ -38,7 +39,8 @@
 			"default": {
 				"assetId": null,
 				"alt": ""
-			}
+			},
+			"description": "Describe the colour or texture in the alternative text if it adds something to the picture."
 		},
 		"accentFinish": {
 			"type": "image",
@@ -46,12 +48,13 @@
 			"default": {
 				"assetId": null,
 				"alt": ""
-			}
+			},
+			"description": "Describe the colour or texture in the alternative text if it adds something to the picture."
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The name of the room",
+			"default": "Red Galley",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -98,7 +101,8 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"description": "The title links the picture and its label. Leave the link empty for a label only."
 		}
 	},
 	"parts": {
@@ -106,6 +110,8 @@
 			"nodeId": "root",
 			"label": "Room",
 			"styleControls": [
+				"background",
+				"color",
 				"rowGap"
 			]
 		},
@@ -251,6 +257,37 @@
 			]
 		}
 	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Surrounding background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Order",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture first"
+				},
+				"finishes": {
+					"label": "Finishes first on wide screens"
+				}
+			}
+		}
+	},
 	"copyFields": [
 		"heading",
 		"note"
@@ -265,28 +302,35 @@
 			},
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					},
-					"when": {
-						"$prop": "note"
-					}
+					"kind": "element",
+					"id": "label",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
 				}
 			]
 		}

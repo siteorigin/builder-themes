@@ -2,7 +2,7 @@
 	"componentId": "media.work",
 	"contractVersion": 1,
 	"name": "Work at its own size",
-	"description": "One picture whose width is a share of the wall it hangs on, so several in a row keep their true size beside each other, with its name, its size and where it stands under it. For prints, paintings, textiles or furniture shown together.",
+	"description": "Hang a print at its own scale alongside others on the same wall, or show it whole at the available width. The label gives its title, dimensions and series.",
 	"category": "media",
 	"tags": [
 		"art",
@@ -44,12 +44,12 @@
 			"type": "string",
 			"label": "Unit",
 			"default": "cm",
-			"description": "What the width and height are measured in, as the label says it."
+			"description": "Unit shown on the label. Use the same unit for the work and the wall width."
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The name of the work",
+			"default": "Wading Birds, Low Tide",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -95,7 +95,8 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"description": "The title links the picture and its label. Leave the link empty for a label only."
 		}
 	},
 	"parts": {
@@ -103,6 +104,8 @@
 			"nodeId": "root",
 			"label": "Work",
 			"styleControls": [
+				"background",
+				"color",
 				"rowGap"
 			],
 			"variables": {
@@ -110,7 +113,7 @@
 					"css": "--work-wall-wide",
 					"kind": "number",
 					"label": "Width of the wall",
-					"description": "How many centimetres of wall a full row shows from tablet up. Fewer makes every work larger.",
+					"description": "Width of a full row, in the same units as the works. A narrower wall makes each print larger.",
 					"min": 100,
 					"max": 320,
 					"step": 10,
@@ -134,7 +137,7 @@
 					"css": "--work-wall",
 					"kind": "number",
 					"label": "Width of the wall on a phone",
-					"description": "How many centimetres of wall a full row shows on a phone.",
+					"description": "Width of the wall on a phone, in the same units as the works.",
 					"min": 40,
 					"max": 160,
 					"step": 10,
@@ -202,6 +205,37 @@
 		"details": {
 			"label": "Details",
 			"description": "Anything else the label says, a line each: whether it is for sale, its year, its edition."
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Surrounding background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"size": {
+			"label": "Picture size",
+			"prop": "variant_size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "At wall scale"
+				},
+				"fit": {
+					"label": "Fit the space"
+				}
+			}
 		}
 	},
 	"copyFields": [

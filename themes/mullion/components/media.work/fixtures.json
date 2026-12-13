@@ -190,5 +190,144 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"unit": "",
+			"series": "",
+			"width": 0,
+			"height": 0
+		}
+	},
+	"large-on-dark": {
+		"variants": {
+			"size": "fit",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 0,
+			"height": 0,
+			"series": "Tide Lines",
+			"link": {
+				"type": "none"
+			}
+		}
+	},
+	"height-only": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 0,
+			"height": 1000,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"frame-and-print": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Waders in the shallows at low tide"
+			},
+			"width": 1,
+			"height": 1000,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"wrong-shape": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "A",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 1000,
+			"height": 1,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"details-link": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "Tide Lines",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"slots": {
+			"details": [
+				{
+					"kind": "link",
+					"appearance": "text",
+					"label": "Ask about a print",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/prints"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "طيور عند الجزر",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "طيور تخوض المياه الضحلة"
+			},
+			"width": 42,
+			"height": 40,
+			"series": "خطوط المد والجزر",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"unit": "سم"
+		}
 	}
 }
