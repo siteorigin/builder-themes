@@ -617,5 +617,248 @@
 				}
 			}
 		}
+	},
+	"label-in-full": {
+		"variants": {
+			"tone": "muted",
+			"frame": "custom"
+		},
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Medium",
+					"value": "Gouache and linocut on paper"
+				},
+				{
+					"id": "f1",
+					"label": "Size",
+					"value": "42 × 40 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Year",
+					"value": "2026"
+				},
+				{
+					"id": "f3",
+					"label": "Availability",
+					"value": "Available"
+				},
+				{
+					"id": "f4",
+					"label": "Paper",
+					"value": "Warm white cotton rag"
+				},
+				{
+					"id": "f5",
+					"label": "Mount",
+					"value": "Window mount, unframed"
+				},
+				{
+					"id": "f6",
+					"label": "Signature",
+					"value": "In pencil below the image"
+				},
+				{
+					"id": "f7",
+					"label": "Series",
+					"value": "Tide Lines"
+				}
+			],
+			"showTerms": true,
+			"matColor": {
+				"token": "color.brand"
+			}
+		},
+		"overrides": {
+			"wall": {
+				"base": {
+					"var:matWidth": 5
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"furniture": {
+				"assetId": null,
+				"alt": ""
+			},
+			"heading": "",
+			"facts": [],
+			"linkLabel": "",
+			"scaleNote": ""
+		}
+	},
+	"picture-only": {
+		"variants": {
+			"frame": "bare"
+		},
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"facts": [],
+			"scaleNote": "A note without furniture or sizes."
+		}
+	},
+	"no-destination": {
+		"props": {
+			"heading": "",
+			"linkLabel": "Ask about a print",
+			"link": {
+				"type": "none"
+			},
+			"scaleNote": "Missing picture",
+			"facts": [
+				{
+					"id": "size",
+					"label": "Size",
+					"value": ""
+				}
+			]
+		}
+	},
+	"one-line": {
+		"variants": {
+			"tone": "inverse",
+			"frame": "bare"
+		},
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Medium",
+					"value": "Gouache and linocut on paper"
+				}
+			],
+			"showTerms": true
+		}
+	},
+	"very-tall": {
+		"variants": {
+			"frame": "custom",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Strata",
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "Gulls over a tall cliff"
+			},
+			"width": 28,
+			"height": 1000,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": []
+		}
+	},
+	"unusual-furniture": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Long Shore",
+			"image": {
+				"assetId": "@media:ac-tide-3",
+				"alt": "Breakers rolling in towards the headland"
+			},
+			"width": 90,
+			"height": 30,
+			"furniture": {
+				"assetId": "@media:in-chair",
+				"alt": "An upholstered armchair"
+			},
+			"scaleNote": "A chair 80 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [],
+			"furnitureWidth": 80
+		}
+	},
+	"bare-print": {
+		"variants": {
+			"frame": "bare"
+		},
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Medium",
+					"value": "Gouache and linocut on paper"
+				},
+				{
+					"id": "f1",
+					"label": "Size",
+					"value": "42 × 40 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Year",
+					"value": "2026"
+				}
+			],
+			"matColor": {
+				"token": "color.accent"
+			},
+			"showTerms": true
+		}
 	}
 }

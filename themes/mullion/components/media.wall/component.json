@@ -2,7 +2,7 @@
 	"componentId": "media.wall",
 	"contractVersion": 1,
 	"name": "Work on a wall",
-	"description": "One picture hung on a wall at its true size beside a piece of furniture of a known width, so a visitor sees how large it would be at home; its name, its label and one link stand under it. For a print, a painting, a textile or a mirror.",
+	"description": "Hang a work above a table or chair of known width to show its scale. A gallery label gives the title, facts and an optional enquiry link.",
 	"category": "media",
 	"tags": [
 		"art",
@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The name of the work",
+			"default": "Wading Birds, Low Tide",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -66,7 +66,7 @@
 					"type": "string",
 					"label": "What it tells",
 					"default": "",
-					"description": "Read out by screen readers, such as Medium or Size. It is not shown."
+					"description": "A term such as Medium or Size. Screen readers announce it even when the label shows only the values."
 				},
 				"value": {
 					"type": "string",
@@ -78,6 +78,12 @@
 			"default": [],
 			"description": "What it is made of, its size, its year and whether it can be bought, a line each, as a gallery label gives them."
 		},
+		"showTerms": {
+			"type": "boolean",
+			"label": "Show the names of the label lines",
+			"default": false,
+			"group": "Label"
+		},
 		"image": {
 			"type": "image",
 			"label": "Work",
@@ -86,20 +92,40 @@
 				"alt": ""
 			}
 		},
+		"matColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Mat colour",
+			"description": "A site colour for the border around the print. It leaves the label on its own paper.",
+			"default": {
+				"token": "color.surface"
+			},
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "custom"
+					}
+				}
+			]
+		},
 		"width": {
 			"type": "number",
 			"label": "Width (cm)",
 			"default": 0,
 			"min": 0,
 			"max": 1000,
-			"description": "The work's own width. With its height, it hangs at its true size beside the furniture. Leave both at 0 when you don't know them."
+			"description": "The work's own width. With its height, it hangs at its true size beside the furniture. Leave both at 0 when you don't know them.",
+			"group": "Scale"
 		},
 		"height": {
 			"type": "number",
 			"label": "Height (cm)",
 			"default": 0,
 			"min": 0,
-			"max": 1000
+			"max": 1000,
+			"group": "Scale"
 		},
 		"furniture": {
 			"type": "image",
@@ -108,20 +134,23 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Something of a known size that stands under the work: a table, a chair. A picture with no background of its own, cut off at its lower edge, looks best."
+			"description": "Something of a known size that stands under the work: a table, a chair. A picture with no background of its own, cut off at its lower edge, looks best.",
+			"group": "Scale"
 		},
 		"furnitureWidth": {
 			"type": "number",
 			"label": "Furniture width (cm)",
 			"default": 140,
 			"min": 10,
-			"max": 400
+			"max": 400,
+			"group": "Scale"
 		},
 		"scaleNote": {
 			"type": "string",
 			"label": "Note on the size",
 			"default": "",
-			"description": "A quiet line that says what the furniture measures. It shows only when the work has its sizes."
+			"description": "The size of the furniture for comparison. Shown only with both pictures and both dimensions of the work.",
+			"group": "Scale"
 		},
 		"linkLabel": {
 			"type": "string",
@@ -150,50 +179,139 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-facts",
-					"tag": "dl",
+					"id": "labelBand",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-rows",
-							"list": "facts",
+							"kind": "element",
+							"id": "container",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "element",
-									"id": "md-row",
-									"tag": "div",
-									"when": {
-										"$item": "value"
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
 									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "details",
+									"tag": "div",
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-label",
-											"tag": "dt",
-											"text": {
-												"$item": "label"
+											"kind": "element",
+											"id": "md-facts",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "repeat",
+													"id": "md-rows",
+													"list": "facts",
+													"children": [
+														{
+															"kind": "element",
+															"id": "caption",
+															"tag": "li",
+															"when": {
+																"$item": "value"
+															},
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"when": {
+																		"$item": "label"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-value",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "link"
+											},
+											"label": {
+												"$prop": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "linkLabel"
 											}
 										},
 										{
-											"kind": "text",
-											"id": "caption",
-											"tag": "dd",
-											"text": {
-												"$item": "value"
+											"kind": "element",
+											"id": "md-image",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-width",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-height",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "md-furniture",
+																	"tag": "div",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "note",
+																			"tag": "p",
+																			"text": {
+																				"$prop": "scaleNote"
+																			},
+																			"when": {
+																				"$prop": "scaleNote"
+																			}
+																		}
+																	],
+																	"when": {
+																		"$prop": "furniture"
+																	}
+																}
+															],
+															"when": {
+																"$prop": "height"
+															}
+														}
+													],
+													"when": {
+														"$prop": "width"
+													}
+												}
+											],
+											"when": {
+												"$prop": "image"
 											}
 										}
 									]
@@ -201,31 +319,6 @@
 							]
 						}
 					]
-				},
-				{
-					"kind": "link",
-					"id": "action",
-					"link": {
-						"$prop": "link"
-					},
-					"label": {
-						"$prop": "linkLabel"
-					},
-					"appearance": "text",
-					"when": {
-						"$prop": "linkLabel"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "scaleNote"
-					},
-					"when": {
-						"$prop": "scaleNote"
-					}
 				}
 			]
 		}
@@ -269,6 +362,30 @@
 						{
 							"value": 100,
 							"label": "Original"
+						}
+					]
+				},
+				"matWidth": {
+					"css": "--wall-mat-width",
+					"kind": "number",
+					"label": "Mat width",
+					"description": "Centimetres of mat on each side, drawn to the same scale as the work.",
+					"min": 0.5,
+					"max": 6,
+					"step": 0.5,
+					"default": 2,
+					"presets": [
+						{
+							"value": 1,
+							"label": "Thin"
+						},
+						{
+							"value": 2,
+							"label": "Original"
+						},
+						{
+							"value": 5,
+							"label": "Wide"
 						}
 					]
 				}
@@ -351,7 +468,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -360,6 +477,66 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"frame": {
+			"label": "Mat",
+			"prop": "variant_frame",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Theme mat"
+				},
+				"custom": {
+					"label": "Choose a site colour"
+				},
+				"bare": {
+					"label": "No mat"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"linkLabel": {
+			"parts": [
+				[
+					"root",
+					"labelBand",
+					"container",
+					"details",
+					"action"
+				]
+			]
+		},
+		"scaleNote": {
+			"has": [
+				"image",
+				"furniture",
+				"width",
+				"height"
+			],
+			"parts": [
+				[
+					"root",
+					"labelBand",
+					"container",
+					"details",
+					"note"
+				]
+			]
+		},
+		"facts.label": {
+			"has": [
+				"facts.value"
+			],
+			"parts": [
+				[
+					"root",
+					"labelBand",
+					"container",
+					"details",
+					"caption"
+				]
+			]
 		}
 	}
 }
