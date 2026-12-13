@@ -363,7 +363,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           b.place('cta.banner', {
             eyebrow: 'Your project', heading: 'What will your mark go on?', lead: '',
             primaryLabel: 'Send a brief', primaryLink: pageLink('start'), secondaryLabel: ''
-          }, { variant: { layout: 'strip' } })
+          }, { variant: { layout: 'strip' }, overrides: { root: { base: { paddingBlock: '0' } } } })
         ];
       }),
       ...utilityPages(EMAIL.target,
