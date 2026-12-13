@@ -124,6 +124,17 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1' }),
     b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, muted)
   ]),
+  pageLayout({ id: 'help-index', name: 'Find a page', description: 'Search the words on the site and offer direct links to shop policies and help. Use Shop search for products and prices.', category: 'other', tags: ['search', 'help', 'pages', 'support'] }, (b) => [
+    b.place('site.search', {
+      eyebrow: 'Help', heading: '{pageTitle}', headingLevel: 'h1', lead: 'Look up a page by its title or a few words from it.',
+      label: 'Search pages and guides', shortcutLabel: 'Quick links',
+      shortcuts: [
+        { label: 'Delivery and returns', link: pageLink('delivery') },
+        { label: 'Size and care', link: pageLink('size-and-care') },
+        { label: 'Contact us', link: pageLink('contact') }
+      ]
+    }, { variant: { layout: 'counter' } })
+  ]),
   pageLayout({ id: 'delivery', name: 'Delivery and returns', description: 'How delivery and returns work, as questions and answers, with a place to say who to contact. The figures come from the store, never from this page.', category: 'other', tags: ['delivery', 'shipping', 'returns', 'policy', 'help'] }, (b) => [
     intro(b, { eyebrow: 'Help', heading: 'Delivery and returns' }),
     b.place('content.text', {
