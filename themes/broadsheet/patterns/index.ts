@@ -15,8 +15,13 @@ const subscribe = { primaryLink: pageLink('subscribe') };
 export const BROADSHEET_PATTERNS: Pattern[] = [
   // Openings.
   // A front page has one lead: the issue's lead story, under its issue line, is it, with no statement hero over it.
-  pattern({ id: 'issue-front', name: 'Issue front', description: 'The issue line, then its lead story set large with the editor’s note beside it: a front page’s lead.', category: 'hero', tags: ['hero', 'issue', 'front page', 'magazine', 'cover', 'lead story'] }, (b) => [
-    b.place('blog.featured')
+  pattern({ id: 'issue-front', name: 'Issue front', description: 'A lead headline with a signed editor’s note and a drop initial.', category: 'hero', tags: ['hero', 'issue', 'front page', 'magazine', 'cover', 'lead story'] }, (b) => [
+    b.place('blog.featured', {
+      eyebrow: 'From the current issue',
+      titleLevel: 'h1',
+      headingLevel: 'h2',
+      signature: 'Joan Halloran, editor'
+    }, { variant: { layout: 'text', initial: 'tall' } })
   ]),
   pattern({ id: 'lead-essay', name: 'Lead essay', description: 'A headline and standfirst beside a large picture, then the essay’s opening with a drop cap.', category: 'hero', tags: ['hero', 'essay', 'feature', 'long read', 'opening'] }, (b) => [
     b.place('hero.split'),
