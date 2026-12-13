@@ -30,7 +30,8 @@ import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { connect, pictureOverForm, wordsOnPicture } from './law-firm';
+import { entry, known } from './entries';
+import { pictureOverForm, wordsOnPicture } from './openings';
 
 const PROJECTS = '@collection:projects';
 
@@ -207,12 +208,6 @@ const NO_LINK = { type: 'none', target: '' };
 const SERVICES_INDEX = collectionLink('services');
 const CONTACT = pageLink('contact');
 const NOTE = 'We reply by email.';
-
-/** A link straight to one entry: a row that names a service opens that service. */
-const entry = (entryId: string) => ({ type: 'entry', target: entryId });
-/** An entry with an ID of its own, so that a row on Home can name it. The kit type leaves `entryId` out. */
-type KitEntry = NonNullable<SiteKit['collections']>[number]['entries'][number];
-const known = (entryId: string, fields: KitEntry): KitEntry => ({ ...fields, entryId }) as KitEntry;
 
 export const IT_SERVICES_KIT: SiteKit = siteKit(
   {

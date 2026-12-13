@@ -33,6 +33,7 @@ import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { connect } from './entries';
 
 const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
 
@@ -119,15 +120,11 @@ function openRoles(b: ContentBuilder, intro: Record<string, string>, limit: numb
   // The list's own item, shown only if the connection is ever removed: the way to every open role, not sample services.
   const fallback = { icon: 'arrow-right', title: 'All open roles', tag: '', description: 'Each role says where it is, how it is worked and how to apply.', linkLabel: '', link: collectionLink('opportunities') };
   const id = b.place('features.grid', { ...intro, items: [fallback], hideEmpty: true }, { variant: { layout: 'index' } });
-  Object.assign(b.nodes[id], {
-    listSources: {
-      items: {
-        query: { collectionId: 'opportunities', where: [{ field: 'field.status', op: 'eq', value: 'open' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit },
-        fields: { title: 'title', tag: 'categories', description: 'excerpt', link: 'entryLink' }
-      }
-    }
-  });
-  return id;
+  return connect(
+    b, id,
+    { collectionId: 'opportunities', where: [{ field: 'field.status', op: 'eq', value: 'open' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit },
+    { title: 'title', tag: 'categories', description: 'excerpt', link: 'entryLink' }
+  );
 }
 
 const SECTORS = ['Finance and operations', 'Technology', 'Engineering', 'Healthcare administration'];

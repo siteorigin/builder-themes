@@ -23,18 +23,9 @@ import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { pictureOverForm } from './law-firm';
+import { connect } from './entries';
+import { pictureOverForm } from './openings';
 import { tok } from '@catalogue/dsl';
-
-/** The index rows of a collection, each linking to its page. */
-const ROWS = { title: 'title', description: 'excerpt', link: 'entryLink' };
-
-/** Places a component whose `items` list shows a collection's published entries, so a new entry reaches the page by itself. */
-function connected(b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], collectionId: string, direction: 'asc' | 'desc' = 'asc'): string {
-  const id = b.place(componentId, props, opts);
-  Object.assign(b.nodes[id], { listSources: { items: { query: { collectionId, sort: [{ field: 'publishedAt', direction }] }, fields: ROWS } } });
-  return id;
-}
 
 const responsibility = (label: string) => ({
   type: 'enum',
@@ -129,7 +120,7 @@ function theQueue(b: ContentBuilder): string[] {
             b.text('queue-title', 'h1', 'Operations advice for growing businesses', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '9', customCss: 'font-size: clamp(3.5rem, 6.4vw, 5.75rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' } } }),
             b.el('queue-more', 'div', { name: 'Text and action', styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start' }, desktop: { columnSpan: '3' } } }, [
               b.text('queue-lead', 'p', 'In a growing firm, every quote ends up waiting for one person. We find out why, and change it.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } }),
-              b.link('queue-action', pageLink('contact') as never, 'Discuss your needs', 'light', { name: 'Action', styles: { background: '#F4F7F6', color: '#0D2B2F', borderColor: '#F4F7F6' } })
+              b.link('queue-action', pageLink('contact'), 'Discuss your needs', 'light', { name: 'Action', styles: { background: '#F4F7F6', color: '#0D2B2F', borderColor: '#F4F7F6' } })
             ])
           ])
         ])
@@ -145,7 +136,7 @@ function theQueue(b: ContentBuilder): string[] {
           b.text('gone-title', 'h2', 'Now only the exceptions wait', { name: 'Heading', styles: { base: { color: '#F4F7F6', fontWeight: '600', customCss: 'font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, tablet: { customCss: 'font-size: 6vw; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, phone: { customCss: 'grid-column: 1; grid-row: 1; align-self: start; width: 49vw; padding-block: 9vw 7vw; padding-inline-start: var(--so-container-gutter); font-size: 7vw; line-height: 1; letter-spacing: -0.035em; text-wrap: balance' } } }),
           b.el('gone-more', 'div', { name: 'Example', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', color: '#F4F7F6' }, phone: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter'), customCss: 'grid-column: 1; grid-row: 2' } } }, [
             b.text('gone-text', 'p', 'At a regional installer, estimators now send quotes themselves, within limits the owner set.', { name: 'What happened', styles: { textStyle: tok('text.lead'), maxWidth: '24em', customCss: 'text-wrap: pretty' } }),
-            b.link('gone-link', collectionLink('case-studies') as never, 'See the case studies', 'text', { name: 'Case studies', icon: 'arrow-right', styles: { customCss: 'color: inherit' } })
+            b.link('gone-link', collectionLink('case-studies'), 'See the case studies', 'text', { name: 'Case studies', icon: 'arrow-right', styles: { customCss: 'color: inherit' } })
           ])
         ]), '1/1')
     ])
@@ -236,12 +227,15 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} advises owners and leadership teams on how their business runs, what to change and how to make the change stick.' }, (b) => [
         // The kit opens on the problem it is hired for, photographed.
         ...theQueue(b),
-        connected(
+        connect(
           b,
-          'features.grid',
-          { eyebrow: '', heading: 'Three ways we work with you', lead: 'Each is a defined piece of work. Most clients start with one.' },
-          { variant: { layout: 'default' } },
-          'services'
+          b.place(
+            'features.grid',
+            { eyebrow: '', heading: 'Three ways we work with you', lead: 'Each is a defined piece of work. Most clients start with one.' },
+            { variant: { layout: 'default' } }
+          ),
+          { collectionId: 'services', sort: [{ field: 'publishedAt', direction: 'asc' }] },
+          { title: 'title', description: 'excerpt', link: 'entryLink' }
         ),
         b.place(
           'logos.strip',

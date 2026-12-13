@@ -33,7 +33,8 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { wordsOnPicture } from './law-firm';
+import { connect } from './entries';
+import { wordsOnPicture } from './openings';
 
 /** The opening's button where it stands on the page rather than on the picture. */
 const BUTTON = { background: tok('color.text'), color: tok('color.background'), borderColor: tok('color.text') };
@@ -157,12 +158,6 @@ const muted = { variant: { tone: 'muted' } };
 
 /** The structured fields every collection below declares, as the entry layouts read them. */
 const text = (label: string, extra: Record<string, unknown> = {}) => ({ type: 'string', label, default: '', ...extra });
-
-/** A connected list: the placed section shows the entries a collection holds instead of its own sample items. */
-function connect(b: ContentBuilder, id: string, collectionId: string, prop: string, fields: Record<string, string>, sort = 'publishedAt'): void {
-  const node = b.nodes[id] as unknown as Record<string, unknown>;
-  node.listSources = { [prop]: { query: { collectionId, sort: [{ field: sort, direction: 'asc' }] }, fields } };
-}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // The records. Descriptions of what is made and how it is run: no figures, customers, tolerances or certifications.
@@ -451,7 +446,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           items: CAPABILITIES.map((c) => ({ icon: c.icon, title: c.title, tag: c.processes, description: c.excerpt, linkLabel: '', link: collectionLink('capabilities') }))
         });
         // The title is the row's link; the processes are its small print.
-        connect(b, rows, 'capabilities', 'items', { title: 'title', tag: 'field.processes', description: 'excerpt', link: 'entryLink' });
+        connect(b, rows, { collectionId: 'capabilities', sort: [{ field: 'publishedAt', direction: 'asc' }] }, { title: 'title', tag: 'field.processes', description: 'excerpt', link: 'entryLink' });
 
         const resources = b.place(
           'content.pages',
@@ -462,7 +457,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             items: RESOURCES.map((r) => ({ pageLink: collectionLink('resources'), title: r.title, description: r.specSummary, group: '', meta: r.format }))
           }
         );
-        connect(b, resources, 'resources', 'items', { pageLink: 'entryLink', title: 'title', description: 'field.specSummary', meta: 'field.format' });
+        connect(b, resources, { collectionId: 'resources', sort: [{ field: 'publishedAt', direction: 'asc' }] }, { pageLink: 'entryLink', title: 'title', description: 'field.specSummary', meta: 'field.format' });
 
         return [
           // The drawing and the part, meeting at the centre line.

@@ -28,13 +28,11 @@ import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { entryTitle } from '../collections/entry';
-import { wordsOnPicture } from './law-firm';
+import { entry, known } from './entries';
+import { wordsOnPicture } from './openings';
 
 /** A link to a section of the Who we help page. */
 const clientLink = (anchor: string) => ({ ...pageLink('who-we-help'), anchor });
-
-/** The rows of a collection's entries as the items of a list, each linking to its page. */
-const ROWS = { title: 'title', tag: 'field.rhythm', description: 'excerpt', link: 'entryLink' };
 
 const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
 
@@ -43,7 +41,7 @@ const ON_FIELD = { background: tok('color.on-field'), color: tok('color.field'),
 /** The four services as one large numbered index, each a way into its own page. */
 function theIndex(b: ContentBuilder): string {
   const service = (id: string, number: string, title: string, entryId: string) =>
-    b.el(id, 'div', { name: title, link: entry(entryId) as never, interactionGroup: true, styles: { base: { color: 'inherit', textDecorationLine: 'none', borderBlockEnd: tok('border.default'), customCss: 'display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: baseline; padding-block: 1.25rem' } } }, [
+    b.el(id, 'div', { name: title, link: entry(entryId), interactionGroup: true, styles: { base: { color: 'inherit', textDecorationLine: 'none', borderBlockEnd: tok('border.default'), customCss: 'display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: baseline; padding-block: 1.25rem' } } }, [
       b.text(`${id}-number`, 'span', number, { name: 'Number', styles: { textStyle: tok('text.body'), fontWeight: '600' } }),
       b.text(`${id}-title`, 'h2', title, { name: 'Service', styles: entryTitle({ textStyle: tok('text.h2') }) })
     ]);
@@ -64,7 +62,7 @@ function whoGetsPaid(b: ContentBuilder): string[] {
       b.text(`${id}-title`, 'h2', title, { name: 'Kind of business', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '4' } } }),
       b.el(`${id}-words`, 'div', { name: 'What we do', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' }, desktop: { columnSpan: '8' } } }, [
         b.text(`${id}-text`, 'p', text, { name: 'What we do', styles: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' } }),
-        b.link(`${id}-link`, collectionLink('services') as never, 'What each service covers', 'text', { name: 'More', icon: 'arrow-right', ...(ink ? { styles: { color: ink } } : {}) })
+        b.link(`${id}-link`, collectionLink('services'), 'What each service covers', 'text', { name: 'More', icon: 'arrow-right', ...(ink ? { styles: { color: ink } } : {}) })
       ])
     ]);
   const band = (id: string, name: string, anchor: string | undefined, styles: Record<string, unknown>, children: string[]) =>
@@ -187,13 +185,6 @@ function whoToAsk(b: ContentBuilder): string[] {
   ];
 }
 
-/** Places a component whose `items` list shows a collection's published entries, so a new entry reaches the page by itself. */
-function connected(b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], collectionId: string): string {
-  const id = b.place(componentId, props, opts);
-  Object.assign(b.nodes[id], { listSources: { items: { query: { collectionId, sort: [{ field: 'publishedAt', direction: 'asc' }] }, fields: ROWS } } });
-  return id;
-}
-
 const SERVICE_FIELDS = {
   rhythm: { type: 'string', label: 'How often it recurs' },
   facts: {
@@ -231,12 +222,6 @@ const QUESTIONS = [
   { question: 'How do I send you documents?', answer: 'Once you are a client we agree a secure way to share records. Please do not send financial records, passwords or identity numbers through this website’s form.' },
   { question: 'Can you help if my bookkeeping or filings are behind?', answer: 'Often, yes. Tell us roughly how far behind you are, and we will explain how we would catch up, what we would need from you and how long it is likely to take, before any work begins.' }
 ];
-
-/** A link straight to one entry: a row that names a service opens that service. */
-const entry = (entryId: string) => ({ type: 'entry', target: entryId });
-/** An entry with an ID of its own, so that a row on Home can name it. The kit type leaves `entryId` out. */
-type KitEntry = NonNullable<SiteKit['collections']>[number]['entries'][number];
-const known = (entryId: string, fields: KitEntry): KitEntry => ({ ...fields, entryId }) as KitEntry;
 
 export const ACCOUNTANT_KIT: SiteKit = siteKit(
   {

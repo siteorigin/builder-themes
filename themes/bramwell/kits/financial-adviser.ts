@@ -27,7 +27,7 @@ import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
-import { connect, known } from './law-firm';
+import { connect, entry, known } from './entries';
 
 const NO_LINK = { type: 'none', target: '' };
 
@@ -124,8 +124,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             { eyebrow: '', heading: 'Three areas of planning', lead: 'Each service has its own page: who it suits, what it covers and how we usually begin.' },
             { variant: { layout: 'sticky-split' } }
           ),
-          'items',
-          'services',
+          { collectionId: 'services', sort: [{ field: 'publishedAt', direction: 'desc' }] },
           { title: 'title', description: 'excerpt', link: 'entryLink' }
         );
         // What a client leaves with, not the stages again: Our process has those in full.
@@ -193,7 +192,6 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
             ])
           ])
         ]);
-        const entry = (target: string) => ({ type: 'entry', target });
         const reply = (id: string, quoted: string, answer: string, label: string, link: unknown) =>
           b.el(`reply-${id}`, 'article', { name: quoted, anchor: `reply-${id}`, styles: { base: { layout: 'stack', gap: tok('space.sm') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
             b.text(`reply-${id}-said`, 'h3', quoted, { name: 'What they said', styles: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '4' } } }),
