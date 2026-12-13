@@ -149,14 +149,14 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'features-alternating-school',
     componentId: 'features.alternating',
     keywords: ['features', 'services', 'tour', 'alternating', 'zigzag', 'rows', 'image', 'photo', 'what', 'offer', 'how', 'school', 'course'],
-    description: 'A tour of two to six parts of an offer, each a title and text beside a large picture; each row says which side its picture takes ("end" or "start")',
+    description: 'Up to six dispatches or offers with alternating pictures. Use auto for the picture side, or start or end for a deliberate exception.',
     props: {
       heading: 'Three ways to learn an instrument here',
       lead: 'Lessons for children and adults, in the evenings and on Saturdays.',
       items: [
-        { eyebrow: 'One to one', title: 'Weekly lessons', text: 'Thirty or forty-five minutes with the same teacher every week, from your first scale onward.', image: NO_IMAGE, side: 'end' },
-        { eyebrow: 'Together', title: 'Ensembles', text: 'A string group, a wind band and a choir, each meeting once a week in term time.', image: NO_IMAGE, side: 'start' },
-        { eyebrow: 'In the holidays', title: 'Summer courses', text: 'A week of playing every morning, ending with a concert for families.', image: NO_IMAGE, side: 'end', linkLabel: 'See this summer’s dates', link: '/summer/' }
+        { eyebrow: 'One to one', title: 'Weekly lessons', text: 'Thirty or forty-five minutes with the same teacher every week, from your first scale onward.', image: NO_IMAGE, side: 'auto' },
+        { eyebrow: 'Together', title: 'Ensembles', text: 'A string group, a wind band and a choir, each meeting once a week in term time.', image: NO_IMAGE, side: 'auto' },
+        { eyebrow: 'In the holidays', title: 'Summer courses', text: 'A week of playing every morning, ending with a concert for families.', image: NO_IMAGE, side: 'auto', linkLabel: 'See this summer’s dates', link: '/summer/' }
       ]
     }
   },
