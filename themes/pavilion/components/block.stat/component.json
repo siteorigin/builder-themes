@@ -22,13 +22,15 @@
 			"label": "Value",
 			"default": "2",
 			"sampleDefault": true,
-			"description": "Use a figure you can verify. Clearing it takes the whole block off the published page."
+			"description": "Use a figure you can verify. Clearing it takes the whole block off the published page.",
+			"maxLength": 48
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
 			"default": "hours",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 48
 		},
 		"label": {
 			"type": "string",

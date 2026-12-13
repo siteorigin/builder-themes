@@ -22,7 +22,8 @@
 			"label": "Eyebrow",
 			"default": "A typical session",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",

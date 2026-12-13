@@ -65,7 +65,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Page",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 100
 				},
 				"link": {
 					"type": "link",
@@ -91,7 +92,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 52
 		},
 		"ctaLink": {
 			"type": "link",

@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -69,7 +70,8 @@
 			"default": "One Saturday morning a month, 09:30 to 13:30",
 			"group": "Text",
 			"sampleDefault": true,
-			"description": "Give a start and an end, such as 09:30 to 13:30 or 9:30 am to 1:30 pm. The clock can show a single shift up to twelve hours long. The words stay visible even without a clock."
+			"description": "Give a start and an end, such as 09:30 to 13:30 or 9:30 am to 1:30 pm. The clock can show a single shift up to twelve hours long. The words stay visible even without a clock.",
+			"maxLength": 120
 		},
 		"showClock": {
 			"type": "boolean",
@@ -90,7 +92,8 @@
 			"label": "Button label",
 			"default": "",
 			"group": "Action",
-			"description": "Pair this with a link to show the button."
+			"description": "Pair this with a link to show the button.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",

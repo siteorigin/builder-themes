@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Back link label",
 			"default": "",
-			"group": "Back link"
+			"group": "Back link",
+			"maxLength": 72
 		},
 		"backLink": {
 			"type": "link",
@@ -103,14 +104,16 @@
 			"default": "March 18, 2027 at 6:30 PM",
 			"group": "Date and place",
 			"sampleDefault": true,
-			"description": "Written out, with the time when there is one. The day's number leads; a date in figures alone is shown whole."
+			"description": "Written out, with the time when there is one. The day's number leads; a date in figures alone is shown whole.",
+			"maxLength": 80
 		},
 		"ends": {
 			"type": "string",
 			"label": "End",
 			"default": "",
 			"group": "Date and place",
-			"description": "Optional: when it finishes, written the same way. On the same day only the time is shown."
+			"description": "Optional: when it finishes, written the same way. On the same day only the time is shown.",
+			"maxLength": 96
 		},
 		"place": {
 			"type": "string",
@@ -139,7 +142,8 @@
 						"equals": true
 					}
 				}
-			]
+			],
+			"maxLength": 72
 		},
 		"image": {
 			"type": "image",

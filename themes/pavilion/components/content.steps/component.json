@@ -21,7 +21,8 @@
 			"label": "Eyebrow",
 			"default": "How to take part",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -199,7 +200,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",

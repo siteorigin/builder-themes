@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -86,18 +87,21 @@
 					"type": "string",
 					"label": "Price",
 					"default": "Set a fee",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "per session",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 72
 				},
 				"actionLink": {
 					"type": "link",
@@ -135,17 +139,20 @@
 					"type": "string",
 					"label": "Price",
 					"default": "Set a fee",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per session"
+					"default": "per session",
+					"maxLength": 64
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 72
 				},
 				"actionLink": {
 					"type": "link",
@@ -182,17 +189,20 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "Custom"
+					"default": "Custom",
+					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": "per session"
+					"default": "per session",
+					"maxLength": 64
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 72
 				},
 				"actionLink": {
 					"type": "link",
@@ -228,17 +238,20 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": ""
+					"default": "",
+					"maxLength": 48
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
-					"default": ""
+					"default": "",
+					"maxLength": 64
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 72
 				},
 				"actionLink": {
 					"type": "link",
@@ -267,7 +280,8 @@
 			"label": "Recommended label",
 			"default": "",
 			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"group": "Plans",
+			"maxLength": 72
 		},
 		"features": {
 			"type": "list",

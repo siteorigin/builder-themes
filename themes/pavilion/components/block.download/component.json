@@ -70,13 +70,15 @@
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP."
+					"description": "The file’s format, such as PDF, DOCX or ZIP.",
+					"maxLength": 40
 				},
 				"size": {
 					"type": "string",
 					"label": "Size",
 					"default": "",
-					"description": "As it should read, such as 240 KB or 2.4 MB."
+					"description": "As it should read, such as 240 KB or 2.4 MB.",
+					"maxLength": 40
 				},
 				"description": {
 					"type": "string",

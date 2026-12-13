@@ -18,7 +18,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Open Hands",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -74,12 +75,14 @@
 					"label": "Value",
 					"default": "2",
 					"sampleDefault": true,
-					"description": "A number or a range. Clear the value to leave this figure off the published page."
+					"description": "A number or a range. Clear the value to leave this figure off the published page.",
+					"maxLength": 48
 				},
 				"unit": {
 					"type": "string",
 					"label": "Unit",
-					"default": ""
+					"default": "",
+					"maxLength": 48
 				},
 				"label": {
 					"type": "string",

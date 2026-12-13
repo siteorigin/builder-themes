@@ -20,7 +20,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "About us",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",

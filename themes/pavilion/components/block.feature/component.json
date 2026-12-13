@@ -101,7 +101,8 @@
 			"type": "string",
 			"label": "Badge",
 			"default": "Saturdays",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 64
 		},
 		"description": {
 			"type": "string",
@@ -114,7 +115,8 @@
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"description": "Name the destination. The link appears once you give it a label and an address."
+			"description": "Name the destination. The link appears once you give it a label and an address.",
+			"maxLength": 72
 		},
 		"link": {
 			"type": "link",

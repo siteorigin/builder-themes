@@ -23,7 +23,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -84,7 +85,8 @@
 				"time": {
 					"type": "string",
 					"label": "Time",
-					"default": ""
+					"default": "",
+					"maxLength": 64
 				},
 				"title": {
 					"type": "string",
@@ -189,7 +191,8 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",

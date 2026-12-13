@@ -20,7 +20,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -150,7 +151,8 @@
 					"type": "string",
 					"label": "Link label",
 					"default": "",
-					"description": "The action named beside the arrow, such as Arrange a visit. Leave empty to show the arrow alone."
+					"description": "The action named beside the arrow, such as Arrange a visit. Leave empty to show the arrow alone.",
+					"maxLength": 72
 				},
 				"link": {
 					"type": "link",

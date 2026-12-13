@@ -87,7 +87,7 @@ const PROGRAMMES: KitCollection = {
           { value: 'volunteer', label: 'Volunteer' }
         ]
       },
-      participationLabel: { type: 'string', label: 'Action label', default: '', description: 'The invitation on the activity board. Leave empty for no button.' },
+      participationLabel: { type: 'string', label: 'Action label', default: '', maxLength: 72, description: 'The invitation on the activity board. Leave empty for no button.' },
       participationLink: { type: 'link', label: 'Action link', default: NO_LINK },
       activities: {
         type: 'list',
@@ -330,7 +330,7 @@ const ROLES: KitCollection = {
     archiveSort: { field: 'title', direction: 'asc' },
     taxonomies: { categories: { label: 'Categories', terms: { outdoors: { label: 'Outdoors' }, workshop: { label: 'Workshop' } } } },
     fields: {
-      commitment: { type: 'string', label: 'Time asked', default: '' },
+      commitment: { type: 'string', label: 'Time asked', default: '', maxLength: 120 },
       tasks: { type: 'richtext', label: 'What the role involves', default: [] },
       practical: {
         type: 'list',

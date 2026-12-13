@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -103,7 +104,8 @@
 					"type": "string",
 					"label": "Tab label",
 					"default": "Seeds",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 60
 				},
 				"icon": {
 					"type": "icon",
@@ -137,7 +139,8 @@
 					"type": "string",
 					"label": "Action label",
 					"default": "",
-					"description": "Add a label and destination together to show this link."
+					"description": "Add a label and destination together to show this link.",
+					"maxLength": 72
 				},
 				"actionLink": {
 					"type": "link",

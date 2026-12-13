@@ -25,7 +25,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -76,7 +77,8 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "Give the button a destination as well as a label. Without both it stays off the page."
+			"description": "Give the button a destination as well as a label. Without both it stays off the page.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",

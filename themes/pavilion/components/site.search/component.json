@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -88,14 +89,16 @@
 			"label": "Button label",
 			"default": "",
 			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 72
 		},
 		"clearLabel": {
 			"type": "string",
 			"label": "Clear button name",
 			"default": "",
 			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 72
 		},
 		"emptyMessage": {
 			"type": "string",

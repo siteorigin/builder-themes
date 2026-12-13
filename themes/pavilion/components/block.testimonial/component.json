@@ -47,7 +47,8 @@
 			"label": "Initials",
 			"default": "NM",
 			"description": "Shown in place of the portrait when there is none.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 8
 		},
 		"sourceLabel": {
 			"type": "string",

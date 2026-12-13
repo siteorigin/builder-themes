@@ -150,7 +150,8 @@
 			"label": "Show more label",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 72
 		},
 		"showVendor": {
 			"type": "boolean",
@@ -176,7 +177,8 @@
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 72
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -204,7 +206,8 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 72
 		}
 	},
 	"copyFields": [

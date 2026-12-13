@@ -31,7 +31,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -108,7 +109,8 @@
 			"type": "string",
 			"label": "Read more cue",
 			"default": "",
-			"description": "Words under the excerpt that say where the card goes, such as Read the story. Leave empty for none: the title is the link either way."
+			"description": "Words under the excerpt that say where the card goes, such as Read the story. Leave empty for none: the title is the link either way.",
+			"maxLength": 72
 		},
 		"items": {
 			"type": "list",

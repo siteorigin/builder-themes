@@ -19,7 +19,8 @@
 			"label": "Eyebrow",
 			"default": "Open Hands Initiative",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -90,7 +91,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -105,7 +107,8 @@
 			"type": "string",
 			"label": "Secondary route label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",

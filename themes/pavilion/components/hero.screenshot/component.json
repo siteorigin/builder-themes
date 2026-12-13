@@ -24,7 +24,8 @@
 			"label": "Eyebrow",
 			"default": "This term",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -95,7 +96,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -110,7 +112,8 @@
 			"type": "string",
 			"label": "Secondary route label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -137,7 +140,8 @@
 			"default": "Autumn programme",
 			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 128
 		},
 		"caption": {
 			"type": "string",
@@ -145,7 +149,8 @@
 			"default": "The autumn programme as it appears on this site.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 320
 		}
 	},
 	"copyFields": [

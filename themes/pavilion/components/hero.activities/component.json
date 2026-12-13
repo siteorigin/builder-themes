@@ -18,7 +18,8 @@
 			"type": "string",
 			"label": "Label",
 			"default": "",
-			"group": "Back to list"
+			"group": "Back to list",
+			"maxLength": 72
 		},
 		"backLink": {
 			"type": "link",
@@ -202,7 +203,8 @@
 			"label": "Label",
 			"default": "",
 			"group": "Invitation",
-			"description": "Label the highlighted last tile and add a destination to show it."
+			"description": "Label the highlighted last tile and add a destination to show it.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",

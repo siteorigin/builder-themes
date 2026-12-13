@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -370,7 +371,8 @@
 			"label": "Button label",
 			"default": "",
 			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 72
 		},
 		"successMessage": {
 			"type": "string",

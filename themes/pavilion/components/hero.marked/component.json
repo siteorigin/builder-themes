@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Back link label",
 			"default": "",
-			"group": "Back link"
+			"group": "Back link",
+			"maxLength": 72
 		},
 		"backLink": {
 			"type": "link",
@@ -55,7 +56,8 @@
 			"default": "yet",
 			"group": "Text",
 			"sampleDefault": true,
-			"description": "A word or short phrase to highlight at the end of the heading. Leave it blank for a plain heading."
+			"description": "A word or short phrase to highlight at the end of the heading. Leave it blank for a plain heading.",
+			"maxLength": 100
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -137,7 +139,8 @@
 						"equals": true
 					}
 				}
-			]
+			],
+			"maxLength": 80
 		},
 		"answer": {
 			"type": "string",
@@ -154,7 +157,8 @@
 						"equals": true
 					}
 				}
-			]
+			],
+			"maxLength": 80
 		},
 		"remark": {
 			"type": "string",
@@ -171,14 +175,16 @@
 						"equals": true
 					}
 				}
-			]
+			],
+			"maxLength": 160
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
 			"group": "Actions",
-			"description": "Add both a label and a destination to show the button."
+			"description": "Add both a label and a destination to show the button.",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -194,7 +200,8 @@
 			"label": "Secondary route label",
 			"default": "",
 			"group": "Actions",
-			"description": "Add both a label and a destination to show this text link."
+			"description": "Add both a label and a destination to show this text link.",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",

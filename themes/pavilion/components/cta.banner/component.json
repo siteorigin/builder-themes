@@ -21,7 +21,8 @@
 			"label": "Eyebrow",
 			"default": "Open Hands Initiative",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -76,7 +77,8 @@
 			"label": "Button label",
 			"default": "",
 			"group": "Actions",
-			"description": "Add a label and a destination to show the button. Name the next step, such as “Plan your visit”."
+			"description": "Add a label and a destination to show the button. Name the next step, such as “Plan your visit”.",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -93,7 +95,8 @@
 			"label": "Text link label",
 			"default": "",
 			"description": "Add the label and destination together. This link can also appear on its own.",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",

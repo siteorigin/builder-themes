@@ -72,7 +72,8 @@
 		"linksHeading": {
 			"type": "string",
 			"label": "Column 1 heading",
-			"default": "Explore"
+			"default": "Explore",
+			"maxLength": 72
 		},
 		"links2Heading": {
 			"type": "string",
@@ -86,7 +87,8 @@
 						"equals": "minimal"
 					}
 				}
-			]
+			],
+			"maxLength": 72
 		},
 		"links3Heading": {
 			"type": "string",
@@ -100,7 +102,8 @@
 						"equals": "minimal"
 					}
 				}
-			]
+			],
+			"maxLength": 72
 		},
 		"links4Heading": {
 			"type": "string",
@@ -114,7 +117,8 @@
 						"equals": "minimal"
 					}
 				}
-			]
+			],
+			"maxLength": 72
 		},
 		"links": {
 			"type": "list",
@@ -177,7 +181,8 @@
 						"equals": "minimal"
 					}
 				}
-			]
+			],
+			"maxLength": 72
 		},
 		"contact": {
 			"type": "list",
@@ -272,7 +277,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Privacy"
+					"default": "Privacy",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -304,7 +310,8 @@
 					"label": "Name",
 					"default": "Instagram",
 					"description": "What screen readers say for the mark, such as “Site name on Instagram”.",
-					"required": true
+					"required": true,
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",

@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -75,7 +76,8 @@
 			"label": "Primary button label",
 			"default": "",
 			"group": "Actions",
-			"description": "Add a label and a destination to show this button."
+			"description": "Add a label and a destination to show this button.",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -91,7 +93,8 @@
 			"label": "Secondary link label",
 			"default": "",
 			"group": "Actions",
-			"description": "Add a label and a destination to show this link."
+			"description": "Add a label and a destination to show this link.",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -129,13 +132,15 @@
 					"type": "string",
 					"label": "Day",
 					"default": "",
-					"description": "Optional, such as Saturday."
+					"description": "Optional, such as Saturday.",
+					"maxLength": 48
 				},
 				"time": {
 					"type": "string",
 					"label": "Time",
 					"default": "",
-					"description": "Optional, such as 10:00 to 13:00."
+					"description": "Optional, such as 10:00 to 13:00.",
+					"maxLength": 64
 				},
 				"image": {
 					"type": "image",

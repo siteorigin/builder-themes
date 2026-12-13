@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -77,7 +78,8 @@
 			"label": "Primary button label",
 			"default": "",
 			"group": "Actions",
-			"description": "Add a label and a destination to show this button."
+			"description": "Add a label and a destination to show this button.",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -93,7 +95,8 @@
 			"label": "Secondary link label",
 			"default": "",
 			"group": "Actions",
-			"description": "Add a label and a destination to show this link."
+			"description": "Add a label and a destination to show this link.",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -124,25 +127,29 @@
 					"type": "string",
 					"label": "Day",
 					"default": "Saturday",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"date": {
 					"type": "string",
 					"label": "Date",
 					"default": "",
-					"description": "The number of the day, very large, such as 18."
+					"description": "The number of the day, very large, such as 18.",
+					"maxLength": 32
 				},
 				"month": {
 					"type": "string",
 					"label": "Month",
 					"default": "",
-					"description": "Such as March 2027."
+					"description": "Such as March 2027.",
+					"maxLength": 64
 				},
 				"time": {
 					"type": "string",
 					"label": "Hours",
 					"default": "",
-					"description": "Optional, such as 9:30 to 15:00."
+					"description": "Optional, such as 9:30 to 15:00.",
+					"maxLength": 96
 				}
 			},
 			"default": [
@@ -186,7 +193,8 @@
 						"equals": true
 					}
 				}
-			]
+			],
+			"maxLength": 64
 		}
 	},
 	"copyFields": [

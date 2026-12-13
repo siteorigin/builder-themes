@@ -23,7 +23,8 @@
 			"label": "Eyebrow",
 			"default": "Open Hands Initiative",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -96,7 +97,8 @@
 			"default": "Next open day",
 			"description": "What the date is: the next garden day, every Sunday, the event's dates.",
 			"group": "Date",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 48
 		},
 		"dateDay": {
 			"type": "string",
@@ -104,7 +106,8 @@
 			"default": "Saturday",
 			"description": "Set large in the highlight: a weekday (Saturday) or a date (18 March). Leave it empty for no date cell.",
 			"group": "Date",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 48
 		},
 		"dateTime": {
 			"type": "string",
@@ -112,7 +115,8 @@
 			"default": "10:00 to 13:00",
 			"description": "The time, or the rest of the date.",
 			"group": "Date",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 72
 		},
 		"facts": {
 			"type": "list",
@@ -126,7 +130,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Where"
+					"default": "Where",
+					"maxLength": 60
 				},
 				"value": {
 					"type": "string",
@@ -151,7 +156,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -166,7 +172,8 @@
 			"type": "string",
 			"label": "Secondary route label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",

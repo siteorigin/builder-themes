@@ -419,8 +419,8 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           description: 'The age groups at the setting: the age range, the room, the routine and the practical information for each.',
           archiveSort: { field: 'field.order', direction: 'asc' },
           fields: {
-            ageRange: { type: 'string', label: 'Age range', default: '', description: 'The setting’s own ranges, such as "About 6 to 18 months".' },
-            roomName: { type: 'string', label: 'Room', default: '' },
+            ageRange: { type: 'string', label: 'Age range', default: '', maxLength: 100, description: 'The setting’s own ranges, such as "About 6 to 18 months".' },
+            roomName: { type: 'string', label: 'Room', default: '', maxLength: 100 },
             routeLabel: { type: 'string', label: 'Link text', default: '', description: 'The words of the link to this group, such as "See the Acorns group".' },
             order: { type: 'number', label: 'Order', default: 0, description: 'The order the groups are listed in, smallest first.' },
             highlights: {
@@ -458,7 +458,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               max: 6,
               titleField: 'title',
               fields: {
-                time: { type: 'string', label: 'Time', default: '' },
+                time: { type: 'string', label: 'Time', default: '', maxLength: 64 },
                 title: { type: 'string', label: 'Step', default: '' },
                 description: { type: 'string', label: 'Description', default: '', multiline: true },
                 drawing: {

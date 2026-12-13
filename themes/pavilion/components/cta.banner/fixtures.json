@@ -125,7 +125,7 @@
 				"type": "url",
 				"target": "https://example.com/dates"
 			},
-			"secondaryLabel": "Read the visitor guide before your first visit to the hall, with directions and access details",
+			"secondaryLabel": "Read the guide to getting here and using the step-free entrance",
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/visit"

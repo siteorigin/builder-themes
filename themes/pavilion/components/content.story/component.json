@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Back link label",
 			"default": "",
-			"group": "Back link"
+			"group": "Back link",
+			"maxLength": 72
 		},
 		"backLink": {
 			"type": "link",
@@ -83,7 +84,8 @@
 			"type": "string",
 			"label": "Words over the author",
 			"default": "Told by",
-			"group": "Who and when"
+			"group": "Who and when",
+			"maxLength": 48
 		},
 		"author": {
 			"type": "string",
@@ -103,7 +105,8 @@
 			"label": "Related link label",
 			"default": "",
 			"group": "Who and when",
-			"description": "Name the related programme. It stays as plain text if a related link is absent."
+			"description": "Name the related programme. It stays as plain text if a related link is absent.",
+			"maxLength": 64
 		},
 		"aboutLink": {
 			"type": "link",

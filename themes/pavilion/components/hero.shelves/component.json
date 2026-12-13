@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -76,7 +77,8 @@
 			"label": "Button label",
 			"default": "",
 			"group": "Action",
-			"description": "Add a label and a destination to show this button."
+			"description": "Add a label and a destination to show this button.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",

@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -76,20 +77,23 @@
 			"type": "string",
 			"label": "Monthly button",
 			"default": "Monthly",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 72
 		},
 		"annualLabel": {
 			"type": "string",
 			"label": "Annual button",
 			"default": "Annual",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 72
 		},
 		"switchLabel": {
 			"type": "string",
 			"label": "Switch name",
 			"default": "Billing period",
 			"description": "What screen readers call the pair of buttons.",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 72
 		},
 		"plans": {
 			"type": "list",
@@ -112,12 +116,14 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan.",
+					"maxLength": 56
 				},
 				"monthlyPrice": {
 					"type": "string",
 					"label": "Monthly price",
-					"default": ""
+					"default": "",
+					"maxLength": 48
 				},
 				"monthlyNote": {
 					"type": "string",
@@ -127,7 +133,8 @@
 				"annualPrice": {
 					"type": "string",
 					"label": "Annual price",
-					"default": ""
+					"default": "",
+					"maxLength": 48
 				},
 				"annualNote": {
 					"type": "string",
@@ -156,7 +163,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 72
 				},
 				"actionLink": {
 					"type": "link",

@@ -22,7 +22,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -151,7 +152,8 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
-			"default": ""
+			"default": "",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",

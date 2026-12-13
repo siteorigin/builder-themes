@@ -20,7 +20,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -75,7 +76,8 @@
 			"label": "Primary button label",
 			"default": "",
 			"group": "Actions",
-			"description": "Add a label and a destination to show this button."
+			"description": "Add a label and a destination to show this button.",
+			"maxLength": 72
 		},
 		"primaryLink": {
 			"type": "link",
@@ -91,7 +93,8 @@
 			"label": "Secondary link label",
 			"default": "",
 			"group": "Actions",
-			"description": "Add a label and a destination to show this link."
+			"description": "Add a label and a destination to show this link.",
+			"maxLength": 72
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -116,19 +119,22 @@
 					"label": "Date",
 					"default": "20",
 					"sampleDefault": true,
-					"description": "Use a day number or a short range for the largest type. Longer dates wrap. Clear the date to remove its whole day from the stage."
+					"description": "Use a day number or a short range for the largest type. Longer dates wrap. Clear the date to remove its whole day from the stage.",
+					"maxLength": 40
 				},
 				"day": {
 					"type": "string",
 					"label": "Day",
 					"default": "Saturday",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"note": {
 					"type": "string",
 					"label": "Detail",
 					"default": "",
-					"description": "Optional, such as Opening keynote at 9:30."
+					"description": "Optional, such as Opening keynote at 9:30.",
+					"maxLength": 110
 				},
 				"crew": {
 					"type": "enum",

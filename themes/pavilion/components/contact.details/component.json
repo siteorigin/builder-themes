@@ -21,7 +21,8 @@
 			"label": "Eyebrow",
 			"default": "Contact",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -159,7 +160,8 @@
 			"label": "Action label",
 			"default": "",
 			"group": "Action",
-			"description": "Give the button both a label and a destination to show it."
+			"description": "Give the button both a label and a destination to show it.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",

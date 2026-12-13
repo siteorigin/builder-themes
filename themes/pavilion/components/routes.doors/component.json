@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Label above the heading",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",

@@ -359,9 +359,9 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             objectives: { type: 'richtext', label: 'What we work on', default: [] },
             sessionStructure: { type: 'richtext', label: 'How a session runs', default: [] },
             question: { type: 'string', label: 'Marked line', default: '', description: 'A line as a learner on this programme might write it, shown large at the top of the page. A fraction typed as 1/2 is set as one.' },
-            attempt: { type: 'string', label: 'First answer', default: '', description: 'Shown crossed out.' },
-            answer: { type: 'string', label: 'Right answer', default: '', description: 'Shown beside it, highlighted.' },
-            remark: { type: 'string', label: 'Teacher’s note', default: '', multiline: true },
+            attempt: { type: 'string', label: 'First answer', default: '', maxLength: 80, description: 'Shown crossed out.' },
+            answer: { type: 'string', label: 'Right answer', default: '', maxLength: 80, description: 'Shown beside it, highlighted.' },
+            remark: { type: 'string', label: 'Teacher’s note', default: '', maxLength: 160, multiline: true },
             lesson: {
               type: 'list',
               label: 'A session, worked through',
@@ -369,7 +369,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               titleField: 'title',
               description: 'Shown on squared paper in place of How a session runs.',
               fields: {
-                working: { type: 'string', label: 'Working', default: '', description: 'The line as it would be written down. [5] draws a box, [ ] an empty one, and stars highlight, such as *15*.' },
+                working: { type: 'string', label: 'Working', default: '', maxLength: 160, description: 'The line as it would be written down. [5] draws a box, [ ] an empty one, and stars highlight, such as *15*.' },
                 title: { type: 'string', label: 'Title', default: '' },
                 description: { type: 'string', label: 'Description', default: '', multiline: true }
               },

@@ -31,7 +31,8 @@
 			"label": "Eyebrow",
 			"default": "Programme",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -102,13 +103,15 @@
 					"type": "string",
 					"label": "Length",
 					"default": "",
-					"description": "How long it runs, such as 45 minutes. Shown under the time. Leave it empty to show none."
+					"description": "How long it runs, such as 45 minutes. Shown under the time. Leave it empty to show none.",
+					"maxLength": 64
 				},
 				"label": {
 					"type": "string",
 					"label": "Label",
 					"default": "",
-					"description": "A short label above the title, such as the track or the kind of session. Words, never a colour alone."
+					"description": "A short label above the title, such as the track or the kind of session. Words, never a colour alone.",
+					"maxLength": 80
 				},
 				"title": {
 					"type": "string",
@@ -212,7 +215,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",

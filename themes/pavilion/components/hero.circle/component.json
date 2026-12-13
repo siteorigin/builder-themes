@@ -18,7 +18,8 @@
 			"type": "string",
 			"label": "Back link label",
 			"default": "",
-			"group": "Back link"
+			"group": "Back link",
+			"maxLength": 72
 		},
 		"backLink": {
 			"type": "link",
@@ -121,7 +122,8 @@
 			"label": "Label",
 			"default": "",
 			"group": "Invitation",
-			"description": "Add a label and a destination to show this button."
+			"description": "Add a label and a destination to show this button.",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",

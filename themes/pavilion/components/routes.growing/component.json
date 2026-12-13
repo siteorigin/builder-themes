@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -117,7 +118,8 @@
 					"type": "string",
 					"label": "Link text",
 					"default": "",
-					"description": "An optional invitation such as Visit the Acorns room. When you link the group, the whole area can be pressed."
+					"description": "An optional invitation such as Visit the Acorns room. When you link the group, the whole area can be pressed.",
+					"maxLength": 72
 				},
 				"link": {
 					"type": "link",
