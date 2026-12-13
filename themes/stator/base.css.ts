@@ -17,7 +17,10 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * hide the values scrolling under them: a soft, dark or brand ground's own colour, and the page's elsewhere.
  * Stage links use the text ink. The action fill (orange on green in Field) is chosen for controls, not small text.
  */
-const SURFACES = `:where(
+// Even a zero-specificity surface on a component takes precedence over these defaults. Loading the site
+// stylesheet after the component must never reset its action colour or focus ring.
+const SURFACES = `@layer stator-surfaces {
+:where(
   [class*='--tone-'], .so-surface,
   .so-form, .so-overlay
 ) {
@@ -27,6 +30,11 @@ const SURFACES = `:where(
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
 :where(${ends('--tone-stage')}) {
   --so-surface-link: var(--so-color-on-stage);
+  --so-surface-ink: var(--so-color-stage-action);
+  --so-surface-ink-text: var(--so-color-on-stage-action);
+  --so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action) 88%, var(--so-color-stage));
+  --so-surface-ink-secondary: currentColor;
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
   --so-table-pin-fill: var(--so-color-stage);
 }
 :where(${ends('--tone-inverse')}) {
@@ -44,6 +52,7 @@ const SURFACES = `:where(
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
   --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+}
 }`;
 
 
@@ -157,7 +166,7 @@ p { text-wrap: pretty; }
 :lang(ja) :is(h1, h2, h3, h4, h5, h6, p) { word-break: auto-phrase; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 img, svg { display: block; max-width: 100%; }
-a { color: inherit; }
+:where(a) { color: inherit; }
 /* A phone number or email address keeps its own order inside right-to-left text: what the link says decides which
    way it runs, so "+1 555 0134" reads left to right while an Arabic "Call us" still reads right to left. */
 a:is([href^='tel:' i], [href^='mailto:' i]) { unicode-bidi: plaintext; }
@@ -189,11 +198,12 @@ ${SURFACES}
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
 
-.so-link { color: var(--so-surface-link, var(--so-surface-ink, var(--so-color-brand))); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 82%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+:where(.so-link) { color: var(--so-surface-link, var(--so-surface-ink, var(--so-color-brand))); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 82%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
 @media (hover: hover) { :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 
-.so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
+/* Keep the component's treatment of the current page and selected links in either stylesheet order. */
+:where(.so-plain-link) { background: var(--so-btn-bg, none); text-decoration: none; }
 @media (hover: hover) { .so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; } }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
 :where(button:is(.so-link, .so-plain-link)) { padding: 0; border: 0; font: inherit; text-align: inherit; cursor: pointer; }
@@ -262,7 +272,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
 
 /* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
-.so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
+:where(.so-carousel__status) { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: 50%;
   /* Half the ground's ink: a control's edge at 3:1 on every ground, where a hairline is only a divider's. */
@@ -288,7 +298,9 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   border-color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand));
 }
 
-.so-btn {
+/* These are defaults for the resting button. A component can adjust a target, e.g. to fit both actions
+   beside one another on a phone. A single component class wins in previews and on an exported page. */
+:where(.so-btn) {
   /* None of a secondary button's heavier edge to give, unless it is one: never inherited from a button around it. */
   --so-btn-edge-give: 0px;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
@@ -312,7 +324,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :is(a, button).so-btn:active { transform: scale(0.98); transition-duration: 80ms; }
 /* Pressing still answers with its colour, without the movement. */
 @media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
-.so-btn--primary {
+:where(.so-btn--primary) {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
   --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
 }
@@ -324,7 +336,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    out of the padding (--so-btn-edge-give, which a component with padding of its own subtracts too, and a secondary
    button drawn filled sets to 0px), so the button stays the size of a primary one beside it. Without the site's
    stylesheet of styles, it is drawn as these styles' defaults draw it. */
-.so-btn--secondary {
+:where(.so-btn--secondary) {
   --so-btn-edge-give: calc(var(--so-space-button-secondary-edge, 1px) - 1px);
   color: var(--so-btn-fg, var(--so-surface-ink-secondary, var(--so-color-button-secondary, currentColor)));
   border-width: var(--so-space-button-secondary-edge, 1px);
@@ -333,17 +345,17 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 }
 /* The whole button the pointer is over takes a faint tint, so the hover shows the surface a click lands on. */
 @media (hover: hover) { :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
-.so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-link, var(--so-surface-ink, var(--so-color-brand))); background: none; }
+:where(.so-btn--text) { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-link, var(--so-surface-ink, var(--so-color-brand))); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
-@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
+@media (any-pointer: coarse), (max-width: 767.98px) { :where(.so-btn--text) { min-height: 44px; min-width: 44px; } }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }
-.so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
+:where(.so-btn--light) { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
 @media (hover: hover) { :is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); } }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled
    button, a heavier underline on a text button or link. After the buttons' own rules, which they
@@ -352,8 +364,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 :is(.so-btn--primary, .so-btn--light):where([aria-selected='true'], [aria-pressed='true']) { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--so-btn-fg, currentColor) 72%, transparent); }
 :is(.so-btn--text, .so-link, .so-plain-link):where([aria-selected='true'], [aria-pressed='true']) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
-.so-img { width: 100%; height: auto; object-fit: cover; filter: brightness(var(--so-picture-light, 1)); }
-.so-img--placeholder {
+/* The component defines the crop, from a contained wordmark to an edge-to-edge cover. Generated sites can
+   load the shared rules last, so picture, placeholder and icon sizes here are defaults. */
+:where(.so-img) { width: 100%; height: auto; object-fit: cover; filter: brightness(var(--so-picture-light, 1)); }
+:where(.so-img--placeholder) {
   display: grid; place-items: center; width: 100%; min-height: 160px; aspect-ratio: 4 / 3;
   /* A quiet frame with its own ground and ink: muted on the soft ground (a checked pair), or on a dark or brand section
      that section's ink on its own ground, lightly tinted, so it neither vanishes nor outshines the section. */
@@ -361,9 +375,9 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-surface-alt)) 8%, var(--so-surface-ink-text, var(--so-color-surface-alt)));
   color: var(--so-surface-ink, var(--so-color-muted));
 }
-.so-img--placeholder svg { width: 36px; height: 36px; }
+:where(.so-img--placeholder svg) { width: 36px; height: 36px; }
 
-.so-icon { width: 1.25em; height: 1.25em; flex: none; }
+:where(.so-icon) { width: 1.25em; height: 1.25em; flex: none; }
 .so-divider { border: 0; border-top: 1px solid var(--so-color-border); margin: 0; width: 100%; }
 
 .so-rich--check, .so-rich--bullet { display: grid; gap: 0.65em; }
@@ -498,7 +512,7 @@ ${SHARED_BASE_CSS}
 body { font-feature-settings: 'cv05' 1, 'ss03' 1; }
 h1, h2 { font-feature-settings: normal; }
 /* Buttons are square-shouldered controls with one pale inner edge on the primary, never a glow. */
-.so-btn--primary { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), var(--so-shadow-sm); }
+:where(.so-btn--primary) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), var(--so-shadow-sm); }
 .so-btn--primary:where(:active) { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.18); }
 /* Code and commands wherever rich text holds them: no ligatures (a flag's -- stays two hyphens), framed as a terminal. */
 .so-rich code { font-family: var(--so-font-mono); font-size: 0.9em; padding: 0.1em 0.35em; border-radius: var(--so-radius-sm); background: color-mix(in srgb, currentColor 8%, transparent); overflow-wrap: anywhere; font-variant-ligatures: none; }

@@ -203,7 +203,7 @@
 	}
 
 	@media (max-width: 479.98px) {
-		:where(.cta__actions) > :global(*) {
+		:where(.cta__actions) > :global(.cta__action) {
 			width: 100%;
 		}
 		:where(.cta__actions) :global(.cta__link) {
