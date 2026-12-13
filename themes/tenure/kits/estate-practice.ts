@@ -111,7 +111,7 @@ const find = (title: string, description: string) => ({ title, description });
 
 /** Each opening list takes its names and prices from the schedule it links to. */
 const feeSummary = ({ name, price, period }: { name: string; price: string; period: string }) => ({
-  category: '', name, price: period ? `${price} ${period}` : price, description: '', tags: ''
+  category: '', name, price, period, description: '', tags: '', link: null
 });
 const feeDetails = (text: string) => ({
   badge: '', pricePrefix: '', actionLabel: '', actionLink: null,
@@ -477,7 +477,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'summary', tone: 'muted' } }),
         b.place('pricing.menu', {
           heading: 'The estate pays',
-          lead: 'Executors pay nothing personally. Fees are before tax.',
+          lead: 'In this example we bill the estate. The figures below exclude tax.',
           actionLabel: 'What we do for executors',
           actionLink: { type: 'anchor', target: ESTATE_FEES.anchor },
           items: executorFees.map(feeSummary),
