@@ -394,6 +394,12 @@
 				},
 				"minimal": {
 					"label": "One row"
+				},
+				"credits": {
+					"label": "Film credits"
+				},
+				"ribbon": {
+					"label": "Tied with a ribbon"
 				}
 			}
 		}

@@ -4,7 +4,9 @@
 	 * `column` names) and one of contact details, every group hung from a heavy 2px rule, then the site's name set huge
 	 * across the foot (fitted to the footer's width from the name's own width: one line for a short name, two at most for
 	 * a long one) over a small row for the copyright and legal links. "One row" sets the tagline beside a single row
-	 * of every link instead. Dark by default.
+	 * of every link instead. "Film credits" sets every group as a credit down one centre line, its title at one side and
+	 * its links at the other, and closes on the name as a title card. "Tied with a ribbon" runs a ribbon across the foot,
+	 * tied once over the name, which heads the first column. Dark by default.
 	 * With "Show logo" the site's logo stands in the first column, with the name still set across the foot (hidden, but
 	 * read by screen readers, with "Show site name" off). A Signup form in the Newsletter sign-up slot stands across the
 	 * footer above the name, on every page that shows the footer.
@@ -70,7 +72,7 @@
 	/** How many groups of links stand beside the brand: the columns, and the contact details. */
 	const groups = $derived(columns.length + (has(contact) ? 1 : 0));
 	/** Whether the first column has anything to hold: a logo, a tagline or social links. */
-	const hasBrand = $derived(logoShown || has(tagline) || has(social));
+	const hasBrand = $derived(logoShown || has(tagline) || has(social) || (variant_layout === 'ribbon' && named));
 	/**
 	 * How the name across the foot is fitted. Its width is estimated in ems from its characters (narrow, wide, capitals,
 	 * CJK at a full em each, less a little for the display face's tight tracking), so CSS can size it to the footer's
@@ -100,11 +102,30 @@
 	});
 </script>
 
+<!-- The site's name: across the foot, or at the head of the first column under the ribbon. -->
+{#snippet signature()}
+	{#if named}
+		<p data-so-text={so_text?.('siteName')} class={['footer__name', nameFit.long && 'footer__name--long', nameFit.cjk && 'footer__name--cjk', nameFit.hangul && 'footer__name--hangul', nameHidden && 'so-visually-hidden', so_o?.brand]} style:--footer-name-em={nameFit.em}>{siteName}</p>
+	{/if}
+{/snippet}
+
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, `footer--groups-${groups}`, columns.length > 1 && 'footer--columns', !hasBrand && 'footer--brandless', so_o?.root, className]} id={so_id} data-search-ignore>
+	{#if variant_layout === 'ribbon'}
+		<div class="footer__ribbon" aria-hidden="true">
+			<svg class="footer__bow" viewBox="0 0 240 176" fill="currentColor">
+				<path d="M112 62C96 78 84 112 52 160L74 154L86 172C104 136 116 100 124 70Z" />
+				<path d="M120 66C140 86 168 104 206 112L198 128L212 142C166 134 130 110 108 74Z" />
+				<path fill-rule="evenodd" d="M118 62C92 28 44-2 18 12C-8 28 14 84 118 72ZM102 62C56 64 30 46 34 34C40 20 76 36 102 62Z" />
+				<path fill-rule="evenodd" d="M114 60C138 16 190-6 218 8C248 24 214 80 114 72ZM132 61C180 62 204 42 198 30C190 16 154 32 132 61Z" />
+				<path class="footer__knot" d="M102 52C108 46 124 45 130 51C135 58 134 74 128 80C121 86 108 85 103 79C98 72 98 58 102 52Z" />
+			</svg>
+		</div>
+	{/if}
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__top', so_o?.columns]}>
 			{#if hasBrand}
 				<div class={['footer__brand', so_o?.brandColumn]}>
+					{#if variant_layout === 'ribbon'}{@render signature()}{/if}
 					{#if logoShown}
 						<div class="footer__lockup">
 							<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
@@ -152,10 +173,8 @@
 				</div>
 			{/if}
 		</div>
-		{@render slot_newsletter?.()}
-		{#if named}
-			<p data-so-text={so_text?.('siteName')} class={['footer__name', nameFit.long && 'footer__name--long', nameFit.cjk && 'footer__name--cjk', nameFit.hangul && 'footer__name--hangul', nameHidden && 'so-visually-hidden', so_o?.brand]} style:--footer-name-em={nameFit.em}>{siteName}</p>
-		{/if}
+		{#if slot_newsletter}<div class="footer__signup">{@render slot_newsletter()}</div>{/if}
+		{#if variant_layout !== 'ribbon'}{@render signature()}{/if}
 		<div class="footer__bottom">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
@@ -366,6 +385,16 @@
 	:where(.footer__inner) :global(.so-form) {
 		margin-block-start: var(--so-space-2xl);
 	}
+	/* A plain form has no ground of its own, so on the dark footer it stands on paper. */
+	.footer__signup:where(.footer--tone-default *):where(:has(> :global(.so-form--tone-default))) {
+		margin-block-start: var(--so-space-2xl);
+		padding-inline: var(--so-space-lg);
+		background: var(--so-color-surface);
+		text-align: start;
+	}
+	:where(.footer--tone-default .footer__signup) :global(.so-form--tone-default) {
+		margin-block-start: 0;
+	}
 	:where(.footer--layout-minimal .footer__inner) :global(.so-form) {
 		margin-block-start: var(--so-space-xl);
 	}
@@ -451,6 +480,152 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 
+	/* Film credits: every group is a credit, its title ending at the centre line and its links starting after it, then
+	   the name as the closing title. */
+	.footer__inner:where(.footer--layout-credits *) {
+		align-items: center;
+		text-align: center;
+	}
+	.footer__top:where(.footer--layout-credits *) {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--so-space-lg);
+		width: 100%;
+	}
+	.footer__brand:where(.footer--layout-credits *) {
+		align-items: center;
+		padding-block-start: 0;
+		border-block-start: none;
+	}
+	.footer__tagline:where(.footer--layout-credits *) {
+		max-width: 26em;
+		text-wrap: balance;
+	}
+	.footer__group:where(.footer--layout-credits *) {
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		align-items: start;
+		gap: var(--so-space-lg);
+		width: 100%;
+		max-width: 40rem;
+		padding-block-start: 0;
+		border-block-start: none;
+		text-align: start;
+	}
+	.footer__heading:where(.footer--layout-credits *) {
+		justify-content: end;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-align: end;
+		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+	.footer__list:where(.footer--layout-credits *) {
+		grid-column: 2;
+		gap: 0;
+	}
+	:where(.footer--layout-credits .footer__list) :global(.footer__link) {
+		--so-btn-fg: currentColor;
+		color: inherit;
+	}
+	.footer__name:where(.footer--layout-credits *) {
+		max-width: 100%;
+		margin-inline-start: 0;
+		font-size: var(--so-text-h2-size);
+		line-height: 1.04;
+	}
+	.footer__bottom:where(.footer--layout-credits *) {
+		flex-direction: column;
+		align-items: center;
+		margin-block-start: var(--so-space-md);
+		padding-block-start: 0;
+		border-block-start: none;
+	}
+	.footer__copyright:where(.footer--layout-credits *) {
+		order: 0;
+	}
+	.footer__legal:where(.footer--layout-credits *) {
+		justify-content: center;
+	}
+
+	/* Tied with a ribbon: one band in the footer's ink from edge to edge, tied in a loose bow over the name. */
+	.footer:where(.footer--layout-ribbon) {
+		--footer-band: 1.5rem;
+		--footer-bow: 10rem;
+		padding-block-start: var(--so-space-2xl);
+	}
+	.footer__ribbon {
+		position: relative;
+		height: calc(var(--footer-bow) * 0.74);
+		margin-block-end: var(--so-space-lg);
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		padding-inline: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2);
+	}
+	.footer__ribbon::before {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: calc(var(--footer-bow) * 0.28 - var(--footer-band) / 2);
+		height: var(--footer-band);
+		background: currentColor;
+	}
+	.footer__bow {
+		position: relative;
+		display: block;
+		width: var(--footer-bow);
+		height: auto;
+		overflow: visible;
+	}
+	/* Each turn of the ribbon is edged in the ground's colour, so the crossings show. */
+	.footer__bow path {
+		stroke: var(--so-color-footer, var(--so-color-inverse));
+		stroke-width: 3;
+		stroke-linejoin: round;
+	}
+	.footer__bow:where(.footer--tone-light *) path {
+		stroke: var(--so-color-surface-alt);
+	}
+	.footer__brand:where(.footer--layout-ribbon *) {
+		container-type: inline-size;
+	}
+	.footer__brand:where(.footer--layout-ribbon *),
+	.footer__group:where(.footer--layout-ribbon *) {
+		padding-block-start: 0;
+		border-block-start: none;
+	}
+	.footer__name:where(.footer--layout-ribbon *) {
+		margin-block-start: 0;
+		margin-inline-start: 0;
+		/* Never wider than its column. */
+		font-size: clamp(var(--so-text-h3-size), calc(94cqi / var(--footer-name-em)), var(--so-text-h1-size));
+		line-height: 1;
+	}
+	.footer__name:where(.footer--layout-ribbon .footer__name--long) {
+		font-size: min(var(--so-text-h2-size), 11cqi);
+		line-height: 1.04;
+	}
+	.footer__bottom:where(.footer--layout-ribbon *) {
+		padding-block-start: 0;
+		border-block-start: none;
+	}
+
+	@media (max-width: 1023.98px), (any-pointer: coarse) {
+		/* A credit's title stands level with its first link, which is a full touch target here. */
+		.footer__heading:where(.footer--layout-credits *) {
+			align-items: center;
+			min-height: 44px;
+		}
+	}
+	@media (min-width: 1024px) {
+		.footer:where(.footer--layout-ribbon) {
+			--footer-band: 2rem;
+			--footer-bow: 14rem;
+		}
+	}
+
 	/* Below desktop, and on a touch screen of any width, each link is a full touch target. */
 	@media (max-width: 1023.98px), (any-pointer: coarse) {
 		:where(.footer__top, .footer__bottom) :global(.footer__link) {
@@ -525,6 +700,17 @@
 		.footer__copyright {
 			flex-shrink: 1;
 			order: 1;
+		}
+	}
+	@media (max-width: 767.98px) {
+		.footer__group:where(.footer--layout-credits *) {
+			gap: var(--so-space-md);
+		}
+		.footer__top:where(.footer--layout-credits *) {
+			gap: var(--so-space-md);
+		}
+		.footer__legal:where(.footer--layout-credits *) {
+			justify-content: center;
 		}
 	}
 	/* On the narrowest screens half the row is too short for an email address, so the groups stack. */

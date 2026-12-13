@@ -675,12 +675,13 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Documentary, brand and commercial films, planned in the open.',
-        linksHeading: 'Explore',
+        linksHeading: 'Films',
+        links2Heading: 'Studio',
         links: [
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
           { label: 'Film stills', link: pageLink('reel'), column: '1' },
-          { label: 'Services', link: pageLink('services'), column: '1' },
-          { label: 'Team', link: pageLink('team'), column: '1' }
+          { label: 'Services', link: pageLink('services'), column: '2' },
+          { label: 'Team', link: pageLink('team'), column: '2' }
         ],
         contactHeading: 'Briefs',
         contact: [
@@ -688,7 +689,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
           { label: 'hello@example.com', link: EMAIL }
         ],
         copyright: '© {year} {siteName}.'
-      }, { variant: { layout: 'minimal' } })
+      }, { variant: { layout: 'credits' } })
     ]
   }
 );

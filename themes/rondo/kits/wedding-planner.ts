@@ -14,7 +14,7 @@
  * Menu order (pages first, then collections marked inMenu): Packages, Process, About, Celebrations. The header's
  * project action is "Enquire about your date".
  *
- * Home order: a concise statement (hero.split); selected celebrations (blog.posts, grid); the package overview
+ * Home order: a concise statement (hero.turn); selected celebrations (blog.posts, grid); the package overview
  * (features.bento); the planner (content.media, the one dark band); a practical FAQ; a
  * short date-and-place enquiry (contact.form).
  *
@@ -191,17 +191,17 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
       '{siteName} plans and designs weddings, suppers and elopements, from the first call to the last dance.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: wedding planning and design, with three packages and a year of good company.', inMenu: false }, (b) => [
-        b.place('hero.split', {
-          eyebrow: 'Wedding planner',
+        // The first dance from straight overhead, the skirt one great circle turning on the kit's pink.
+        b.place('hero.turn', {
+          eyebrow: '',
           heading: 'Weddings with a point of view.',
           lead: 'Big suppers, civic ceremonies and elopements for two, around Aldermere and along the Saltings coast.',
           primaryLabel: 'Enquire about your date',
           primaryLink: pageLink('enquire'),
           secondaryLabel: 'See recent celebrations',
           secondaryLink: collectionLink('celebrations'),
-          image: sampleImage('gd-celebration')
-        // The celebration itself first, held at the photograph's top so both heads stay whole, then the statement.
-        }, { variant: { layout: 'cover' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { base: { objectPosition: '50% 0%' } } } }),
+          image: sampleImage('gd-dance')
+        }),
         b.place('blog.posts', {
           eyebrow: 'Selected celebrations',
           heading: 'An orchard, a town hall, a headland',
@@ -435,16 +435,12 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'enquire', title: 'Enquire', route: '/enquire/', description: 'Enquire about your date with {siteName}. An unknown date or venue is welcome.', inMenu: false }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Enquire',
-          heading: 'Enquire about your date',
-          lead: 'A date here is a request, not a booking. We do not hold dates until a package is agreed.',
-          image: sampleImage('gd-coast')
-        }, { variant: { tone: 'brand', layout: 'side' }, overrides: { media: { base: { objectPosition: '32% 50%' } } } }),
+        // The page opens on the card itself.
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Two answers are enough',
-          lead: 'Your names and an email. Leave the rest open, or answer “we do not know yet”.',
+          heading: 'Enquire about your date',
+          headingLevel: 'h1',
+          lead: 'Your names and an email are enough. It is a request, not a booking: we hold no date until a package is agreed.',
           fields: [
             { label: 'Your names', name: 'names', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -469,7 +465,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. We have your enquiry and will reply within three working days.',
           errorMessage: 'We could not confirm that your enquiry arrived. Please try again, or email us.',
           privacyNotice: toRichText('We use what you send only to reply to your enquiry.')
-        }, { variant: { layout: 'invitation' } })
+        }, { variant: { layout: 'invitation', tone: 'inverse' } })
       ])
     ],
     collections: [
@@ -625,7 +621,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           { label: EMAIL, link: { type: 'email', target: EMAIL } },
           { label: PHONE_LABEL, link: { type: 'tel', target: PHONE_LINK } }
         ]
-      })
+      }, { variant: { layout: 'ribbon' } })
     ]
   }
 );

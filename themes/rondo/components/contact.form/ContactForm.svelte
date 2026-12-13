@@ -593,6 +593,7 @@
 <!-- The form itself, after the rail; or before it when the form is written out as an invitation, the other ways in following. -->
 {#snippet formBody()}
 	<div class={['so-form__body', so_o?.body, besideForm && so_o?.formSide, variant_layout === 'form-first' && so_o?.formStart, variant_layout === 'marks' && so_o?.formBeside]}>
+		{#if variant_layout === 'invitation'}{@render introduction()}{/if}
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -715,7 +716,7 @@
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${rail ? variant_layout : 'default'}`, !ready && 'so-form--off', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', rail && 'so-form__inner--split', picture && longOpening && 'so-form__inner--overlap', so_o?.container]}>
-		{#if over}{@render introduction()}{/if}
+		{#if over && variant_layout !== 'invitation'}{@render introduction()}{/if}
 		{#if variant_layout === 'invitation'}{@render formBody()}{/if}
 		{#if rail && (direct || !over)}
 			<div class={['so-form__rail', setup && direct && 'so-form__rail--setup', so_o?.rail, besideForm && so_o?.introSide, variant_layout === 'form-first' && so_o?.introEnd, variant_layout === 'marks' && so_o?.asideEnd]}>
@@ -2490,8 +2491,12 @@
 		}
 	}
 
-	/* Invitation. The form is the card itself, still to be filled in: one centred column inside a fine border, each answer
-	   written large on its own line. The other ways in stand under it, after the form. */
+	/* Invitation. The form is the card itself, still to be filled in: a tall arch with a fine border inside its edge, the
+	   opening words under its curve and each answer written large on its own line. The card is paper on any ground. The
+	   other ways in stand under it, after the form. */
+	.so-form:where(.so-form--layout-invitation) {
+		padding-block-start: var(--so-space-xl);
+	}
 	.so-form__inner:where(.so-form--layout-invitation *) {
 		display: flex;
 		flex-direction: column;
@@ -2504,23 +2509,58 @@
 		width: 100%;
 		max-width: none;
 	}
-	.so-form__intro:where(.so-form--layout-invitation *) {
-		align-items: center;
-	}
 	.so-form__body:where(.so-form--layout-invitation *) {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		--so-form-ink: var(--so-color-text);
+		--so-form-muted: var(--so-color-muted);
+		--so-form-field: var(--so-color-surface);
+		--so-form-edge: var(--so-color-text);
+		--so-form-edge-hover: var(--so-color-brand);
+		--so-form-tick: var(--so-color-brand);
+		--so-form-on-tick: var(--so-color-on-brand);
+		--so-form-error: var(--so-color-error);
+		--invitation-arch: 100vmax 100vmax 0 0;
+		position: relative;
 		max-width: 46rem;
 		margin: 0;
-		padding: var(--so-space-sm);
+		padding-block: 5.5rem var(--so-space-xl);
+		padding-inline: calc(var(--so-space-sm) + var(--so-space-md));
+		border-radius: var(--invitation-arch);
 		background: var(--so-form-field);
+		color: var(--so-form-ink);
+	}
+	.so-form__body:where(.so-form--layout-invitation *)::before {
+		content: '';
+		position: absolute;
+		inset: var(--so-space-sm);
+		border: 1px solid var(--so-color-brand);
+		border-radius: var(--invitation-arch);
+		pointer-events: none;
+	}
+	.so-form__intro:where(.so-form--layout-invitation *) {
+		position: relative;
+		align-items: center;
+		margin-block-end: var(--so-space-xl);
+	}
+	.so-form__heading:where(.so-form--layout-invitation *) {
+		/* Short lines, which fit the curve. */
+		max-width: 7.5em;
+		text-wrap: balance;
+	}
+	.so-form__lead:where(.so-form--layout-invitation *) {
+		max-width: 26em;
+		text-wrap: balance;
+	}
+	.so-form__required:where(.so-form--layout-invitation *) {
+		color: var(--so-color-brand);
 	}
 	.so-form__form:where(.so-form--layout-invitation *) {
 		--so-form-raised: transparent;
-		border: 1px solid var(--so-color-brand);
-		padding-block: var(--so-space-xl);
-		padding-inline: var(--so-space-md);
-	}
-	.so-form__form:where(.so-form--tone-inverse.so-form--layout-invitation *) {
-		border-color: currentColor;
+		position: relative;
 	}
 	.so-form__label:where(.so-form--layout-invitation *) {
 		font-family: var(--so-text-h3-family);
@@ -2609,8 +2649,9 @@
 		border: 0;
 	}
 	@media (min-width: 768px) {
-		.so-form__form:where(.so-form--layout-invitation *) {
-			padding: var(--so-space-2xl);
+		.so-form__body:where(.so-form--layout-invitation *) {
+			padding-block: 9rem var(--so-space-2xl);
+			padding-inline: calc(var(--so-space-sm) + var(--so-space-2xl));
 		}
 		.so-form__control:where(.so-form--layout-invitation *) {
 			font-size: var(--so-text-h3-size);

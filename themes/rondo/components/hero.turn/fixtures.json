@@ -1,0 +1,203 @@
+{
+	"one-button": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Everything, seen from above",
+			"lead": "We stand where the whole room can be seen, and plan from there.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gd-dance",
+				"alt": "A large round subject seen from straight above"
+			}
+		}
+	},
+	"brand": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Everything, seen from above",
+			"lead": "We stand where the whole room can be seen, and plan from there.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gd-dance",
+				"alt": "A large round subject seen from straight above"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"dark": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Everything, seen from above",
+			"lead": "We stand where the whole room can be seen, and plan from there.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gd-dance",
+				"alt": "A large round subject seen from straight above"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-text": {
+		"props": {
+			"eyebrow": "Surveyors and repairers",
+			"heading": "Accommodation, conservation and responsibility: rooms, records and repairs for the whole of one old building by the water",
+			"lead": "We stand where the whole room can be seen, and plan from there. We stand where the whole room can be seen, and plan from there.",
+			"primaryLabel": "Ask about the whole building at once",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gd-dance",
+				"alt": "A large round subject seen from straight above"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Everything, seen from above",
+			"lead": "We stand where the whole room can be seen, and plan from there.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"narrow-copy": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Everything, seen from above",
+			"lead": "We stand where the whole room can be seen, and plan from there.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gd-dance",
+				"alt": "A large round subject seen from straight above"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"wide-copy": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Everything, seen from above",
+			"lead": "We stand where the whole room can be seen, and plan from there.",
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See the work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gd-dance",
+				"alt": "A large round subject seen from straight above"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 7
+				}
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "",
+			"heading": "هوية وتغليف وموقع يبدو كل منها من عائلة واحدة",
+			"lead": "نصمم هوية العلامة الصغيرة كاملة، من أول رسم للشعار إلى آخر صفحة في الموقع.",
+			"primaryLabel": "ابدأ مشروعًا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "شاهد الأعمال",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"image": {
+				"assetId": "@media:gd-dance",
+				"alt": "A large round subject seen from straight above"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		},
+		"lang": "ar"
+	}
+}

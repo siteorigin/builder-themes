@@ -91,6 +91,7 @@ export const RONDO_MEDIA: PackMediaSource[] = [
   photo('fc-person-1', 'Portrait: Ines Duarte', 'Portrait of Ines Duarte, director'),
   photo('fc-person-2', 'Portrait: Kofi Mensah', 'Portrait of Kofi Mensah, producer'),
   photo('fc-person-3', 'Portrait: Lena Voss', 'Portrait of Lena Voss, director of photography'),
+  cutout('gd-dance', 'First dance from above', 'A couple dancing, seen from straight overhead: an ivory skirt swung out into a circle, a partner in a green suit at its edge'),
   photo('gd-celebration', 'Confetti', 'A couple laughing as they walk down stone steps through confetti, guests clapping on both sides'),
   photo('gd-courtyard', 'Courtyard dinner', 'A long burgundy dinner table laid in a stone courtyard, candles lit before the guests arrive'),
   photo('gd-orchard', 'Orchard supper', 'A long supper table set in an orchard at golden hour'),
