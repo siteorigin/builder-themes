@@ -67,6 +67,7 @@ const detail = (id: string, title: string, note: string, x: number, y: number, z
 const NAV: NavLink[] = [
   ['Work', collectionLink('work')],
   ['Available work', pageLink('available'), 'sub'],
+  ['Print guide', pageLink('print-guide'), 'sub'],
   ['Commissions', pageLink('commissions')],
   ['About', pageLink('about')],
   ['Contact', pageLink('contact')]
@@ -108,7 +109,13 @@ function availableWork(b: ContentBuilder): string {
   const list = b.el('price-list', 'div', {
     name: 'Price list',
     styles: { base: { layout: 'stack', gap: '0px', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } }
-  }, ['available-prints']);
+  }, [
+    'available-prints',
+    b.link('mount-guide', pageLink('print-guide'), 'Compare mounts and frame sizes', 'text', {
+      name: 'Print guide',
+      styles: { base: { marginBlockStart: tok('space.lg'), alignSelf: 'start' } }
+    })
+  ]);
   return b.el('prints', 'section', {
     name: 'Available work',
     styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockEnd: tok('space.2xl') } }
@@ -119,7 +126,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
   {
     id: 'mullion-artist',
     name: 'Artist or illustrator',
-    description: 'A portfolio for a printmaker, painter or illustrator. Hang work at one scale by series, explore each print up close and list available pieces with prices. Includes a commission guide, studio portrait and enquiry form.',
+    description: 'A portfolio for a printmaker, painter or illustrator. Hang work at one scale by series, explore each print up close and list available pieces with prices. Includes a mount comparison, commissions, a studio portrait and an enquiry form.',
     variation: 'ochre',
     siteTypes: ['portfolio', 'personal', 'business'],
     tags: ['artist', 'illustrator', 'illustration', 'printmaker', 'painter', 'art portfolio', 'commissions', 'artwork'],
@@ -215,6 +222,43 @@ export const ARTIST_KIT: SiteKit = siteKit(
           actionLabel: 'Ask about a print',
           actionLink: pageLink('contact')
         }, { variant: { tone: 'muted', layout: 'split' } })
+      ]),
+      kitPage({ key: 'print-guide', title: 'Print guide', route: '/print-guide/', description: 'Try three mounts on the same print, measure a place for the frame and see how an edition is made.' }, (b) => [
+        b.place('media.mount', {
+          eyebrow: 'Print guide',
+          heading: 'How much wall do I need?',
+          headingLevel: 'h1',
+          lead: 'One sheet, three mounts for Small Cloud, Field. Choose a border to see how much space the frame takes.',
+          image: sampleImage('ac-weather-1'),
+          width: 25,
+          height: 25,
+          framed: true,
+          frameWidth: 1.5,
+          frameLabel: 'Frame edge',
+          mounts: [
+            { id: 'narrow', title: 'Narrow', border: 2.5, note: 'For a small space between shelves.' },
+            { id: 'pair', title: 'Standard', border: 5, note: 'The border I use when I hang two prints together.' },
+            { id: 'single', title: 'Wide', border: 8.5, note: 'For a single print on a long wall.' }
+          ],
+          start: 2,
+          note: 'I float the sheet on the mount so you see all four edges. The outside size includes the frame.'
+        }, { overrides: { root: { base: { paddingBlockStart: tok('space.xl') } }, heading: { base: { textStyle: tok('text.h1') } } } }),
+        b.place('faq.list', {
+          eyebrow: '',
+          heading: 'From my bench to your wall',
+          lead: '',
+          image: sampleImage('ac-portrait'),
+          caption: 'Putting the last colour on a print',
+          imageFit: 'contain',
+          openFirst: true,
+          structuredData: false,
+          items: [
+            { id: 'size', question: 'How do I try a size at home?', answer: paragraph('Cut a sheet of newspaper to the outside measurements. Hold it against the wall and take a few steps back. If it will hang above a desk, look again from your chair.') },
+            { id: 'edition', question: 'What does the number in pencil mean?', answer: paragraph('I number the prints I pull from each set of blocks. A mark of 3/20 means the third print in an edition of twenty. The last layer of gouache goes on by hand, so each one differs a little.') },
+            { id: 'frame', question: 'Does the price include a frame?', answer: [{ type: 'p', spans: [{ text: 'The prices on the ' }, { text: 'available work page', link: pageLink('available') }, { text: ' are for the signed print alone. Let me know if you’d like a quote for a mount or a frame as well.' }] }] },
+            { id: 'gift', question: 'Can you send a print as a gift?', answer: paragraph('Yes. Tell me who it’s for and what you’d like the note to say. I’ll send the invoice to you by email and leave it out of the parcel.') }
+          ]
+        }, { variant: { tone: 'muted', layout: 'picture' } })
       ]),
       kitPage({ key: 'commissions', title: 'Commissions', route: '/commissions/', description: 'How a commission works, from first message to delivery.' }, (b) => [
         b.place('hero.split', {
