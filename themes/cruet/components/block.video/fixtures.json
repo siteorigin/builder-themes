@@ -70,5 +70,106 @@
 				}
 			}
 		}
+	},
+	"on-the-bench": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"poster": {
+				"assetId": "@media:dough-hands",
+				"alt": "",
+				"decorative": true
+			},
+			"title": "Scoring the loaf"
+		},
+		"variants": {
+			"tone": "card",
+			"shape": "cinema"
+		}
+	},
+	"square-file": {
+		"props": {
+			"url": {
+				"url": "https://example.org/loaves.mp4"
+			},
+			"poster": {
+				"assetId": "@media:oven-loaves",
+				"alt": "",
+				"decorative": true
+			},
+			"title": ""
+		},
+		"variants": {
+			"shape": "square",
+			"tone": "inverse"
+		}
+	},
+	"phone-film": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"poster": {
+				"assetId": "@media:dough-hands",
+				"alt": "",
+				"decorative": true
+			},
+			"title": "",
+			"caption": "Score the dough just before it goes into the oven."
+		},
+		"variants": {
+			"shape": "portrait"
+		}
+	},
+	"film-rtl": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"poster": {
+				"assetId": "@media:dough-hands",
+				"alt": "",
+				"decorative": true
+			},
+			"title": "خبزنا اليومي",
+			"caption": "قبل أن نفتح أبوابنا"
+		},
+		"variants": {
+			"tone": "inverse",
+			"shape": "wide"
+		}
+	},
+	"unbroken-title": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"poster": {
+				"assetId": "@media:dough-hands",
+				"alt": "",
+				"decorative": true
+			},
+			"title": "WholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemeal"
+		},
+		"variants": {
+			"shape": "cinema"
+		}
+	},
+	"unsupported": {
+		"props": {
+			"url": {
+				"url": "https://example.org/kitchen/"
+			},
+			"caption": "A visit to the bakery"
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"url": {
+				"url": ""
+			}
+		}
 	}
 }

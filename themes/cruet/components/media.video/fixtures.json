@@ -27,9 +27,14 @@
 			"lead": "A short film from the dough bench.",
 			"title": "The first bake of the day",
 			"url": {
-				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+				"url": "https://example.org/loaves.mp4"
 			},
-			"eyebrow": ""
+			"eyebrow": "",
+			"poster": {
+				"assetId": "@media:oven-loaves",
+				"alt": "",
+				"decorative": true
+			}
 		}
 	},
 	"muted-loop": {
@@ -38,10 +43,15 @@
 			"lead": "A short clip that plays silently on repeat.",
 			"title": "Loaves leaving the oven",
 			"url": {
-				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+				"url": "https://example.org/loaves.mp4"
 			},
 			"playback": "loop",
-			"eyebrow": ""
+			"eyebrow": "",
+			"poster": {
+				"assetId": "@media:oven-loaves",
+				"alt": "",
+				"decorative": true
+			}
 		}
 	},
 	"no-heading": {
@@ -51,7 +61,8 @@
 				"url": "https://www.youtube.com/watch?v=abcdefghijk"
 			},
 			"eyebrow": "",
-			"lead": ""
+			"lead": "",
+			"heading": ""
 		}
 	},
 	"no-video": {
@@ -86,11 +97,150 @@
 					"paddingInline": "64px"
 				}
 			},
-			"intro": {
+			"heading": {
 				"base": {
 					"maxWidth": "420px"
 				}
 			}
+		}
+	},
+	"page-title": {
+		"props": {
+			"headingLevel": "h1",
+			"heading": "Behind the counter",
+			"lead": "Our new film will be here on Friday.",
+			"eyebrow": ""
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"on-the-bench": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"poster": {
+				"assetId": "@media:dough-hands",
+				"alt": "",
+				"decorative": true
+			},
+			"title": "Scoring the loaf"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "muted",
+			"shape": "cinema"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			},
+			"mat": {
+				"base": {
+					"maxWidth": "560px"
+				}
+			}
+		}
+	},
+	"square-file": {
+		"props": {
+			"url": {
+				"url": "https://example.org/loaves.mp4"
+			},
+			"poster": {
+				"assetId": "@media:oven-loaves",
+				"alt": "",
+				"decorative": true
+			},
+			"title": "",
+			"heading": ""
+		},
+		"variants": {
+			"shape": "square",
+			"tone": "inverse"
+		}
+	},
+	"phone-film": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"poster": {
+				"assetId": "@media:dough-hands",
+				"alt": "",
+				"decorative": true
+			},
+			"title": ""
+		},
+		"variants": {
+			"shape": "portrait",
+			"layout": "beside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"film-rtl": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"poster": {
+				"assetId": "@media:dough-hands",
+				"alt": "",
+				"decorative": true
+			},
+			"title": "خبزنا اليومي",
+			"eyebrow": "من المخبز",
+			"heading": "صباح في المطبخ",
+			"lead": "من العجين الطازج إلى الخبز الدافئ في دقيقتين."
+		},
+		"variants": {
+			"tone": "inverse",
+			"shape": "wide",
+			"layout": "beside"
+		}
+	},
+	"unbroken-title": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"poster": {
+				"assetId": "@media:dough-hands",
+				"alt": "",
+				"decorative": true
+			},
+			"title": "WholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemealWholemeal"
+		},
+		"variants": {
+			"shape": "cinema",
+			"layout": "beside"
+		}
+	},
+	"unsupported": {
+		"props": {
+			"url": {
+				"url": "https://example.org/kitchen/"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"url": {
+				"url": ""
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
 		}
 	}
 }
