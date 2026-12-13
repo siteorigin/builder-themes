@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours with an optional action. There is no form.",
+	"description": "Point shoppers to the right counter. Show opening hours, directions and contact links on cards or ruled lines, or set one address in large type.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -19,13 +19,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 56
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Contact details",
-			"group": "Text"
+			"default": "Contact the shop",
+			"group": "Text",
+			"maxLength": 142
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,10 +65,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on the best way to reach you and how soon you reply.",
+			"default": "For an order enquiry, include your order number so we can find the right parcel.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 400
 		},
 		"items": {
 			"type": "list",
@@ -81,12 +84,14 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Email"
+					"default": "Email",
+					"maxLength": 100
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": ""
+					"default": "",
+					"maxLength": 240
 				},
 				"link": {
 					"type": "link",
@@ -95,6 +100,13 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"note": {
+					"type": "string",
+					"label": "Extra detail",
+					"default": "",
+					"maxLength": 160,
+					"description": "Add a collecting time, directions or a note about who answers this number."
 				}
 			},
 			"default": [
@@ -122,7 +134,7 @@
 					"id": "item-3",
 					"icon": "map-pin",
 					"label": "Address",
-					"value": "Street address, Town",
+					"value": "14 Market Lane",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -132,7 +144,7 @@
 					"id": "item-4",
 					"icon": "clock",
 					"label": "Hours",
-					"value": "Weekdays, 9am to 5pm",
+					"value": "Monday to Friday, 9 am – 5 pm",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -147,7 +159,8 @@
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"maxLength": 72
 		},
 		"actionLink": {
 			"type": "link",
@@ -157,6 +170,20 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "cards"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -165,7 +192,8 @@
 		"lead",
 		"actionLabel",
 		"items.label",
-		"items.value"
+		"items.value",
+		"items.note"
 	],
 	"outline": {
 		"root": {
@@ -282,6 +310,17 @@
 													"unless": {
 														"$item": "link"
 													}
+												},
+												{
+													"kind": "text",
+													"id": "md-note",
+													"tag": "span",
+													"text": {
+														"$item": "note"
+													},
+													"when": {
+														"$item": "note"
+													}
 												}
 											]
 										}
@@ -390,7 +429,37 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns"
-			]
+			],
+			"variables": {
+				"signScale": {
+					"css": "--contact-sign",
+					"kind": "number",
+					"label": "Sign size",
+					"min": 65,
+					"max": 115,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 65,
+							"label": "Long address"
+						},
+						{
+							"value": 85,
+							"label": "Compact"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 115,
+							"label": "Shopfront"
+						}
+					],
+					"description": "Size of the first contact detail in the large sign layout."
+				}
+			}
 		},
 		"method": {
 			"nodeId": "method",
@@ -413,6 +482,41 @@
 				"minHeight",
 				"color",
 				"background"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "md-label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "md-value",
+			"label": "Contact detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "md-note",
+			"label": "Extra detail",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -463,7 +567,7 @@
 					"label": "Ruled lines"
 				},
 				"sign": {
-					"label": "First one large"
+					"label": "Shop sign"
 				}
 			}
 		}

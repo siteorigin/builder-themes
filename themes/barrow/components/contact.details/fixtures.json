@@ -51,6 +51,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"layout": "cards",
+			"tone": "muted"
 		}
 	},
 	"full-list": {
@@ -137,6 +141,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"layout": "sign",
+			"tone": "campaign"
 		}
 	},
 	"one-item": {
@@ -153,6 +161,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"layout": "cards",
+			"tone": "default"
 		}
 	},
 	"list-only": {
@@ -160,6 +172,10 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": ""
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "inverse"
 		}
 	},
 	"no-methods": {
@@ -187,6 +203,211 @@
 				"base": {
 					"var:introShare": 7
 				}
+			}
+		}
+	},
+	"spare": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "cards"
+		},
+		"props": {
+			"showIcons": false,
+			"actionLabel": "Find the shop",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"items": [
+				{
+					"id": "help",
+					"icon": "mail",
+					"label": "",
+					"value": "orders@example.com",
+					"note": "Mention your order number",
+					"link": {
+						"type": "email",
+						"target": "orders@example.com"
+					}
+				},
+				{
+					"id": "hours",
+					"label": "Pickups",
+					"value": "Wednesday – Saturday",
+					"note": "Ring the bell at the blue door."
+				},
+				{
+					"id": "visit",
+					"label": "Get directions",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		}
+	},
+	"shopfront": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "sign"
+		},
+		"props": {
+			"heading": "Orders and returns",
+			"lead": "",
+			"items": [
+				{
+					"id": "new",
+					"label": "",
+					"value": ""
+				},
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "14 Market Lane",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Monday to Friday, 9 am – 5 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:signScale": 115
+				}
+			}
+		}
+	},
+	"sign-rtl": {
+		"variants": {
+			"tone": "campaign",
+			"layout": "sign"
+		},
+		"lang": "ar",
+		"props": {
+			"eyebrow": "اتصل بنا",
+			"heading": "لديك سؤال عن طلبك؟",
+			"lead": "",
+			"items": [
+				{
+					"id": "order",
+					"icon": "mail",
+					"label": "البريد الإلكتروني",
+					"value": "orders-and-returns@the-workshop.example",
+					"link": {
+						"type": "email",
+						"target": "orders-and-returns@the-workshop.example"
+					}
+				},
+				{
+					"id": "visit",
+					"label": "الهاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "dates",
+					"label": "ساعات العمل",
+					"value": "من الأحد إلى الخميس",
+					"note": "من التاسعة صباحاً حتى الخامسة مساءً"
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:signScale": 65
+				}
+			}
+		}
+	},
+	"partial": {
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		},
+		"props": {
+			"actionLabel": "Find the shop",
+			"items": [
+				{
+					"id": "stale",
+					"icon": "mail",
+					"value": " ",
+					"label": ""
+				},
+				{
+					"id": "address",
+					"label": "Main entrance",
+					"value": "28 Chapel Lane",
+					"note": "Opposite the bus stop."
+				},
+				{
+					"id": "missing",
+					"icon": "phone",
+					"label": "",
+					"value": ""
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "gap",
+					"icon": "mail",
+					"label": "",
+					"value": "",
+					"link": {
+						"type": "email",
+						"target": "orders@example.com"
+					}
+				}
+			],
+			"actionLabel": "",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/guide"
 			}
 		}
 	}
