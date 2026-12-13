@@ -176,12 +176,12 @@ With that rule changed, build the recording as:
 1. **`PreToolUse` on `AskUserQuestion` at a gate** refuses the call unless it holds exactly one question, the gate's,
    with `multiSelect: false`, exactly the three labels SKILL.md uses (Approve, Change, Stop here), and no `answers` or
    `annotations`, and unless the run state has that gate open, its packet passing, and no other session's gate call
-   outstanding for the theme. It then records the call as asked: theme, gate, round, packet digest, `session_id`, `prompt_id`,
-   `tool_use_id`, the question's text. The check and the record are made under the theme's lock (below), so two calls
-   can't both take the slot. A record already answered in the ledger, or left by a session that has ended, is cleared
-   before the slot counts as taken, and a new gate call in the same session replaces that session's outstanding record
-   (a late result for the replaced call then matches nothing and writes nothing), so a crashed recorder or a closed
-   terminal never blocks the gate: the run asks again.
+   outstanding for the theme. It then records the call as asked: theme, gate, round, packet digest, `session_id`,
+   `prompt_id`, `tool_use_id`, the question's text. The check and the record are made under the theme's lock (below), so
+   two calls can't both take the slot. A record already answered in the ledger, or left by a session that has ended, is
+   cleared before the slot counts as taken, and a new gate call in the same session replaces that session's outstanding
+   record (a late result for the replaced call then matches nothing and writes nothing), so a crashed recorder or a
+   closed terminal never blocks the gate: the run asks again.
 2. **`PostToolUse`** looks up that record by `session_id` and `tool_use_id`, and writes a `GATES.json` entry only when
    it matches, the run state still has the same gate, round and digest open, and `answers` holds one string under the
    question's exact text. Compare the whole value with the labels, never a prefix: `Approve, but thinner` is Change.
