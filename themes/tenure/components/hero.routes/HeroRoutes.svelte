@@ -22,11 +22,14 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		items,
+		items = [],
 		image = null,
+		pathArt = 'auto',
+		showDetails = true,
 		variant_layout = 'default',
 		variant_tone = 'inverse',
 		so_text,
+		so_editing = false,
 		so_eager = false,
 		so_oi = undefined,
 		so_o = undefined,
@@ -36,13 +39,40 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const primary = $derived(has(primaryLabel) && (so_editing || has(primaryLink)));
+	const secondary = $derived(has(secondaryLabel) && (so_editing || has(secondaryLink)));
+	const hasActions = $derived(primary || secondary);
 	const asPath = $derived(variant_layout === 'path' && has(image));
-	const pictured = $derived(!asPath && (items ?? []).some((item) => has(item?.image)));
+	const ways = $derived((Array.isArray(items) ? items : []).filter((item) =>
+		has(item?.label) || (showDetails && has(item?.text)) || (!asPath && has(item?.image))
+	));
+	const pictures = $derived(asPath ? 0 : ways.filter((item) => has(item.image)).length);
+	const row = $derived(pictures > 1 && pictures === ways.length);
+	const alone = $derived(pictures === 1 && ways.length === 1);
+	const plates = $derived(pictures > 0 && !row && !alone);
+	// The rising path fits a three-by-two cut-out. A different photograph takes a frame beside the names.
+	const climb = $derived(asPath && pathArt !== 'photo' && image.width > 0 && image.width * 2 === image.height * 3);
+	const present = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || asPath || ways.length);
+	const sizes = $derived(plates ? '112px' : alone ? '(min-width: 768px) 33vw, 100vw'
+		: `(min-width: 768px) ${Math.ceil(100 / Math.max(ways.length, 1))}vw, 50vw`);
 </script>
 
 <section
-	class={['ways', 'so-section', `ways--tone-${variant_tone}`, pictured && 'ways--pictured', asPath && 'ways--path', so_o?.root, className]}
+	class={[
+		'ways',
+		'so-section',
+		`ways--tone-${variant_tone}`,
+		row && 'ways--pictured',
+		plates && 'ways--plates',
+		alone && 'ways--one',
+		asPath && 'ways--path',
+		asPath && image.height > image.width && 'ways--portrait',
+		asPath && (climb ? 'ways--climb' : 'ways--photo'),
+		!pictures && !asPath && 'ways--plain',
+		!present && 'ways--empty',
+		so_o?.root,
+		className
+	]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -55,24 +85,38 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['ways__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['ways__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['ways__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
-						{#if has(secondaryLabel)}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['ways__more', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>{/if}
+						{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['ways__action', so_o?.action]}>{primaryLabel}</SoLink>{/if}
+						{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['ways__more', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>{/if}
 					</div>
 				{/if}
 			</div>
 		{/if}
 	</div>
-	{#if asPath}<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 72vw, 112vw" class={['ways__path', so_o?.path]} />{/if}
-	{#if has(items)}
+	{#if asPath}<SoImage {image} eager={so_eager} sizes={climb ? '(min-width: 1024px) 72vw, 112vw' : '(min-width: 768px) 50vw, 100vw'} class={['ways__path', so_o?.path]} />{/if}
+	{#if ways.length}
 		<ul role="list" class={['ways__list', so_o?.list]}>
-			{#each items as item (item.id)}
-				<li class={['ways__item', so_o?.item]}>
-					{#if !asPath && has(item.image)}<SoImage image={item.image} eager={so_eager} sizes="(min-width: 768px) 25vw, 50vw" class={['ways__picture', so_o?.picture, so_oi?.[item.id]?.picture]} />{/if}
-					<div class={['ways__words', so_o?.words]}>
-						{#if has(item.label)}<p class={['ways__label', so_o?.label, so_oi?.[item.id]?.label]}><SoLink link={item.link} appearance="plain" class="ways__link"><span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span></SoLink></p>{/if}
-						{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['ways__text', so_o?.text, so_oi?.[item.id]?.text]}>{item.text}</p>{/if}
-					</div>
-				</li>
+			{#each items ?? [] as item (item.id)}
+				{#if ways.includes(item)}
+					<li class={['ways__item', so_o?.item]}>
+						{#if !asPath && has(item.image)}<SoImage image={item.image} eager={so_eager} {sizes} class={['ways__picture', so_o?.picture, so_oi?.[item.id]?.picture]} />{/if}
+						<div class={['ways__words', so_o?.words]}>
+							{#if has(item.label)}
+								<p class={['ways__label', so_o?.label, so_oi?.[item.id]?.label]}>
+									<SoLink link={item.link} appearance="plain" class="ways__link"><span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span></SoLink>
+								</p>
+							{/if}
+							{#if showDetails && has(item.text)}
+								<p class={['ways__text', so_o?.text, so_oi?.[item.id]?.text]}>
+									{#if !has(item.label) && has(item.link)}
+										<SoLink link={item.link} appearance="plain" class="ways__link"><span data-so-text={so_text?.('items.text', item.id)}>{item.text}</span></SoLink>
+									{:else}
+										<span data-so-text={so_text?.('items.text', item.id)}>{item.text}</span>
+									{/if}
+								</p>
+							{/if}
+						</div>
+					</li>
+				{/if}
 			{/each}
 		</ul>
 	{/if}
@@ -174,13 +218,9 @@
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: auto 1fr;
+		align-content: start;
 	}
-	/* A way without a picture stands its words on the same line as the others'. */
-	.ways__words:where(:only-child) {
-		grid-row: 2;
-		align-self: end;
-	}
+
 	:where(.ways__item) :global(.ways__picture) {
 		display: block;
 		width: 100%;
@@ -206,7 +246,7 @@
 		line-height: 1.15;
 		text-wrap: balance;
 	}
-	:where(.ways__label) :global(.ways__link) {
+	:where(.ways__words) :global(.ways__link:where(a)) {
 		display: inline-flex;
 		align-items: center;
 		min-height: 2.75rem;
@@ -217,17 +257,20 @@
 		text-underline-offset: 0.22em;
 	}
 	/* The picture and its words are one target. */
-	:where(.ways__label) :global(.ways__link::after) {
+	:where(.ways__words) :global(.ways__link:where(a)::after) {
 		content: '';
 		position: absolute;
 		inset: 0;
 	}
-	:where(.ways__label) :global(.ways__link:where(:focus-visible)) {
+	:where(.ways__words) :global(.ways__link:where(a:focus-visible)) {
 		outline: none;
 	}
-	:where(.ways__label) :global(.ways__link:where(:focus-visible)::after) {
+	:where(.ways__words) :global(.ways__link:where(a:focus-visible)::after) {
 		outline: 2px solid var(--ways-ring);
-		outline-offset: -4px;
+		outline-offset: 2px;
+	}
+	:where(.ways--pictured .ways__words) :global(.ways__link:where(a:focus-visible)::after) {
+		outline-offset: -3px;
 	}
 	.ways__text {
 		font-size: var(--so-text-small-size);
@@ -236,7 +279,7 @@
 	}
 
 	@media (hover: hover) {
-		:where(.ways__label) :global(.ways__link:where(:hover)) {
+		:where(.ways__words) :global(.ways__link:where(a:hover)) {
 			text-decoration-thickness: 2px;
 		}
 	}
@@ -245,7 +288,7 @@
 			transition: transform 400ms cubic-bezier(0.2, 0, 0, 1);
 		}
 		/* A pair about to set off: the picture under the pointer takes a short step up the page. */
-		:where(.ways__item:hover) :global(.ways__picture) {
+		:where(.ways__item:hover:has(:global(a))) :global(.ways__picture) {
 			transform: translateY(-0.5rem);
 		}
 	}
@@ -266,7 +309,7 @@
 		}
 		.ways__heading {
 			font-size: calc(var(--so-text-display-size) * 1.36);
-			padding-block-end: 0.06em;
+			padding-block-end: var(--so-space-2xs);
 		}
 		.ways__list {
 			grid-auto-flow: column;
@@ -278,103 +321,183 @@
 		}
 	}
 
-	/* The path keeps to the screen's left edge, where it comes from, and fades out where it goes. */
-	.ways:where(.ways--path) {
-		position: relative;
+	/* A single plate belongs beside its words. Where only some have a picture, give every route a ruled row. */
+	.ways:where(.ways--empty) {
+		padding-block: 0;
+	}
+	.ways__list:where(.ways--one .ways__list, .ways--plates .ways__list, .ways--plain .ways__list) {
+		margin-block-start: var(--so-space-lg);
+		padding-inline: var(--so-container-gutter);
+	}
+	.ways__item:where(.ways--plain .ways__item, .ways--plates .ways__item, .ways--one .ways__item) {
+		border-block-start: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+		padding-block: var(--so-space-md);
+	}
+	.ways__words:where(.ways--plain .ways__words, .ways--plates .ways__words, .ways--one .ways__words) {
+		padding-inline: 0 var(--so-space-md);
+	}
+	.ways__item:where(.ways--plates .ways__item:has(:global(.ways__picture))) {
+		grid-template-columns: min(26%, 7rem) minmax(0, 1fr);
+		align-items: center;
+		column-gap: var(--so-space-md);
+	}
+	@media (min-width: 768px) {
+		.ways__item:where(.ways--one .ways__item) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			align-items: center;
+			column-gap: var(--so-grid-gutter);
+		}
+		.ways__list:where(.ways--plates .ways__list) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-auto-flow: row;
+			column-gap: var(--so-grid-gutter);
+		}
+	}
+	@media (max-width: 767.98px) {
+		.ways__item:where(.ways--pictured .ways__item:nth-child(3):last-child) {
+			grid-column: 1 / -1;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+		}
+	}
+	/* The shared picture sits beside the names. A rising path runs to the edge and into the distance. */
+	.ways:where(.ways--climb) {
 		overflow: clip;
 	}
 	:where(.ways--path) :global(.ways__path) {
 		display: block;
+		width: 100%;
+		height: auto;
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.ways--climb) :global(.ways__path) {
 		width: 112%;
 		max-width: none;
-		height: auto;
 		margin-block-start: calc(-1 * var(--so-space-sm));
 		margin-inline-start: -8%;
 		mask-image: linear-gradient(to bottom, transparent, var(--so-color-text) 12%);
 		pointer-events: none;
 	}
+	:where(.ways--climb:dir(rtl)) :global(.ways__path) {
+		transform: scaleX(-1);
+	}
 	.ways__list:where(.ways--path .ways__list) {
 		margin-block-start: var(--so-space-md);
 		padding-inline: var(--so-container-gutter);
+		row-gap: var(--so-space-sm);
+		grid-auto-flow: row;
 	}
 	.ways__words:where(.ways--path .ways__words) {
 		padding-inline: 0;
 	}
-	.ways__item:where(.ways--path .ways__item + .ways__item) {
-		margin-block-start: var(--so-space-xs);
-	}
 	@media (min-width: 600px) and (max-width: 1023.98px) {
-		.ways__list:where(.ways--path .ways__list) {
-			grid-auto-flow: row;
+		.ways__list:where(.ways--climb .ways__list) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 	}
-	@media (min-width: 1024px) {
-		.ways:where(.ways--path) {
+	:where(.ways--portrait) :global(.ways__path) {
+		object-position: 50% 20%;
+	}
+	:where(.ways--photo) :global(.ways__path) {
+		max-height: 70svh;
+		object-fit: cover;
+	}
+	@media (min-width: 768px) {
+		.ways:where(.ways--photo:has(.ways__list)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+			row-gap: var(--so-space-lg);
+		}
+		.ways__inner:where(.ways--photo .ways__inner) {
+			grid-column: 1 / -1;
+		}
+		:where(.ways--photo:has(.ways__list)) :global(.ways__path) {
+			margin-block-start: 0;
+			aspect-ratio: 5 / 4;
+		}
+		.ways__list:where(.ways--photo .ways__list) {
+			margin-block-start: 0;
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-lg);
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.ways:where(.ways--climb) {
 			--ways-path: min(72vw, 84rem);
 			padding-block-end: 0;
 		}
-		.ways__inner:where(.ways--path .ways__inner) {
+		.ways__inner:where(.ways--climb .ways__inner) {
 			position: relative;
 			z-index: 1;
 		}
-		/* The words under the question keep to the ground the path leaves free. */
-		.ways__row:where(.ways--path .ways__row) {
+		/* Overlap only as far as the path leaves clear. Long copy pushes the whole picture down. */
+		.ways__row:where(.ways--climb .ways__row) {
 			flex-flow: column nowrap;
+			align-self: start;
 			align-items: flex-start;
 			justify-content: flex-start;
 			gap: var(--so-space-sm);
 			width: calc(var(--ways-path) * 0.36);
-			height: 0;
+			margin-block-end: min(0px, calc(var(--so-space-lg) - var(--ways-path) * 0.19));
 		}
-		.ways__lead:where(.ways--path .ways__lead) {
+		.ways__lead:where(.ways--climb .ways__lead) {
 			font-size: var(--so-text-body-size);
 			line-height: var(--so-text-body-line-height);
 		}
-		.ways__actions:where(.ways--path .ways__actions) {
+		.ways__actions:where(.ways--climb .ways__actions) {
 			gap: var(--so-space-2xs) var(--so-space-md);
 		}
-		:where(.ways--path) :global(.ways__path) {
+		:where(.ways--climb) :global(.ways__path) {
+			grid-area: 2 / 1;
+			align-self: start;
 			width: var(--ways-path);
 			margin-block-start: calc(-1 * var(--so-space-lg));
 			margin-inline-start: 0;
+			/* Keep a replacement picture clear of the words on both sides of the curve. */
+			clip-path: polygon(88% 0, 100% 0, 100% 13%, 96% 22%, 86% 35%, 74% 55%, 62% 79%, 57% 100%, 0 100%, 0 65%, 20% 44%, 44% 30%, 80% 10%);
 		}
-		/* The names climb on the far side of the path, each across from its own place. */
-		.ways__list:where(.ways--path .ways__list) {
-			position: absolute;
-			inset-block-end: 0;
-			inset-inline: 0;
-			display: block;
-			height: calc(var(--ways-path) * 0.6667);
+		/* The four steps track the picture. Each can grow with the words in it, and carry the next with it. */
+		.ways__list:where(.ways--climb .ways__list) {
+			grid-area: 2 / 1;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: repeat(3, minmax(calc(var(--ways-path) * 0.142), auto)) auto;
+			align-content: start;
+			align-items: start;
 			max-width: none;
-			margin: 0;
-			padding: 0;
+			margin: calc(-1 * var(--so-space-lg)) 0 0;
+			padding-block: calc(var(--ways-path) * 0.1) var(--so-space-md);
+			padding-inline: 0 var(--so-container-gutter);
+			row-gap: 0;
 			pointer-events: none;
 		}
-		.ways__item:where(.ways--path .ways__item) {
-			position: absolute;
-			inset-block-start: var(--way-y);
-			inset-inline: calc(var(--ways-path) * var(--way-x)) var(--so-container-gutter);
-			margin: 0;
+		.ways__item:where(.ways--climb .ways__item) {
+			margin-inline-start: calc(var(--ways-path) * var(--way-x));
+			padding-block-end: var(--so-space-sm);
 			max-width: 22rem;
 			pointer-events: auto;
 		}
-		.ways__item:where(.ways--path .ways__item:nth-child(1)) {
-			--way-x: 0.62;
-			--way-y: 80%;
+		.ways__item:where(.ways--climb .ways__item:nth-child(1)) {
+			--way-x: 0.63;
+			grid-row: 4;
 		}
-		.ways__item:where(.ways--path .ways__item:nth-child(2)) {
-			--way-x: 0.74;
-			--way-y: 57%;
+		.ways__item:where(.ways--climb .ways__item:nth-child(2)) {
+			--way-x: 0.75;
+			grid-row: 3;
 		}
-		.ways__item:where(.ways--path .ways__item:nth-child(3)) {
-			--way-x: 0.86;
-			--way-y: 36%;
+		.ways__item:where(.ways--climb .ways__item:nth-child(3)) {
+			--way-x: 0.87;
+			grid-row: 2;
 		}
-		.ways__item:where(.ways--path .ways__item:nth-child(n + 4)) {
-			--way-x: 0.98;
-			--way-y: 15%;
+		.ways__item:where(.ways--climb .ways__item:nth-child(4)) {
+			--way-x: 1;
+			grid-row: 1;
+		}
+	}
+	@media (min-width: 96rem) {
+		.ways__row:where(.ways--climb .ways__row) {
+			margin-block-end: 0;
 		}
 	}
 </style>
