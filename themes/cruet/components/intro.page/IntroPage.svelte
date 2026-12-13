@@ -152,7 +152,7 @@
 <section
 	class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, `intro--picture-${place}`, (variant_tone === 'default' || (variant_layout === 'poster' && shown.length > 0)) && 'intro--spacing-none', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
-	style:--intro-word={word} style:--intro-half={half}
+	style:--intro-word={word} style:--intro-half={half} style:--intro-number={variant_layout === 'corner' ? Math.max(1.75, String(eyebrow ?? '').trim().length) : undefined}
 >
 	{#if place === 'first'}{@render picture()}{/if}
 	{#if variant_layout === 'rear'}
@@ -170,6 +170,26 @@
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if pictured}{@render picture()}{/if}
 		</div>
+	{:else if variant_layout === 'corner'}
+		<!-- The address on the building itself: the number on its narrow face and the street's name on its broad one. -->
+		<div class="intro__wall">
+			<div class={['intro__content', 'intro__painted', so_o?.content]}>
+				{#if has(eyebrow)}<div class="intro__face"><p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p></div>{/if}
+				{#if has(heading)}
+					<div class="intro__face intro__face--broad"><svelte:element this={headingLevel} id={headingId} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element></div>
+				{/if}
+			</div>
+			{#if pictured}{@render picture()}{/if}
+		</div>
+		{#if has(lead) || shown.length || jumps.length}
+			<div class={['intro__inner', 'intro__arrive', so_o?.container]}>
+				<div class="intro__beside">
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+					{@render ways()}
+				</div>
+				{#if shown.length}{@render details()}{/if}
+			</div>
+		{/if}
 	{:else if variant_layout === 'mirror'}
 		<div class={['intro__inner', so_o?.container]}>
 			<div class={['intro__content', so_o?.content]}>
@@ -1134,6 +1154,152 @@
 		}
 		:where(.intro--layout-mirror) .intro__beside {
 			align-self: end;
+		}
+	}
+
+	/*
+	 * The corner: the address painted on the building. The wall is two faces, the narrow one in shade, and the picture
+	 * under them is a building whose own corner stands at the same place, so its walls run on up behind the words.
+	 */
+	.intro:where(.intro--layout-corner) {
+		--corner: 29%;
+		--corner-shade: color-mix(in srgb, var(--intro-ground) 74%, var(--so-color-inverse));
+		padding-block: 0;
+		background-color: var(--so-color-background);
+	}
+	.intro__wall {
+		background: linear-gradient(to right, var(--corner-shade) var(--corner), var(--intro-ground) var(--corner));
+		color: var(--intro-ink);
+	}
+	.intro__content:where(.intro__painted) {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: var(--corner) minmax(0, 1fr);
+		align-items: end;
+		padding-block: var(--so-space-lg) var(--so-space-md);
+	}
+	.intro__painted:where(:last-child) {
+		padding-block-end: var(--so-space-xl);
+	}
+	.intro__face {
+		container-type: inline-size;
+		min-inline-size: 0;
+		margin-inline: max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2) var(--so-space-sm);
+	}
+	.intro__face--broad {
+		grid-column: 2;
+		margin-inline: clamp(0.9rem, 2.4vw, 2.5rem) var(--so-container-gutter);
+	}
+	:where(.intro__painted) .intro__eyebrow {
+		margin: 0;
+		color: inherit;
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 2.4), 158cqi / var(--intro-number));
+		line-height: 0.86;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: none;
+	}
+	:where(.intro__painted) .intro__heading {
+		max-inline-size: none;
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.5), 100cqi / (var(--intro-word) * 0.62));
+		line-height: 0.92;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.intro__painted) .intro__heading::after {
+		content: none;
+	}
+	:where(.intro__wall) .intro__figure {
+		margin: 0;
+		margin-block-start: -10vw;
+		aspect-ratio: auto;
+		min-block-size: 0;
+		block-size: auto;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	:where(.intro__wall .intro__figure) :global(.intro__image) {
+		display: block;
+		inline-size: 100%;
+		block-size: 60vw;
+		aspect-ratio: auto;
+		border-radius: 0;
+		object-fit: cover;
+		object-position: 50% 92%;
+		mask-image: linear-gradient(to bottom, transparent, currentColor 24%);
+	}
+	.intro__arrive {
+		display: grid;
+		gap: var(--so-space-xl);
+		padding-block: var(--so-space-xl) var(--so-space-2xl);
+		--intro-label: var(--so-color-text);
+		--intro-quiet: var(--so-color-muted);
+		--intro-ink: var(--so-color-text);
+		--intro-mark: var(--so-color-brand);
+		--intro-edge: var(--so-color-border);
+		color: var(--so-color-text);
+	}
+	:where(.intro__arrive) .intro__lead {
+		max-inline-size: 24em;
+		margin: 0;
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: 1.32;
+		font-weight: var(--so-text-h3-weight);
+		text-wrap: pretty;
+	}
+	/* The week as it would be read out: each day and its hours, with nothing ruled between them. */
+	:where(.intro__arrive) .intro__facts {
+		display: grid;
+		gap: var(--so-space-sm);
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	:where(.intro__arrive) .intro__fact {
+		display: grid;
+		grid-template-columns: 5.75rem minmax(0, 1fr);
+		align-items: baseline;
+		gap: var(--so-space-sm);
+		padding: 0;
+		border: 0;
+	}
+	:where(.intro__arrive) .intro__fact-label {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: 1.4;
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: normal;
+		text-transform: none;
+	}
+	:where(.intro__arrive) .intro__fact-text {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: 1.35;
+		font-variant-numeric: tabular-nums;
+	}
+	@media (min-width: 768px) {
+		.intro__content:where(.intro__painted:not(:last-child)) {
+			padding-block: var(--so-space-lg) 0;
+		}
+		:where(.intro__wall) .intro__figure {
+			margin-block-start: -0.5vw;
+		}
+		:where(.intro__wall .intro__figure) :global(.intro__image) {
+			block-size: min(42vw, 50rem);
+			mask-image: linear-gradient(to bottom, transparent, currentColor 12%);
+		}
+		.intro__arrive {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-2xl);
+			padding-block: var(--so-space-2xl) var(--so-space-section);
 		}
 	}
 

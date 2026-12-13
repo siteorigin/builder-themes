@@ -19,7 +19,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "The menu",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "In the Street corner layout, the building's number, painted on its narrow face."
 		},
 		"heading": {
 			"type": "string",
@@ -101,7 +102,7 @@
 			"type": "list",
 			"label": "Facts",
 			"itemLabel": "Fact",
-			"description": "Up to seven practical facts (hours, address, a phone number, how much notice). Board rules them off beside the title, Poster sets them in a colored band, the other layouts set them under the description.",
+			"description": "Up to eight practical facts (hours, address, a phone number, how much notice). Board rules them off beside the title, Poster sets them in a colored band, the other layouts set them under the description.",
 			"group": "Facts",
 			"fields": {
 				"label": {
@@ -125,7 +126,7 @@
 				}
 			},
 			"default": [],
-			"max": 7,
+			"max": 8,
 			"titleField": "label"
 		},
 		"image": {
@@ -517,6 +518,9 @@
 				},
 				"mirror": {
 					"label": "Wing mirror (the picture seen in it)"
+				},
+				"corner": {
+					"label": "Street corner (the address on the building)"
 				}
 			}
 		}

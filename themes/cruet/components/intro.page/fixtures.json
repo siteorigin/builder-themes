@@ -1278,5 +1278,73 @@
 			"layout": "mirror",
 			"tone": "inverse"
 		}
+	},
+	"corner-lane": {
+		"props": {
+			"eyebrow": "14",
+			"heading": "Juniper Lane",
+			"lead": "Take the second lane on the left. The door is round the corner, level with the pavement.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Monday",
+					"text": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Saturday",
+					"text": "12 noon to 3 pm,\n5 pm to 11 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"links": [],
+			"image": {
+				"assetId": "@media:street-corner",
+				"alt": "The corner of a red building"
+			}
+		},
+		"variants": {
+			"layout": "corner",
+			"tone": "brand"
+		}
+	},
+	"corner-long-no-picture": {
+		"props": {
+			"eyebrow": "221B",
+			"heading": "Old Grammarschool Passage West",
+			"lead": "Through the arch.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Monday",
+					"text": "Closed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "f2",
+					"label": "Saturday",
+					"text": "12 noon to 3 pm,\n5 pm to 11 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"links": []
+		},
+		"variants": {
+			"layout": "corner",
+			"tone": "brand"
+		}
 	}
 }

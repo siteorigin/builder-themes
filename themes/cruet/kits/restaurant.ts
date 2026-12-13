@@ -195,29 +195,22 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted', layout: 'table' } })
       ]),
       kitPage({ key: 'visit', title: 'Location and hours', route: '/visit/', description: 'Where {siteName} is, when it is open and how to get there.' }, (b) => [
-        // The week itself is the opening: the title, and every day's hours ruled off beside it on the service red.
+        // What a visitor will see on arriving: the address painted on the building, its corner carried on by the photograph,
+        // with the way in round it. Then how to find it on foot, and the whole week beside that.
         intro(b, {
-          lead: 'Dinner Tuesday to Sunday, lunch at weekends. Times are local, and holiday hours are posted here a week ahead.',
-          facts: WEEK.map(({ days, time }) => ({ label: days, text: time.replace(', ', ',\n'), link: { type: 'none', target: '' } }))
-        }, { tone: 'brand', layout: 'board' }),
-        b.place('visit.strip', {
-          eyebrow: '',
-          heading: '',
-          labelLevel: 'h2',
-          address: ADDRESS,
-          addressNote: 'Entrance on the side street. Step-free from the pavement; ask us if you need anything else.',
-          hours: [],
-          hoursNote: '',
-          contactHeading: 'Questions or a table',
-          contactText: 'Ring us during opening hours, or ask for a table online.',
-          ...PHONE,
-          primaryLabel: 'Request a table',
-          primaryLink: pageLink('reservations')
-        }),
+          eyebrow: '14',
+          heading: 'Juniper Lane',
+          lead: 'Five minutes’ walk from the harbour front, the second lane on the left. The door is round the corner, level with the pavement.',
+          links: [{ label: 'Request a table', link: pageLink('reservations') }, { label: `Ring ${PHONE.phone}`, link: PHONE.phoneLink }],
+          facts: [
+            ...WEEK.map(({ days, time }) => ({ label: days, text: time.replace(', ', ',\n'), link: { type: 'none', target: '' } })),
+            { label: 'Holidays', text: 'Posted here a week ahead', link: { type: 'none', target: '' } }
+          ],
+          image: sampleImage('street-corner', 'The corner of a worn red building on a wet street: an open door level with the pavement on its narrow side, two windows with set tables and two bicycle hoops on its long side')
+        }, { tone: 'brand', layout: 'corner' }),
         // The map finds the place from its written address (Google Maps, loaded only when asked for), so the one
         // address an owner edits moves the map and the directions with it; no sample coordinates to forget.
-        b.place('media.map', { eyebrow: '', heading: 'On the map', provider: 'google', address: '14 Juniper Lane, Harbour Quarter', latitude: '', longitude: '', title: 'Map showing 14 Juniper Lane, Harbour Quarter', lead: 'Walking from the harbour, take the second lane on the left.' }, muted),
-        inSection(b, b.place('block.facts', { headingLevel: 'h2', heading: 'Getting here', items: [{ label: 'On foot', value: 'Five minutes from the harbour front' }, { label: 'By bike', value: 'Rails on the lane outside' }, { label: 'By car', value: 'Street parking after 6 pm; no car park of our own' }] }))
+        b.place('media.map', { eyebrow: '', heading: 'By bike or by car', provider: 'google', address: '14 Juniper Lane, Harbour Quarter', latitude: '', longitude: '', title: 'Map showing 14 Juniper Lane, Harbour Quarter', lead: 'There are rails for bikes on the lane outside. You can park on the street after 6 pm; we have no car park of our own.' }, { variant: { tone: 'muted', layout: 'row' } })
       ]),
       // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
       kitPage({ key: 'reservations', title: 'Reservations', route: '/reservations/', description: 'Ask for a table at {siteName}.', inMenu: false }, (b) => [

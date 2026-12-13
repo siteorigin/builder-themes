@@ -37,6 +37,7 @@ export const CRUET_MEDIA: PackMediaSource[] = [
   photo('croissant-tray', 'Croissants on a tray', 'Butter croissants on a dark baking tray, one broken open to show its layers'),
   photo('low-counter', 'A counter with a low end', 'A bakery counter seen straight on: loaves and croissants on the high part, then a step down to a low end with a cup of coffee and a bun'),
   photo('laid-linen', 'A place being laid', 'A hand setting down a fork on an ivory linen runner with two red stripes down each side, the cloth hanging over the near edge of the table'),
+  photo('street-corner', 'The corner of the lane', 'The corner of a worn red building on a wet street: an open door level with the pavement on its narrow side, two windows with set tables and two bicycle hoops on its long side'),
   photo('wing-mirror', 'A party in the wing mirror', 'Guests at long tables outside a village hall, seen behind the red side of the truck as in its wing mirror'),
   // Caterer
   photo('one-plate', 'One plate, two places', 'One plate seen in two places: its left half being finished with herbs in the kitchen, its right half laid with a napkin on a garden table'),
