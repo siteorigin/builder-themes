@@ -202,7 +202,8 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           lead: 'We work best with families after one large change. Each starts with the principal who knows that change best.',
           advisedByLabel: 'Usually with',
           items: FAMILIES
-        }, { variant: { layout: 'ledger' } });
+          // On a phone the opening is short, so the families follow it on the same first screen.
+        }, { variant: { layout: 'ledger' }, overrides: { root: { phone: { paddingBlockStart: tok('space.xl') } } } });
         const people = connect(
           b,
           b.place('team.grid', { eyebrow: 'The office', heading: 'Four people, and you will meet them all', rosterLabel: '', lead: 'Your principal leads; the others know your affairs well enough to help when they are away.' }, muted),

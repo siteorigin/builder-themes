@@ -95,7 +95,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-content: center;
-		padding-block: var(--so-space-xl) var(--so-space-2xl);
+		padding-block: var(--so-space-xl) var(--so-space-lg);
 		overflow-wrap: anywhere;
 	}
 	/* Two tones of one colour: the things, and the sentence that gathers them. */
@@ -227,6 +227,7 @@
 	}
 	@media (min-width: 768px) {
 		.whole {
+			padding-block-end: var(--so-space-2xl);
 			min-height: min(76svh, 43rem);
 		}
 		.whole:where(.whole--layout-page) {

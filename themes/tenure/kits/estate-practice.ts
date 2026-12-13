@@ -168,19 +168,19 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: wills, lasting powers of attorney, trusts and estate administration, with the fee agreed first.' }, (b) => {
         const hero = b.place('hero.split', {
-          eyebrow: 'Wills, trusts and estates',
-          heading: 'Your wishes, set\u00a0down clearly',
+          eyebrow: '',
+          heading: 'The violin goes to\u00a0Ruth.',
           lead: '',
-          image: sampleImage('wisteria-door'),
+          image: sampleImage('violin-for-ruth'),
           routes: [
             { label: 'I want to plan ahead', text: 'Wills, lasting powers of attorney and trusts', link: pageLink('planning-ahead') },
             { label: 'Someone has died', text: 'What needs doing first, and what can wait', link: pageLink('after-a-death') }
           ],
-          primaryLabel: ACTION,
-          primaryLink: pageLink('contact'),
+          primaryLabel: '',
+          primaryLink: null,
           secondaryLabel: '',
           secondaryLink: null
-        }, { variant: { stance: 'doors' }, overrides: { media: { base: { objectPosition: '24% 60%' } } } });
+        }, { variant: { stance: 'laid' } });
         const doors = b.place(
           'content.pages',
           {

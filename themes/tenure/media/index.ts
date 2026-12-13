@@ -39,7 +39,7 @@ export const TENURE_MEDIA: PackMediaSource[] = [
   photo('one-or-many', 'One policy, or many', 'One folded document alone on dark green cloth, and beside it a dozen in soft colours with a hand choosing the one marked by a paperclip'),
   photo('four-mandates', 'Four mandates', 'Four cloth-bound volumes, each thicker than the last, between brass bookends on a dark wooden shelf with a pair of folded spectacles'),
   photo('brokers-at-work', 'Reading a policy together', 'Three brokers around an old green table, two leaning in as the third reads from a policy and one points to a line with a pencil'),
-  photo('wisteria-door', 'Wisteria door', 'An aubergine front door with stone steps and a bay tree, under wisteria on an old stone house'),
+  photo('violin-for-ruth', 'The violin', 'An old violin, its varnish worn pale by its player, lying on the purple lining of its case; a paper label tied to the scroll reads “For Ruth” in pen'),
   photo('p-eleanor-harrow', 'Portrait of Eleanor Harrow', 'Portrait of Eleanor Harrow'),
   photo('p-samuel-lane', 'Portrait of Samuel Lane', 'Portrait of Samuel Lane'),
   photo('p-mira-desai', 'Portrait of Mira Desai', 'Portrait of Mira Desai'),

@@ -4,7 +4,8 @@
 	 * over an engraved line, the heading, supporting text, an optional ledger of routes, one primary action and an arrow
 	 * link. The panel's words never depend on the picture: never text over a darkened photograph, never a split.
 	 *
-	 * Five stances. Doors: on the deep ground, the heading over the routes, each route a tall panel of its own with the
+	 * Six stances. Laid: the heading large on the deep ground, the photograph laid across the whole page beneath it, and
+	 * the routes side by side along its foot, for a picture of one long thing seen from above. Doors: on the deep ground, the heading over the routes, each route a tall panel of its own with the
 	 * photograph standing beside them as a third. Standing: the panel stands on the photograph's foot, with the picture above and beside it. Column:
 	 * it runs the photograph's whole height, the words in the middle of its height. Statement: the heading
 	 * crosses the page above the photograph, and the panel below it holds the rest. Band: a low panel the width of the page's
@@ -57,9 +58,9 @@
 	/** How long a photograph takes to fade in (the transition below). */
 	const FADE = 2000;
 	const tone = $derived(['inverse', 'muted', 'default'].includes(variant_tone) ? variant_tone : 'inverse');
-	const stance = $derived(['standing', 'column', 'band', 'statement', 'doors'].includes(variant_stance) ? variant_stance : 'standing');
+	const stance = $derived(['standing', 'column', 'band', 'statement', 'doors', 'laid'].includes(variant_stance) ? variant_stance : 'standing');
 	/** The heading crosses the page above the stage rather than standing in the panel. */
-	const headed = $derived(stance === 'statement' || stance === 'doors');
+	const headed = $derived(stance === 'statement' || stance === 'doors' || stance === 'laid');
 	const ways = $derived((Array.isArray(routes) ? routes : []).filter((route) => has(route?.label)));
 	const hasPhoto = $derived(has(image));
 	/** The photographs that take turns: the first, then the others that have a picture. */
@@ -267,6 +268,7 @@
 
 	/* The photograph: a band above the panel on phones, the whole section behind it from tablet up. */
 	.hero__figure {
+		--hero-laid-shape: 3.4;
 		position: relative;
 		margin: 0;
 		aspect-ratio: 4 / 3;
@@ -1005,5 +1007,138 @@
 		border-block-end: 0;
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* Laid: the heading, the photograph from edge to edge, and the routes sharing its foot, each half the page. */
+	.hero:where(.hero--stance-laid) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	:where(.hero--stance-laid) .hero__statement {
+		--hero-mark: var(--so-color-accent);
+		padding-block: var(--so-space-lg);
+	}
+	.hero__heading:where(.hero--stance-laid .hero__statement .hero__heading) {
+		max-width: none;
+		color: inherit;
+		font-size: calc(var(--so-text-display-size) * 1.14);
+		line-height: 1;
+	}
+	.hero__stage:where(.hero--stance-laid .hero__stage) {
+		/* Where the page's content begins, so the outer words stand under the heading on a screen wider than it. */
+		--hero-edge: max(var(--so-container-gutter), calc(50vw - var(--so-container-content) / 2));
+		display: block;
+		min-height: 0;
+		padding-block: 0;
+	}
+	.hero__figure:where(.hero--stance-laid .hero__figure) {
+		position: relative;
+		inset: auto;
+		width: 100%;
+		aspect-ratio: calc(var(--hero-laid-shape) * 0.385);
+		margin: 0;
+	}
+	:where(.hero--stance-laid .hero__figure) :global(.hero__media) {
+		object-position: 100% 49%;
+	}
+	.hero__container:where(.hero--stance-laid .hero__container) {
+		display: block;
+		max-width: none;
+		padding: 0;
+	}
+	.hero__panel:where(.hero--stance-laid .hero__panel) {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		outline: 0;
+		background: none;
+		color: inherit;
+	}
+	.hero__lead:where(.hero--stance-laid .hero__lead) {
+		margin-inline: var(--hero-edge);
+		padding-block: var(--so-space-lg);
+	}
+	.hero__actions:where(.hero--stance-laid .hero__actions) {
+		margin: 0;
+		padding: var(--so-space-lg) var(--hero-edge);
+	}
+	.hero__routes:where(.hero--stance-laid .hero__routes) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0;
+		width: 100%;
+		margin: 0;
+		border-block-start: 0;
+	}
+	.hero__route:where(.hero--stance-laid .hero__route) {
+		--so-surface-ink: var(--so-color-text);
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		--hero-mark: var(--so-color-brand);
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		padding: calc(var(--so-space-md) + var(--so-space-2xs)) var(--so-container-gutter);
+		border-block-end: 0;
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.hero__route:where(.hero--stance-laid .hero__route:nth-child(even)) {
+		background-color: color-mix(in srgb, var(--so-color-surface-alt) 92%, var(--so-color-text));
+	}
+	:where(.hero--stance-laid .hero__route) :global(.hero__route-link) {
+		font-family: var(--so-text-h2-family);
+		font-size: calc(var(--so-text-h3-size) * 1.25);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	.hero__route:where(.hero--stance-laid .hero__route:has(:global(:focus-visible))) {
+		outline: 3px solid var(--so-color-text);
+		outline-offset: calc(-1 * var(--so-space-xs));
+	}
+	.hero__route-text:where(.hero--stance-laid .hero__route-text) {
+		margin-block-start: var(--so-space-2xs);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	@media (hover: hover) {
+		.hero__route:where(.hero--stance-laid .hero__route:hover) {
+			background-color: var(--so-color-surface);
+		}
+	}
+	@media (min-width: 768px) {
+		.hero__heading:where(.hero--stance-laid .hero__statement .hero__heading) {
+			font-size: calc(var(--so-text-display-size) * 1.5);
+		}
+		.hero__figure:where(.hero--stance-laid .hero__figure) {
+			aspect-ratio: var(--hero-laid-shape);
+			max-height: 70svh;
+			min-height: 14rem;
+		}
+		.hero__routes:where(.hero--stance-laid .hero__routes) {
+			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-flow: column;
+			grid-template-columns: none;
+		}
+		.hero__route:where(.hero--stance-laid .hero__route) {
+			padding-block: var(--so-space-lg);
+		}
+		/* Two routes are wide enough to give way to the content's edges; three or more keep their own. */
+		.hero__route:where(.hero--stance-laid .hero__route:first-child:nth-last-child(-n + 2)) {
+			padding-inline-start: var(--hero-edge);
+		}
+		.hero__route:where(.hero--stance-laid .hero__route:last-child:nth-child(-n + 2)) {
+			padding-inline-end: var(--hero-edge);
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero__heading:where(.hero--stance-laid .hero__statement .hero__heading) {
+			font-size: calc(var(--so-text-display-size) * 1.64);
+		}
+		:where(.hero--stance-laid .hero__route) :global(.hero__route-link) {
+			font-size: var(--so-text-h2-size);
+		}
 	}
 </style>
