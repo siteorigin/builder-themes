@@ -84,7 +84,7 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   // The page starters the Builder asks every theme for by name.
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title as a section front, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
   pageLayout({ id: 'services', name: 'Services', description: 'The page’s title beside what you offer, then how it works as numbered steps.', category: 'services', tags: ['services', 'what we offer', 'subscription', 'membership'] }, (b) => [
-    b.place('features.grid', title, { variant: { layout: 'sticky-split' } }),
+    b.place('features.grid', title, { variant: { layout: 'sticky-split', size: 'page' } }),
     b.place('content.steps', { eyebrow: '' }, muted)
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'The page’s title beside the editor’s letter with its drop cap, then the staff box.', category: 'about', tags: ['about', 'story', 'masthead', 'who we are'] }, (b) => [
