@@ -13,7 +13,7 @@
 					"label": "Stopping work",
 					"text": "What you can spend, and for how long",
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				},
@@ -26,7 +26,7 @@
 					"label": "Selling the business",
 					"text": "Before, during and after the sale",
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				},
@@ -39,7 +39,7 @@
 					"label": "Helping the children",
 					"text": "What to give, and when",
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				},
@@ -52,7 +52,7 @@
 					"label": "Growing old at home",
 					"text": "Later life, planned with Eleanor",
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				}

@@ -11,8 +11,8 @@
  *   /cover/<slug>/             Cover type (3 entries)       collection `cover`, entry layout
  *   /business-protection/      Business protection          static page: one owner, two losses, key person and
  *                                                           shareholder protection, an invitation from Luis
- *   /claims/                   When you claim               static page: the claims cycle, the documents, questions,
- *                                                           the notice that the insurer decides
+ *   /claims/                   When you claim               static page: every job in a claim and whose it is, the
+ *                                                           documents, questions, the notice that the insurer decides
  *   /broker-or-insurer/        Broker or insurer?           static page: the difference, side by side, how we are paid
  *   /people/                   People directory             collection `people` (structured), archive layout
  *   /people/<slug>/            Profile (3 entries)          collection `people`, entry layout
@@ -91,6 +91,21 @@ function person(o: { name: string; slug: string; date: string; principal?: boole
   };
 }
 
+/** The jobs in a claim, in order, and which of them are the client's. */
+const CLAIM_JOBS: [string, boolean][] = [
+  ['Call us', true],
+  ['Check the policy', false],
+  ['Explain the cover', false],
+  ['List the papers', false],
+  ['Send the papers', true],
+  ['Help with the forms', false],
+  ['Check the details', true],
+  ['Submit the claim', false],
+  ['Follow it up', false],
+  ['Explain the decision', false],
+  ['Review your cover', false]
+];
+
 /** Everyone who asks for a review goes to the form itself; the Contact page opens on a claim. */
 const REVIEW = { ...pageLink('contact'), anchor: 'enquiry' };
 const review = (heading: string, lead: string) => ({ eyebrow: '', heading, lead, primaryLabel: ACTION, primaryLink: REVIEW, secondaryLabel: '', secondaryLink: null, contacts: CONTACTS });
@@ -134,7 +149,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             lead: '',
             items: [
               { value: '1', unit: 'broker', label: 'by name, from the first review to any claim', context: '', link: collectionLink('people'), linkLabel: 'Meet the brokers' },
-              { value: '5', unit: 'stages', label: 'from your first call to a review of your cover afterwards', context: '', link: pageLink('claims'), linkLabel: 'When you claim' },
+              { value: '8', unit: 'jobs', label: 'of the eleven in a claim are ours to do, from checking the policy to following it up', context: '', link: pageLink('claims'), linkLabel: 'When you claim' },
               { value: '12', unit: 'months', label: 'at most between reviews of your cover, as your life changes', context: '', link: pageLink('broker-or-insurer'), linkLabel: 'Why use a broker' }
             ],
             note: ''
@@ -326,27 +341,17 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'claims', title: 'When you claim', route: '/claims/', description: 'What happens when you claim through {siteName}: who does what, the documents usually needed, and reviewing your cover afterwards.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: '', heading: 'Call us first. We will take it from there.', lead: 'A claim usually comes at a hard time. You tell us what has happened once, and we deal with the insurer, the forms and the waiting.', image: sampleImage('rainy-window'), actionLabel: `Call ${PHONE}`, actionLink: tel }, { variant: { layout: 'photo-end' } }),
-          b.place(
-            'content.steps',
-            {
-              eyebrow: 'The claim',
-              heading: 'Who does what, from the first call',
-              lead: '',
-              steps: [
-                step('Tell us', 'Call your broker. We check the policy and explain what it should cover.', 'When you are ready'),
-                step('Gather', 'We send a short list of what the insurer needs and help with every form.', 'The first weeks'),
-                step('Submit', 'We send the claim, and answer the insurer’s questions where we can.', 'Once it is complete'),
-                step('Follow up', 'We chase, explain any delay, and tell you as soon as there is a decision.', 'Until it is decided'),
-                step('Review your cover', 'We look at the cover you still have, which may need to change so it fits the life after the claim.', 'After it is settled')
-              ],
-              // Who decides belongs to the whole process, so it sits under the list rather than in a band of its own.
-              note: 'The insurer decides every claim under the terms of the policy. We help you make the claim and follow it up, but we cannot promise the outcome.',
-              actionLabel: '',
-              actionLink: null
-            },
-            { variant: { tone: 'muted', layout: 'first' } }
-          ),
+          // Every job in a claim, whose it is drawn as on Home, so the page answers the question before it explains.
+          b.place('hero.jobs', {
+            heading: 'Three of these are yours.',
+            lead: 'An example of a claim, from the first call to the last. The other eight are our work, and there is no charge for it.',
+            items: CLAIM_JOBS.map(([text, yours]) => ({ text, yours })),
+            theirLabel: 'You',
+            ourLabel: 'We',
+            note: 'The insurer decides every claim under the terms of the policy. We help you make it and follow it up, but we cannot promise the outcome.',
+            primaryLabel: `Call ${PHONE}`,
+            primaryLink: tel
+          }),
           b.place('content.steps', {
             eyebrow: 'Documents',
             heading: 'What the insurer usually asks for',
@@ -374,6 +379,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             },
             muted
           ),
+          b.place('layout.section', {}, { variant: { spacing: 'none', width: 'full' }, name: 'By the telephone', slots: { content: [b.image('telephone', sampleImage('rainy-window'), { name: 'Photograph', styles: { base: { width: '100%', aspectRatio: '21/8', objectFit: 'cover', objectPosition: '50% 70%' }, phone: { aspectRatio: '5/4' } } })] } }),
           b.place('cta.banner', { ...review('Need to make a claim?', 'Call your broker, or the office if you are not sure who that is. You do not need any papers to hand to begin.'), primaryLabel: `Call ${PHONE}`, primaryLink: tel }, closing)
         ];
       }),

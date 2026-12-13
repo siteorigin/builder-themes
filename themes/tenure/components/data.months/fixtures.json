@@ -10,7 +10,7 @@
 					"to": 0,
 					"single": false,
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				},
@@ -22,7 +22,7 @@
 					"to": 10,
 					"single": false,
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				},
@@ -34,7 +34,7 @@
 					"to": 0,
 					"single": true,
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				}

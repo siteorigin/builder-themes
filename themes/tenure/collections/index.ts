@@ -479,9 +479,9 @@ export const TENURE_COVER_INDEX = collectionLayout(
       'data.months',
       {
         heading: 'Sam falls ill in March and goes back to work in November.',
-        lead: 'An example. This is what each kind of cover would do in that year.',
+        lead: '',
         event: 'Sam falls ill', eventMonth: 3, payLabel: 'Sam’s pay', payText: 'The employer pays until the end of May.', payUntil: 5, payAgain: 11,
-        note: 'Every policy has its own terms, and pays only within them. We read them with you before you choose.'
+        note: 'An example. Every policy has its own terms, and pays only within them. We read them with you before you choose.'
       },
       { variant: { tone: 'inverse' }, name: 'The same year, each cover' },
       { listSources: fromCollection('items', { title: 'title', text: 'field.inTheYear', from: 'field.from', to: 'field.to', single: 'field.single', link: 'entryLink' }, { direction: 'asc' }) }

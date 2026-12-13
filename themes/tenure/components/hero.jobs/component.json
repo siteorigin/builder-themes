@@ -1,0 +1,456 @@
+{
+	"componentId": "hero.jobs",
+	"contractVersion": 1,
+	"name": "Every job, yours and ours",
+	"description": "An opening drawn as every job in a piece of work, one solid block each, in order across the screen: the visitor’s stand on the line, yours drop below it in the bright colour, so how little is asked of them is seen before it is read. On phones the blocks turn on their side, the visitor’s at one edge and yours at the other.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"intro",
+		"process",
+		"claim",
+		"steps",
+		"tasks",
+		"share",
+		"who does what",
+		"top"
+	],
+	"icon": "list-checks",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Three of these are yours.",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "An example of a claim, from the first call to the last. The other eight are our work.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"label": "Show breadcrumb",
+			"default": true,
+			"description": "Links back up to Home above the words, from the pages this one sits under. Nothing shows on Home."
+		},
+		"items": {
+			"type": "list",
+			"label": "Jobs",
+			"itemLabel": "Job",
+			"description": "Every job in the work, in the order it happens. Two to four words each; eight to twelve fill the screen.",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Job",
+					"default": "Check the policy"
+				},
+				"yours": {
+					"type": "boolean",
+					"label": "The visitor does this",
+					"default": false,
+					"description": "Off, it is one of the jobs you do for them."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"text": "Call us",
+					"yours": true
+				},
+				{
+					"id": "item-2",
+					"text": "Check the policy"
+				},
+				{
+					"id": "item-3",
+					"text": "Explain the cover"
+				},
+				{
+					"id": "item-4",
+					"text": "List the papers"
+				},
+				{
+					"id": "item-5",
+					"text": "Send the papers",
+					"yours": true
+				},
+				{
+					"id": "item-6",
+					"text": "Help with the forms"
+				},
+				{
+					"id": "item-7",
+					"text": "Check the details",
+					"yours": true
+				},
+				{
+					"id": "item-8",
+					"text": "Submit the claim"
+				},
+				{
+					"id": "item-9",
+					"text": "Follow it up"
+				},
+				{
+					"id": "item-10",
+					"text": "Explain the decision"
+				},
+				{
+					"id": "item-11",
+					"text": "Review your cover"
+				}
+			],
+			"max": 14,
+			"titleField": "text",
+			"group": "Jobs",
+			"sampleDefault": true
+		},
+		"theirLabel": {
+			"type": "string",
+			"label": "Visitor’s jobs",
+			"default": "You",
+			"group": "Jobs",
+			"sampleDefault": true,
+			"description": "Written in each block the visitor does."
+		},
+		"ourLabel": {
+			"type": "string",
+			"label": "Your jobs",
+			"default": "We",
+			"group": "Jobs",
+			"sampleDefault": true,
+			"description": "Written in each block you do."
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "The insurer decides every claim, and we cannot promise the outcome.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true,
+			"description": "What the work cannot promise, or who decides."
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"items.text",
+		"theirLabel",
+		"ourLabel",
+		"note",
+		"primaryLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "ol",
+							"when": {
+								"$prop": "items"
+							},
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "hj-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "hj-item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "job",
+													"tag": "span",
+													"text": {
+														"$item": "text"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "foot",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "primaryLink"
+									},
+									"label": {
+										"$prop": "primaryLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "primaryLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Jobs",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"variables": {
+				"barHeight": {
+					"css": "--jobs-height",
+					"kind": "number",
+					"label": "Block height",
+					"description": "How tall the blocks stand, as a share of their usual height.",
+					"min": 0.7,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.8,
+							"label": "Low"
+						},
+						{
+							"value": 1,
+							"label": "Usual"
+						},
+						{
+							"value": 1.3,
+							"label": "Tall"
+						}
+					]
+				},
+				"dropDepth": {
+					"css": "--jobs-drop",
+					"kind": "number",
+					"label": "Drop",
+					"description": "How far your blocks stand from the visitor’s, as a share of the usual distance: below them on wide screens, towards the other edge on phones.",
+					"min": 0.4,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.5,
+							"label": "Slight"
+						},
+						{
+							"value": 1,
+							"label": "Usual"
+						},
+						{
+							"value": 1.5,
+							"label": "Far"
+						}
+					]
+				}
+			}
+		},
+		"job": {
+			"nodeId": "job",
+			"label": "Job’s words",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Text and action",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Linen"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	}
+}

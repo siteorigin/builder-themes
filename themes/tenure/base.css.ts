@@ -479,6 +479,11 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* An archive whose first section stands on the deep ground begins on it: the title joins the section below rather than
+   keeping a pale band to itself. */
+.so-archive:has(+ section[class*='--tone-inverse']) { padding-block: var(--so-space-xl) 0; background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+.so-archive:has(+ section[class*='--tone-inverse']) .so-archive__heading { color: inherit; font-size: calc(var(--so-text-display-size) * 1.28); line-height: 1; }
+.so-archive + section[class*='--tone-inverse']:not(${EXPLICIT_SPACING}) { padding-block-start: var(--so-space-md); }
 /* An archive's title (the Builder's own header, which keeps its own padding below) and the list under it are one block:
    the list adds no room of its own above. */
 .so-archive + section.so-section:not(${EXPLICIT_SPACING}):not(${['muted', 'inverse', 'brand', 'sheet'].map((tone) => ends(`--tone-${tone}`)).join(', ')}) { padding-block-start: 0; }

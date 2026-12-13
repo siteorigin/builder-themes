@@ -102,6 +102,7 @@
 		--months-ink: var(--so-color-text);
 		--months-quiet: var(--so-color-muted);
 		--months-ring: var(--so-color-focus);
+		--months-pay: color-mix(in srgb, var(--so-color-text) 24%, var(--so-color-background));
 	}
 	:where(.months--tone-default) {
 		background-color: var(--so-color-background);
@@ -116,6 +117,7 @@
 		--months-line: color-mix(in srgb, var(--so-color-on-inverse) 34%, transparent);
 		--months-ink: var(--so-color-on-inverse);
 		--months-quiet: var(--so-color-on-inverse);
+		--months-pay: var(--so-color-on-inverse);
 		--months-ring: var(--so-color-on-inverse);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -193,12 +195,11 @@
 		min-height: 1.5rem;
 	}
 	.months__cell:where(.months__cell--pay) {
-		height: calc(2.5rem * var(--months-height));
-		border: 2px solid var(--months-quiet);
-		border-block-end: 0;
+		height: calc(2.75rem * var(--months-height));
+		background-color: var(--months-pay);
 	}
 	.months__cell:where(.months__cell--cover) {
-		height: calc(2.5rem * var(--months-height));
+		height: calc(2.75rem * var(--months-height));
 		background-color: var(--months-cover);
 	}
 	.months__cell:where(.months__cell--single) {
@@ -293,7 +294,7 @@
 		}
 		.months__words {
 			grid-column: 1 / span var(--months-label);
-			padding-block: var(--so-space-md) var(--so-space-sm);
+			padding-block: var(--so-space-sm) var(--so-space-xs);
 			padding-inline-end: var(--so-space-xl);
 			border-block-end: 2px solid var(--months-line);
 		}
@@ -302,10 +303,10 @@
 			min-height: calc(7rem * var(--months-height));
 		}
 		.months__cell:where(.months__cell--pay, .months__cell--cover) {
-			height: calc(2.75rem * var(--months-height));
+			height: calc(4rem * var(--months-height));
 		}
 		.months__cell:where(.months__cell--single) {
-			height: calc(6rem * var(--months-height));
+			height: calc(6.5rem * var(--months-height));
 		}
 	}
 </style>

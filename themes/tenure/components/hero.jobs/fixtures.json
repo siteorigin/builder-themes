@@ -1,0 +1,106 @@
+{
+	"action": {
+		"props": {
+			"primaryLabel": "Call +44 20 7946 0587",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "Drei Schadensmeldungsschritte übernehmen Sie",
+			"theirLabel": "Versicherte",
+			"ourLabel": "Versicherungsmakler",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Schadensmeldung einreichen",
+					"yours": true
+				},
+				{
+					"id": "item-2",
+					"text": "Versicherungsbedingungen prüfen"
+				},
+				{
+					"id": "item-3",
+					"text": "Unterlagen zusammenstellen",
+					"yours": true
+				},
+				{
+					"id": "item-4",
+					"text": "Leistungsentscheidung erläutern"
+				},
+				{
+					"id": "item-5",
+					"text": "Nachbesprechung"
+				}
+			],
+			"primaryLabel": "Versicherungsschutz überprüfen",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"few": {
+		"props": {
+			"heading": "Sign once.",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Sign the letter",
+					"yours": true
+				},
+				{
+					"id": "item-2",
+					"text": "Write to your bank"
+				},
+				{
+					"id": "item-3",
+					"text": "Close the old account"
+				}
+			],
+			"note": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"all-ours": {
+		"props": {
+			"heading": "Nothing for you to do",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Call us"
+				},
+				{
+					"id": "item-2",
+					"text": "Check the policy"
+				},
+				{
+					"id": "item-3",
+					"text": "Explain the cover"
+				},
+				{
+					"id": "item-4",
+					"text": "List the papers"
+				},
+				{
+					"id": "item-5",
+					"text": "Send the papers"
+				},
+				{
+					"id": "item-6",
+					"text": "Help with the forms"
+				}
+			],
+			"note": ""
+		}
+	}
+}

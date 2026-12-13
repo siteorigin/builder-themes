@@ -7,7 +7,7 @@
 					"id": "item-1",
 					"label": "Starting a family",
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				},
@@ -15,7 +15,7 @@
 					"id": "item-2",
 					"label": "Running a business",
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				},
@@ -23,7 +23,7 @@
 					"id": "item-3",
 					"label": "Making a claim",
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				}
@@ -42,7 +42,7 @@
 					"id": "item-1",
 					"label": "Unternehmensnachfolgeberatung",
 					"link": {
-						"type": "external",
+						"type": "url",
 						"target": "https://example.com/"
 					}
 				}
