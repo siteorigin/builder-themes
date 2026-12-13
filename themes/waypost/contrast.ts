@@ -45,7 +45,9 @@ export const WAYPOST_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
-  // The sand tint (color.sand): fact and location surfaces. Only ink and brand links are set on it: muted ink does not reach 4.5:1 on sand, so no component sets it there.
+  // The quieter copy on sand uses 84% ink. In Daylight the first dark panel has the most light mixed in.
+  { id: 'sand-quiet', use: 'Supporting text on sand', fg: 'color.text', opacity: 0.84, bg: 'color.sand', state: 'rest', group: 'text', fixable: false },
+  { id: 'daylight-quiet', use: 'Supporting text on the first dark Daylight panel', fg: 'color.on-inverse', opacity: 0.84, bg: { mix: ['color.on-inverse', 14, 'color.inverse'] }, state: 'rest', group: 'dark-text', fixable: false },
   { id: 'sand-text', use: 'Text on sand surfaces', fg: 'color.text', bg: 'color.sand', state: 'rest', group: 'text' },
   { id: 'sand-brand', use: 'Brand-colored links on sand surfaces', fg: 'color.brand', bg: 'color.sand', state: 'rest', group: 'brand-text', fixable: false },
   { id: 'sand-focus', use: 'Keyboard focus outline on sand surfaces', fg: 'color.focus', bg: 'color.sand', state: 'rest', group: 'focus', fixable: false, min: 3 },
