@@ -2,7 +2,7 @@
 	"componentId": "media.embed",
 	"contractVersion": 1,
 	"name": "Embed",
-	"description": "Content from another site in a sandboxed frame under an optional heading: a booking calendar (Cal.com, Calendly, Acuity, OpenTable), an audio player (Spotify, Bandcamp, Apple Podcasts) or a newsletter form. Paste its HTTPS address or embed code. Visitors see a Show button naming the content and its site; the content loads only when they press it, unless the placement loads it at once.",
+	"description": "Add a calendar, player or form from another site. Visitors can see who provides it before they choose to load it.",
 	"category": "media",
 	"tags": [
 		"embed",
@@ -82,7 +82,7 @@
 			"label": "Embed address",
 			"default": "",
 			"maxLength": 4096,
-			"description": "The HTTPS address of the content, or the embed code its service gives you with one <iframe> in it: a Cal.com, Calendly or Acuity booking page, an OpenTable reservation, a Spotify, Bandcamp or Apple Podcasts player, a newsletter form. Only the address is used; no script from the code reaches your site."
+			"description": "Paste an HTTPS address or the single iframe supplied by your calendar, form or player. The frame uses only the address."
 		},
 		"title": {
 			"type": "string",
@@ -122,13 +122,31 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Try 600 to 700 for a booking calendar or 150 to 380 for a player. The prompt can grow to fit its title.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					},
+					"value": 640
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
 			"label": "Load only when visitors press Show",
 			"default": true,
-			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens."
+			"description": "Wait for the visitor to press Show before connecting to the other site. Turn this off to let the browser load the frame as the visitor reaches it."
 		}
 	},
 	"copyFields": [

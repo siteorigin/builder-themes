@@ -20,6 +20,7 @@
 		caption = '',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -27,14 +28,16 @@
 		class: className = ''
 	} = $props();
 
-	// Settings with nothing to load show nothing to visitors, caption and tone's box included; Edit keeps the box and its note.
-	const empty = $derived(!readMap({ provider, address, latitude, longitude }));
+	const place = $derived(readMap({ provider, address, latitude, longitude }));
 </script>
 
-<figure class={['map-block', `map-block--tone-${variant_tone}`, empty && `map-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#if so_editing || place}
+<figure class={['map-block', `map-block--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if has(title) && title !== address}<p class="map-block__place">{title}</p>{/if}
 	<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-block__frame', so_o?.frame]} />
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
+{/if}
 
 <style>
 	:where(.map-block--tone-default) {
@@ -58,8 +61,6 @@
 	}
 	:where(.map-block) {
 		--map-block-muted: var(--so-color-muted);
-		--map-block-rule: color-mix(in srgb, currentColor 14%, transparent);
-		--map-block-edge: color-mix(in srgb, var(--so-color-text) 14%, transparent);
 	}
 	:where(.map-block--tone-inverse) {
 		--map-block-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
@@ -88,16 +89,25 @@
 	:where(.map-block) :global(.so-map__label) {
 		text-transform: uppercase;
 	}
+	.map-block__place {
+		display: none;
+	}
+	/* The address and directions work without scripts. Leave the title
+	   in reach when it is the only name for a pair of coordinates. */
+	@media screen {
+		:where(:global(:root:not(.so-js))) .map-block :global(:where(.so-map__frame)) {
+			display: none;
+		}
+		:where(:global(:root:not(.so-js))) .map-block__place {
+			display: block;
+			font-weight: var(--so-text-h3-weight);
+		}
+	}
 	.map-block__caption {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		color: var(--map-block-muted);
-	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
-	   placement's own layout would otherwise bring the box back. */
-	:global(:where(html:not([data-so-editing]))) .map-block--empty {
-		display: none !important;
 	}
 </style>

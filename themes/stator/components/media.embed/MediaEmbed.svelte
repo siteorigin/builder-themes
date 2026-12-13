@@ -8,6 +8,7 @@
 	 * address shows nothing.
 	 */
 	import { has } from '../runtime/util.js';
+	import { parseEmbedUrl } from '../runtime/embed.js';
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
 
 	let {
@@ -22,17 +23,25 @@
 		clickToLoad = true,
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const source = $derived(parseEmbedUrl(url));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+{#if so_editing || source || (headingLevel === 'h1' && has(heading))}
 <section
-	class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, so_o?.root, className]}
+	class={[
+		'embed-section', 'so-section', `embed-section--tone-${variant_tone}`,
+		size === 'fixed' && 'embed-section--fixed',
+		size === 'fixed' && height <= 200 && 'embed-section--compact',
+		so_o?.root, className
+	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['embed-section__inner', so_o?.container]}>
@@ -45,11 +54,14 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['embed-section__main', so_o?.media]}>
-			<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
-		</div>
+		{#if so_editing || source}
+			<div class={['embed-section__main', so_o?.media]}>
+				<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
+			</div>
+		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.embed-section--tone-default) {
@@ -121,15 +133,6 @@
 	:where(.embed-section--tone-inverse) .embed-section__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
 	}
-	:where(.embed-section) {
-		--embed-section-muted: var(--so-color-muted);
-		--embed-section-rule: color-mix(in srgb, currentColor 14%, transparent);
-		--embed-section-edge: color-mix(in srgb, var(--so-color-text) 14%, transparent);
-	}
-	:where(.embed-section--tone-inverse) {
-		--embed-section-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
-		--embed-section-edge: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
-	}
 	/* The runtime draws its own frame; the theme adds the one shadow and sets its words in mono. */
 	:where(.embed-section__inner) :global(.so-embed__frame) {
 		box-shadow: var(--so-shadow-md);
@@ -147,6 +150,39 @@
 	}
 	:where(.embed-section__inner) :global(.so-embed__label) {
 		text-transform: uppercase;
+	}
+
+	/* While the prompt is present its words set a minimum, even at the
+	   shortest player height. The runtime ships its own sizing rules after
+	   this stylesheet in thumbnails. Only override the prompt, never the
+	   loaded frame or the part an author can size. */
+	@media screen {
+		.embed-section :global(:where(.so-embed__frame:has(> .so-embed__show))) {
+			container-type: normal !important;
+			min-height: auto !important;
+			overflow: clip !important;
+		}
+		.embed-section--fixed :global(:where(.so-embed__frame:has(> .so-embed__show))) {
+			min-height: max-content !important;
+		}
+		.embed-section :global(:where(.so-embed__show)) {
+			position: static !important;
+			height: auto !important;
+			min-height: max-content;
+		}
+		/* Without scripting the host link is the way in. Keep it near the title. */
+		:where(:global(:root:not(.so-js))) .embed-section :global(:where(.so-embed__frame)) {
+			aspect-ratio: auto !important;
+			height: auto !important;
+			min-height: auto !important;
+		}
+		.embed-section--compact :global(:where(.so-embed__icon)) {
+			display: none;
+		}
+		.embed-section--compact :global(:where(.so-embed__show)) {
+			gap: var(--so-space-2xs);
+			padding: var(--so-space-sm);
+		}
 	}
 	@media (min-width: 1024px) {
 		.embed-section__inner:where(:has(> .embed-section__intro)) {

@@ -42,7 +42,7 @@
 	"long-caption": {
 		"props": {
 			"address": "1 Example Street, Example Town",
-			"title": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"title": "Product and engineering office hours for small teams who want to map their first project, import their milestones, link a repository and bring their whole team into a shared workspace",
 			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"latitude": "51.5007",
 			"longitude": "-0.1246"
@@ -52,6 +52,68 @@
 		"props": {
 			"title": "A short title for the map",
 			"caption": "A caption that says what the map shows."
+		}
+	},
+	"no-coordinates": {
+		"props": {
+			"address": "1 Example Street, Example Town",
+			"title": "The Taskline office",
+			"caption": "Weekdays, by appointment.",
+			"latitude": "",
+			"longitude": "",
+			"provider": "openstreetmap"
+		}
+	},
+	"google-coordinates": {
+		"props": {
+			"address": "",
+			"title": "The Taskline office",
+			"caption": "Weekdays, by appointment.",
+			"latitude": "51.5007",
+			"longitude": "-0.1246",
+			"provider": "google"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"google-address": {
+		"props": {
+			"address": "12 Harvest Way, New Town",
+			"title": "The Taskline office",
+			"caption": "Weekdays, by appointment.",
+			"latitude": "",
+			"longitude": "",
+			"provider": "google"
+		}
+	},
+	"narrow": {
+		"props": {
+			"address": "1 Example Street, Example Town",
+			"title": "FirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSessionFirstProjectPlanningAndReviewSession",
+			"caption": "Weekdays, by appointment.",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "15rem"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"address": "مكتب لندن",
+			"title": "موقع المكتب",
+			"caption": "من الاثنين إلى الجمعة",
+			"latitude": "51.5007",
+			"longitude": "-0.1246"
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

@@ -8,6 +8,7 @@
 	 * show no map.
 	 */
 	import { has } from '../runtime/util.js';
+	import { readMap } from '../runtime/map.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 
 	let {
@@ -29,11 +30,11 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const place = $derived(readMap({ provider, address, latitude, longitude }));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<!-- With no place to show the section leaves a published page, unless its heading is the page’s title. -->
-{#if so_editing || headingLevel === 'h1' || has(address) || (has(latitude) && has(longitude))}
+{#if so_editing || place || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -48,9 +49,12 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['map-section__main', so_o?.media]}>
-			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
-		</div>
+		{#if so_editing || place}
+			<div class={['map-section__main', so_o?.media]}>
+				{#if has(title) && title !== address}<p class="map-section__place">{title}</p>{/if}
+				<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+			</div>
+		{/if}
 	</div>
 </section>
 {/if}
@@ -125,15 +129,6 @@
 	:where(.map-section--tone-inverse) .map-section__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
 	}
-	:where(.map-section) {
-		--map-section-muted: var(--so-color-muted);
-		--map-section-rule: color-mix(in srgb, currentColor 14%, transparent);
-		--map-section-edge: color-mix(in srgb, var(--so-color-text) 14%, transparent);
-	}
-	:where(.map-section--tone-inverse) {
-		--map-section-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
-		--map-section-edge: color-mix(in srgb, var(--so-color-on-inverse) 20%, transparent);
-	}
 	/* The runtime draws its own street plan; the theme adds the one shadow and sets its words in mono. */
 	:where(.map-section__inner) :global(.so-map__frame) {
 		box-shadow: var(--so-shadow-md);
@@ -152,6 +147,20 @@
 	}
 	:where(.map-section__inner) :global(.so-map__label) {
 		text-transform: uppercase;
+	}
+	.map-section__place {
+		display: none;
+	}
+	/* The address and directions work without scripts. Leave the title
+	   in reach when it is the only name for a pair of coordinates. */
+	@media screen {
+		:where(:global(:root:not(.so-js))) .map-section :global(:where(.so-map__frame)) {
+			display: none;
+		}
+		:where(:global(:root:not(.so-js))) .map-section__place {
+			display: block;
+			font-weight: var(--so-text-h3-weight);
+		}
 	}
 	@media (min-width: 1024px) {
 		.map-section__inner:where(:has(> .map-section__intro)) {
