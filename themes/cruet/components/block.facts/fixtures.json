@@ -155,5 +155,86 @@
 				}
 			}
 		}
+	},
+	"opening-times-rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "ساعات العمل",
+			"items": [
+				{"id": "info-1", "label": "الأحد إلى الخميس", "value": "17:00–23:00", "link": {"type": "none", "target": ""}},
+				{"id": "info-2", "label": "الجمعة", "value": "مغلق", "link": {"type": "none", "target": ""}},
+				{"id": "info-3", "label": "التواصل", "value": "+1 202 555 0172", "link": {"type": "tel", "target": "+12025550172"}}
+			]
+		}
+	},
+	"full-list": {
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Tables for the winter supper",
+			"items": [
+				{"id": "info-1", "label": "Table 1", "value": "Booked", "link": {"type": "none", "target": ""}},
+				{"id": "info-2", "label": "Table 2", "value": "4 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-3", "label": "Table 3", "value": "6 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-4", "label": "Table 4", "value": "8 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-5", "label": "Table 5", "value": "2 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-6", "label": "Table 6", "value": "Booked", "link": {"type": "none", "target": ""}},
+				{"id": "info-7", "label": "Table 7", "value": "6 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-8", "label": "Table 8", "value": "8 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-9", "label": "Table 9", "value": "2 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-10", "label": "Table 10", "value": "4 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-11", "label": "Table 11", "value": "Booked", "link": {"type": "none", "target": ""}},
+				{"id": "info-12", "label": "Table 12", "value": "8 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-13", "label": "Table 13", "value": "2 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-14", "label": "Table 14", "value": "4 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-15", "label": "Table 15", "value": "6 seats", "link": {"type": "none", "target": ""}},
+				{"id": "info-16", "label": "Table 16", "value": "Booked", "link": {"type": "none", "target": ""}}
+			]
+		}
+	},
+	"partial-rows": {
+		"variants": {
+			"layout": "stacked"
+		},
+		"props": {
+			"heading": "",
+			"items": [
+				{"id": "info-1", "label": "Arrival", "value": "5 pm", "link": {"type": "none", "target": ""}},
+				{"id": "info-2", "label": "", "value": "Use the door beside the bakery", "link": {"type": "none", "target": ""}},
+				{"id": "info-3", "label": "", "value": "", "link": {"type": "none", "target": ""}},
+				{"id": "info-4", "label": "Last orders", "value": "", "link": {"type": "none", "target": ""}},
+				{"id": "info-5", "label": "Table", "value": "7", "link": {"type": "url", "target": "https://example.com/tables"}}
+			]
+		}
+	},
+	"title-only": {
+		"props": {
+			"heading": "Today’s kitchen hours",
+			"items": []
+		}
+	},
+	"long-link": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Ask about a private supper",
+			"items": [
+				{
+					"id": "info-1",
+					"label": "Enquiries",
+					"value": "groupsandprivateparties@thelongtable.example.com",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		}
 	}
 }
