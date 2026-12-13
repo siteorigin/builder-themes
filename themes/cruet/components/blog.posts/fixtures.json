@@ -174,5 +174,80 @@
 				}
 			}
 		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "Notes from the kitchen",
+			"headingLevel": "h1",
+			"collection": "notes",
+			"lead": "Our latest bakes, changes to the counter and dates for your diary."
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من المخبز",
+			"heading": "ملاحظات من المطبخ",
+			"lead": "مواعيد وعروض هذا الأسبوع",
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ المزيد",
+			"imageShape": "4/3"
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "inverse"
+		}
+	},
+	"one-entry": {
+		"props": {
+			"count": 1,
+			"columns": "4",
+			"showReadMore": true
+		}
+	},
+	"all-entries": {
+		"props": {
+			"count": 24,
+			"columns": "4",
+			"phoneLayout": "stack",
+			"imageShape": "3/2",
+			"showReadMore": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"text-no-date": {
+		"props": {
+			"showAuthor": false,
+			"showDate": false,
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "inverse"
+		}
+	},
+	"large-pictures": {
+		"props": {
+			"count": 2,
+			"imageShape": "16/9",
+			"phoneLayout": "stack",
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"uneven": {
+		"props": {
+			"count": 5,
+			"columns": "3",
+			"imageShape": "4/3"
+		},
+		"variants": {
+			"layout": "grid"
+		}
 	}
 }
