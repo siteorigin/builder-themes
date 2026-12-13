@@ -237,8 +237,8 @@ strength of its column rules (`border.column`); Ink only also rules between sect
 ## Kits
 
 Each kit ships in a look of its own, shared with no other kit, and opens on a first screen of its own composition, its
-loudest mark its own: the Review on its issue's cover, the lead story as its line over five great spans of the
-bridge, whole in the first screen, the
+loudest mark its own: the Review on its issue's cover, the lead story as its line over five round spans of the
+bridge and their reflection in the river, whole in the first screen, the
 Newsletter on a navy letter ("Dear gardener") signed at its foot, a tall field the color of its paper under it and a sun print of fennel opposite, or under the field on a phone (the field takes that side with no picture), the Institute on its city as rings round the
 terminal, drawn to scale on the brand color, the dearest rent in the one solid ring. Inside, a page opens on its own business instead of a title band:
 
@@ -252,7 +252,7 @@ terminal, drawn to scale on the brand color, the dearest rent in the one solid r
 
 The Review's search page has the issue's index by subject under the field, and the Newsletter's lists its letters by their
 weather; the Review's Essays are a contents page by page number, the Newsletter's Archive one
-sheet of its sun prints, edge to edge across the page, a week without one a plain sheet of the same blue with its headline on it, and the Institute's Reports a list of what they found, each drawn the width of the page over its figure and the report it comes from. The Review's Home is the
+sheet of its sun prints, edge to edge across the page, a week without one a plain sheet of the same blue with its headline on it and a brighter one after the last, and the Institute's Reports a list of what they found, each drawn the width of the page over its figure and the report it comes from. The Review's Home is the
 current issue's cover opened out: its red, its bridge and the lead essay as the cover line. Each site's footer closes on
 a sentence of its own: the Review's four months, the Newsletter's "Until Friday," and signature, the Institute's "Free to reuse with credit." Until a sign-up form is connected, it offers an email address that works.
 

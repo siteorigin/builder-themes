@@ -22,9 +22,9 @@ export const BROADSHEET_MEDIA: PackMediaSource[] = [
   picture('issue-12-cover', 'Issue 12 cover, alone', 'The cover of Issue 12, Common ground: a grid of garden plots on ochre'),
   picture('issue-13', 'Issue 13 cover', 'The cover of Issue 13, Departures: railway sleepers drawn on dark green'),
   picture('issue-12', 'Issue 12 cover', 'The cover of Issue 12, Common ground: a grid of garden plots on ochre'),
-  // The Crossings cover's bridge drawn out at five great spans, its lines alone on nothing, for the Review's Home to stand on the
+  // The Crossings cover's bridge at five round spans over its own reflection, cut out of nothing, for the Review's Home to stand on the
   // cover's red.
-  { ...picture('crossings-bridge', 'The Crossings bridge', 'A line drawing of a bridge of five spans'), src: fileURLToPath(new URL('./crossings-bridge.png', import.meta.url)) },
+  { ...picture('crossings-bridge', 'The Crossings bridge', 'A drawing of a stone bridge of five round arches, its reflection broken into stripes by the river'), src: fileURLToPath(new URL('./crossings-bridge.png', import.meta.url)) },
   picture('year-in-print', 'A year in print', 'Four issues fanned out, the newest, Thresholds, on top'),
   picture('gift', 'A year as a gift', 'The Crossings issue with a gift card tucked against it'),
   picture('tote', 'The tote', 'A natural canvas tote printed with the words The Review'),

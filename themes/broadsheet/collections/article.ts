@@ -335,7 +335,7 @@ export const PRINTS_LAYOUT = collectionLayout(
   {
     id: 'prints',
     name: 'Index with pictures',
-    description: 'The entries’ pictures edge to edge across the whole page, three to a row, each over its headline, standfirst and date. An entry without a picture keeps its place as a dark sheet with its headline on it. For a publication by one writer: no byline.',
+    description: 'The entries’ pictures edge to edge across the whole page, three to a row, each over its headline, standfirst and date. An entry without a picture keeps its place as a dark sheet with its headline on it, and a last sheet in the brand color fills the end of the last row. For a publication by one writer: no byline.',
     tags: ['newsletter', 'archive', 'index', 'pictures', 'grid'],
     target: 'archive',
     kind: 'editorial'
@@ -363,9 +363,17 @@ export const PRINTS_LAYOUT = collectionLayout(
         b.text('categories', 'p', { $item: 'categories' }, { name: 'Department', when: { $item: 'categories' }, styles: SMALL })
       ])
     ]);
-    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { minWidth: '0' } } }, [print, sheet, words]);
+    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { width: '33.333%', minWidth: '0' }, tablet: { width: '50%' }, phone: { width: 'fill' } } }, [print, sheet, words]);
     const [rows, none] = archiveRows(b, row);
-    const grid = b.el('index-sheet', 'div', { name: 'Prints', styles: { base: { layout: 'grid', columns: 3, columnGap: '0', rowGap: tok('space.3xl') }, tablet: { layout: 'grid', columns: 2 }, phone: { layout: 'grid', columns: 1, rowGap: tok('space.2xl') } } }, [rows]);
+    // The sheet after the last one takes whatever its row has left, as tall as the pictures beside it.
+    const next = b.el('next', 'div', { name: 'Last sheet', styles: { base: { minWidth: '0', customCss: 'flex: 1 1 33%' }, tablet: { customCss: 'flex: 1 1 50%' }, phone: { customCss: 'flex: 1 1 100%' } } }, [
+      b.place('layout.section', {}, {
+        variant: { tone: 'brand', spacing: 'none' },
+        overrides: { root: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.xl'), customCss: 'display: grid; align-content: end; min-height: 33.333cqi' }, tablet: { customCss: 'display: grid; align-content: end; min-height: 50cqi' }, phone: { customCss: 'display: grid; align-content: end; min-height: 75cqi' } } },
+        slots: { content: [b.text('next-words', 'p', 'The next one is not printed yet. It comes by email, like the rest.', { name: 'Words', styles: { base: { textStyle: tok('text.h2'), maxWidth: '26rem', customCss: 'font-style: italic; font-weight: 400; text-wrap: balance' } } })] }
+      })
+    ]);
+    const grid = b.el('index-sheet', 'div', { name: 'Prints', styles: { base: { layout: 'row', wrap: true, align: 'start', columnGap: '0', rowGap: tok('space.3xl') }, phone: { rowGap: tok('space.2xl') } } }, [rows, next]);
     // The words for an archive with nothing in it keep the page's margins, which the prints run past.
     const nothing = b.el('index-nothing', 'div', { name: 'When there are no entries', styles: { base: PAGE } }, [none]);
     return [b.el('index', 'section', { name: 'Index', styles: { base: { paddingBlockEnd: tok('space.section') } } }, [grid, nothing])];

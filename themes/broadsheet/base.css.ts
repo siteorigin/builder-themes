@@ -507,11 +507,12 @@ ${SAME_TONE} { padding-block-start: var(--so-space-join, 0); scroll-margin-top: 
 /* An archive's heading on its own, over the Index layout's rows, stands on their start edge. */
 .so-archive .so-archive__inner > .so-archive__header:only-child { inline-size: 100%; max-inline-size: calc(52rem + var(--so-space-xl)); margin-inline: auto; }
 /* Over pictures that run the width of the page (the Index with pictures, Findings), the heading starts on the page's own edge and
-   stands nearer to them, and a picture opens its entry as the headline does. */
-.so-archive:has(+ section > div > article > .so-img, + section > div > article > div:first-child > :is(.so-img, .so-section)) { padding-block-end: var(--so-space-xl); }
+   stands close over them, so the first is high in the first screen, and a picture opens its entry as the headline does. */
+.so-archive:has(+ section > div > article > .so-img, + section > div > article > div:first-child > :is(.so-img, .so-section)) { padding-block: var(--so-space-lg) var(--so-space-md); }
 .so-archive:has(+ section > div > article > .so-img, + section > div > article > div:first-child > :is(.so-img, .so-section)) .so-archive__inner > .so-archive__header:only-child { max-inline-size: none; }
+/* The last sheet of the Index with pictures is as tall as a picture, which is a share of this width. */
+.so-archive + section:has(> div > article > .so-img, > div > article > div:first-child > .so-section) { container-type: inline-size; }
 .so-archive + section article:has(> .so-img, > div > .so-img) { position: relative; }
-@media (min-width: 48rem) { .so-archive + section article:only-child:has(> .so-img) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; } }
 .so-archive + section article:has(> .so-img, > div > .so-img) .so-plain-link::after { content: ''; position: absolute; inset: 0; }
 /* One entry alone under a term is that page's lead: its headline at a section heading's size, its standfirst a step up. */
 .so-archive + section article:only-child .so-plain-link { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
