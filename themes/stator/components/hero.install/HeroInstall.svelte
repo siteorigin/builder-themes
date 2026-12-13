@@ -682,8 +682,12 @@
 	/* The terminal panel: the code surface's ground and ink, under the frame's light title bar. Its type fits a
 	   40-column line (a terminal sample's width) to the panel, between small and body size, so a phone keeps every
 	   column of a table at a readable size; a longer line scrolls inside the panel. */
-	.install__screen {
+	.install__screen:where(:not(.install--layout-stage *)) {
 		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+	}
+	.install__screen {
 		container-type: inline-size;
 		overflow-x: auto;
 		background: var(--so-color-inverse);
@@ -800,6 +804,8 @@
 	:where(.install--layout-stage) .install__frame:where(:has(.install__screen)) {
 		/* The frame is transparent here. Its link and the scrolling output both take focus on the stage. */
 		--so-surface-ink: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 		overflow: visible;
 		border: 0;
 		border-radius: 0;
@@ -867,7 +873,6 @@
 		}
 	}
 	.install__screen:where(.install--layout-stage *) {
-		--so-surface-ink: inherit;
 		outline-offset: 3px;
 		background: none;
 		color: inherit;

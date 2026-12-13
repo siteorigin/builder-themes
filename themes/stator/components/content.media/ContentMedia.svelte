@@ -38,11 +38,11 @@
 	} = $props();
 
 	const framed = $derived(has(image) || !!so_editing);
-	const checks = $derived((points ?? []).filter((point) => so_editing || has(point.text)));
+	const hasChecks = $derived(points?.some((point) => so_editing || has(point.text)));
 	const action = $derived(has(actionLabel) && (so_editing || has(actionLink)));
 	const related = $derived(has(linkLabel) && (so_editing || has(link)));
 	const title = $derived(has(eyebrow) || has(heading));
-	const details = $derived(has(body) || has(checks) || action || related);
+	const details = $derived(has(body) || hasChecks || action || related);
 </script>
 
 {#snippet picture()}
@@ -70,13 +70,15 @@
 				{#if details}
 					<div class={['media__body-column', so_o?.bodyColumn]}>
 						{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-						{#if has(checks)}
+						{#if hasChecks}
 							<ul class={['media__points', so_o?.points]}>
-								{#each checks as point (point.id)}
-									<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
-										<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-										<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-									</li>
+								{#each points as point (point.id)}
+									{#if so_editing || has(point.text)}
+										<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
+											<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+											<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+										</li>
+									{/if}
 								{/each}
 							</ul>
 						{/if}

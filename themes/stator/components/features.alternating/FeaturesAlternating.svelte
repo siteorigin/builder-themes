@@ -30,7 +30,7 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const linkShown = (item) => has(item.linkLabel) && (so_editing || has(item.link));
 	const copyShown = (item) => has(item.eyebrow) || has(item.title) || has(item.text) || linkShown(item);
-	const rows = $derived((items ?? []).filter((item) => so_editing || copyShown(item) || has(item.code) || has(item.image) || has(item.imagePhone)));
+	const rowShown = (item) => so_editing || copyShown(item) || has(item.code) || has(item.image) || has(item.imagePhone);
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -53,43 +53,45 @@
 				{#if has(lead)}<div class={['alternating__lead-column', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
-		{#if has(rows)}
+		{#if items?.some(rowShown)}
 			<ul class={['alternating__rows', so_o?.rows]}>
-				{#each rows as item (item.id)}
-					{@const picture = has(item.image) ? item.image : item.imagePhone}
-					<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, !has(item.code) && !has(picture) && !so_editing && 'alternating__row--bare', so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if so_editing || copyShown(item)}
-							<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-								{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-								{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>{/if}
-								{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-								{#if linkShown(item)}
-									<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
-								{/if}
-							</div>
-						{/if}
-						{#if has(item.code)}
-							<!-- Code reads left to right whatever the page's direction; a line wider than the panel scrolls inside
-							     it, so the panel is focusable and named for the keyboard. -->
-							<div class={['alternating__code', so_o?.rowCode, so_oi?.[item.id]?.rowCode]} dir="ltr" role="region" aria-label={has(item.title) ? item.title : 'Code'} tabindex="0">
-								<pre class={['alternating__pre', so_o?.codePadding, so_oi?.[item.id]?.codePadding]}><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{#if so_editing}{item.code}{:else}{#each String(item.code).split('\n') as line, l}{#if l}{'\n'}{/if}{#if /^[$>] /.test(line)}<b class="alternating__prompt">{line}</b>{:else}{line}{/if}{/each}{/if}</code></pre>
-							</div>
-						{:else if !has(picture) && !so_editing}
-							<!-- No picture: a published row is its copy alone; the empty frame stays in Edit, to be filled. -->
-						{:else if variant_shape === 'phone' || (!has(item.image) && has(item.imagePhone))}
-							<div class={['alternating__stage', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
-								<SoImage image={picture} sizes="(min-width: 768px) 288px, 280px" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-							</div>
-						{:else}
-							<div class={['alternating__field', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
-								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', has(item.imagePhone) && 'alternating__picture--wide', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-								{#if has(item.imagePhone)}
-									<!-- A plain width, not `auto`: a lazy picture sized `auto` has no natural shape to be shown whole at. -->
-									<SoImage image={item.imagePhone} sizes="100vw" fallbackAlt="" class={['alternating__picture', 'alternating__picture--phone', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-								{/if}
-							</div>
-						{/if}
-					</li>
+				{#each items as item (item.id)}
+					{#if rowShown(item)}
+						{@const picture = has(item.image) ? item.image : item.imagePhone}
+						<li class={['alternating__row', `alternating__row--side-${item.side === 'start' ? 'start' : 'end'}`, !has(item.code) && !has(picture) && !so_editing && 'alternating__row--bare', so_o?.row, so_oi?.[item.id]?.row]}>
+							{#if so_editing || copyShown(item)}
+								<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+									{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
+									{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>{/if}
+									{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+									{#if linkShown(item)}
+										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+							{#if has(item.code)}
+								<!-- Code reads left to right whatever the page's direction; a line wider than the panel scrolls inside
+								     it, so the panel is focusable and named for the keyboard. -->
+								<div class={['alternating__code', so_o?.rowCode, so_oi?.[item.id]?.rowCode]} dir="ltr" role="region" aria-label={has(item.title) ? item.title : 'Code'} tabindex="0">
+									<pre class={['alternating__pre', so_o?.codePadding, so_oi?.[item.id]?.codePadding]}><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{#if so_editing}{item.code}{:else}{#each String(item.code).split('\n') as line, l}{#if l}{'\n'}{/if}{#if /^[$>] /.test(line)}<b class="alternating__prompt">{line}</b>{:else}{line}{/if}{/each}{/if}</code></pre>
+								</div>
+							{:else if !has(picture) && !so_editing}
+								<!-- No picture: a published row is its copy alone; the empty frame stays in Edit, to be filled. -->
+							{:else if variant_shape === 'phone' || (!has(item.image) && has(item.imagePhone))}
+								<div class={['alternating__stage', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
+									<SoImage image={picture} sizes="(min-width: 768px) 288px, 280px" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+								</div>
+							{:else}
+								<div class={['alternating__field', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
+									<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', has(item.imagePhone) && 'alternating__picture--wide', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+									{#if has(item.imagePhone)}
+										<!-- A plain width, not `auto`: a lazy picture sized `auto` has no natural shape to be shown whole at. -->
+										<SoImage image={item.imagePhone} sizes="100vw" fallbackAlt="" class={['alternating__picture', 'alternating__picture--phone', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+									{/if}
+								</div>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

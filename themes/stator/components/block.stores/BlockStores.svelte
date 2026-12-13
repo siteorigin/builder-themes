@@ -95,9 +95,13 @@
 		--so-btn-fg: var(--so-color-inverse);
 		border-color: var(--so-color-on-inverse);
 	}
-	:where(.stores--tone-stage) :global(.stores__store) {
+	:where(.stores--tone-stage) {
 		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
-		--so-btn-bg: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.stores--tone-stage) :global(.stores__store) {
+		--so-btn-bg: var(--so-surface-ink);
 		--so-btn-bg-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
 		--so-btn-fg: var(--so-color-on-stage-action, var(--so-color-brand-strong));
 		border-color: transparent;
