@@ -2,7 +2,7 @@
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
 	"name": "Testimonials",
-	"description": "Quotes from clients with attribution, where the quote came from, and an optional portrait. One quote can be featured.",
+	"description": "Signed customer quotations in a ruled grid or one per row. Highlight a longer quote, link to the original review and give a disclosure where needed.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
@@ -17,13 +17,15 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "A heading for this section",
-			"sampleDefault": true
+			"default": "Customer feedback",
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,9 +62,10 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Placeholder quotes: replace them with your customers’ own words, used with their permission.",
+			"default": "Replace these examples with customers’ own words, used with their permission.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 440
 		},
 		"items": {
 			"type": "list",
@@ -75,24 +78,28 @@
 					"default": "Quote from a customer, supplied by the owner.",
 					"multiline": true,
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 1400
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
 					"default": "Customer name",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"role": {
 					"type": "string",
-					"label": "Role",
-					"default": "Suburb or type of job"
+					"label": "Job, area or role",
+					"default": "Suburb or type of job",
+					"maxLength": 150
 				},
 				"source": {
 					"type": "string",
 					"label": "Source",
 					"default": "",
-					"description": "Where and when the quote was given, such as \"Client survey, May 2026\", so readers can tell a real quote from marketing copy."
+					"description": "Where and when the feedback was given, such as a post-visit survey and its date.",
+					"maxLength": 120
 				},
 				"portrait": {
 					"type": "image",
@@ -107,6 +114,23 @@
 					"label": "Set large",
 					"default": false,
 					"description": "Set this quote large across two of the three columns. Use it on the first quote, and on one quote only; it fills its rows best when the number of quotes plus one is a multiple of three."
+				},
+				"sourceLink": {
+					"type": "link",
+					"label": "Link to the original",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "A link makes the source a way to open the original review. Leave it empty for a plain reference."
+				},
+				"disclosure": {
+					"type": "string",
+					"label": "Disclosure",
+					"default": "",
+					"maxLength": 320,
+					"multiline": true,
+					"description": "If there is a connection to the business, explain it alongside this review."
 				}
 			},
 			"default": [
@@ -148,7 +172,8 @@
 		"items.name",
 		"items.role",
 		"items.source",
-		"items.portrait"
+		"items.portrait",
+		"items.disclosure"
 	],
 	"outline": {
 		"root": {
@@ -245,6 +270,34 @@
 													"tag": "span",
 													"text": {
 														"$item": "source"
+													},
+													"unless": {
+														"$item": "sourceLink"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "featuredCard-link",
+													"label": {
+														"$item": "source"
+													},
+													"link": {
+														"$item": "sourceLink"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "sourceLink"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "featuredCard-note",
+													"tag": "p",
+													"text": {
+														"$item": "disclosure"
+													},
+													"when": {
+														"$item": "disclosure"
 													}
 												}
 											]
@@ -301,6 +354,34 @@
 													"tag": "span",
 													"text": {
 														"$item": "source"
+													},
+													"unless": {
+														"$item": "sourceLink"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "card-link",
+													"label": {
+														"$item": "source"
+													},
+													"link": {
+														"$item": "sourceLink"
+													},
+													"appearance": "plain",
+													"when": {
+														"$item": "sourceLink"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "card-note",
+													"tag": "p",
+													"text": {
+														"$item": "disclosure"
+													},
+													"when": {
+														"$item": "disclosure"
 													}
 												}
 											]
@@ -432,7 +513,46 @@
 			"label": "Portrait",
 			"styleControls": [
 				"width",
-				"aspectRatio"
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Customer",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Job, area or role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -451,8 +571,27 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
+				}
+			}
+		},
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"grid": {
+					"label": "Grid"
+				},
+				"rows": {
+					"label": "One per row"
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"portrait"
+	]
 }

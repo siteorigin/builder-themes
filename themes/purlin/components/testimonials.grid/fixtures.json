@@ -212,5 +212,446 @@
 				}
 			]
 		}
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "Read the original feedback",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/original-review"
+					},
+					"disclosure": "Sample wording. Publish a customer’s own words only with permission."
+				},
+				{
+					"id": "item-2",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "A follow-up survey",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"row-list": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "Read the original feedback",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/original-review"
+					},
+					"disclosure": "Sample wording. Publish a customer’s own words only with permission."
+				},
+				{
+					"id": "item-2",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "",
+					"role": "",
+					"source": "Original survey",
+					"portrait": {
+						"assetId": "@media:oakline-team-1",
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/original-review"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "rows"
+		}
+	},
+	"word-only": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Place a short, approved excerpt here.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"anonymous": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/original-review"
+					},
+					"disclosure": "Sample wording. Publish a customer’s own words only with permission."
+				},
+				{
+					"id": "item-2",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "",
+					"role": "",
+					"source": "Customer survey",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "rows"
+		}
+	},
+	"missing-quote": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "   ",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"three-quotes": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "Read the original feedback",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/original-review"
+					},
+					"disclosure": "Sample wording. Publish a customer’s own words only with permission."
+				},
+				{
+					"id": "item-2",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "third",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "",
+					"role": "",
+					"source": "Questionnaire",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"full-list": {
+		"props": {
+			"eyebrow": "Customer comments",
+			"items": [
+				{
+					"id": "row-0",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "Read the original feedback",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/original-review"
+					},
+					"disclosure": "Sample wording. Publish a customer’s own words only with permission."
+				},
+				{
+					"id": "row-1",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "row-2",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "row-3",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "row-4",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "Read the original feedback",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/original-review"
+					},
+					"disclosure": "Sample wording. Publish a customer’s own words only with permission."
+				},
+				{
+					"id": "row-5",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "row-6",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "row-7",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "row-8",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "Read the original feedback",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/original-review"
+					},
+					"disclosure": "Sample wording. Publish a customer’s own words only with permission."
+				},
+				{
+					"id": "row-9",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "row-10",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "row-11",
+					"quote": "Quote from a customer, supplied by the owner.",
+					"name": "Customer name",
+					"role": "Suburb or type of job",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"right-to-left": {
+		"lang": "ar",
+		"props": {
+			"heading": "آراء العملاء",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "مكان لاقتباس من العميل، بعد الحصول على إذن لنشره.",
+					"name": "اسم العميل",
+					"role": "نوع الخدمة",
+					"source": "قراءة التعليق",
+					"portrait": {
+						"assetId": "@media:oakline-team-2",
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/original-review"
+					},
+					"disclosure": "مثال توضيحي."
+				},
+				{
+					"id": "item-2",
+					"quote": "مكان لاقتباس من العميل، بعد الحصول على إذن لنشره.",
+					"name": "",
+					"role": "نوع الخدمة",
+					"source": "رأي مكتوب",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		}
 	}
 }
