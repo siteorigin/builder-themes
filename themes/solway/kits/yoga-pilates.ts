@@ -328,6 +328,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           b.place('content.schedule', {
             eyebrow: '',
             heading: 'The weekly timetable',
+            emptyMessage: 'No classes are listed this week. Ask the studio about our next dates.',
             headingLevel: 'h1',
             lead: 'Classes last 50 to 60 minutes. Look for the Beginner label if this is your first time.',
             filterBy: 'level',
@@ -516,6 +517,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           b.place('content.schedule', {
             eyebrow: '',
             heading: 'Which class, and which day?',
+            emptyMessage: 'New dates are coming. Tell us which days suit you and we’ll be in touch.',
             headingLevel: 'h1',
             lead: `Choose a class and a day, then ring ${PHONE_TEXT} or use the form below. We’ll check for a space and reply to confirm.`,
             items: sessionRows(),
@@ -530,49 +532,58 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
           'items',
           { query: { collectionId: SESSIONS, sort: sessionSort }, fields: sessionFields }
         ),
-        b.place('contact.form', {
-          privacyNotice: 'The studio uses your details to reply about a class and confirm a place with you.',
-          offlinePhone: PHONE_TEXT,
-          offlineEmail: EMAIL_TEXT,
-          offlineMessage: 'Please call or email the studio for a place while the form is unavailable.',
-          eyebrow: '',
-          heading: 'Ask for a place',
-          headingLevel: 'h2',
-          lead: 'Tell us the class and the day, or ask us to suggest one. We reply by email or phone.',
-          fields: [
-            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
-            { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
-            { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' },
-            {
-              label: 'What would you like to try?',
-              name: 'interest',
-              type: 'choice',
-              required: false,
-              options: [
-                { label: 'Yoga', value: 'yoga' },
-                { label: 'Pilates on the mat', value: 'pilates-mat' },
-                { label: 'Pilates on the reformer', value: 'pilates-reformer' },
-                { label: 'Not sure, please suggest', value: 'not-sure' }
-              ]
-            },
-            {
-              label: 'Your experience',
-              name: 'experience',
-              type: 'choice',
-              required: false,
-              options: [
-                { label: 'New to it', value: 'new' },
-                { label: 'Some experience', value: 'some' },
-                { label: 'Regular practice', value: 'regular' }
-              ]
-            },
-            { label: 'Which class and day suit you?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'A day and a time are enough if you’d like us to suggest a class.' }
-          ],
-          submitLabel: 'Send enquiry',
-          successMessage: 'Thank you. We’ll check for a place and contact you to confirm.',
-          errorMessage: 'Your enquiry was not sent. Please try again, or call or email us.',
-          note: 'Please do not include medical details here. Tell the teacher in person, or ask us when we reply.'
-        }, { variant: { layout: 'default' }, anchor: 'ask' }),
+        // The same sessions as the board. A visitor can also type a different day or ask us to suggest a class.
+        connect(
+          b,
+          b.place('contact.form', {
+            privacyNotice: 'The studio uses your details to reply about a class and confirm a place with you.',
+            offlinePhone: PHONE_TEXT,
+            offlineEmail: EMAIL_TEXT,
+            offlineMessage: 'Please call or email the studio for a place while the form is unavailable.',
+            eyebrow: '',
+            heading: 'Ask for a place',
+            headingLevel: 'h2',
+            lead: 'Name a class and a day, or give us a time and we’ll suggest a class. We reply by email or phone.',
+            showSuggestions: true,
+            suggestFor: 'session',
+            suggestions: sessionRows().map(({ day, title, time }) => ({ before: day, title, after: time })),
+            fields: [
+              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
+              { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional. Add it if you would rather we called.' },
+              {
+                label: 'What would you like to try?',
+                name: 'interest',
+                type: 'choice',
+                required: false,
+                options: [
+                  { label: 'Yoga', value: 'yoga' },
+                  { label: 'Pilates on the mat', value: 'pilates-mat' },
+                  { label: 'Pilates on the reformer', value: 'pilates-reformer' },
+                  { label: 'Not sure, please suggest', value: 'not-sure' }
+                ]
+              },
+              {
+                label: 'Your experience',
+                name: 'experience',
+                type: 'choice',
+                required: false,
+                options: [
+                  { label: 'New to it', value: 'new' },
+                  { label: 'Some experience', value: 'some' },
+                  { label: 'Regular practice', value: 'regular' }
+                ]
+              },
+              { label: 'Which class and day suit you?', name: 'session', type: 'text', required: false, hint: 'Choose a suggestion or write your own answer. A day and time are enough.' }
+            ],
+            submitLabel: 'Send enquiry',
+            successMessage: 'Thank you. We’ll check for a place and contact you to confirm.',
+            errorMessage: 'Your enquiry was not sent. Please try again, or call or email us.',
+            note: 'Please do not include medical details here. Tell the teacher in person, or ask us when we reply.'
+          }, { anchor: 'ask' }),
+          'suggestions',
+          { query: { collectionId: SESSIONS, sort: sessionSort }, fields: { before: 'field.day', title: 'field.classTitle', after: 'field.time' } }
+        ),
         b.place(
           'contact.details',
           {
