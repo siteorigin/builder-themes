@@ -123,6 +123,45 @@
 			"description": "A short line under the buttons with the practical detail a visitor wants before they click: a fee, opening hours, who it is for. Leave it empty to hide it.",
 			"group": "Actions",
 			"sampleDefault": true
+		},
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the centre of the rings under the copy or towards the end of the section. Turn them off for a solid background.",
+			"group": "Stage",
+			"default": "center",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "stage"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "start"
+					},
+					"value": "end"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -350,6 +389,9 @@
 				},
 				"brand": {
 					"label": "Brand"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},
@@ -365,6 +407,18 @@
 					"label": "Start-aligned"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
 		}
 	}
 }

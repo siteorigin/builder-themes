@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing section with a large heading, a short line of copy, one button and an optional text link.",
+	"description": "Close the page with a heading, a next step and up to two links. Choose an inset panel or a full-width product stage. Place the second link beside the button or under the copy.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -118,6 +118,52 @@
 			],
 			"description": "Where the second action stands.",
 			"group": "Actions"
+		},
+		"stageRings": {
+			"type": "enum",
+			"label": "Stage rings",
+			"description": "Place the centre of the rings under the copy or towards the end of the section. Turn them off for a solid background.",
+			"group": "Stage",
+			"default": "end",
+			"options": [
+				{
+					"value": "center",
+					"label": "Centred"
+				},
+				{
+					"value": "end",
+					"label": "At the end"
+				},
+				{
+					"value": "off",
+					"label": "Off"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "stage"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "tone",
+						"equals": "default"
+					}
+				}
+			],
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "tone",
+						"equals": "stage"
+					},
+					"value": "center"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -176,7 +222,7 @@
 							"label": {
 								"$prop": "primaryLabel"
 							},
-							"appearance": "light",
+							"appearance": "primary",
 							"when": {
 								"$prop": "primaryLabel"
 							}
@@ -240,6 +286,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -262,7 +316,8 @@
 			"nodeId": "actions",
 			"label": "Buttons",
 			"styleControls": [
-				"gap"
+				"gap",
+				"justify"
 			]
 		},
 		"action": {
@@ -293,7 +348,11 @@
 				"fontWeight",
 				"letterSpacing",
 				"textTransform",
-				"color"
+				"color",
+				"underlineReveal",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		}
 	},
@@ -304,13 +363,16 @@
 			"default": "inverse",
 			"options": {
 				"default": {
-					"label": "Brand panel"
+					"label": "Product stage panel"
 				},
 				"muted": {
 					"label": "Soft panel"
 				},
 				"inverse": {
 					"label": "Dark panel"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},
@@ -326,6 +388,18 @@
 					"label": "Start-aligned"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
 		}
 	}
 }

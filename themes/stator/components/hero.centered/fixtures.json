@@ -129,12 +129,12 @@
 			"heading": "خطط له وكلّف به وراجعه",
 			"lead": "يجمع Taskline مهام الفريق الصغير ومسؤولياته ومراجعاته في مساحة عمل واحدة.",
 			"note": "يعمل في أي متصفح حديث، على الحاسوب والهاتف.",
-			"primaryLabel": "Start a free trial",
+			"primaryLabel": "ابدأ تجربة مجانية",
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/trial"
 			},
-			"secondaryLabel": "Talk to us",
+			"secondaryLabel": "تحدث معنا",
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/contact"
@@ -148,6 +148,20 @@
 			"heading": "計画し、割り当て、レビューする",
 			"lead": "Tasklineは小さなチームのタスク、担当、レビューを一つの場所にまとめます。",
 			"note": "最新のブラウザで、デスクトップでも携帯でも動きます。",
+			"primaryLabel": "無料で試す",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "お問い合わせ",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"product-stage": {
+		"props": {
 			"primaryLabel": "Start a free trial",
 			"primaryLink": {
 				"type": "url",
@@ -158,6 +172,107 @@
 				"type": "url",
 				"target": "https://example.com/contact"
 			}
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"start-stage": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "Talk to us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "start"
+		}
+	},
+	"muted-note": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"stage-rtl": {
+		"props": {
+			"eyebrow": "للفرق الصغيرة",
+			"heading": "خطّط مع فريقك للأسبوع القادم",
+			"lead": "اجمع المهام ومواعيدها في لوحة واحدة، وحدد من يراجع كل مهمة.",
+			"primaryLabel": "أنشئ مشروعًا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"secondaryLabel": "تعرف على الخطط",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			},
+			"note": "على الهاتف أو الحاسوب"
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "start"
+		},
+		"lang": "ar"
+	},
+	"stage-plain": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"stageRings": "off",
+			"note": "",
+			"eyebrow": ""
+		}
+	},
+	"links-unset": {
+		"props": {
+			"primaryLabel": "Start a project",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Read the guide",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"unbroken": {
+		"props": {
+			"primaryLabel": "SetUpMyProductDevelopmentWorkspaceForTheWholeTeam",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "OpenTheProjectCoordinationGuideInANewWindow",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"heading": "Share a workspace with your team"
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

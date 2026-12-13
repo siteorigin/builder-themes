@@ -49,8 +49,8 @@ const SURFACES = `:where(
 
 /**
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
- * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
- * never taken for a neighbour on the same ground.
+ * own styles (which could give it another ground). A Call to action can have a panel of another colour inside it,
+ * so it is never taken for a neighbour on the same ground.
  */
 const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 /** An opening that ends on the full-width stage (`--ends-on-stage`): its foot is the stage's, not the page's ground. */
@@ -67,9 +67,8 @@ const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-defaul
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}, ${ON_STAGE}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .concat(
-    // A Call to action's band is always the page's own ground, so after a section on that ground its panel takes one
-    // section's gap, not two.
-    `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}, ${ON_STAGE}) + section.so-section.cta:not([class*='so-o-'])`
+    // An inset closing panel shares the page's ground. The full product stage keeps its own room.
+    `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}, ${ends('--spacing-compact')}, ${ON_STAGE}) + section.so-section.cta:not([class*='so-o-'], ${ends('--tone-stage')})`
   )
   .join(',\n');
 
@@ -145,8 +144,12 @@ p { text-wrap: pretty; }
 /* Headings in Chinese, Japanese and Korean break only where a line may; Korean keeps its words whole. */
 :is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, h5, h6) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, h4, h5, h6, p) { word-break: keep-all; }
-/* Arabic letterforms run taller and deeper than Latin, and CJK text reads better a little looser: reading text
-   opens its leading for both. */
+/* Allow room between lines for joined letters with marks above and below, and for full-height CJK characters.
+   Display headings and wrapped actions need this room as much as the reading text. */
+:root:is(:lang(ar), :lang(fa), :lang(ur), :lang(zh), :lang(ja), :lang(ko)) {
+  --so-text-display-line-height: 1.25; --so-text-h1-line-height: 1.25; --so-text-h2-line-height: 1.3;
+  --so-text-h3-line-height: 1.45; --so-text-button-line-height: 1.4;
+}
 :root:is(:lang(ar), :lang(fa), :lang(ur)) { --so-text-body-line-height: 1.8; --so-text-lead-line-height: 1.8; }
 :root:is(:lang(zh), :lang(ja), :lang(ko)) { --so-text-body-line-height: 1.75; --so-text-lead-line-height: 1.75; }
 :is(:lang(zh), :lang(ja), :lang(ko)) p { line-break: strict; }
