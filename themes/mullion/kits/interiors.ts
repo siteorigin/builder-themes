@@ -112,6 +112,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           caption: ''
         }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '1/1' } } } }),
         b.place('intro.page', { eyebrow: '', heading: 'One room, or all of them', lead: 'Three ways of working, from a single conversation to a whole home.' }),
+        // Seven trays, one tray, one sample: how much each service takes on, on one worktop at one scale.
         b.place('blog.posts', {
           eyebrow: '',
           heading: '',
@@ -121,14 +122,14 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           collection: '@collection:services',
           count: 6,
           columns: '3',
-          imageShape: '3/2',
+          imageShape: '16/9',
           showExcerpt: true,
           showCategories: false,
           showDate: false,
           showAuthor: false,
           showReadMore: true,
           readMoreLabel: 'What it includes'
-        }, { variant: { layout: 'grid' } })
+        }, { variant: { layout: 'image-left' } })
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a Stillform project runs, step by step.' }, (b) => [
         // Why everything is chosen in the room: one paint, one morning, two walls.
@@ -390,7 +391,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Role', 'Stillform, interior design']]),
               view: 'The desk under the long window.',
               pictures: shots([
-                ['in-office-2', 'The far end, where the desk folds down to the floor.']
+                ['in-desk-jobs', 'Three jobs, none of them tidied away.']
               ])
             },
             body: 'A room for one person to think in. The desk is long enough to leave one job out and move along to the next, and the window is low enough to look through sitting down.'
@@ -439,11 +440,11 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             publishedAt: '2026-03-03',
             draft: false,
             excerpt: 'Every room designed together: brief, concept, materials, plans, sourcing and site visits, decided a stage at a time.',
-            featuredImage: sampleRef('in-trays'),
+            featuredImage: sampleRef('in-seven-trays'),
             values: {
               status: statusValue('Whole home'),
               facts: facts([['Suits', 'A whole home or a floor of one'], ['Includes', 'Brief, concept, materials, plans, sourcing, site visits'], ['Fee', 'A fixed fee for each stage']]),
-              pictures: shots([['in-trays', 'One flat, seven rooms, before anything is ordered.'], ['in-flat-1', 'Garden Flat: the living room, where a whole-home design would begin.'], ['in-flat-2', 'The door sill, where one floor paint serves the room and the garden.']])
+              pictures: shots([['in-seven-trays', 'One flat, seven rooms, before anything is ordered.'], ['in-flat-1', 'Garden Flat: the living room, where a whole-home design would begin.'], ['in-flat-2', 'The door sill, where one floor paint serves the room and the garden.']])
             },
             body: ['For a home that needs rethinking as a whole. We design every room together, so the materials and the light run through the house.', 'You will be asked to decide a little at a time, at the end of each stage.'].join('\n\n')
           },
@@ -452,7 +453,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             publishedAt: '2026-03-02',
             draft: false,
             excerpt: 'One living room, kitchen or study: a plan, a palette and a schedule of what to buy, to carry out yourself or with us.',
-            featuredImage: sampleRef('in-elevation'),
+            featuredImage: sampleRef('in-one-tray'),
             values: {
               status: statusValue('One room'),
               facts: facts([['Suits', 'A single living room, kitchen or study'], ['Includes', 'Brief, materials, plans, sourcing'], ['Fee', 'A fixed fee']]),
@@ -465,7 +466,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             publishedAt: '2026-03-01',
             draft: false,
             excerpt: 'A morning at your home with a table of samples, and a short written note on what to do first.',
-            featuredImage: sampleRef('in-left-behind'),
+            featuredImage: sampleRef('in-one-sample'),
             values: {
               status: statusValue('Advice'),
               facts: facts([['Suits', 'Deciding what to do, or what to buy'], ['Includes', 'A home visit and a short written note'], ['Fee', 'A fixed fee for the visit']]),

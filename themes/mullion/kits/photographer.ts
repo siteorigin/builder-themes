@@ -399,7 +399,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               facts: facts([['Place', 'A coffee shop in town'], ['Type', 'Commercial, interior and detail'], ['Year', '2026'], ['Credits', 'Photography and editing: Mira Field']]),
               pictures: shots([
                 ['ph-coffee-1', 'The counter, an hour before opening.'],
-                ['ph-coffee-2', 'A practice cup, for nobody in particular.'],
+                ['ph-practice-cup', 'The first cup is for practice.'],
                 ['ph-coffee-3', 'Eight o’clock, and the first customer brings the rain in.']
               ])
             },

@@ -335,7 +335,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               year: '2026',
               status: CONCEPT,
               facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'A sloping meadow'], ['Materials', 'Larch cladding, timber frame, zinc roof'], ['Area', 'About 180 square metres'], ['Role', 'Fieldline, concept design']]),
-              pictures: shots([['ar-long-2', 'The main room, looking out across the meadow.']])
+              pictures: shots([['ar-cat', 'Four o’clock. The cat has already moved.']])
             },
             body: 'We kept the house one room deep so the family can follow the light across it. The roof runs well past the glass, shading the long room when the sun is high.'
           },
@@ -398,7 +398,7 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
               year: '2026',
               status: CONCEPT,
               facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'Shopfront and interior'], ['Materials', 'Oak, lime plaster, brass'], ['Role', 'Fieldline, concept design']]),
-              pictures: shots([['ar-corner-2', 'The counter and shelves.']])
+              pictures: shots([['ar-passer', 'Ten to seven, from behind the counter.']])
             },
             body: 'We set the counter back from the window and left a clear path between the oven and the door. A passer-by can look along it and see the next batch coming out.'
           },

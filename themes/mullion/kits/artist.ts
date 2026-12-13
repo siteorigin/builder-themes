@@ -405,7 +405,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               width: 29,
               height: 40,
               facts: tombstone('Gouache and linocut on paper', '29 × 40 cm', '2025', 'Available'),
-              pictures: shots([['ac-weather-2', 'Wind in the Grass, 2025.']])
+              pictures: shots([['ac-weather-2', 'Wind in the Grass, 2025.'], ['ac-stones', 'The first drawing. Four stones and a boot.']])
             },
             body: 'A piece about direction: every line in the picture leans the same way, and so does the eye.'
           }
