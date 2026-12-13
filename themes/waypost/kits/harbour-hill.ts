@@ -11,7 +11,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, pictureList, pictures, contactFields, entryLink, OPENING_CARD_FIELDS } from './shared';
+import { listFrom, listing, listingFields, pictureList, pictures, contactFields, entryLink } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const NO_PICTURE = { assetId: null, alt: '' };
@@ -150,7 +150,7 @@ const PROPERTIES = [
       status: 'Available',
       facts: [['Type', 'Detached bungalow'], ['Bedrooms', '3'], ['Bathrooms', '2'], ['Floor area', '165 m²'], ['Tenure', 'Freehold']],
       gallery: ['hh-p6-1', ['hh-p6-2', 'The kitchen and living space, looking to the orchard'], ['hh-p6-3', 'A bedroom that opens onto gravel']],
-      extra: { action: 'Request a viewing', widePicture: { assetId: sampleRef('hh-p6-2'), alt: '' }, line: 'The kitchen opens onto the orchard.' },
+      extra: { action: 'Request a viewing' },
       body: ['Orchard House is on one level, with an open-plan kitchen and living space that looks to the orchard.']
     },
     0
@@ -258,9 +258,9 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'properties', title: 'Properties', route: '/properties/', description: 'The properties of {siteName}, with price, area, type, size and status.' }, (b) => [
-        // The list runs as the agency's name does, from the hill through the village to the harbour. The first home opens it
-        // by the room that sells it, in one sentence; the rest stay in rows, to be compared.
-        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: 'From the hill to the water', headingLevel: 'h1', lead: 'First the hill, then the village, then the quay. Four homes are for sale, one is under offer and one has sold. Guide prices are illustrative.', columns: '3', firstEntry: 'wide', cardCue: 'View the property', factLabel1: 'Bedrooms', factLabel2: 'Bathrooms', factLabel3: 'Size', factLabel4: 'Tenure' }, { variant: { layout: 'rows' } }), 'properties', { fields: OPENING_CARD_FIELDS }),
+        // The list runs as the agency's name does, from the hill through the village to the harbour. The rows
+        // are kept low, so the first three stand on one screen with their prices, to be compared.
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: 'From the hill to the water', headingLevel: 'h1', lead: 'Four homes are for sale, one is under offer and one has sold. Guide prices are illustrative.', columns: '3', cardCue: 'View the property', factLabel1: 'Bedrooms', factLabel2: 'Bathrooms', factLabel3: 'Size', factLabel4: 'Tenure' }, { variant: { layout: 'rows' }, overrides: { root: { base: { paddingBlockStart: 0 } }, list: { base: { 'var:pictureWidthScale': 75 } }, item: { base: { paddingBlock: { token: 'space.sm' } } }, media: { base: { aspectRatio: '16/9' } } } }), 'properties'),
         b.place('booking.panel', { eyebrow: '', heading: 'See a home in person', lead: 'Tell us the property and the times that suit, or what you are looking for. An agent rings or writes to agree a time.', primaryLabel: 'Request a viewing', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE, details: [], phone: '', email: '', note: 'A viewing request is not an offer.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'sell', title: 'Sell with us', route: '/sell/', description: 'How {siteName} sells a home, in four steps.' }, (b) => [
@@ -387,8 +387,6 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           kind: 'structured',
           pages: { detail: true, archive: false },
           fields: listingFields({
-            widePicture: { type: 'image', label: 'Wide picture', default: NO_PICTURE, description: 'Used when this property is first in the list and opens the Properties page. Its best room, wider than it is tall.' },
-            line: { type: 'string', label: 'Opening line', default: '', description: 'One sentence about this property, set large when it opens the Properties page.' },
             action: { type: 'string', label: 'Action', default: 'Request a viewing', description: 'The words on this property’s request button, for example Ask about similar homes once it has sold.' }, plans: pictureList('Floorplans'),
             closeLead: { type: 'string', label: 'Closing lead', default: 'Tell us when you could view and an agent will arrange a time with you.', description: 'What the closing band asks for, for example details of similar homes once this one has sold.' },
             ...contactFields('+44 1632 960482', 'office@harbourandhill.example')

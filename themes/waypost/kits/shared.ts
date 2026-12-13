@@ -117,9 +117,6 @@ export const CARD_FIELDS = {
 /** The card fields of a collection whose entries have a plan for the card, for a list that leads with plans. */
 export const PLAN_CARD_FIELDS = { ...CARD_FIELDS, plan: 'field.plan' };
 
-/** The card fields of a collection whose first entry opens the list, with a wide picture and a line of its own. */
-export const OPENING_CARD_FIELDS = { ...CARD_FIELDS, wide: 'field.widePicture', line: 'field.line' };
-
 /** Connect a placed listing's `items` to a collection, in the collection's own order. */
 export function listFrom(b: ContentBuilder, nodeId: string, collection: string, opts: { limit?: number; prop?: string; fields?: Record<string, string> } = {}): string {
   const node = b.nodes[nodeId] as unknown as { listSources?: Record<string, unknown> };

@@ -5,6 +5,10 @@
 	 * plate on a thin post whose foot is a point of the picture (percentages of its width and height), and is a link to
 	 * that home. A home that is not in the picture (a village over the hill) is named in a line at the foot instead. On a
 	 * phone the title comes first and each plate has a row of its own in the sky, on a longer post.
+	 *
+	 * An ordinary photograph has no sky to stand in and no homes to point at. So when no home has a place on the picture
+	 * (or `homesStand` is `row`), the picture is shown as it is, under the words, with every home and its price in a row
+	 * beneath it; with no picture the row follows the words.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -20,6 +24,7 @@
 		secondaryLink = null,
 		image = { src: null, alt: '' },
 		homes = [],
+		homesStand = 'picture',
 		awayLabel = '',
 		note = '',
 		so_text,
@@ -32,13 +37,16 @@
 
 	const named = $derived((Array.isArray(homes) ? homes : []).filter((home) => has(home?.name)));
 	const pictured = $derived(has(image));
-	const standing = $derived(pictured ? named.filter((home) => !home.away) : []);
+	/** A home stands on the picture once both its distances are set. */
+	const placed = (home) => !home.away && Number(home.across) > 0 && Number(home.down) > 0;
+	const standing = $derived(pictured && homesStand !== 'row' ? named.filter(placed) : []);
 	const away = $derived(named.filter((home) => !standing.includes(home)));
+	const plain = $derived(!standing.length);
 	const primaryShown = $derived(has(primaryLabel) && has(primaryLink));
 	const secondaryShown = $derived(has(secondaryLabel) && has(secondaryLink));
 	const worded = $derived(has(heading) || has(lead) || primaryShown || secondaryShown);
 	/** Words too long for the sky stand above the picture at every width, as they do on a phone. */
-	const inSky = $derived(pictured && worded && String(heading ?? '').length <= 46 && String(lead ?? '').length <= 80);
+	const inSky = $derived(!plain && worded && String(heading ?? '').length <= 46 && String(lead ?? '').length <= 80);
 	/**
 	 * On a phone the plates would cover each other, so each has a row of its own: the highest home in the top row, and a
 	 * post from there down to its roof. The picture is 135 of the window's width there, from its right, and 2.2 to 1.
@@ -59,10 +67,10 @@
 {/snippet}
 
 {#if worded || pictured || named.length}
-	<section class={['town', 'so-section', inSky && 'town--sky', so_o?.root, className]} id={so_id}>
+	<section class={['town', 'so-section', inSky && 'town--sky', plain && 'town--plain', so_o?.root, className]} id={so_id}>
 		<div class={['town__inner', so_o?.container]}>
 			{#if worded}
-				<div class={['town__words', so_o?.words]}>
+				<div class={['town__words', has(heading) && (has(lead) || primaryShown || secondaryShown) && 'town__words--both', so_o?.words]}>
 					{#if has(heading)}
 						<svelte:element this={headingLevel} class={['town__heading', so_o?.heading]} data-so-text={so_text?.('heading')}>{heading}</svelte:element>
 					{/if}
@@ -101,7 +109,7 @@
 		{#if away.length || has(note)}
 			<div class={['town__foot', so_o?.foot]}>
 				{#if away.length}
-					{#if has(awayLabel)}<p class={['town__away', so_o?.awayLabel]} data-so-text={so_text?.('awayLabel')}>{awayLabel}</p>{/if}
+					{#if has(awayLabel) && !plain}<p class={['town__away', so_o?.awayLabel]} data-so-text={so_text?.('awayLabel')}>{awayLabel}</p>{/if}
 					<ul class="town__list" role="list">
 						{#each homes ?? [] as home (home.id)}
 							{#if away.includes(home)}
@@ -278,17 +286,40 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	/* A photograph is shown as it is, with the homes in one ruled row under it. */
+	:where(.town--plain .town__view) :global(.town__picture) {
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		mix-blend-mode: normal;
+	}
+	.town__words:where(.town--plain .town__inner > :last-child) {
+		padding-block-end: var(--so-space-lg);
+	}
+	.town__list:where(.town--plain *) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		inline-size: 100%;
+	}
+	.town__other:where(.town--plain *) {
+		justify-content: space-between;
+		padding-block: var(--so-space-sm);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+	}
+	.town__other:where(.town--plain :first-child) {
+		border-block-start: 0;
+	}
 	/* On a phone the picture is larger than the window and keeps its right: the town, without its empty water. */
 	@media (max-width: 767.98px) {
-		.town__view {
+		.town__view:where(.town:not(.town--plain) *) {
 			inline-size: 135%;
 			margin-inline-start: -35%;
 			margin-block-start: var(--so-space-md);
 		}
-		.town__view {
+		.town__view:where(.town:not(.town--plain) *) {
 			padding-block-start: var(--town-headroom);
 		}
-		:where(.town__view) :global(.town__picture) {
+		:where(.town:not(.town--plain) .town__view) :global(.town__picture) {
 			aspect-ratio: 2.2;
 			object-fit: cover;
 			object-position: 50% 100%;
@@ -327,8 +358,38 @@
 			block-size: var(--so-space-lg);
 		}
 	}
+	@media (min-width: 768px) {
+		:where(.town--plain .town__view) :global(.town__picture) {
+			aspect-ratio: 5 / 2;
+		}
+		.town__list:where(.town--plain *) {
+			grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+			row-gap: var(--so-space-md);
+		}
+		.town__other:where(.town--plain *) {
+			display: grid;
+			justify-content: stretch;
+			align-content: start;
+			padding-block: 0;
+			padding-inline: var(--so-space-md) var(--so-space-xs);
+			border-block-start: 0;
+			border-inline-start: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+		}
+	}
 	/* From a desktop the title stands in the picture's own sky. */
 	@media (min-width: 1024px) {
+		/* Above a photograph the title and the action share the row, so the homes still come on the first screen. */
+		.town__words:where(.town--plain .town__words--both) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-xl)) * var(--town-split) / 12)) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-xl);
+		}
+		.town__heading:where(.town--plain .town__words--both > *) {
+			grid-row: 1 / span 2;
+		}
+		:is(.town__lead, .town__actions):where(.town--plain .town__words--both > *) {
+			grid-column: 2;
+		}
 		.town:where(.town--sky) {
 			padding-block-start: 0;
 		}

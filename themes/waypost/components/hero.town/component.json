@@ -96,7 +96,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture (about 2.2 to 1) with a plain white sky that is emptiest at its top left, where the title stands."
+			"description": "A wide picture (about 2.2 to 1) with a plain white sky that is emptiest at its top left, where the title stands. For an ordinary photograph, put the homes in a row under it."
 		},
 		"homes": {
 			"type": "list",
@@ -126,18 +126,18 @@
 				"across": {
 					"type": "number",
 					"label": "Across the picture",
-					"default": 50,
+					"default": 0,
 					"min": 0,
 					"max": 100,
-					"description": "Where the foot of its post stands: 0 is the left of the picture, 100 the right."
+					"description": "Where the foot of its post stands: 1 is the left of the picture, 100 the right. At 0 the home is named under the picture instead."
 				},
 				"down": {
 					"type": "number",
 					"label": "Down the picture",
-					"default": 50,
+					"default": 0,
 					"min": 0,
 					"max": 100,
-					"description": "0 is the top of the picture, 100 the bottom. The roof of the home is a good place."
+					"description": "1 is the top of the picture, 100 the bottom. The roof of the home is a good place. At 0 the home is named under the picture instead."
 				},
 				"away": {
 					"type": "boolean",
@@ -150,6 +150,22 @@
 			"min": 0,
 			"max": 10,
 			"titleField": "name"
+		},
+		"homesStand": {
+			"type": "enum",
+			"label": "Where the homes stand",
+			"default": "picture",
+			"options": [
+				{
+					"value": "picture",
+					"label": "On the picture, each in its place"
+				},
+				{
+					"value": "row",
+					"label": "In a row under the picture"
+				}
+			],
+			"description": "Choose the row for an ordinary photograph. With no home placed on the picture they are in a row anyway."
 		},
 		"awayLabel": {
 			"type": "string",
@@ -287,7 +303,7 @@
 					"css": "--town-split",
 					"kind": "number",
 					"label": "Words width",
-					"description": "How many of twelve columns the words take in the picture’s sky, on desktop.",
+					"description": "How many of twelve columns the words take in the picture’s sky, or the title above a photograph, on desktop.",
 					"min": 4,
 					"max": 7,
 					"step": 1,

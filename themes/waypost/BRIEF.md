@@ -69,7 +69,7 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   its own map, with the stops numbered on both the map and the list. `hero.inset` lays the plan of one home into
   the corner of its building. `hero.ground` stands its
   title on the same dark ground as its picture, with no edge between them. `hero.town` is a whole town
-  cut out on the page with a price standing on each home for sale. `hero.centered` is a start-aligned
+  cut out on the page with a price standing on each home for sale; with an ordinary photograph, or none, the homes are a row under it. `hero.centered` is a start-aligned
   type-led opening; `hero.split` hangs copy from a rule beside a picture that runs to the page edge;
   `hero.screenshot` is a ruled introduction over a hairline plate.
 - `intro`: `intro.page`, a large title with the lead in a side rail, on a band of the scheme's introduction colour, so an
@@ -254,7 +254,7 @@ Each kit carries its Home's character through its other pages:
 | Alder House | pictures in the linen frame: Rooms on two rooms side by side, Gallery on washing day, Location on a drawn map | a strip of the Garden Room terrace, then the `desk` |
 | Seaward Cottage | drawings and plain answers: Accommodation by its beds, Amenities by what to pack, FAQs on the phone signal | `panel` |
 | Open Trail | white with the lichen column: Tours with each one's particulars, FAQs at the window of a bird hide | `key` |
-| Harbour & Hill | the agents' own words: Properties on one room of the first home, Sell on two lines of a real listing, Team by where the home is | the office front, then `direct` |
+| Harbour & Hill | the agents' own words: Properties as low rows, three priced homes to a screen, Sell on two lines of a real listing, Team by where the home is | the office front, then `direct` |
 | Stonewater | drawings at one scale: Development on a ledger and the masterplan, Homes on all four, Progress stacked from the ground up | `sheet` |
 
 ## Plain on purpose
