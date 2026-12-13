@@ -1,0 +1,971 @@
+{
+	"print": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			]
+		}
+	},
+	"framed": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds in bands of water and sand."
+			},
+			"width": 42,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"eyebrow": "Tide Lines",
+			"lead": "Compare the borders on one sheet.",
+			"framed": true,
+			"start": 2,
+			"note": "Paper sizes are given width first."
+		}
+	},
+	"together": {
+		"variants": {
+			"layout": "together",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds in bands of water and sand."
+			},
+			"width": 42,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"eyebrow": "Tide Lines",
+			"lead": "Compare the borders on one sheet.",
+			"framed": true,
+			"start": 2,
+			"note": "Paper sizes are given width first."
+		}
+	},
+	"upright": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-2",
+				"alt": "A tall cliff in bands of colour."
+			},
+			"width": 28,
+			"height": 60,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"start": 3
+		}
+	},
+	"wide": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-3",
+				"alt": "Lines of waves coming in to shore."
+			},
+			"width": 90,
+			"height": 30,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"eyebrow": "Tide Lines",
+			"lead": "Compare the borders on one sheet.",
+			"framed": true,
+			"start": 2,
+			"note": "Paper sizes are given width first."
+		}
+	},
+	"one": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				}
+			]
+		}
+	},
+	"sheet-only": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"heading": "",
+			"lead": "A blank sheet, width first."
+		}
+	},
+	"no-width": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds in bands of water and sand."
+			},
+			"width": 0,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"eyebrow": "Tide Lines",
+			"lead": "Compare the borders on one sheet.",
+			"framed": true,
+			"start": 2,
+			"note": "Paper sizes are given width first."
+		}
+	},
+	"no-height": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"width": 42,
+			"height": 0,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"eyebrow": "Tide Lines",
+			"lead": "Compare the borders on one sheet.",
+			"framed": true,
+			"start": 2,
+			"note": "Paper sizes are given width first."
+		}
+	},
+	"picture-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds in bands of water and sand."
+			},
+			"width": 42,
+			"height": 40,
+			"mounts": [],
+			"eyebrow": "",
+			"lead": "",
+			"framed": true,
+			"start": 2,
+			"note": "",
+			"heading": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"width": 0,
+			"height": 0,
+			"mounts": [],
+			"note": ""
+		}
+	},
+	"max": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-0",
+					"title": "Paper only",
+					"border": 0,
+					"note": ""
+				},
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"start": 4,
+			"framed": true,
+			"frameWidth": 1.5
+		}
+	},
+	"max-together": {
+		"variants": {
+			"layout": "together",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-0",
+					"title": "Paper only",
+					"border": 0,
+					"note": ""
+				},
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"framed": true
+		}
+	},
+	"blank-rows": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds in bands of water and sand."
+			},
+			"width": 42,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "",
+					"border": 0,
+					"note": ""
+				},
+				{
+					"id": "mount-2",
+					"title": "",
+					"border": 4,
+					"note": ""
+				},
+				{
+					"id": "mount-3",
+					"title": "",
+					"border": 0,
+					"note": ""
+				},
+				{
+					"id": "mount-4",
+					"title": "",
+					"border": 6,
+					"note": "Leave space for the pencil mark."
+				}
+			],
+			"eyebrow": "Tide Lines",
+			"lead": "Compare the borders on one sheet.",
+			"framed": true,
+			"start": 4,
+			"note": "Paper sizes are given width first."
+		}
+	},
+	"millimetres": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 297,
+			"height": 420,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Even",
+					"border": 25,
+					"note": ""
+				},
+				{
+					"id": "mount-2",
+					"title": "Generous",
+					"border": 64,
+					"note": ""
+				}
+			],
+			"unit": "mm",
+			"framed": true,
+			"frameWidth": 13,
+			"frameColor": {
+				"token": "color.brand-strong"
+			},
+			"matColor": {
+				"token": "color.surface-alt"
+			}
+		}
+	},
+	"inches": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds in bands of water and sand."
+			},
+			"width": 8.5,
+			"height": 11,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Small",
+					"border": 0.25,
+					"note": ""
+				},
+				{
+					"id": "mount-2",
+					"title": "Large",
+					"border": 2.5,
+					"note": ""
+				}
+			],
+			"eyebrow": "Tide Lines",
+			"lead": "Compare the borders on one sheet.",
+			"framed": true,
+			"start": 2,
+			"note": "Paper sizes are given width first.",
+			"unit": "in",
+			"frameWidth": 0.75,
+			"frameColor": {
+				"token": "color.brand"
+			}
+		}
+	},
+	"missing-labels": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"heading": "",
+			"choiceLabel": "",
+			"paperLabel": "",
+			"borderLabel": "",
+			"outsideLabel": "",
+			"frameLabel": "",
+			"framed": true
+		}
+	},
+	"a-name": {
+		"variants": {
+			"layout": "together"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Paper",
+					"border": 0,
+					"note": ""
+				},
+				{
+					"id": "mount-2",
+					"title": "Framed or unframed",
+					"border": 3,
+					"note": ""
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds in bands of water and sand."
+			},
+			"width": 42,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Thin mount in a warm white for the length of a short passage",
+					"border": 2,
+					"note": "The narrow border means that the impression can be framed with the other prints from the series even in a small room."
+				},
+				{
+					"id": "mount-2",
+					"title": "HandTrimmedAroundTheEntireEdgeOfThePicture",
+					"border": 8,
+					"note": "Compare each of the prints before deciding which colour to use across the whole series."
+				}
+			],
+			"eyebrow": "Tide Lines",
+			"lead": "Compare the borders on one sheet.",
+			"framed": true,
+			"start": 2,
+			"note": "Paper sizes are given width first.",
+			"paperLabel": "Outer edges of the sheet",
+			"outsideLabel": "Width and height including the frame"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "هامش ضيق",
+					"border": 2,
+					"note": "مساحة صغيرة حول اللوحة."
+				},
+				{
+					"id": "mount-2",
+					"title": "هامش عريض",
+					"border": 8,
+					"note": ""
+				}
+			],
+			"heading": "إطار الصورة",
+			"paperLabel": "الورق",
+			"borderLabel": "الهامش",
+			"outsideLabel": "الحجم الخارجي",
+			"choiceLabel": "اختر الهامش"
+		}
+	},
+	"narrow": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds in bands of water and sand."
+			},
+			"width": 42,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"eyebrow": "Tide Lines",
+			"lead": "Compare the borders on one sheet.",
+			"framed": true,
+			"start": 2,
+			"note": "Paper sizes are given width first."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "23rem"
+				}
+			}
+		}
+	},
+	"large-edges": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 15,
+			"height": 10,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Sheet",
+					"border": 0,
+					"note": ""
+				},
+				{
+					"id": "mount-2",
+					"title": "Wide band",
+					"border": 60,
+					"note": ""
+				}
+			],
+			"framed": true,
+			"frameWidth": 12
+		}
+	},
+	"small-dimensions": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 1,
+			"height": 0.75,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Paper",
+					"border": 0,
+					"note": ""
+				},
+				{
+					"id": "mount-2",
+					"title": "White border",
+					"border": 0.25,
+					"note": ""
+				}
+			],
+			"framed": true,
+			"frameWidth": 0.125
+		}
+	},
+	"no-frame": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds in bands of water and sand."
+			},
+			"width": 42,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"eyebrow": "Tide Lines",
+			"lead": "Compare the borders on one sheet.",
+			"framed": true,
+			"start": 2,
+			"note": "Paper sizes are given width first.",
+			"frameWidth": 0
+		}
+	},
+	"critical-width": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 3000,
+			"height": 1,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"framed": true,
+			"frameWidth": 1
+		}
+	},
+	"critical-height": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 1,
+			"height": 3000,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			]
+		}
+	},
+	"tiny-margins": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Half a millimetre",
+					"border": 0.05,
+					"note": ""
+				},
+				{
+					"id": "mount-2",
+					"title": "One centimetre",
+					"border": 1,
+					"note": ""
+				}
+			]
+		}
+	},
+	"half": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			]
+		},
+		"overrides": {
+			"options": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"large": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			]
+		},
+		"overrides": {
+			"options": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"compact": {
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "A moonlit greenhouse in ink blue and ochre."
+			},
+			"width": 40,
+			"height": 40,
+			"mounts": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			]
+		},
+		"overrides": {
+			"options": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	}
+}
