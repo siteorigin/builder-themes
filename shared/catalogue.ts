@@ -47,7 +47,7 @@ import { PACK_ID_RE, PACK_MANIFEST, comparePackVersions, type PackManifest } fro
 import { PACK_SIGNATURE, TRUSTED_PACK_KEYS, checkPackSignature } from '@builder/main/packs/signing';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
 import { CAPTURES_INDEX } from '@builder-scripts/packs/previews';
-import { releaseCovers, releaseOffers, releaseRenders } from './release-offers';
+import { cataloguePicture, releaseCovers, releaseOffers, releaseRenders } from './release-offers';
 import { TEST_KEY_ID, installed, testKey } from './sopack';
 
 /** The key ID SiteOrigin's catalogue key signs under, which the Builder trusts (TRUSTED_CATALOGUE_KEYS). */
@@ -147,7 +147,7 @@ export interface ReleaseRecord {
 export interface StagedRelease {
   theme: { id: string; name: string; description: string; license: string };
   release: CatalogueRelease;
-  /** The archive and covers to upload: object key → local file. */
+  /** The archive and every width of its covers and renders to upload: object key → local file. */
   files: { key: string; file: string; sha256: string; contentType: string }[];
 }
 
@@ -219,23 +219,30 @@ export async function stageRelease(
   const offers = held(() => releaseOffers(manifest));
   const named = { id: record.id, version: record.version, digest: record.manifestDigest };
   const files: StagedRelease['files'] = [{ key: archiveKey(record.id, record.version, record.archive.sha256), file: archive, sha256: record.archive.sha256, contentType: 'application/zip' }];
+  /**
+   * A picture beside the release as the index lists it: each of its files, its full size and each of its smaller sizes
+   * (siteorigin/builder#5652), published at the content-addressed key `keyOf` makes of its SHA-256, and uploaded once.
+   */
+  const keys = new Set(files.map((f) => f.key));
+  const publish = <P extends { file: string; sha256: string; sizes: { file: string; sha256: string }[] }>(keyOf: (sha: string) => string, picture: P) => {
+    const urls = new Map<string, string>();
+    for (const { file, sha256: sha } of [picture, ...picture.sizes]) {
+      const key = keyOf(sha);
+      if (!keys.has(key)) files.push({ key, file: join(dir, file), sha256: sha, contentType: 'image/webp' });
+      keys.add(key);
+      urls.set(file, urlOf(baseUrl, key));
+    }
+    return cataloguePicture(picture, (file) => urls.get(file)!);
+  };
   // The covers the release run drew beside the archive, each checked against the list naming this release
   // (releaseCovers): every page of every kit on both screens, in every style.
-  const covers = held(() => releaseCovers(dir, named, offers)).map(({ file, ...c }) => {
-    const key = coverKey(c.sha256);
-    if (!files.some((f) => f.key === key)) files.push({ key, file: join(dir, file), sha256: c.sha256, contentType: 'image/webp' });
-    return { ...c, url: urlOf(baseUrl, key) };
-  });
+  const covers = held(() => releaseCovers(dir, named, offers)).map((c) => publish(coverKey, c));
   // The full-length captures the release run drew beside the archive, each checked against the list naming this
   // release (releaseRenders). A publishable release always has them.
   const hasCaptures = existsSync(join(dir, CAPTURES_INDEX));
   if (requireProduction && !hasCaptures) fail(`it has no full-length captures beside it (${CAPTURES_INDEX}).`);
   const renders: CatalogueRender[] | undefined = hasCaptures
-    ? held(() => releaseRenders(dir, named, offers)).map(({ file, ...r }) => {
-        const key = renderKey(r.sha256);
-        if (!files.some((f) => f.key === key)) files.push({ key, file: join(dir, file), sha256: r.sha256, contentType: 'image/webp' });
-        return { ...r, url: urlOf(baseUrl, key) };
-      })
+    ? held(() => releaseRenders(dir, named, offers)).map((r) => publish(renderKey, r))
     : undefined;
   return {
     theme: { id: manifest.id, name: manifest.name, description: manifest.description, license: manifest.license },
@@ -420,7 +427,9 @@ export function nextIndex(
       // from the release's publishedAt, never deletes a picture the index stopped naming moments ago), and its archive
       // and covers are the ones first published.
       const counts = listed.offers.counts === undefined ? s.release.offers.counts : undefined;
-      const renders = listed.offers.renders === undefined ? s.release.offers.renders : undefined;
+      // A release already published keeps the one width it was published with: its captures are added at their full
+      // size alone, as its covers are listed, and it gains the smaller widths with its next version.
+      const renders = listed.offers.renders === undefined ? s.release.offers.renders?.map(({ sizes: _sizes, ...r }) => r) : undefined;
       if (counts === undefined && renders === undefined) {
         unchanged.push(`${s.theme.id}@${s.release.version}`);
         continue;

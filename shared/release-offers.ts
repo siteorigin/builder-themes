@@ -6,8 +6,9 @@
  * checked against the Builder's list of them, which names the release's manifest digest.
  *
  * It is the Builder's catalogue index entry for the release's contents (CatalogueOffers, @catalogue/catalogue-index),
- * field for field, except that a cover or render names its file (its path beside the release, and in the record's
- * folder, where it is copied) where the index has the URL it is published at. Kits, pages, variations, covers and
+ * field for field, except that a cover or render, and each of its smaller sizes, names its file (its path beside the
+ * release, and in the record's folder, where it is copied) where the index has the URL it is published at, and lists
+ * its smaller sizes even when there are none. Kits, pages, variations, covers and
  * renders keep the Builder's order.
  */
 import { createHash } from 'node:crypto';
@@ -20,9 +21,10 @@ import {
   type CatalogueCover,
   type CatalogueIndex,
   type CatalogueOffers,
+  type CataloguePictureSize,
   type CatalogueRender
 } from '@catalogue/catalogue-index';
-import { captureFile, coverFile, coverPixels } from '@catalogue/content';
+import { captureFile, coverFile, coverPixels, smallerSizes } from '@catalogue/content';
 import type { PackManifest, ThemePack } from '@catalogue/pack';
 import { CAPTURES_INDEX, COVERS_INDEX } from '@builder-scripts/packs/previews';
 import { kitMedia } from '@engine/theme-content';
@@ -32,11 +34,17 @@ import { variationSwatches } from '@catalogue/site-look';
 import { canonicalJson } from '@shared/editorial/bytes';
 import { stackLeadsWith } from '@shared/fonts';
 
-/** A cover as the record lists it: the index's, with its file beside the release in place of its published URL. */
-export type ReleaseCover = Omit<CatalogueCover, 'url'> & { file: string };
+/** One of a picture's smaller sizes as the record lists it: the index's, with its file beside the release in place of its URL. */
+export type ReleasePictureSize = Omit<CataloguePictureSize, 'url'> & { file: string };
 
-/** A full-length capture as the record lists it: the index's render, with its file beside the release in place of its URL. */
-export type ReleaseRender = Omit<CatalogueRender, 'url'> & { file: string };
+/**
+ * A cover as the record lists it: the index's, with its file beside the release in place of its published URL, and each
+ * of its smaller sizes (the Builder's smallerSizes, siteorigin/builder#5652) likewise.
+ */
+export type ReleaseCover = Omit<CatalogueCover, 'url' | 'sizes'> & { file: string; sizes: ReleasePictureSize[] };
+
+/** A full-length capture as the record lists it: the index's render, with its file, and each smaller size's, in place of a URL. */
+export type ReleaseRender = Omit<CatalogueRender, 'url' | 'sizes'> & { file: string; sizes: ReleasePictureSize[] };
 
 /**
  * What the release offers, as the catalogue index lists it once each cover's and render's `file` is given its URL. The
@@ -138,6 +146,8 @@ interface ListedPicture {
   alt: string;
   size: number;
   sha256: string;
+  /** The same picture smaller, narrowest first, each with its own file, size and SHA-256 (siteorigin/builder#5652). */
+  sizes: { file: string; width: number; height: number; size: number; sha256: string }[];
 }
 
 /** What tells the two kinds of kit picture beside a release apart. */
@@ -145,8 +155,8 @@ interface PictureKind {
   folder: 'covers' | 'captures';
   index: string;
   what: 'cover' | 'capture';
-  /** Where the Builder keeps the picture of a kit page on a screen in a style. */
-  fileOf: (kit: string, page: string, viewport: 'desktop' | 'phone', variation?: string) => string;
+  /** Where the Builder keeps the picture of a kit page on a screen in a style, at its full size or one of its smaller widths. */
+  fileOf: (kit: string, page: string, viewport: 'desktop' | 'phone', variation?: string, width?: number) => string;
   /** Why a picture of this size in pixels is not one, or null. */
   sizeProblem: (c: ListedPicture) => string | null;
 }
@@ -178,7 +188,9 @@ const CAPTURES: PictureKind = {
  * writeCovers or writeCaptures), checked and listed as the catalogue lists them: the list must name this release (its
  * theme, version and manifest digest), and each picture must be of a page of a kit `offers` lists, in the kit's own
  * style or another of the theme's style variations, once, at the file the Builder names it, a plain WebP file in the
- * folder with its listed size, SHA-256 and pixel size, within what the catalogue may list. Throws naming what is wrong.
+ * folder with its listed size, SHA-256 and pixel size, within what the catalogue may list; and so must each of its
+ * smaller sizes, at exactly the widths the Builder makes it in (smallerSizes) and as tall as each makes it. Throws
+ * naming what is wrong.
  */
 function listedPictures(kind: PictureKind, dir: string, release: { id: string; version: string; digest: string }, offers: Pick<ReleaseOffers, 'siteKits' | 'styleVariations'>): (ListedPicture & { seen: string })[] {
   const { folder, index, what } = kind;
@@ -205,36 +217,56 @@ function listedPictures(kind: PictureKind, dir: string, release: { id: string; v
     const at = `${c.kit}/${c.variation ?? ''}/${c.page}/${c.viewport}`;
     if (seen.has(at)) throw new Error(`${index} lists two ${c.viewport} ${what}s of ${c.kit}/${c.page}${c.variation ? ` in ${c.variation}` : ''}.`);
     seen.add(at);
-    // Its file is where the Builder names it, inside the folder, and a plain file: never a link out of the folder.
-    if (c.file !== kind.fileOf(c.kit, c.page, c.viewport, c.variation)) throw new Error(`${c.file} is not where the ${what} of ${c.kit}/${c.page} on a ${c.viewport}${c.variation ? ` in ${c.variation}` : ''} is kept.`);
-    if (!file.test(c.file)) throw new Error(`${c.file} is not a ${what} file.`);
-    const path = join(dir, c.file);
-    if (!existsSync(path) || !lstatSync(path).isFile()) throw new Error(`${c.file} is missing.`);
-    // Weighed before it is read, so an oversized file is never read whole.
-    const weight = statSync(path).size;
-    const most = CATALOGUE_PICTURE_LIMITS.bytes;
-    if (weight > most) throw new Error(`${c.file} weighs ${weight} bytes, more than the ${most} the app fetches for one picture.`);
-    const bytes = readFileSync(path);
-    const sum = sha256(bytes);
-    if (bytes.length !== c.size || sum !== c.sha256) throw new Error(`${c.file} is not the file ${index} lists.`);
-    // A whole WebP picture, as the Builder's loader checks one: its RIFF length is the file's, and its first chunk, which
-    // says its size, is inside the file (webpPixels).
-    const whole = bytes.length >= 12 && bytes.subarray(0, 4).toString('latin1') === 'RIFF' && bytes.subarray(8, 12).toString('latin1') === 'WEBP' && bytes.readUInt32LE(4) + 8 === bytes.length;
-    const size = whole ? webpPixels(bytes) : null;
-    if (!size) throw new Error(`${c.file} is not a WebP picture, whole, that says its size.`);
-    if (size.width !== c.width || size.height !== c.height) throw new Error(`${c.file} is ${size.width}×${size.height}, and ${index} lists it as ${c.width}×${c.height}.`);
+    const shown = `${c.kit}/${c.page} on a ${c.viewport}${c.variation ? ` in ${c.variation}` : ''}`;
+    /**
+     * One file of the picture, at its full size or the smaller `width`, checked: where the Builder names it, inside the
+     * folder, a plain file (never a link out of the folder), within what the app fetches for one picture, the size and
+     * SHA-256 the list gives it, and a whole WebP picture of the pixel size it lists.
+     */
+    const checked = (f: { file: string; size: number; sha256: string; width: number; height: number }, width?: number) => {
+      const name = width === undefined ? `the ${what} of ${shown}` : `the ${width}-pixel ${what} of ${shown}`;
+      if (f.file !== kind.fileOf(c.kit, c.page, c.viewport, c.variation, width)) throw new Error(`${f.file} is not where ${name} is kept.`);
+      if (!file.test(f.file)) throw new Error(`${f.file} is not a ${what} file.`);
+      const path = join(dir, f.file);
+      if (!existsSync(path) || !lstatSync(path).isFile()) throw new Error(`${f.file} is missing.`);
+      // Weighed before it is read, so an oversized file is never read whole.
+      const weight = statSync(path).size;
+      const most = CATALOGUE_PICTURE_LIMITS.bytes;
+      if (weight > most) throw new Error(`${f.file} weighs ${weight} bytes, more than the ${most} the app fetches for one picture.`);
+      const bytes = readFileSync(path);
+      const sum = sha256(bytes);
+      if (bytes.length !== f.size || sum !== f.sha256) throw new Error(`${f.file} is not the file ${index} lists.`);
+      // A whole WebP picture, as the Builder's loader checks one: its RIFF length is the file's, and its first chunk, which
+      // says its size, is inside the file (webpPixels).
+      const whole = bytes.length >= 12 && bytes.subarray(0, 4).toString('latin1') === 'RIFF' && bytes.subarray(8, 12).toString('latin1') === 'WEBP' && bytes.readUInt32LE(4) + 8 === bytes.length;
+      const size = whole ? webpPixels(bytes) : null;
+      if (!size) throw new Error(`${f.file} is not a WebP picture, whole, that says its size.`);
+      if (size.width !== f.width || size.height !== f.height) throw new Error(`${f.file} is ${size.width}×${size.height}, and ${index} lists it as ${f.width}×${f.height}.`);
+      return { file: f.file, size: bytes.length, sha256: sum, width: f.width, height: f.height };
+    };
+    const main = checked(c);
     const wrong = kind.sizeProblem(c);
     if (wrong) throw new Error(wrong);
+    // Every smaller width the Builder makes the picture in, narrowest first, each as tall as that width makes it: one
+    // missing would leave a place fetching a wider picture than it fills, and an extra one is not the Builder's.
+    const want = smallerSizes(c.viewport, c);
+    const sizes: unknown = c.sizes;
+    if (!Array.isArray(sizes)) throw new Error(`${index} lists the ${what} of ${shown} with no smaller sizes: build it with the pinned Builder.`);
+    const widths = (list: unknown[]) => list.map((s) => (s && typeof s === 'object' ? `${(s as { width?: unknown }).width}×${(s as { height?: unknown }).height}` : String(s))).join(', ') || 'none';
+    if (sizes.length !== want.length || want.some((w, n) => !sizes[n] || sizes[n].width !== w.width || sizes[n].height !== w.height))
+      throw new Error(`${index} lists the ${what} of ${shown} at the smaller sizes ${widths(sizes)}; the Builder makes it at ${widths(want)}.`);
+    const smaller = (sizes as ListedPicture['sizes']).map((s) => checked(s, s.width));
     return {
       kit: c.kit,
       page: c.page,
       viewport: c.viewport,
       ...(c.variation !== undefined ? { variation: c.variation } : {}),
-      file: c.file,
-      size: bytes.length,
-      sha256: sum,
+      file: main.file,
+      size: main.size,
+      sha256: main.sha256,
       width: c.width,
       height: c.height,
+      sizes: smaller,
       alt: c.alt,
       seen: at
     };
@@ -242,7 +274,7 @@ function listedPictures(kind: PictureKind, dir: string, release: { id: string; v
 }
 
 /** A listed picture as the release record lists it: without the key it was checked under. */
-const recorded = ({ seen: _seen, ...c }: ListedPicture & { seen: string }): ReleaseCover => c;
+const recorded = ({ seen: _seen, ...c }: ListedPicture & { seen: string }): ReleaseCover & ReleaseRender => c;
 
 /**
  * The covers of a release's kit pages, as the Builder's pack build writes them beside it into `dir` (`covers.json` and
@@ -287,12 +319,23 @@ export function releaseRenders(dir: string, release: { id: string; version: stri
   return renders.map(recorded);
 }
 
-/** `offers` as the catalogue index lists them: each cover's and render's `file` given the URL `url` makes of it. */
+/**
+ * A cover or render as the catalogue index lists it: its `file`, and each of its smaller sizes', given the URL `url`
+ * makes of it. A picture with no smaller size lists none, as the index asks.
+ */
+export function cataloguePicture<P extends { file: string; sizes: ReleasePictureSize[] }>(
+  { file, sizes, ...p }: P,
+  url: (file: string) => string
+): Omit<P, 'file' | 'sizes'> & { url: string; sizes?: CataloguePictureSize[] } {
+  return { ...p, url: url(file), ...(sizes.length ? { sizes: sizes.map(({ file: f, ...s }) => ({ ...s, url: url(f) })) } : {}) };
+}
+
+/** `offers` as the catalogue index lists them: each cover's and render's files given the URLs `url` makes of them. */
 export function catalogueOffers({ covers, renders, ...rest }: ReleaseOffers, url: (file: string) => string): CatalogueOffers {
   return {
     ...rest,
-    covers: covers.map(({ file, ...c }) => ({ ...c, url: url(file) })),
-    ...(renders ? { renders: renders.map(({ file, ...r }) => ({ ...r, url: url(file) })) } : {})
+    covers: covers.map((c) => cataloguePicture(c, url)),
+    ...(renders ? { renders: renders.map((r) => cataloguePicture(r, url)) } : {})
   };
 }
 

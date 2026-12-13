@@ -11,6 +11,13 @@ const toggle = one('#toggle');
 const types = all('#types input');
 const fold = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const viewport = group => one('input[name=' + group + ']:checked').value;
+// A picture is { src, srcset }: its full size, and every width it comes in. The sizes go first, so the browser picks
+// from the new widths for the place the picture now fills.
+function setPicture(img, shot, phone) {
+  img.sizes = phone ? img.dataset.phoneSizes : img.dataset.desktopSizes;
+  img.srcset = shot.srcset;
+  img.src = shot.src;
+}
 
 const cards = all('.theme').map(card => {
   const kits = JSON.parse(card.dataset.kits);
@@ -20,16 +27,16 @@ const cards = all('.theme').map(card => {
 
 // Show a matching kit on the card and open that same kit in the preview. Never reorder the themes.
 function showCover({ link, match }, device) {
-  const src = match?.[device] || match?.desktop;
-  if (!link || !src) return;
+  const shot = match?.[device] || match?.desktop;
+  if (!link || !shot) return;
   const img = one('img', link);
-  const phone = src === match.phone;
-  if (img.src !== src) {
-    img.src = src;
+  const phone = shot === match.phone;
+  if (img.getAttribute('src') !== shot.src) {
+    setPicture(img, shot, phone);
     img.alt = match.name + ' home page on ' + (phone ? 'mobile' : 'desktop');
     img.classList.toggle('phone', phone);
   }
-  link.href = match.styles[0]?.[device] || src;
+  link.href = match.styles[0]?.[device]?.src || shot.src;
 }
 
 function filter() {
@@ -102,13 +109,13 @@ document.addEventListener('keydown', event => {
 function showPicture() {
   const chosen = kits[kit.selectedIndex];
   const look = chosen.styles[style.selectedIndex];
-  const src = look[viewport('preview')] || look.desktop || look.phone;
-  const phone = src === look.phone;
+  const shot = look[viewport('preview')] || look.desktop || look.phone;
+  const phone = shot === look.phone;
   picture.hidden = true;
   status.textContent = 'Loading preview…';
   picture.classList.toggle('phone', phone);
   picture.alt = chosen.name + ' home page in ' + look.name + ' on ' + (phone ? 'mobile' : 'desktop');
-  picture.src = src;
+  setPicture(picture, shot, phone);
   stage.scrollTop = 0;
 }
 picture.onload = () => {
@@ -147,7 +154,10 @@ for (const entry of cards) {
 }
 one('#close').onclick = () => dialog.close();
 dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
-dialog.onclose = () => picture.removeAttribute('src');
+dialog.onclose = () => {
+  picture.removeAttribute('srcset');
+  picture.removeAttribute('src');
+};
 
 document.documentElement.classList.add('js');
 filter();

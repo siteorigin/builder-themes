@@ -6,7 +6,7 @@ import type { CatalogueIndex, CatalogueRelease, CatalogueTheme } from '@catalogu
 import { PUBLISHED_THEMES } from '@themes/index';
 import { readEditorial } from '../shared/catalogue';
 import editorial from '../catalogue/editorial.json';
-import { renderPage } from '../catalogue/site/page';
+import { PREVIEW_SIZES, renderPage, srcset } from '../catalogue/site/page';
 import worker, { readIndex } from '../catalogue/site/worker';
 
 const release = (version: string, digest: string, status: CatalogueRelease['status'] = 'listed'): CatalogueRelease =>
@@ -23,7 +23,13 @@ const release = (version: string, digest: string, status: CatalogueRelease['stat
       defaultKit: 'business',
       styleVariations: [{ id: 'night', name: 'Night', swatches: [] }],
       renders: [
-        { kit: 'business', page: 'start', viewport: 'desktop', url: 'https://themes.siteorigin.com/renders/full.webp', width: 2560, height: 4200, alt: 'Full home' }
+        {
+          kit: 'business', page: 'start', viewport: 'desktop', url: 'https://themes.siteorigin.com/renders/full.webp', width: 2560, height: 4200, alt: 'Full home',
+          sizes: [
+            { url: 'https://themes.siteorigin.com/renders/full-640.webp', width: 640, height: 1050 },
+            { url: 'https://themes.siteorigin.com/renders/full-1280.webp', width: 1280, height: 2100 }
+          ]
+        }
       ],
       covers: [
         // Another kit's Home, and another page of the default kit: the page shows the default kit's own Home.
@@ -32,7 +38,13 @@ const release = (version: string, digest: string, status: CatalogueRelease['stat
         { kit: 'business', page: 'start', viewport: 'phone', url: 'https://themes.siteorigin.com/covers/p.webp', width: 390, height: 844, alt: 'phone' },
         // In another style than the kit's own, listed first: the page still shows the kit's own.
         { kit: 'business', page: 'start', viewport: 'desktop', variation: 'night', url: 'https://themes.siteorigin.com/covers/night.webp', width: 1280, height: 800, alt: 'Night' },
-        { kit: 'business', page: 'start', viewport: 'desktop', url: `https://themes.siteorigin.com/covers/${version}.webp`, width: 1280, height: 800, alt: `Home ${version}` }
+        {
+          kit: 'business', page: 'start', viewport: 'desktop', url: `https://themes.siteorigin.com/covers/${version}.webp`, width: 2560, height: 1600, alt: `Home ${version}`,
+          sizes: [
+            { url: `https://themes.siteorigin.com/covers/${version}-640.webp`, width: 640, height: 400 },
+            { url: `https://themes.siteorigin.com/covers/${version}-1280.webp`, width: 1280, height: 800 }
+          ]
+        }
       ]
     }
   }) as unknown as CatalogueRelease;
@@ -71,13 +83,34 @@ describe('the catalogue home page', () => {
     // Other kits and variations can be previewed, but do not load on arrival.
     expect(html).toContain('covers/night.webp');
     expect(html).toContain('covers/journal.webp');
-    expect(html.match(/<img src=/g)).toHaveLength(1);
+    expect(html.match(/<img[^>]*\ssrc=/g)).toHaveLength(1);
     expect(html).not.toContain('covers/about.webp');
     expect(html).not.toContain('Gone');
     expect(html).not.toContain('0.11.0');
     expect(html).toContain('2026-12-09');
     expect(html).toContain('href="https://themes.siteorigin.com/releases/foundation/0.10.0/c.sopack" download="foundation-0.10.0.sopack"');
     expect(html).toContain('5.3 MB');
+  });
+
+  it('offers each picture at every width it is published in, sized for the place it fills', () => {
+    const html = renderPage(index([theme({ releases: [release('1.0.0', 'a')] })]));
+    const card = html.match(/<img srcset="([^"]*)" sizes="([^"]*)" src="([^"]*)"[^>]*>/)!;
+    // Narrowest first, its full size last, so a card on a 1× screen loads the small one.
+    expect(card[1]).toBe(
+      'https://themes.siteorigin.com/covers/1.0.0-640.webp 640w, https://themes.siteorigin.com/covers/1.0.0-1280.webp 1280w, https://themes.siteorigin.com/covers/1.0.0.webp 2560w'
+    );
+    // Two themes or fewer stand two to a row; more, three beside the filters, and the phone cover at 43% of a card.
+    expect(card[2]).toBe('(max-width: 675px) 100vw, min(46vw, 820px)');
+    expect(card[3]).toBe('https://themes.siteorigin.com/covers/1.0.0.webp');
+    expect(card[0]).toContain('data-phone-sizes="(max-width: 675px) 43vw, min(20vw, 353px)"');
+    const many = renderPage(index(['a', 'b', 'c'].map((id) => theme({ id, name: id, releases: [release('1.0.0', id)] }))));
+    expect(many).toContain('sizes="(max-width: 675px) 100vw, (max-width: 1170px) 50vw, min(30vw, 560px)"');
+    // The preview's render, in the script's data, at every width; a picture published at one width lists that alone.
+    expect(html).toContain('full-640.webp 640w, https://themes.siteorigin.com/renders/full-1280.webp 1280w, https://themes.siteorigin.com/renders/full.webp 2560w');
+    expect(html).toContain('&quot;srcset&quot;:&quot;https://themes.siteorigin.com/covers/night.webp 1280w&quot;');
+    expect(html).toContain(`data-desktop-sizes="${PREVIEW_SIZES.desktop}" data-phone-sizes="${PREVIEW_SIZES.phone}"`);
+    // A URL keeps to one candidate.
+    expect(srcset({ url: 'https://x.test/a b,c.webp', width: 10 })).toBe('https://x.test/a%20b%2Cc.webp 10w');
   });
 
   it('gives each published theme, and no other, a rating on the 0–10 scale and a launch date that is an instant', () => {
@@ -217,6 +250,8 @@ describe('the catalogue home page', () => {
       expect(await page.locator('#kit').inputValue()).toBe('Journal');
       await page.locator('#kit').selectOption({ label: 'Business' });
       expect(await page.locator('#picture').getAttribute('src')).toBe(origin + '/renders/full.webp');
+      // A phone's stage is narrow: the browser takes the narrowest width of the render that fills it.
+      await expect.poll(() => page.locator('#picture').evaluate((img: HTMLImageElement) => img.currentSrc)).toBe(origin + '/renders/full-640.webp');
       await page.locator('#style').selectOption({ label: 'Night' });
       expect(await page.locator('#picture').getAttribute('src')).toBe(origin + '/covers/night.webp');
       await page.locator('#style').selectOption({ label: 'Default' });
@@ -228,6 +263,10 @@ describe('the catalogue home page', () => {
       expect(await page.getByText('No matching themes').isVisible()).toBe(true);
       await page.getByRole('button', { name: 'Show all themes' }).click();
       expect(await page.locator('.theme').isVisible()).toBe(true);
+      // Back to the Business kit's own cover, at the width a phone's card needs.
+      await page.getByRole('searchbox').fill('Foundation interiors');
+      expect(await page.locator('.cover img').getAttribute('src')).toBe(origin + '/covers/1.0.0.webp');
+      await expect.poll(() => page.locator('.cover img').evaluate((img: HTMLImageElement) => img.currentSrc)).toBe(origin + '/covers/1.0.0-640.webp');
       await page.getByRole('searchbox').fill('Foundation NEWSLETTER');
       expect(await page.locator('.cover img').getAttribute('src')).toBe(origin + '/covers/journal.webp');
       expect(errors).toEqual([]);

@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
 import { CATALOGUE_PICTURE_LIMITS } from '@catalogue/catalogue-index';
-import { coverFile, coverPixels, type KitCover } from '@catalogue/content';
+import { coverFile, coverPixels, smallerSizes, type KitCover } from '@catalogue/content';
 import { COVERS_INDEX, writeCovers } from '@builder-scripts/packs/previews';
 import { listThemes } from '@catalogue/index';
 import { installPackFile } from '@builder/main/packs/install-file';
@@ -21,7 +21,7 @@ import { zipEntries } from '@builder/main/zip';
 import { BUNDLED_THEMES, FOUNDATION_PACK, IN_PROGRESS_THEMES, PUBLISHED_THEMES } from '@themes/index';
 import { stageRelease } from '../shared/build';
 import { RELEASE_KEY_ID, TEST_KEY_ID, checkedManifests, difference, installed, packRelease, signedRelease, signingKey, testKey } from '../shared/sopack';
-import { offersProblem, releaseCovers, releaseOffers, type ReleaseOffers } from '../shared/release-offers';
+import { catalogueOffers, offersProblem, releaseCovers, releaseOffers, type ReleaseOffers } from '../shared/release-offers';
 import { webp } from './helpers/sharp-stand-in';
 import { placementProblems, stopsSigning, themeAttestations } from '../shared/static-html';
 
@@ -213,8 +213,8 @@ describe('the themes packed', () => {
 describe('the release record', () => {
   const sha256 = (b: Buffer) => createHash('sha256').update(b).digest('hex');
   type Kit = NonNullable<PackManifest['siteKits']>[number];
-  /** A cover as covers.json lists it. */
-  type Listed = Omit<KitCover, 'sizes'> & { size: number; sha256: string };
+  /** A cover as covers.json lists it: each of its smaller sizes with its own size and SHA-256 too. */
+  type Listed = Omit<KitCover, 'sizes'> & { size: number; sha256: string; sizes: (KitCover['sizes'][number] & { size: number; sha256: string })[] };
 
   /** The smallest WebP of the size given, carrying `mark` in a chunk of its own so no two covers are the same bytes. */
   const marked = (width: number, height: number, mark: string) => {
@@ -252,15 +252,21 @@ describe('the release record', () => {
             const { width, height } = coverPixels(viewport);
             const at = coverFile(kit.id, p.key, viewport, variation);
             bytes.set(at, marked(width, height, at));
+            // Each smaller width the Builder makes beside it (#5652), a file of its own.
+            const sizes = smallerSizes(viewport, { width, height }).map((w) => {
+              const file = coverFile(kit.id, p.key, viewport, variation, w.width);
+              bytes.set(file, marked(w.width, w.height, file));
+              return { file, ...w };
+            });
             const shown = `${kit.name}: its ${p.title} page, ${viewport === 'desktop' ? 'at desktop width' : 'on a phone'}`;
-            list.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file: at, width, height, sizes: [], alt: variation ? `${shown}, in ${variation}.` : `${shown}.` });
+            list.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file: at, width, height, sizes, alt: variation ? `${shown}, in ${variation}.` : `${shown}.` });
           }
     }
     const pictures = temp('so-sopack-pictures-');
     const release = { id: theme.id, version: manifest.version, digest: packed.manifestDigest };
     writeCovers(pictures, { list, bytes, count: list.length, weight: 0, drawn: list.length }, release);
-    // A release record lists a picture at its full size alone, not the smaller sizes the Builder makes beside it.
-    const listed = (JSON.parse(readFileSync(join(pictures, COVERS_INDEX), 'utf8')) as { covers: (Listed & Pick<KitCover, 'sizes'>)[] }).covers.map(({ sizes: _sizes, ...c }) => c);
+    // A release record lists a picture at every width the Builder writes it in, as covers.json does.
+    const listed = (JSON.parse(readFileSync(join(pictures, COVERS_INDEX), 'utf8')) as { covers: Listed[] }).covers;
     /** The covers beside the release with covers.json listing `change(listed)` instead, put back afterwards. */
     const coversWith = (change: (covers: Listed[]) => unknown[], offers = releaseOffers(manifest), named = release) => {
       const index = join(pictures, COVERS_INDEX);
@@ -325,10 +331,20 @@ describe('the release record', () => {
       [undefined, 'covers/desktop.business.home.webp'],
       ...['night', 'dusk', 'terracotta', 'mono', 'harbour'].map((v) => [v, `covers/desktop-style.business.home.${v}.webp`])
     ]);
+    // Each at its full size and every smaller width, narrowest first, each its own file beside the release.
+    expect(covers.slice(0, 2).map((c) => c.sizes.map((w) => [w.file, w.width, w.height]))).toEqual([
+      [
+        ['covers/desktop.business.home.640w.webp', 640, 400],
+        ['covers/desktop.business.home.1280w.webp', 1280, 800]
+      ],
+      [['covers/phone.business.home.390w.webp', 390, 844]]
+    ]);
     for (const c of covers) {
       expect(Object.hasOwn(c, 'variation'), c.file).toBe(c.variation !== undefined);
-      const bytes = readFileSync(join(pictures, c.file));
-      expect([bytes.length, sha256(bytes)], c.file).toEqual([c.size, c.sha256]);
+      for (const w of [c, ...c.sizes]) {
+        const bytes = readFileSync(join(pictures, w.file));
+        expect([bytes.length, sha256(bytes)], w.file).toEqual([w.size, w.sha256]);
+      }
     }
     expect(covers).toEqual(listed);
     // The record is what the catalogue index lists, once each cover is given its URL.
@@ -443,6 +459,74 @@ describe('the release record', () => {
     expect(() => replaced(0, marked(2559, 1600, 'narrow'), { width: 2559, height: 1600 })).toThrow(`${listed[0].file} is 2559×1600; a desktop cover is 2560×1600.`);
     expect(() => replaced(0, marked(2560, 1599, 'short'), { width: 2560, height: 1599 })).toThrow(`${listed[0].file} is 2560×1599; a desktop cover is 2560×1600.`);
     expect(covers()).toEqual(listed);
+  });
+
+  it('takes every smaller width of a cover the Builder makes, each checked as the full size is, and lists each in the index', async () => {
+    const { manifest, pictures, release, listed, coversWith } = await withCovers();
+    const offers = releaseOffers(manifest);
+    /** covers.json with the first cover's smaller sizes changed by `change`. */
+    const firstSizes = (change: (sizes: Listed['sizes']) => unknown) => coversWith((c) => c.map((x, i) => (i === 0 ? { ...x, sizes: change(x.sizes) } : x)));
+    const shown = 'the cover of business/home on a desktop';
+    // Listed with none, an empty list, or one that is not a list: a release built before pictures came in sizes.
+    expect(() => coversWith((c) => c.map((x, i) => (i === 0 ? (({ sizes: _s, ...rest }) => rest)(x) : x)))).toThrow(`covers.json lists ${shown} with no smaller sizes: build it with the pinned Builder.`);
+    expect(() => firstSizes(() => [])).toThrow(`covers.json lists ${shown} at the smaller sizes none; the Builder makes it at 640×400, 1280×800.`);
+    expect(() => firstSizes(() => 'some')).toThrow(`covers.json lists ${shown} with no smaller sizes`);
+    // A width missing, out of order, one more, the wrong height for its width, or a row that is no picture at all.
+    expect(() => firstSizes((s) => s.slice(1))).toThrow(`covers.json lists ${shown} at the smaller sizes 1280×800; the Builder makes it at 640×400, 1280×800.`);
+    expect(() => firstSizes((s) => [s[1], s[0]])).toThrow('at the smaller sizes 1280×800, 640×400;');
+    expect(() => firstSizes((s) => [...s, { ...s[1], width: 1920, height: 1200 }])).toThrow('at the smaller sizes 640×400, 1280×800, 1920×1200;');
+    expect(() => firstSizes((s) => [{ ...s[0], height: 401 }, s[1]])).toThrow('at the smaller sizes 640×401, 1280×800;');
+    expect(() => firstSizes((s) => [null, s[1]])).toThrow('at the smaller sizes null, 1280×800;');
+    // Where the Builder keeps that width, as the file the list gives, and the picture's size it lists.
+    expect(() => firstSizes((s) => [{ ...s[0], file: s[1].file }, s[1]])).toThrow(`${listed[0].sizes[1].file} is not where the 640-pixel ${shown} is kept.`);
+    expect(() => firstSizes((s) => [{ ...s[0], size: s[0].size + 1 }, s[1]])).toThrow(`${listed[0].sizes[0].file} is not the file covers.json lists.`);
+    expect(() => firstSizes((s) => [{ ...s[0], sha256: '0'.repeat(64) }, s[1]])).toThrow(`${listed[0].sizes[0].file} is not the file covers.json lists.`);
+    // A width whose file is not there, a link to its bytes, one byte changed, too heavy, or drawn at another size.
+    const file = join(pictures, listed[0].sizes[0].file);
+    const original = readFileSync(file);
+    const covers = () => releaseCovers(pictures, release, offers);
+    try {
+      rmSync(file);
+      expect(covers).toThrow(`${listed[0].sizes[0].file} is missing.`);
+      const elsewhere = temp('so-sopack-width-');
+      writeFileSync(join(elsewhere, 'small.webp'), original);
+      symlinkSync(join(elsewhere, 'small.webp'), file);
+      expect(covers).toThrow(`${listed[0].sizes[0].file} is missing.`);
+      rmSync(file);
+      const changed = Buffer.from(original);
+      changed[changed.length - 1] ^= 1;
+      writeFileSync(file, changed);
+      expect(covers).toThrow(`${listed[0].sizes[0].file} is not the file covers.json lists.`);
+      const most = CATALOGUE_PICTURE_LIMITS.bytes;
+      const heavy = marked(640, 400, 'x'.repeat(most));
+      writeFileSync(file, heavy);
+      expect(() => firstSizes((s) => [{ ...s[0], size: heavy.length, sha256: sha256(heavy) }, s[1]])).toThrow(`${listed[0].sizes[0].file} weighs ${heavy.length} bytes, more than the ${most} the app fetches for one picture.`);
+      const wide = marked(641, 400, 'wide');
+      writeFileSync(file, wide);
+      expect(() => firstSizes((s) => [{ ...s[0], size: wide.length, sha256: sha256(wide) }, s[1]])).toThrow(`${listed[0].sizes[0].file} is 641×400, and covers.json lists it as 640×400.`);
+    } finally {
+      rmSync(file, { force: true });
+      writeFileSync(file, original);
+    }
+    expect(covers()).toEqual(listed);
+    // The index lists every width with its own URL, narrowest first, and an app's reading of the index takes it.
+    const all = { ...offers, covers: covers() };
+    const indexed = catalogueOffers(all, (f) => `https://themes.example.test/${f}`);
+    expect(indexed.covers[0]).toMatchObject({
+      url: 'https://themes.example.test/covers/desktop.business.home.webp',
+      width: 2560,
+      sizes: [
+        { url: 'https://themes.example.test/covers/desktop.business.home.640w.webp', width: 640, height: 400, size: listed[0].sizes[0].size, sha256: listed[0].sizes[0].sha256 },
+        { url: 'https://themes.example.test/covers/desktop.business.home.1280w.webp', width: 1280, height: 800, size: listed[0].sizes[1].size, sha256: listed[0].sizes[1].sha256 }
+      ]
+    });
+    expect(indexed.covers.every((c) => !('file' in c) && c.sizes!.every((w) => !('file' in w)))).toBe(true);
+    expect(offersProblem(record(manifest, all))).toBeNull();
+    // A picture with no smaller size lists none in the index, which refuses an empty list.
+    expect(catalogueOffers({ ...all, covers: [{ ...all.covers[0], sizes: [] }] }, (f) => f).covers[0]).not.toHaveProperty('sizes');
+    // What the app refuses of a width is refused before a record is written.
+    const swapped = { ...all, covers: all.covers.map((c, i) => (i === 0 ? { ...c, sizes: [c.sizes[1], c.sizes[0]] } : c)) };
+    expect(offersProblem(record(manifest, swapped))).toMatch(/narrowest first/);
   });
 
   it('names the default kit only when it is one of the kits, a kit variation, and sample pictures only for a kit that shows some', async () => {

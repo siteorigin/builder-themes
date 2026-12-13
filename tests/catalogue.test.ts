@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { PACK_MANIFEST, type PackManifest } from '@catalogue/pack';
 import { CATALOGUE_PICTURE_LIMITS, type CatalogueIndex } from '@catalogue/catalogue-index';
-import { captureFile, coverFile, coverPixels, type KitCapture, type KitCover } from '@catalogue/content';
+import { captureFile, coverFile, coverPixels, smallerSizes, type KitCapture, type KitCover } from '@catalogue/content';
 import { CAPTURES_INDEX, COVERS_INDEX, writeCaptures, writeCovers } from '@builder-scripts/packs/previews';
 import { verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
 import { designKey, type Design } from '@builder/renderer/src/lib/design-gallery';
@@ -138,7 +138,13 @@ async function releaseRun(key: SigningKey = testKey(), version = theme.version, 
           const { width, height } = coverPixels(viewport);
           const file = coverFile(kit.id, p.key, viewport, variation);
           coverBytes.set(file, marked(width, height, `${version}:${file}`));
-          covers.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file, width, height, sizes: [], alt: `${kit.name}: its ${p.title} page${variation ? `, in ${variation}` : ''}.` });
+          // Each smaller width the Builder makes beside it (#5652), a file of its own.
+          const sizes = smallerSizes(viewport, { width, height }).map((s) => {
+            const at = coverFile(kit.id, p.key, viewport, variation, s.width);
+            coverBytes.set(at, marked(s.width, s.height, `${version}:${at}`));
+            return { file: at, ...s };
+          });
+          covers.push({ kit: kit.id, page: p.key, viewport, ...(variation ? { variation } : {}), file, width, height, sizes, alt: `${kit.name}: its ${p.title} page${variation ? `, in ${variation}` : ''}.` });
         }
   }
   writeCovers(dir, { list: covers, bytes: coverBytes, count: covers.length, weight: 0, drawn: covers.length }, { id: theme.id, version, digest: packed.manifestDigest });
@@ -152,7 +158,12 @@ async function releaseRun(key: SigningKey = testKey(), version = theme.version, 
           const width = CATALOGUE_PICTURE_LIMITS.renderWidth[viewport];
           const height = viewport === 'desktop' ? 3200 : 5400;
           bytes.set(file, marked(width, height, `${version}:${file}`));
-          list.push({ kit: kit.id, page: p.key, viewport, file, width, height, sizes: [], cut: false, alt: `${kit.name}: its ${p.title} page, from top to bottom.` });
+          const sizes = smallerSizes(viewport, { width, height }).map((s) => {
+            const at = captureFile(kit.id, p.key, viewport, undefined, s.width);
+            bytes.set(at, marked(s.width, s.height, `${version}:${at}`));
+            return { file: at, ...s };
+          });
+          list.push({ kit: kit.id, page: p.key, viewport, file, width, height, sizes, cut: false, alt: `${kit.name}: its ${p.title} page, from top to bottom.` });
         }
     writeCaptures(dir, { list, bytes, count: list.length, weight: 0, drawn: list.length }, { id: theme.id, version, digest: packed.manifestDigest });
   }
@@ -187,10 +198,16 @@ describe('a release entered in the index', () => {
               s.release.offers.covers.filter((c) => c.kit === kit.id && c.variation === variation && c.page === page.key && c.viewport === viewport),
               `${kit.id}/${variation}/${page.key}/${viewport}`
             ).toHaveLength(1);
+    // Every width of each cover at a content-addressed URL, uploaded with the release: its full size and each smaller
+    // width the Builder makes, narrowest first, each its own file.
     for (const c of s.release.offers.covers) {
-      expect(c.url).toBe(`${BASE}covers/${c.sha256}.webp`);
-      const file = s.files.find((f) => f.key === `covers/${c.sha256}.webp`)!;
-      expect(sha256(readFileSync(file.file))).toBe(c.sha256);
+      expect(c.sizes?.map((w) => [w.width, w.height]), c.url).toEqual(c.viewport === 'desktop' ? [[640, 400], [1280, 800]] : [[390, 844]]);
+      for (const w of [c, ...c.sizes!]) {
+        expect(w.url).toBe(`${BASE}covers/${w.sha256}.webp`);
+        const file = s.files.find((f) => f.key === `covers/${w.sha256}.webp`)!;
+        expect(sha256(readFileSync(file.file))).toBe(w.sha256);
+        expect(readFileSync(file.file).length).toBe(w.size);
+      }
     }
     expect(s.files[0]).toMatchObject({ key: `releases/foundation/${theme.version}/${run.archiveSha}.sopack`, sha256: run.archiveSha });
     // What it brings, counted as the Builder counts an installed theme's: shell parts aside.
@@ -207,11 +224,19 @@ describe('a release entered in the index', () => {
     const renders = s.release.offers.renders!;
     expect(renders).toHaveLength(pages * 2);
     for (const r of renders) {
-      expect(r.url).toBe(`${BASE}renders/${r.sha256}.webp`);
       expect(r).toMatchObject({ width: CATALOGUE_PICTURE_LIMITS.renderWidth[r.viewport] });
       expect(r.variation).toBeUndefined();
-      expect(sha256(readFileSync(s.files.find((f) => f.key === `renders/${r.sha256}.webp`)!.file))).toBe(r.sha256);
+      expect(r.sizes?.map((w) => w.width)).toEqual(r.viewport === 'desktop' ? [640, 1280] : [390]);
+      for (const w of [r, ...r.sizes!]) {
+        expect(w.url).toBe(`${BASE}renders/${w.sha256}.webp`);
+        expect(sha256(readFileSync(s.files.find((f) => f.key === `renders/${w.sha256}.webp`)!.file))).toBe(w.sha256);
+      }
     }
+    // Every file the release's pictures name, at every width, is uploaded with it, and nothing else is.
+    const named = [...s.release.offers.covers, ...renders].flatMap((p) => [p.url, ...p.sizes!.map((w) => w.url)]).map((u) => objectKeyOf(u, BASE));
+    expect(new Set(named)).toEqual(new Set(s.files.slice(1).map((f) => f.key)));
+    // The index an app reads takes every width.
+    expect(verifyCatalogueIndex(Buffer.from(signIndex(nextIndex(null, [s], [], NOW).index, catalogueTestKey(), null, NOW)), { seen: null, now: NOW, keys: verifyingKeys(catalogueTestKey()) }).ok).toBe(true);
   });
 
   it('checks the covers beside the archive against the release: its own list, each file, and every page on both screens in every style', async () => {
@@ -357,6 +382,14 @@ describe('the index', () => {
   /** A version above the theme's own, for a later release. */
   const NEWER = theme.version.replace(/^(\d+)\.(\d+)\..*$/, (_, major: string, minor: string) => `${major}.${Number(minor) + 1}.0`);
   /** A later release of the theme, as staging gives one (a real one is built from a theme at that version). */
+  /** A picture drawn again for `version`: other bytes at each of its widths. */
+  const redrawn = <P extends { sha256: string; url: string; sizes?: { sha256: string; url: string }[] }>(p: P, folder: string, version: string): P => {
+    const again = <W extends { sha256: string; url: string }>(w: W): W => {
+      const sha = sha256(Buffer.from(`${version}:${w.sha256}`));
+      return { ...w, sha256: sha, url: `${BASE}${folder}/${sha}.webp` };
+    };
+    return { ...again(p), ...(p.sizes ? { sizes: p.sizes.map(again) } : {}) };
+  };
   const later = (s: StagedRelease, version: string, mark: string): StagedRelease => ({
     ...s,
     release: {
@@ -365,18 +398,12 @@ describe('the index', () => {
       digest: mark.repeat(64),
       publishedAt: '2026-12-16T06:00:00Z',
       archive: { ...s.release.archive, url: `${BASE}releases/foundation/${version}/${'d'.repeat(64)}.sopack`, sha256: 'd'.repeat(64) },
-      // Its covers and renders are new pictures, but for the first cover, which it shares with the release before it.
+      // Its covers and renders are new pictures at every width, but for the first cover, which it shares with the release
+      // before it.
       offers: {
         ...s.release.offers,
-        covers: s.release.offers.covers.map((c, i) => {
-          if (i === 0) return c;
-          const sha = sha256(Buffer.from(`${version}:${c.sha256}`));
-          return { ...c, sha256: sha, url: `${BASE}covers/${sha}.webp` };
-        }),
-        renders: s.release.offers.renders?.map((r) => {
-          const sha = sha256(Buffer.from(`${version}:${r.sha256}`));
-          return { ...r, sha256: sha, url: `${BASE}renders/${sha}.webp` };
-        })
+        covers: s.release.offers.covers.map((c, i) => (i === 0 ? c : redrawn(c, 'covers', version))),
+        renders: s.release.offers.renders?.map((r) => redrawn(r, 'renders', version))
       }
     }
   });
@@ -406,12 +433,16 @@ describe('the index', () => {
     const newer = later(old, NEWER, 'e');
     const second = publish(first.read, [newer], [], LATER);
     const key = (url: string) => objectKeyOf(url, BASE);
-    const urls = (x: StagedRelease) => [x.release.archive.url, ...x.release.offers.covers.map((c) => c.url), ...(x.release.offers.renders ?? []).map((r) => r.url)];
+    // Every width of every cover and render is a file the index names.
+    const widths = (p: { url: string; sizes?: { url: string }[] }) => [p.url, ...(p.sizes ?? []).map((w) => w.url)];
+    const urls = (x: StagedRelease) => [x.release.archive.url, ...x.release.offers.covers.flatMap(widths), ...(x.release.offers.renders ?? []).flatMap(widths)];
     const oldKeys = urls(old).map(key);
     const newKeys = urls(newer).map(key);
     const bucket = (at: string) => [...new Set([...oldKeys, ...newKeys, 'index.json', 'robots.txt', 'renders/kept.webp', 'covers/kept.webp'])].map((k) => ({ key: k, lastModified: at }));
     const replaced = oldKeys.filter((k) => !newKeys.includes(k)).sort();
-    expect(replaced).toHaveLength(oldKeys.length - 1);
+    // All but the first cover's widths, which the newer release shares.
+    expect(replaced).toHaveLength(oldKeys.length - 1 - old.release.offers.covers[0].sizes!.length);
+    expect(replaced.some((k) => k === key(old.release.offers.covers[1].sizes![0].url))).toBe(true);
     // Two weeks from the release that replaced them, so anyone still looking at the old release keeps its files.
     expect(SWEEP_GRACE_MS).toBe(14 * 24 * 60 * 60 * 1000);
     const old2026 = bucket('2026-12-01T00:00:00Z');
@@ -444,11 +475,13 @@ describe('the index', () => {
     const second = publish(first.read, [again], [], LATER);
     expect(second.next.added).toEqual([]);
     expect(second.next.unchanged).toEqual([]);
-    expect(second.next.enriched).toEqual([{ theme: 'foundation', version: theme.version, files: again.files.filter((f) => f.key.startsWith('renders/')) }]);
+    // At their full size alone: a release already published keeps one width, and gains the others with its next version.
+    const fullSize = new Set(again.release.offers.renders!.map((r) => `renders/${r.sha256}.webp`));
+    expect(second.next.enriched).toEqual([{ theme: 'foundation', version: theme.version, files: again.files.filter((f) => fullSize.has(f.key)) }]);
     expect(second.next.enriched[0].files).toHaveLength(again.release.offers.renders!.length);
     const listed = second.read.index.themes[0].releases[0];
     expect(listed.offers.counts).toEqual(full.release.offers.counts);
-    expect(listed.offers.renders).toEqual(full.release.offers.renders);
+    expect(listed.offers.renders).toEqual(full.release.offers.renders!.map(({ sizes: _sizes, ...r }) => r));
     // The listing is otherwise as first published: its date, archive, covers and the app versions it runs in.
     const was = first.read.index.themes[0].releases[0];
     expect({ ...listed, offers: { ...listed.offers, counts: undefined, renders: undefined } }).toEqual({ ...was, offers: { ...was.offers, counts: undefined, renders: undefined } });
@@ -461,7 +494,7 @@ describe('the index', () => {
     const third = publish(second.read, [other], [], new Date('2026-12-20T06:00:00Z'));
     expect(third.next.enriched).toEqual([]);
     expect(third.next.unchanged).toEqual([`foundation@${theme.version}`]);
-    expect(third.read.index.themes[0].releases[0].offers.renders).toEqual(full.release.offers.renders);
+    expect(third.read.index.themes[0].releases[0].offers.renders).toEqual(full.release.offers.renders!.map(({ sizes: _sizes, ...r }) => r));
     expect(third.read.index.themes[0].releases[0].archive).toEqual(was.archive);
   });
 
@@ -776,10 +809,12 @@ describe('the uploads', () => {
     const rest = plan.slice(0, -1);
     expect(rest.every((u) => u.immutable && u.cacheControl === IMMUTABLE_CACHE)).toBe(true);
     expect(new Set(rest.map((u) => u.key)).size).toBe(rest.length);
-    expect(rest).toHaveLength(1 + s.release.offers.covers.length + s.release.offers.renders!.length);
+    // Every width of each cover and render.
+    const widths = (list: { sizes?: unknown[] }[]) => list.reduce((n, p) => n + 1 + (p.sizes?.length ?? 0), 0);
+    expect(rest).toHaveLength(1 + widths(s.release.offers.covers) + widths(s.release.offers.renders!));
     for (const u of plan) expect(sha256(readFileSync(u.file))).toBe(u.sha256);
     for (const u of rest) expect(u.contentType, u.key).toBe(/^releases\/foundation\/[^/]+\/[0-9a-f]{64}\.sopack$/.test(u.key) ? 'application/zip' : /^(covers|renders)\/[0-9a-f]{64}\.webp$/.test(u.key) ? 'image/webp' : 'unexpected');
-    expect(rest.filter((u) => u.key.startsWith('renders/'))).toHaveLength(s.release.offers.renders!.length);
+    expect(rest.filter((u) => u.key.startsWith('renders/'))).toHaveLength(widths(s.release.offers.renders!));
     // With nothing new, only the index is uploaded.
     expect(uploadPlan([], join(out, 'index.json')).map((u) => u.key)).toEqual(['index.json']);
   });
