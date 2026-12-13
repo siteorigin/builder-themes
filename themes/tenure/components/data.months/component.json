@@ -2,7 +2,7 @@
 	"componentId": "data.months",
 	"contractVersion": 1,
 	"name": "A year, month by month",
-	"description": "The same year drawn for several policies or plans: a row of regular pay that stops and starts again, and under it what each choice would pay and in which months, as a monthly amount or a single sum. A line marks the month something happened.",
+	"description": "Compare when each option pays. Each row follows the same months, with a tall block for a single sum and a run of blocks for regular payments. Add an event marker or a row for earnings.",
 	"category": "content",
 	"tags": [
 		"timeline",
@@ -69,9 +69,16 @@
 			"type": "string",
 			"label": "Months",
 			"default": "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec",
-			"description": "The names across the top, separated by commas. On a phone more than six show their first letters.",
+			"description": "Use short names, separated by commas or new lines. Up to 24 periods work best. With a long run, add the dates below each row to help readers on small screens.",
 			"group": "Year",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"showEvent": {
+			"type": "boolean",
+			"label": "Mark an event",
+			"group": "Year",
+			"default": true
 		},
 		"event": {
 			"type": "string",
@@ -79,7 +86,16 @@
 			"default": "Sam falls ill",
 			"description": "A few words beside the line that marks the month.",
 			"group": "Year",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showEvent",
+						"equals": true
+					}
+				}
+			]
 		},
 		"eventMonth": {
 			"type": "number",
@@ -89,23 +105,56 @@
 			"max": 24,
 			"step": 1,
 			"description": "Counted from the first month shown. 0 draws no line.",
-			"group": "Year"
+			"group": "Year",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showEvent",
+						"equals": true
+					}
+				}
+			]
+		},
+		"showPay": {
+			"type": "boolean",
+			"label": "Show regular pay",
+			"group": "Regular pay",
+			"default": true
 		},
 		"payLabel": {
 			"type": "string",
-			"label": "Regular pay: name",
+			"label": "Name of the payment",
 			"default": "Sam’s pay",
 			"description": "Left empty, the row is not shown.",
 			"group": "Regular pay",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPay",
+						"equals": true
+					}
+				}
+			]
 		},
 		"payText": {
 			"type": "string",
-			"label": "Regular pay: text",
-			"default": "The employer pays to the end of May.",
+			"label": "When it stops and resumes",
+			"default": "The employer pays to the end of May and again from November.",
 			"multiline": true,
 			"group": "Regular pay",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPay",
+						"equals": true
+					}
+				}
+			]
 		},
 		"payUntil": {
 			"type": "number",
@@ -115,7 +164,16 @@
 			"max": 24,
 			"step": 1,
 			"description": "The last month before regular pay stops. Set it to the last month shown when it never stops.",
-			"group": "Regular pay"
+			"group": "Regular pay",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPay",
+						"equals": true
+					}
+				}
+			]
 		},
 		"payAgain": {
 			"type": "number",
@@ -125,7 +183,16 @@
 			"max": 24,
 			"step": 1,
 			"description": "The month regular pay starts again. 0 when it does not.",
-			"group": "Regular pay"
+			"group": "Regular pay",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPay",
+						"equals": true
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -223,10 +290,17 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "Every policy has its own terms, and pays only within them.",
+			"default": "An illustration only. The terms of each policy determine what it pays.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"showDates": {
+			"type": "boolean",
+			"label": "List dates under each choice",
+			"group": "Year",
+			"default": false,
+			"description": "Repeat the periods drawn in each row. These dates are always available to screen readers."
 		}
 	},
 	"copyFields": [
@@ -562,5 +636,235 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"event": {
+			"has": [
+				"showEvent",
+				"months",
+				"eventMonth"
+			]
+		},
+		"payLabel": {
+			"has": [
+				"showPay"
+			]
+		},
+		"payText": {
+			"has": [
+				"showPay",
+				"payLabel"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"months",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"months__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "h2",
+						"classes": [
+							"months__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.h2"
+							}
+						},
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"months__lead"
+						],
+						"part": "lead",
+						"rules": {
+							"base": {
+								"textStyle": "text.lead"
+							}
+						},
+						"text": {
+							"prop": "lead"
+						}
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"months__year"
+						],
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"months__event"
+								],
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"prop": "event"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"months__row"
+								],
+								"part": "pay",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"months__pay-label"
+										],
+										"part": "payLabel",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"prop": "payLabel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"months__text"
+										],
+										"part": "payText",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"prop": "payText"
+										}
+									}
+								]
+							},
+							{
+								"tag": "ul",
+								"classes": [
+									"months__list"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"months__row"
+										],
+										"part": "item",
+										"each": "items",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"months__words"
+												],
+												"part": "words",
+												"children": [
+													{
+														"tag": "p",
+														"classes": [
+															"months__title"
+														],
+														"part": "title",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "title"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"months__text"
+														],
+														"part": "text",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "text"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"months__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.body"
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
 	}
 }

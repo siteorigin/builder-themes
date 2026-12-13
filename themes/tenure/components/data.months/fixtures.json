@@ -117,11 +117,17 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"lead": "Ein Beispiel für zwei Policen.",
+			"months": "Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember",
+			"payText": "Bis Ende November.",
+			"note": "Die Leistungen hängen von den Vertragsbedingungen ab.",
+			"showDates": true
 		},
 		"variants": {
 			"tone": "muted"
-		}
+		},
+		"lang": "de"
 	},
 	"choices-alone": {
 		"props": {
@@ -156,10 +162,369 @@
 					}
 				}
 			],
-			"note": ""
+			"note": "",
+			"heading": "When would you receive the money?"
 		},
 		"variants": {
 			"tone": "default"
+		}
+	},
+	"two-years": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"months": "Jan 2027, Feb 2027, Mar 2027, Apr 2027, May 2027, Jun 2027, Jul 2027, Aug 2027, Sep 2027, Oct 2027, Nov 2027, Dec 2027, Jan 2028, Feb 2028, Mar 2028, Apr 2028, May 2028, Jun 2028, Jul 2028, Aug 2028, Sep 2028, Oct 2028, Nov 2028, Dec 2028",
+			"heading": "Two years of school fees",
+			"lead": "Eight ways to spread the payments.",
+			"event": "Start of the last term",
+			"eventMonth": 21,
+			"showDates": true,
+			"showPay": false,
+			"note": "Payment dates for an example school.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Both years in advance",
+					"text": "A single payment on enrolment.",
+					"from": 1,
+					"to": 1,
+					"single": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "First year in instalments",
+					"text": "",
+					"from": 1,
+					"to": 12,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "During the first three months",
+					"text": "",
+					"from": 1,
+					"to": 3,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Summer term",
+					"text": "",
+					"from": 5,
+					"to": 8,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Final term of the first year",
+					"text": "",
+					"from": 9,
+					"to": 12,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Second year in advance",
+					"text": "",
+					"from": 13,
+					"to": 13,
+					"single": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Second year in instalments",
+					"text": "",
+					"from": 13,
+					"to": 24,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Last payment",
+					"text": "",
+					"from": 24,
+					"to": 24,
+					"single": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:labelShare": 6,
+					"var:barHeight": 0.6
+				}
+			}
+		}
+	},
+	"one-period": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"months": "September",
+			"heading": "The first payment",
+			"event": "The course starts",
+			"eventMonth": 1,
+			"lead": "",
+			"showPay": false,
+			"showDates": true,
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Course fee",
+					"text": "Pay once at the start of the course.",
+					"from": 1,
+					"to": 1,
+					"single": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				}
+			]
+		}
+	},
+	"no-names": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"months": " , 、 ، ",
+			"payLabel": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"text": "Speak to your adviser to confirm the date.",
+					"from": 0,
+					"to": 0,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Income protection",
+					"text": "Paid once the agreed waiting period ends.",
+					"from": 1,
+					"to": 5,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "When would payments begin?",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"pay-only": {
+		"props": {
+			"items": [],
+			"heading": "When Sam’s employer pays",
+			"showDates": true,
+			"showEvent": false,
+			"note": "",
+			"lead": ""
+		}
+	},
+	"new-lines": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"months": "April\nMay\nJune\nJuly\nAugust\nSeptember",
+			"heading": "A summer away",
+			"showDates": true,
+			"showEvent": false,
+			"lead": "",
+			"showPay": false,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Travel",
+					"text": "",
+					"from": 1,
+					"to": 1,
+					"single": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Rent",
+					"text": "",
+					"from": 1,
+					"to": 6,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Course fees",
+					"text": "",
+					"from": 2,
+					"to": 5,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": ""
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:labelShare": 3,
+					"var:barHeight": 1.6
+				}
+			}
+		}
+	},
+	"incomplete": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"text": "",
+					"from": 1,
+					"to": 1,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "At the end of the year",
+					"text": "",
+					"from": 12,
+					"to": 12,
+					"single": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "To be confirmed",
+					"text": "",
+					"from": 12,
+					"to": 1,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showDates": true,
+			"months": "Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec",
+			"eventMonth": 16,
+			"payLabel": ""
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"months": "يناير، فبراير، مارس، أبريل، مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر",
+			"heading": "مواعيد الدفعات خلال السنة",
+			"event": "بداية الدراسة",
+			"eventMonth": 9,
+			"lead": "",
+			"payLabel": "الراتب",
+			"payUntil": 7,
+			"payAgain": 9,
+			"payText": "إجازة في أغسطس",
+			"showDates": true,
+			"items": [
+				{
+					"id": "item-1",
+					"title": "القسط الأول",
+					"text": "دفعة واحدة",
+					"from": 9,
+					"to": 9,
+					"single": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "رسوم النقل",
+					"text": "شهرياً",
+					"from": 9,
+					"to": 12,
+					"single": false,
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "المواعيد الواردة هنا على سبيل المثال فقط."
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"showPay": false,
+			"items": [],
+			"note": ""
 		}
 	}
 }
