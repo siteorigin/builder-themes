@@ -1,15 +1,12 @@
 /**
- * The Juniper Table kit: an independent restaurant. Home opens on what the kitchen cooks beside a matted plate, over the
- * service strip, then a few dishes from each menu with their prices, the story, the private room, questions and the
- * visit. Past it: the menus open as a centred title page; About beside the room at night; the private room on a wide
- * picture its title steps into; the visit on the whole week's hours; a table request on the party size, the services
- * and the private room. The menus are text, in categories, and a reservation is a request the restaurant answers. Pages: Home `/`, Menus `/menus/`, About `/about/`, Private dining
- * `/private-dining/`, Location and hours `/visit/`, Reservations `/reservations/`. Every address is a kit page.
+ * Juniper Table opens on a forkful of pasta, then the menus, a place laid for the visitor and three questions.
+ * Dinner and lunch share one page. The bar keeps a separate list by measure. Short letters from the kitchen
+ * follow the story of the room, and each has a page of its own. The table and private room forms are requests.
  */
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
-import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { choices, dark, faqs, field, footerLinks, hours, inSection, intro, muted, privacyNotice, visitorPages, visitorTools } from './shared';
+import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { choices, dark, faqs, field, footerLinks, hours, intro, muted, privacyNotice, visitorPages, visitorTools } from './shared';
 
 const PHONE = { phone: '+1 555 0142', phoneLink: { type: 'tel', target: '+15550142' } };
 const ADDRESS = '14 Juniper Lane\nHarbour Quarter';
@@ -51,15 +48,15 @@ const pick = (menu: typeof DINNER, ...names: string[]) =>
     if (!dish) throw new Error(`No dish called ${name} on this menu.`);
     return dish;
   });
-const MENU_NOTE = 'Please tell your server about any allergy before you order. Prices are in dollars; the dishes marked Seasonal change with the market.';
+const MENU_NOTE = 'Please tell your server about any allergies before you order. Prices are in dollars.';
 
 export const RESTAURANT_KIT: SiteKit = siteKit(
   {
     id: 'juniper-table',
     name: 'Juniper Table',
-    description: 'For an independent restaurant or bistro: opens on a forkful of one priced dish and a table request, then dishes and prices from the menus, and a place laid for the visitor: the hours, how to ask for a table and the address on the table linen. Includes dinner and weekend lunch menus as text, a visit page with a map, a reservation request form and a private-room enquiry.',
+    description: 'A neighbourhood restaurant with dinner and lunch menus, a drinks list by measure and letters from the kitchen. Guests can check the week’s hours, get directions and request a table or a private room.',
     siteTypes: ['hospitality', 'business'],
-    tags: ['restaurant', 'bistro', 'dinner', 'lunch', 'menu', 'reservations', 'private dining', 'neighbourhood restaurant'],
+    tags: ['restaurant', 'bistro', 'dinner', 'lunch', 'menu', 'reservations', 'private dining', 'wine list', 'kitchen journal'],
     sampleSiteName: 'Juniper Table',
     siteDescription: '{siteName} is a neighbourhood restaurant. See the menus, find us and ask for a table.',
     variation: 'terracotta-kitchen',
@@ -113,7 +110,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           hours: WEEK_SHORT,
           hoursNote: HOURS_NOTE,
           contactHeading: '',
-          contactText: 'Walk in when there is room; we hold a table for 15 minutes. At weekends it is wise to ask ahead, and for tonight, ring us.',
+          contactText: 'Walk in when there’s room. We hold tables for 15 minutes. Ask ahead for weekends and ring us for tonight.',
           ...PHONE,
           primaryLabel: 'Request a table',
           primaryLink: pageLink('reservations'),
@@ -139,15 +136,49 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'menus', title: 'Menus', route: '/menus/', description: 'The dinner and weekend lunch menus at {siteName}, with prices.' }, (b) => [
         intro(b, {
-          lead: 'Written out in full, and changed when the market changes. Dishes marked Seasonal come and go.',
+          lead: 'Dishes marked Seasonal change with the market. We serve the same drinks at lunch and dinner.',
           links: [
             { linkLabel: 'Dinner', link: { ...pageLink('menus'), anchor: 'dinner' } },
-            { linkLabel: 'Weekend lunch', link: { ...pageLink('menus'), anchor: 'lunch' } }
+            { linkLabel: 'Weekend lunch', link: { ...pageLink('menus'), anchor: 'lunch' } },
+            { linkLabel: 'Drinks', link: pageLink('drinks') }
           ]
         }, { tone: 'page', layout: 'centered' }),
         b.place('pricing.menu', { eyebrow: '', heading: 'Dinner', lead: 'Tuesday to Sunday, from 5 pm.', showNav: false, items: DINNER, note: MENU_NOTE }, { variant: { layout: 'folio' }, anchor: 'dinner', overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } }),
         b.place('pricing.menu', { eyebrow: 'Saturday and Sunday', heading: 'Weekend lunch', lead: 'From 12 noon to 3 pm, then the dinner menu from 5 pm.', items: LUNCH, note: 'Please tell your server about any allergy before you order.' }, { variant: { tone: 'muted', layout: 'folio' }, anchor: 'lunch' }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Hungry already?', lead: 'Ask for a table and we will find you one.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: 'Find us', secondaryLink: pageLink('visit') }, dark)
+        b.place('cta.banner', { eyebrow: '', heading: 'A table for dinner?', lead: 'For tonight, ring us. For another day, send us a request and we’ll check the book.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: `Call ${PHONE.phone}`, secondaryLink: PHONE.phoneLink }, dark)
+      ]),
+      kitPage({ key: 'drinks', title: 'Drinks', route: '/drinks/', description: 'Wine by the glass, carafe or bottle and house drinks without alcohol at {siteName}.', inMenu: false }, (b) => [
+        intro(b, {
+          eyebrow: 'Lunch and dinner',
+          heading: 'From the bar',
+          lead: 'A short list of wines we like with the food we cook, and a trio of house drinks made with fruit and herbs.',
+          links: [
+            { linkLabel: 'Wine', link: { ...pageLink('drinks'), anchor: 'wine' } },
+            { linkLabel: 'Without alcohol', link: { ...pageLink('drinks'), anchor: 'soft' } },
+            { linkLabel: 'Food menus', link: pageLink('menus') }
+          ],
+          image: sampleImage('table-bread', 'A glass of red wine beside torn bread and a dish of olive oil')
+        }, { layout: 'split-start' }),
+        b.place('pricing.drinks', {
+          eyebrow: '', heading: 'Wines', lead: 'A glass is 125 ml, a carafe 375 ml. Bottles are 750 ml.',
+          items: [
+            { group: 'White', name: 'Picpoul de Pinet', detail: 'Languedoc · Lemon, green apple and a salty finish. Try it with the hake.', first: '$9', second: '$24', third: '$44' },
+            { name: 'Chenin blanc', detail: 'Swartland · Quince and pear, a little honey on the nose.', first: '$10', second: '$27', third: '$48' },
+            { group: 'Rosé', name: 'Garnacha rosado', detail: 'Navarra · Pale pink, dry and bright with redcurrants.', first: '$9', second: '$24', third: '$44' },
+            { group: 'Red', name: 'Dolcetto', detail: 'Piedmont · Black cherry and almond. Our pick with pappardelle.', first: '$11', second: '$30', third: '$54' },
+            { name: 'Côtes du Rhône', detail: 'Southern Rhône · Pepper, plum and dried thyme.', first: '', second: '', third: '$52' }
+          ],
+          note: 'The open bottles change on Tuesdays. Ask us what we’re pouring.'
+        }, { variant: { tone: 'muted', layout: 'rail' }, anchor: 'wine' }),
+        b.place('pricing.drinks', {
+          eyebrow: '', heading: 'Without alcohol', firstLabel: 'Glass', secondLabel: 'Jug for four', thirdLabel: '',
+          items: [
+            { name: 'Pear and bay', detail: 'Pressed pear, bay leaves and soda.', first: '$6', second: '$20' },
+            { name: 'Bitter orange', detail: 'Orange peel and rosemary syrup, tonic, plenty of ice.', first: '$7', second: '$24' },
+            { name: 'Black tea and plum', detail: 'Cold black tea and the juice from our roasted plums.', first: '$6', second: '$20' }
+          ],
+          actionLabel: 'Dinner and weekend lunch', actionLink: pageLink('menus')
+        }, { variant: { layout: 'rail' }, anchor: 'soft' })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The kitchen and the room behind {siteName}.' }, (b) => [
         // One window on the lane, seen twice: the room in the afternoon, and the same corner after dark.
@@ -166,7 +197,11 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           heading: 'Cooking for the people down the road',
           body: ['The kitchen buys from nearby growers and a fishmonger we can call by first name, and the pasta is rolled here each morning. When something is not good that week, it comes off the menu, and whatever is good goes on.', 'The pass is open to the room, so you can see the work from most tables. There are no set sittings: come for a plate at the window, or stay for four courses.']
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Come and see for yourself', lead: 'Ask for a table online, or ring us during opening hours.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: `Call ${PHONE.phone}`, secondaryLink: PHONE.phoneLink })
+        b.place('blog.posts', {
+          collection: '@collection:kitchen', eyebrow: '', heading: 'Letters from the kitchen', lead: '',
+          count: 3, columns: '3', imageShape: '3/2', showAuthor: false, showCategories: false
+        }, { variant: { layout: 'grid', tone: 'muted' } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Come and see for yourself', lead: 'Ask for a table online, or ring us during opening hours.', primaryLabel: 'Request a table', primaryLink: pageLink('reservations'), secondaryLabel: 'All kitchen letters', secondaryLink: collectionLink('kitchen') })
       ]),
       kitPage({ key: 'private-dining', title: 'Private dining', route: '/private-dining/', description: 'The private room at {siteName} for seated dinners and lunches.' }, (b) => [
         // The company is at the table already, and one chair is pulled out.
@@ -268,10 +303,62 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
       ]),
       ...visitorPages({
         search: 'Find a dish, check our hours or plan a dinner in the private room.',
-        links: [['Dinner and lunch', pageLink('menus')], ['Ask for a table', pageLink('reservations')], ['Private dining', pageLink('private-dining')], ['Location and hours', pageLink('visit')]],
+        links: [['Dinner and lunch', pageLink('menus')], ['Drinks', pageLink('drinks')], ['Ask for a table', pageLink('reservations')], ['Private dining', pageLink('private-dining')], ['Location and hours', pageLink('visit')], ['Kitchen letters', collectionLink('kitchen')]],
         purpose: 'When you ask for a table, we use the date, time and party size to check the dining room. For private meals we also use your menu requests to work out a price.',
         email: 'hello@example.com'
       })
+    ],
+    collections: [
+      {
+        key: 'kitchen',
+        settings: {
+          name: 'Kitchen letters',
+          singularName: 'Letter',
+          route: '/kitchen/',
+          kind: 'editorial',
+          archivePreset: { layout: 'grid', show: { author: false } }
+        },
+        entryLayout: 'article',
+        entries: [
+          {
+            title: 'The last minute of a pasta dish',
+            slug: 'last-minute',
+            publishedAt: '2026-10-16',
+            draft: false,
+            featuredImage: sampleRef('pasta-finish'),
+            excerpt: 'The ribbons leave the water a little firm. Their last minute belongs to the ragù.',
+            body: [
+              'We tear the basil as the order comes in. By then the pan of fennel and tomato has been on the stove for most of the afternoon.',
+              'A ladle of cloudy cooking water goes in with the pasta. For a few seconds the pan looks soupy. A few turns of the wrist and the sauce starts to cling to both sides of every ribbon.',
+              'The same pasta comes in a smaller bowl at [weekend lunch](/menus/#lunch).'
+            ].join('\n\n')
+          },
+          {
+            title: 'A crate of small squash',
+            slug: 'honeynut',
+            publishedAt: '2026-09-25',
+            draft: false,
+            featuredImage: sampleRef('dish-squash'),
+            excerpt: 'The honeynuts are small enough to hold in one hand. Two halves fit a bread plate.',
+            body: [
+              'The grower left us a crate at the side door on Tuesday. By five we had the first tray out of the oven and three people standing round it with spoons.',
+              'We roast them cut side down until the edges catch. The seeds go back on top with sage and a spoonful of brown butter. Look for them among the [small plates](/menus/#dinner).'
+            ].join('\n\n')
+          },
+          {
+            title: 'The slice beside the window',
+            slug: 'plum-tart',
+            publishedAt: '2026-08-14',
+            draft: false,
+            featuredImage: sampleRef('dish-tart'),
+            excerpt: 'Why we leave the plum tart to cool for an hour before the first slice.',
+            body: [
+              'The juice pools in little pockets under the plums. If we cut the tart straight from the oven, the first plate gets all the juice and the last one gets none.',
+              'Left near the open window, the almond filling takes up the syrup. Just before dinner we move the tart to the pass and whip the cream by hand.'
+            ].join('\n\n')
+          }
+        ]
+      }
     ]
   },
   {
@@ -287,7 +374,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           { label: PHONE.phone, link: PHONE.phoneLink },
           { label: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
         ],
-        legal: footerLinks(),
+        legal: [{ label: 'Drinks', link: pageLink('drinks') }, { label: 'Kitchen letters', link: collectionLink('kitchen') }, ...footerLinks()],
         copyright: '© {year} {siteName}.'
       })
     ]
