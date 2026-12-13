@@ -6,7 +6,7 @@
  *
  * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name. The
  * rest are the pages a publication has: three front pages (an issue, a newsletter, a research group), the index, back
- * issues, the masthead, stockists, events, data, rates for sponsors, a subscription offer, a photo essay and a policy.
+ * issues, the masthead, letters, stockists, events, data, rates for sponsors, a subscription offer, a photo essay and a policy.
  *
  * A front page has one lead (REVIEW.md D11): a statement hero with no kicker, a lead story carrying its section label,
  * or a newsletter's sign-up. Every later section opens once, with one line, a heading or a label, so a component that
@@ -35,6 +35,26 @@ const subscribe = { primaryLink: pageLink('subscribe') };
 
 /** Example notices stay with the layouts so a blank form never promises a particular use of the answers. */
 export const letterNotice = [{ type: 'p', spans: [{ text: 'We use your email to reply. If we’d like to print your letter, we’ll ask first.' }] }];
+
+/** The same exchange can run in two columns after the postcard, or on the reading measure on its own page. */
+export const readersLetters = [
+  {
+    quote: 'You can walk all nine bridges in a night, as Tomas Lindqvist did, if you have the knees for it. At seventy-six I walked one a week and stopped for a cup of tea at each end.',
+    name: 'Nora Whitcombe',
+    role: 'Harbor City',
+    source: 'On “Nine Bridges,” Issue 14',
+    replyBy: 'Tomas Lindqvist',
+    reply: 'I wish I’d done the same. I reached the waterworks five minutes before the café opened and spent the longest five minutes of the walk standing still.'
+  },
+  {
+    quote: 'My mother was the last person to leave the Wren Street library most nights. She took the register home to add up the day’s loans. It was my job to rule the line under the total.',
+    name: 'Max Avery',
+    role: 'West Hill',
+    source: 'On “Reading Rooms,” Issue 14',
+    replyBy: 'Priya Natarajan',
+    reply: 'The registers are still there, in a cupboard with the old rubber stamps. The librarian showed me a Friday in June 1968 when 312 books went out in a day.'
+  }
+];
 
 /**
  * A signup form in a section of its own on the reading measure, not connected to any service until the author connects
@@ -118,6 +138,14 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'team', name: 'Masthead', description: 'A ruled line for each person under the page’s title, and how a piece goes from pitch to print.', category: 'team', tags: ['team', 'people', 'staff', 'masthead', 'contributors'] }, (b) => [
     b.place('team.grid', title, { variant: { layout: 'directory' } }),
     b.place('content.steps', { eyebrow: '' }, muted)
+  ]),
+  pageLayout({ id: 'readers-letters', name: 'Readers’ letters', description: 'Correspondence and replies on the reading measure, followed by a form for writing to the editors.', category: 'other', tags: ['letters', 'reader', 'replies', 'correspondence', 'reviews', 'feedback'] }, (b) => [
+    b.place('testimonials.grid', {
+      ...title,
+      lead: 'Two letters about the winter issue, with replies from the writers.',
+      items: readersLetters
+    }, { variant: { layout: 'single', tone: 'default' } }),
+    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', privacyNotice: letterNotice }, muted)
   ]),
   pageLayout({ id: 'stockists', name: 'Stockists', description: 'A searchable list of shops and reading rooms, with a form for booksellers to ask about carrying the next issue.', category: 'other', tags: ['stockists', 'shops', 'stores', 'bookshops', 'trade', 'retailers', 'locations'] }, (b) => [
     b.place('content.stockists', { heading: '{pageTitle}', headingLevel: 'h1' }),

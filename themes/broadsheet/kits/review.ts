@@ -15,7 +15,7 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
-import { signupSection } from '../layouts';
+import { readersLetters, signupSection } from '../layouts';
 
 const ESSAYS = '@collection:essays';
 /** The current issue's tag: its pieces on Home and Issues, and the archive the cover links to. */
@@ -334,7 +334,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           )
         }, { variant: { tone: 'muted', layout: 'notice' } })
       ]),
-      kitPage({ key: 'letters', title: 'Letters', route: '/letters/', description: 'Write to the editors of {siteName}.' }, (b) => [
+      kitPage({ key: 'letters', title: 'Letters', route: '/letters/', description: 'Write to the editors of {siteName} and read the latest letters and replies.' }, (b) => [
         // The page is a postcard to the editors: the letter on its ruled lines, and across the rule the current issue's
         // cover as the stamp, over who it is from. Not connected to any form service until the author connects it.
         b.place('contact.form', {
@@ -354,7 +354,12 @@ export const REVIEW_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: ''
         }, { variant: { layout: 'postcard', tone: 'muted' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } } }),
-        postscript(b)
+        postscript(b),
+        b.place('testimonials.grid', {
+          heading: 'From the mailbag',
+          lead: 'Two letters about the winter issue, with replies from the writers.',
+          items: readersLetters
+        })
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
