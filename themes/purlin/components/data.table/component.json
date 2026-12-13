@@ -207,6 +207,11 @@
 			"description": "Print up to six columns at a time, repeating the first when it names the rows. Turn off for a single wide sheet."
 		}
 	},
+	"copyFields": [
+		"eyebrow",
+		"lead",
+		"scrollHint"
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",
