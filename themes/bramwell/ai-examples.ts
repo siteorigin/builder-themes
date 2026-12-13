@@ -107,6 +107,27 @@ export const BRAMWELL_EXAMPLES: AiExample[] = [
     }
   },
   {
+    id: 'fees-bookkeeping',
+    componentId: 'pricing.scope',
+    keywords: ['scope', 'included', 'exclusions', 'price', 'fees', 'extras', 'quote', 'accountant', 'bookkeeping'],
+    description: 'The work a monthly fee covers and the work that needs a separate quote',
+    variants: { layout: 'columns' },
+    props: {
+      eyebrow: 'Our fee',
+      heading: 'Monthly bookkeeping',
+      lead: 'We match the entries on your bank statement to the records in your books.',
+      fee: 'Agreed per month',
+      basis: 'We look at a typical month of transactions before we quote.',
+      included: [
+        { text: 'Matching receipts and payments' },
+        { text: 'A list of missing records' },
+        { text: 'A call to go through open questions' }
+      ],
+      extras: [{ text: 'Bringing earlier months up to date' }, { text: 'Moving to a new bookkeeping system' }],
+      note: 'If we find a gap in an earlier month, we ask before working on it.'
+    }
+  },
+  {
     id: 'team-directory',
     componentId: 'team.grid',
     keywords: ['team', 'people', 'staff', 'partners', 'consultants', 'advisers', 'about', 'who'],

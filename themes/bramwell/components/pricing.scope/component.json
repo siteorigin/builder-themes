@@ -1,0 +1,1181 @@
+{
+	"componentId": "pricing.scope",
+	"contractVersion": 1,
+	"name": "Fee and scope",
+	"description": "Explain one engagement. Set out how the fee is agreed, what it covers and what costs extra. Group the lists in rows or show them side by side. Omit the price when it needs a conversation.",
+	"category": "conversion",
+	"tags": [
+		"scope",
+		"fee",
+		"estimate",
+		"quotation",
+		"pricing",
+		"services",
+		"included",
+		"exclusions",
+		"engagement"
+	],
+	"icon": "tag",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Scope of work",
+			"maxLength": 100,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Workflow review",
+			"maxLength": 240,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "We trace one job from enquiry to invoice with the people who handled it.",
+			"maxLength": 1000,
+			"sampleDefault": true,
+			"group": "Text",
+			"multiline": true
+		},
+		"showFee": {
+			"type": "boolean",
+			"label": "Show the fee",
+			"default": true,
+			"group": "Fee",
+			"description": "Keep the lists and note on their own while you decide the fee."
+		},
+		"feeLabel": {
+			"type": "string",
+			"label": "Fee label",
+			"default": "Fee",
+			"maxLength": 100,
+			"group": "Fee",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFee",
+						"equals": true
+					}
+				}
+			]
+		},
+		"fee": {
+			"type": "string",
+			"label": "Amount or arrangement",
+			"default": "Fixed by quotation",
+			"maxLength": 160,
+			"sampleDefault": true,
+			"group": "Fee",
+			"description": "Enter the agreed basis, or an amount with the currency and period.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFee",
+						"equals": true
+					}
+				}
+			]
+		},
+		"basis": {
+			"type": "string",
+			"label": "How the fee works",
+			"default": "We send you a written price after an initial call.",
+			"maxLength": 600,
+			"sampleDefault": true,
+			"multiline": true,
+			"group": "Fee",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showFee",
+						"equals": true
+					}
+				}
+			]
+		},
+		"includedHeading": {
+			"type": "string",
+			"label": "Heading for included work",
+			"default": "Included",
+			"maxLength": 120,
+			"group": "Included work"
+		},
+		"included": {
+			"type": "list",
+			"label": "Included work",
+			"itemLabel": "Item",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Work",
+					"default": "A first meeting",
+					"maxLength": 500,
+					"sampleDefault": true,
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "in-1",
+					"text": "A working session with the team"
+				},
+				{
+					"id": "in-2",
+					"text": "A map of each handover and where work waits"
+				},
+				{
+					"id": "in-3",
+					"text": "A one-page plan with a name against each change"
+				}
+			],
+			"max": 12,
+			"titleField": "text",
+			"sampleDefault": true,
+			"group": "Included work"
+		},
+		"extrasHeading": {
+			"type": "string",
+			"label": "Heading for other work",
+			"default": "Priced separately",
+			"maxLength": 120,
+			"group": "Other work"
+		},
+		"extras": {
+			"type": "list",
+			"label": "Other work",
+			"itemLabel": "Item",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Work",
+					"default": "An additional visit",
+					"maxLength": 500,
+					"sampleDefault": true,
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "out-1",
+					"text": "A review of a second team"
+				},
+				{
+					"id": "out-2",
+					"text": "Help putting the plan into practice"
+				}
+			],
+			"max": 12,
+			"titleField": "text",
+			"sampleDefault": true,
+			"group": "Other work"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "We agree the cost of any extra work with you before it starts.",
+			"maxLength": 800,
+			"sampleDefault": true,
+			"multiline": true,
+			"group": "Terms"
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number the items",
+			"group": "Terms",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "columns"
+					},
+					"value": false
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"maxLength": 100,
+			"group": "Action",
+			"description": "Give the button a destination to publish it."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"actionLabel",
+		"feeLabel",
+		"fee",
+		"basis",
+		"includedHeading",
+		"included.text",
+		"extrasHeading",
+		"extras.text",
+		"note"
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"feeLabel": {
+			"has": [
+				"showFee",
+				"fee"
+			]
+		},
+		"fee": {
+			"has": [
+				"showFee"
+			]
+		},
+		"basis": {
+			"has": [
+				"showFee"
+			]
+		},
+		"includedHeading": {
+			"has": [
+				"included"
+			]
+		},
+		"extrasHeading": {
+			"has": [
+				"extras"
+			]
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "terms",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "total",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "feeLabel",
+											"tag": "p",
+											"text": {
+												"$prop": "feeLabel"
+											},
+											"when": {
+												"$prop": "fee"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-price",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "fee",
+													"tag": "p",
+													"text": {
+														"$prop": "fee"
+													},
+													"when": {
+														"$prop": "fee"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "basis",
+													"tag": "p",
+													"text": {
+														"$prop": "basis"
+													},
+													"when": {
+														"$prop": "basis"
+													}
+												}
+											]
+										}
+									],
+									"when": {
+										"$prop": "showFee"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "groups",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "includedGroup",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "includedHeading",
+													"tag": "h3",
+													"text": {
+														"$prop": "includedHeading"
+													},
+													"when": {
+														"$prop": "includedHeading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "element",
+													"id": "md-included-list",
+													"tag": "ul",
+													"children": [
+														{
+															"kind": "repeat",
+															"id": "md-included",
+															"list": "included",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "includedItem",
+																	"tag": "li",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-included-text",
+																			"tag": "span",
+																			"text": {
+																				"$item": "text"
+																			},
+																			"when": {
+																				"$item": "text"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											],
+											"when": {
+												"$prop": "included"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "extrasGroup",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "extrasHeading",
+													"tag": "h3",
+													"text": {
+														"$prop": "extrasHeading"
+													},
+													"when": {
+														"$prop": "extrasHeading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "element",
+													"id": "md-extras-list",
+													"tag": "ul",
+													"children": [
+														{
+															"kind": "repeat",
+															"id": "md-extras",
+															"list": "extras",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "extraItem",
+																	"tag": "li",
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-extras-text",
+																			"tag": "span",
+																			"text": {
+																				"$item": "text"
+																			},
+																			"when": {
+																				"$item": "text"
+																			}
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											],
+											"when": {
+												"$prop": "extras"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--scope-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "The introduction’s share of twelve columns on desktop. Leave room for the fee and the lists.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide schedule"
+						},
+						{
+							"value": 4,
+							"label": "Heading rail"
+						},
+						{
+							"value": 5,
+							"label": "Wide introduction"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"terms": {
+			"nodeId": "terms",
+			"label": "Fee and lists",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingInline"
+			]
+		},
+		"total": {
+			"nodeId": "total",
+			"label": "Fee row",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"feeLabel": {
+			"nodeId": "feeLabel",
+			"label": "Fee label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"fee": {
+			"nodeId": "fee",
+			"label": "Amount or arrangement",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"basis": {
+			"nodeId": "basis",
+			"label": "How the fee works",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"groups": {
+			"nodeId": "groups",
+			"label": "Lists",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"includedGroup": {
+			"nodeId": "includedGroup",
+			"label": "Included work",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"includedHeading": {
+			"nodeId": "includedHeading",
+			"label": "Included heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"includedItem": {
+			"nodeId": "includedItem",
+			"label": "Included item",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock"
+			],
+			"list": "included"
+		},
+		"extrasGroup": {
+			"nodeId": "extrasGroup",
+			"label": "Other work",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"extrasHeading": {
+			"nodeId": "extrasHeading",
+			"label": "Other heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"extraItem": {
+			"nodeId": "extraItem",
+			"label": "Other item",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock"
+			],
+			"list": "extras"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and schedule",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"terms"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Grouped rows"
+				},
+				"columns": {
+					"label": "Lists side by side"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A search firm lists the work covered by one recruitment assignment",
+			"props": {
+				"eyebrow": "Fees",
+				"heading": "One search for one role",
+				"lead": "We agree the role, the salary range and the people who will interview candidates before we advertise.",
+				"fee": "Per assignment",
+				"basis": "We quote for a single vacancy with one hiring team.",
+				"included": [
+					{
+						"text": "Writing the advert"
+					},
+					{
+						"text": "Reviewing applications"
+					},
+					{
+						"text": "Presenting a shortlist with interview notes"
+					}
+				],
+				"extras": [
+					{
+						"text": "Paid advertising"
+					},
+					{
+						"text": "Additional roles"
+					}
+				],
+				"note": "We check the cost of each advert with you before booking it."
+			}
+		}
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"scope",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"scope__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"scope__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"scope__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"scope__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"scope__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"scope__terms"
+						],
+						"part": "terms",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"scope__total"
+								],
+								"part": "total",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"scope__label"
+										],
+										"part": "feeLabel",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow"
+											}
+										},
+										"text": {
+											"prop": "feeLabel"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"scope__price"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"scope__fee"
+												],
+												"part": "fee",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"prop": "fee"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"scope__basis"
+												],
+												"part": "basis",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"prop": "basis"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"scope__groups"
+								],
+								"part": "groups",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"scope__group"
+										],
+										"part": "includedGroup",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"scope__label"
+												],
+												"part": "includedHeading",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow"
+													}
+												},
+												"text": {
+													"prop": "includedHeading",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "ul",
+												"classes": [
+													"scope__list"
+												],
+												"children": [
+													{
+														"tag": "li",
+														"classes": [
+															"scope__row"
+														],
+														"part": "includedItem",
+														"each": "included",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"scope__text"
+																],
+																"text": {
+																	"field": "text"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"scope__group"
+										],
+										"part": "extrasGroup",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"scope__label"
+												],
+												"part": "extrasHeading",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow"
+													}
+												},
+												"text": {
+													"prop": "extrasHeading",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "ul",
+												"classes": [
+													"scope__list"
+												],
+												"children": [
+													{
+														"tag": "li",
+														"classes": [
+															"scope__row"
+														],
+														"part": "extraItem",
+														"each": "extras",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"scope__text"
+																],
+																"text": {
+																	"field": "text"
+																}
+															}
+														]
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"scope__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}
