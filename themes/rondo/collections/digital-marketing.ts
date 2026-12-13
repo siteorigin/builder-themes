@@ -10,7 +10,7 @@ import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-d
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 import type { Condition, StyleProps } from '@shared/types';
-import { OPENING_RULE, ROW_LINK, WIDTH, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
+import { OPENING_RULE, ROW_LINK, TAP_TARGET, WIDTH, archiveClose, archiveLead, archiveList, entryNav, enquiryRow, rowCue, rowTitle } from './parts';
 
 const entry = (field: string) => ({ $entry: field });
 
@@ -270,7 +270,10 @@ const CASE_LAYOUT = collectionLayout(
             b.text('credits-value', 'p', entry('field.owner'), { name: 'Who did what', when: entry('field.owner') }),
             b.text('credits-sector', 'p', entry('field.sector'), { name: 'Sector', when: entry('field.sector') }),
             b.text('credits-period', 'p', entry('field.period'), { name: 'Period', when: entry('field.period') })
-          ])
+          ]),
+          b.link('report', entry('field.report'), 'Read the report', 'text', {
+            name: 'Campaign report', when: entry('field.report'), styles: { alignSelf: 'start', customCss: TAP_TARGET }
+          })
         ])
       ])
     ]);

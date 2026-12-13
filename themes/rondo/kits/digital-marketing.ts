@@ -10,11 +10,12 @@
  *   /industries/            collection    Industries (archive); detail pages /industries/<slug>/
  *   /about/                 static page   About
  *   /contact/               static page   Contact (the half hour by the clock, the enquiry form, five questions)
- * Menus (header and footer links are filled by the Builder, pages first, then the collections marked inMenu):
- *   Home, About, Contact, Services, Case studies, Industries. The header's action is "Book a call".
+ *   /report/                static page   A sample monthly note about the Parcel Union offer
+ *   /journal/               collection    How the work gets done, in the team's words
+ *   /search/, /privacy/     static pages  Footer links
  *
- * Home order (spec ID 21): outcome proposition, service disciplines, example engagement, contextual evidence (cases,
- * then the measured panel in words, not numbers), industries, working process, team, discovery call.
+ * Menu: About, Sample report, Services, Case studies, Industries, Journal. The wordmark links home.
+ * The header’s action leads to the discovery call request.
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -39,27 +40,28 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     id: 'digital-marketing',
     name: 'Good Measure',
     description:
-      'For a digital marketing agency (SEO, paid ads, email and analytics): it leads with one campaign on a phone, poster and bus, then the services, with case studies of what was stopped and kept, an industries index, an about page and a discovery-call form.',
+      'A digital agency with a campaign across three formats, service and industry guides, case studies, a sample monthly report, a journal and a discovery call form.',
     variation: 'volt',
     siteTypes: ['business'],
-    tags: ['digital marketing', 'marketing agency', 'seo', 'ppc', 'paid ads', 'email marketing', 'analytics', 'case studies'],
+    tags: ['reporting', 'journal', 'digital marketing', 'marketing agency', 'seo', 'ppc', 'paid ads', 'email marketing', 'analytics', 'case studies'],
     siteDescription: '{siteName} is a small digital marketing agency: search and content, paid media, email and lifecycle, and the reporting that ties them together.',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and on one page a month.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', inMenu: false, route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and on one page a month.' }, (b) => [
         // 1. The same pear on a phone, a poster and a bus, standing on the agency's lime over the whole first screen.
         b.place('hero.cutout', {
           eyebrow: '',
           heading: 'Marketing your finance team can follow',
-          lead: 'Search, paid media and email. One page a month that says what each of them earned.',
+          lead: 'Search, paid media and email. One page a month on what changed, what it cost and what to do next.',
           primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
-          secondaryLabel: '',
+          secondaryLabel: 'See a sample report',
+          secondaryLink: pageLink('report'),
           image: sampleImage('gm-pears')
         }, { variant: { tone: 'brand' }, overrides: { media: { base: { objectPosition: '0% 0%' }, phone: { objectPosition: '45% 0%' } } } }),
         // 2. The four channels, stepping down the page in colour.
         b.place('features.grid', {
           eyebrow: 'Services',
-          heading: 'Four channels, one plan',
+          heading: 'Three channels and a way to measure them',
           lead: 'Most clients begin with one and add another when the first is steady.',
           items: [
             { icon: 'search', title: 'Search and content', description: 'Be the answer when someone nearby types the question.', linkLabel: 'How search works here', link: collectionLink('services') },
@@ -123,7 +125,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
         b.place('cta.banner', {
           eyebrow: 'Discovery call',
           heading: 'Thirty minutes on what is and is not working',
-          lead: 'By video or phone. You describe the problem, we say what we would look at first. No deck, no obligation.',
+          lead: 'By video or phone. You describe the problem, we say what we would look at first. Allow thirty minutes.',
           primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
@@ -170,9 +172,8 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               { title: 'Plan and first move', icon: 'compass', description: 'A written plan for the first three months, with the first change chosen and the reason for choosing it.' },
               { title: 'Run and report', icon: 'chart-line', description: 'We do the work, you see every account, and a short monthly note says what changed, what we learned and what we will do next.' }
             ],
-            // No action here: the discovery call is the page's closing field, one section down.
-            actionLabel: '',
-            actionLink: NO_LINK
+            actionLabel: 'Read a sample monthly note',
+            actionLink: pageLink('report')
           },
           // The steps in a row, so the home does not run the industries' ruled list straight into another.
           { variant: { tone: 'inverse' } }
@@ -185,7 +186,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             lead: '',
             items: [
               { icon: 'x', title: 'Promising a result', description: 'Nobody can honestly do it. We offer a baseline, a plan and honest reporting.', linkLabel: '', link: NO_LINK },
-              { icon: 'x', title: 'Holding your accounts', description: 'Your analytics, ad and email accounts stay in your name from the first day.', linkLabel: '', link: NO_LINK },
+              { icon: 'x', title: 'Holding your accounts', description: 'You keep the ad, analytics and email accounts in your own name.', linkLabel: '', link: NO_LINK },
               { icon: 'x', title: 'Marking up ad spend', description: 'You pay the platforms directly. Our fee is for the work, not a cut of the budget.', linkLabel: '', link: NO_LINK },
               { icon: 'x', title: 'Flattering reports', description: 'The monthly note includes what did not work, and what we are doing about it.', linkLabel: '', link: NO_LINK }
             ]
@@ -235,7 +236,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             { label: 'Business', name: 'business', type: 'text', required: true, placeholder: '' },
             { label: 'Website (optional)', name: 'website', type: 'url', required: false, placeholder: 'https://', hint: 'Leave it blank if you do not have one yet.' },
             { label: 'Which service interests you (optional)', name: 'service', type: 'select', required: false, placeholder: '', options: [...SERVICE_NAMES, 'Not sure yet'].map(choice) },
-            { label: 'What are you trying to change', name: 'challenge', type: 'textarea', required: true, placeholder: '', hint: 'A few sentences is plenty: what you sell, what is not working, what you have already tried.' }
+            { label: 'What are you trying to change?', name: 'challenge', type: 'textarea', required: true, placeholder: '', hint: 'A few sentences is plenty: what you sell, what is not working, what you have already tried.' }
           ],
           endpoint: '',
           accessKey: '',
@@ -269,6 +270,63 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           )
         ];
       }),
+      kitPage({
+        key: 'report', title: 'Sample report', route: '/report/',
+        description: 'A sample monthly note from {siteName}. See how a marketing decision is checked against the booking desk.'
+      }, (b) => [
+        b.place('portfolio.brief', {
+          eyebrow: 'Sample monthly report', heading: 'Can the van take another booking?', headingLevel: 'h1',
+          lead: 'One route, one offer and one decision for the next month.',
+          body: ['Parcel Union is a fictional delivery business. This example shows the questions behind the figures. The booking desk would check the numbers before we put them in writing.'],
+          drop: false,
+          items: [
+            { label: 'Account', value: 'Parcel Union' },
+            { label: 'Period', value: 'July 2026' },
+            { label: 'Prepared by', value: 'Sasha Brenner' },
+            { label: 'Channel', value: 'Paid search' }
+          ]
+        }, { variant: { layout: 'strip', scale: 'title' } }),
+        b.place('data.table', {
+          eyebrow: '01 / Evidence', heading: 'Follow a booking back to the ad',
+          lead: 'A request can be declined or moved. We count a confirmed collection once, on the date the depot accepts it.',
+          rowHeaders: true, caption: 'Checks for the six-parcel offer',
+          table: {
+            columns: [
+              { id: 'col_step', label: 'Step' },
+              { id: 'col_record', label: 'Where we look' },
+              { id: 'col_question', label: 'What to check' },
+              { id: 'col_owner', label: 'Who signs off' }
+            ],
+            rows: [
+              ['Search', 'Search terms', 'Did the advert run outside the delivery area?', 'Priya'],
+              ['Visit', 'Offer page', 'Can a customer see which postcodes qualify?', 'Daniel'],
+              ['Request', 'Booking form', 'Did the same person ask for two different days?', 'Sasha'],
+              ['Collection', 'Depot diary', 'Which requests have a van and a time?', 'Route planner']
+            ].map(([step, record, question, owner], i) => ({
+              id: `row_${i + 1}`,
+              cells: { col_step: [{ text: step }], col_record: [{ text: record }], col_question: [{ text: question }], col_owner: [{ text: owner }] }
+            }))
+          }
+        }, { variant: { narrow: 'stack', tone: 'muted', density: 'compact' } }),
+        b.place('content.text', {
+          eyebrow: '02 / Decision', heading: 'Keep the postcode check.',
+          body: [
+            'The first page led with the size of the load. The second led with the postcodes on the route. The depot needs both details to say yes, but the postcode can save a customer filling in the rest of the form.',
+            'Next month, lead with the postcodes. Ask the depot to flag requests it turns down and give the reason. Pause the advert for any route that fills up.'
+          ],
+          note: 'Review with the route planner before the next round of bookings.',
+          actionLabel: 'Read the case studies', actionLink: collectionLink('cases')
+        }, { variant: { tone: 'inverse', layout: 'end' } }),
+        b.place('blog.featured', {
+          eyebrow: 'Measurement notes', collection: '@collection:journal', category: 'measurement',
+          showDate: true, showAuthor: true, showReadMore: true, readMoreLabel: 'Read the note'
+        }, { variant: { panel: 'accent', layout: 'image-right' } }),
+        b.place('cta.banner', {
+          eyebrow: 'Discovery call', heading: 'Bring last month’s report.',
+          lead: 'We’ll spend half an hour on the decision you need to make next.',
+          primaryLabel: 'Ask for a time', primaryLink: pageLink('contact'), secondaryLabel: ''
+        }, { variant: { layout: 'line' } })
+      ]),
       ...utilityPages(EMAIL.target,
         'Your name, business, website and outline help us prepare for the call. We use your email to arrange it and send the notes afterwards. Keep passwords and customer records out of your message.')
     ],
@@ -455,6 +513,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             pathTwo: { type: 'string', label: 'The customer’s path: second step', default: '' },
             pathThree: { type: 'string', label: 'The customer’s path: third step', default: '' },
             owner: { type: 'string', label: 'Who did what', default: '', multiline: true },
+            report: { type: 'link', label: 'Report', default: NO_LINK, description: 'A supporting report for this campaign. Leave blank to omit the link.' },
             result: { type: 'string', label: 'Result (only what the client has verified and agreed to publish)', default: '', multiline: true },
             stopped: {
               type: 'list',
@@ -553,15 +612,16 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               owner: 'Priya Raman rebuilt and ran the account. Daniel Okafor wrote the landing page briefs and the stop rules. The operations lead at Parcel Union decided which offer to lead with.',
               result: '',
               campaignLine: 'Six parcels. One van.',
+              report: pageLink('report'),
               stopped: [{ what: 'Spare campaigns' }, { what: 'Duplicate adverts' }, { what: 'Open-ended spend' }],
               kept: 'One delivery offer',
               exampleNote: 'Fictional example'
             },
             body: [
               '## What fits in the van',
-              'Operations chose the offer, because operations have to keep it. One landing page was drawn twice on paper, then built twice, so the test was about the message and not the layout.',
+              'The route planner chose an offer the drivers could deliver. We built the same page twice. One version led with the size of the load, the other with the postcodes on the route.',
               '## When to stop',
-              'Each advert had its end agreed before it was bought: the question was never whether it was working, only whether it had reached its rule. The monthly note names the rule that came closest.'
+              'When a route fills up, that advert stops. The monthly note sets out what we can check on the site and what only the depot can tell us.'
             ].join('\n\n')
           }
         ]
@@ -687,7 +747,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
-        ctaLabel: 'Book a call',
+        ctaLabel: 'Request a call',
         ctaLink: pageLink('contact')
       })
     ],
