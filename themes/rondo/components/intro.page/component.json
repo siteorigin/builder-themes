@@ -76,13 +76,22 @@
 			"label": "Picture for phones (optional)",
 			"default": null,
 			"group": "Media",
-			"description": "An upright picture for the Name over a wide picture layout. Without one, phones crop the wide picture."
+			"description": "Use a separate upright crop on phones. With just one picture, the same picture fills both frames.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "named"
+					}
+				}
+			]
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
 			"default": false,
-			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+			"description": "Link back to the pages above this one. For example, a project under Work links back to Home and Work. No trail appears on Home."
 		}
 	},
 	"copyFields": [
@@ -343,6 +352,22 @@
 			"nodeId": "sidePicture",
 			"label": "Tall picture beside the copy",
 			"styleControls": []
+		},
+		"breadcrumb": {
+			"nodeId": "breadcrumb",
+			"label": "Breadcrumb",
+			"styleControls": [
+				"textStyle",
+				"maxWidth"
+			]
+		},
+		"phoneMedia": {
+			"nodeId": "phoneMedia",
+			"label": "Picture for phones",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			]
 		}
 	},
 	"handles": [
@@ -387,7 +412,7 @@
 					"label": "Dark"
 				},
 				"brand": {
-					"label": "Brand color"
+					"label": "Brand"
 				}
 			}
 		},
