@@ -10,7 +10,7 @@ import { BROADSHEET_CONTENT } from './content';
 export const BROADSHEET = createPack({
   id: "broadsheet",
   name: "Broadsheet",
-  version: '0.2.0',
+  version: '0.3.0',
   license: "MIT-0",
   description: "A newspaper-style editorial theme for magazines, email newsletters, essayists and research groups: confident Newsreader serif headlines, tracked Libre Franklin capital bylines, columns of type parted by thin rules, black ink on cool off-white paper with one red. Built for reading: issues, essay archives, reports and sign-ups rather than sales pages.",
   tokens: BROADSHEET_TOKENS,

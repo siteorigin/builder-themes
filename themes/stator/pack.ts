@@ -10,7 +10,7 @@ import { STATOR_CONTENT } from './content';
 export const STATOR = createPack({
   id: 'stator',
   name: 'Stator',
-  version: '0.2.0',
+  version: '0.3.0',
   license: 'MIT-0',
   description: 'The product on a stage: Sora headings, a saturated field of colour across the opening, and large, readable interface pictures raised on it, with looks from highlighter yellow to a near-black terminal. For software product sites (SaaS apps, AI tools, mobile apps and developer tools) with pricing comparisons, changelogs and docs.',
   tokens: STATOR_TOKENS,

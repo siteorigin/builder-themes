@@ -10,7 +10,7 @@ import { TENURE_CONTENT } from './content';
 export const TENURE = createPack({
   id: 'tenure',
   name: 'Tenure',
-  version: '0.2.0',
+  version: '0.3.0',
   license: 'MIT-0',
   description:
     'A warm, stately serif theme for private-client firms: financial planners, wealth managers and family offices, insurance brokers, and wills and estate practices. Each kit opens on one plain sentence set large, with the thing it is about: a violin, shoes on a path, a year of pay. Solid plaques name the advisers and close most pages. Large serif headings, linen grounds, fine rules.',

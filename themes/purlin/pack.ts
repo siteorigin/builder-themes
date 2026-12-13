@@ -10,7 +10,7 @@ import { PURLIN_CONTENT } from './content';
 export const PURLIN = createPack({
   id: 'purlin',
   name: 'Purlin',
-  version: '0.2.0',
+  version: '0.3.0',
   license: 'MIT-0',
   description: 'A sign for the local plumber, electrician, heating engineer, builder, gardener, cleaner, mechanic or dog groomer. A pipe, a thermostat or the underside of a car fills the opening. Heavy Archivo lettering, ruled service lists and a phone number in every header. Show finished jobs, help visitors check their area and take quote or booking requests. Eight looks from evergreen to signal red.',
   tokens: PURLIN_TOKENS,
