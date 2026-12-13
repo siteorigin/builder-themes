@@ -32,6 +32,9 @@ export const WAYPOST_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `focus-${bg.slice(6)}`, use: `Keyboard focus outline on ${label}`, fg: 'color.focus', bg, state: 'rest', group: 'focus', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-${bg.slice(6)}`, use: `Error messages on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error', fixable: false })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
+  // While the form connects, the submit button has a tint of the surrounding ink.
+  ...grounds.map(([bg, label]): ContrastPair => ({ id: `waiting-${bg.slice(6)}`, use: `Waiting submit label on ${label}`, fg: 'color.text', opacity: 0.84, bg: { mix: ['color.text', 7, bg] }, state: 'rest', group: 'text', fixable: false })),
+  { id: 'dark-waiting', use: 'Waiting submit label in dark sections', fg: 'color.on-inverse', opacity: 0.84, bg: { mix: ['color.on-inverse', 7, 'color.inverse'] }, state: 'rest', group: 'dark-text', fixable: false },
   // Form fields have their own fill. The translucent border lies over that fill, even on a tinted section.
   { id: 'field-edge', use: 'Form field edges', fg: 'color.text', opacity: 0.55, bg: 'color.surface', state: 'rest', group: 'field-edge', fixable: false, min: 3 },
   { id: 'dark-field-edge', use: 'Form field edges in dark sections', fg: 'color.on-inverse', opacity: 0.45, bg: { mix: ['color.on-inverse', 7, 'color.inverse'] }, state: 'rest', group: 'dark-field-edge', fixable: false, min: 3 },

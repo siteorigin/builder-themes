@@ -1361,7 +1361,7 @@
 	/* design-lint-allow selector-weight: outweighs the theme's hover and press of a button, as the comment above says */
 	.so-form__send:disabled {
 		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 7%, transparent);
-		--so-btn-fg: var(--so-form-muted);
+		--so-btn-fg: color-mix(in srgb, var(--so-form-ink) 84%, transparent);
 		border-color: color-mix(in srgb, var(--so-form-ink) 14%, transparent);
 		background: var(--so-btn-bg);
 		color: var(--so-btn-fg);
