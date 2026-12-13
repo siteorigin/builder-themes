@@ -2,6 +2,9 @@
 	"whole": {
 		"props": {
 			"text": "Let the next one go by, and join in again when you like."
+		},
+		"variants": {
+			"tone": "default"
 		}
 	},
 	"long": {
@@ -20,6 +23,81 @@
 			"container": {
 				"base": {
 					"rowGap": "3rem"
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"text": ""
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "خذ وقتك.",
+			"text": "يمكنك أن تنضم إلينا عندما تكون مستعداً."
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"lang": "ar"
+	},
+	"dark": {
+		"props": {
+			"text": "Let the next one go by, and join in again when you like."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"text": "Take a moment to yourself."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"narrow": {
+		"props": {
+			"heading": "Take a few minutes for yourself."
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "22rem"
+				}
+			}
+		}
+	},
+	"heavy": {
+		"props": {
+			"text": "Let the next one go by, and join in again when you like."
+		},
+		"variants": {
+			"tone": "opening"
+		},
+		"overrides": {
+			"line": {
+				"base": {
+					"var:weight": 1.5
+				}
+			}
+		}
+	},
+	"light": {
+		"props": {
+			"heading": "Rest a while."
+		},
+		"overrides": {
+			"line": {
+				"base": {
+					"var:weight": 0.6
 				}
 			}
 		}

@@ -129,7 +129,33 @@
 			"label": "Line",
 			"styleControls": [
 				"color"
-			]
+			],
+			"variables": {
+				"weight": {
+					"kind": "number",
+					"css": "--rest-weight",
+					"label": "Line weight",
+					"description": "Thickness of the resting line relative to the original drawing.",
+					"min": 0.6,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.6,
+							"label": "Light"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						},
+						{
+							"value": 1.5,
+							"label": "Heavy"
+						}
+					]
+				}
+			}
 		},
 		"text": {
 			"nodeId": "text",
@@ -151,10 +177,13 @@
 					"label": "Page background"
 				},
 				"opening": {
-					"label": "Opening colour"
+					"label": "Opening ground"
 				},
 				"muted": {
 					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
 				}
 			}
 		}
