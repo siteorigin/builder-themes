@@ -45,7 +45,7 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a ruled list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
 
   // Pages a publication adds.
-  pageLayout({ id: 'home-publication', name: 'Home: publication', description: 'A topics strip, the latest stories in a lead group, a topic section, the contributors and a subscription.', category: 'home', tags: ['home', 'magazine', 'blog', 'news', 'publication'] }, (b) => [
+  pageLayout({ id: 'home-publication', name: 'Home: publication', description: 'A topics strip, the latest stories in a lead group, more stories in rows, the contributors and a subscription.', category: 'home', tags: ['home', 'magazine', 'blog', 'news', 'publication'] }, (b) => [
     b.place('nav.topics'),
     // The lead story's headline is the page's Heading 1; the second list starts after the six the lead group shows.
     b.place('blog.posts', { heading: '', eyebrow: '', headingLevel: 'h1' }, { variant: { layout: 'lead' } }),
@@ -53,18 +53,18 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
     b.place('team.grid', {}),
     signupSection(b, { endpoint: '', accessKey: '' }, 'inverse')
   ]),
-  pageLayout({ id: 'archive', name: 'Archive', description: 'An introduction, the topics to browse by and every story in dated rows.', category: 'blog', tags: ['archive', 'articles', 'all stories', 'editions', 'blog'] }, (b) => [
-    intro(b, { heading: 'Archive', lead: 'Every story, newest first.' }),
+  pageLayout({ id: 'archive', name: 'Archive', description: 'An introduction, the topics to browse by and the newest stories in dated rows.', category: 'blog', tags: ['archive', 'articles', 'all stories', 'editions', 'blog'] }, (b) => [
+    intro(b, { heading: 'Archive', lead: 'The latest stories, newest first.' }),
     b.place('nav.topics'),
     b.place('blog.posts', { heading: '', eyebrow: '', count: 12 }, { variant: { layout: 'ledger' } })
   ]),
-  pageLayout({ id: 'newsletter', name: 'Newsletter', description: 'The promise and cadence, a sample edition, the signup and the questions people ask before subscribing.', category: 'landing', tags: ['newsletter', 'subscribe', 'email', 'signup'] }, (b) => [
-    intro(b, { heading: 'Subscribe', lead: 'One short email on a set day. Read a sample first.' }),
+  pageLayout({ id: 'newsletter', name: 'Newsletter', description: 'The promise and cadence, one edition to read, the signup and the questions people ask before subscribing.', category: 'landing', tags: ['newsletter', 'subscribe', 'email', 'signup'] }, (b) => [
+    intro(b, { heading: 'Subscribe', lead: 'One short email on a set day. Read an edition first.' }),
     b.place('edition.preview', {}, muted),
     signupSection(b, { endpoint: '', accessKey: '' }),
     b.place('faq.list', { eyebrow: '', heading: 'Before you subscribe' }, muted)
   ]),
-  pageLayout({ id: 'book', name: 'Book', description: 'An introduction, a book with its facts and retailers, an excerpt and a call to get in touch.', category: 'portfolio', tags: ['book', 'author', 'novel', 'publication'] }, (b) => [
+  pageLayout({ id: 'book', name: 'Book', description: 'A book with its facts and retailers as the page’s opening, an excerpt and a call to get in touch.', category: 'portfolio', tags: ['book', 'author', 'novel', 'publication'] }, (b) => [
     b.place('book.feature', { headingLevel: 'h1' }),
     b.place('content.text', { eyebrow: 'An excerpt' }, muted),
     b.place('cta.banner', { primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' })
@@ -73,7 +73,7 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
     intro(b, { heading: 'Appearances', lead: 'Readings, talks and workshops.' }),
     b.place('content.schedule', { eyebrow: '' })
   ]),
-  pageLayout({ id: 'episode', name: 'Episode', description: 'A show page: the player and notes, the transcript and the guest.', category: 'other', tags: ['podcast', 'episode', 'show notes', 'transcript'] }, (b) => [
+  pageLayout({ id: 'episode', name: 'Episode', description: 'A show page: the title, the player, with room for a transcript, and the show notes.', category: 'other', tags: ['podcast', 'episode', 'show notes', 'transcript'] }, (b) => [
     intro(b),
     b.place('media.audio', { eyebrow: '' }),
     b.place('content.text', { eyebrow: 'Show notes' }, muted)
@@ -82,7 +82,7 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
     intro(b, { heading: 'Contributors' }),
     b.place('team.grid', { eyebrow: '', heading: '' })
   ]),
-  pageLayout({ id: 'long-read', name: 'Long read', description: 'An introduction and a long article in one reading column, with a pull quote and subheadings.', category: 'blog', tags: ['article', 'essay', 'long read', 'story'] }, (b) => [
+  pageLayout({ id: 'long-read', name: 'Long read', description: 'An introduction and a long article in one reading column, with a subheading and a list.', category: 'blog', tags: ['article', 'essay', 'long read', 'story'] }, (b) => [
     intro(b),
     b.place('content.text')
   ])

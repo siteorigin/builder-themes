@@ -30,7 +30,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(items)}
-		<dl class="facts__list">
+		<dl class={['facts__list', so_o?.list]}>
 			{#each items as item (item.id)}
 				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
@@ -89,9 +89,15 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 
+	/* The labels' share of each row, in fifths: two beside the value's three, and never narrower than a short word. */
+	.facts__list {
+		--facts-label-share: 2;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
 	.facts__row {
 		display: grid;
-		grid-template-columns: minmax(5.5rem, 2fr) 3fr;
+		grid-template-columns: minmax(5.5rem, calc((100% - var(--so-space-md)) * var(--facts-label-share) / 5)) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-items: baseline;
 		padding-block: var(--so-space-sm);
@@ -129,7 +135,6 @@
 	}
 	/* A grid of pairs: as many columns as fit, each pair labelled above its value. */
 	:where(.facts--layout-grid) .facts__list {
-		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
 		column-gap: var(--so-space-lg);
 	}

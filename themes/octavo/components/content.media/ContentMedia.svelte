@@ -4,6 +4,10 @@
 	 * The one strong move: a 3:2 picture with its caption and credit set small, muted and in sans directly beneath it,
 	 * opposite a column of serif text (the picture first, or last), like a figure in a magazine feature. With the picture
 	 * last, the kicker and heading hang in the page's start rail and the text starts on the seam every headed band shares.
+	 * In the spread the heading runs the page's whole width and a cut-out picture, whole and uncropped, takes most of it
+	 * beneath, the words small at its foot.
+	 * Back of a printed form is that: the section is a sheet, the other side's title, boxes and instruction show faintly
+	 * through it in reverse, and the heading, the text and the picture are each set inside a box, under its printed name.
 	 * Without a picture the text stands alone at the reading width. The text comes first in the source, so a screen reader meets
 	 * the heading before the figure; the picture's place is the layout's.
 	 */
@@ -19,6 +23,7 @@
 		headingLevel = 'h2',
 		body = [],
 		points,
+		printed = [],
 		image = { src: null, alt: '' },
 		caption = 'The stop on Mill Road, a little before eight on a Friday morning.',
 		credit = 'Photograph: Field Notes Quarterly',
@@ -40,29 +45,51 @@
 
 	// A site shows no empty frame where an owner has chosen no picture; the editor does, so there is one to choose.
 	const picture = $derived(has(image) || !!so_text);
+	const poster = $derived(variant_layout.startsWith('poster'));
+	const nameplate = $derived(variant_layout === 'nameplate');
+	// The heading comes before the words' column, across the page, in these two.
+	const across = $derived(nameplate || variant_layout === 'spread');
+	// The form's lines: its title, the names of the boxes the words stand in, the names of those left empty, its instruction.
+	const verso = $derived(variant_layout === 'verso');
+	const lines = $derived(verso ? (printed ?? []).map((line) => String(line?.text ?? '')).filter(Boolean) : []);
+	const boxes = $derived(lines.slice(1, -1));
+	const words = $derived(has(body) || has(points) || has(actionLabel) || has(linkLabel));
 </script>
 
+{#snippet titleBlock()}
+	{#if has(eyebrow) || has(heading)}
+		<div class="media__title" data-line={boxes[0]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !picture && 'media--text-only', so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, poster && 'media--spacing-none', nameplate && String(heading ?? '').length > 24 && 'media--long', !picture && 'media--text-only', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow) || has(heading)}
-				<div class="media__title">
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-				</div>
-			{/if}
-			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
-				<div class="media__text">
+		<!-- As the back of a form this is the form. What is printed on the other side is part of the paper: drawn from its
+		     attributes and never read out. -->
+		{#if lines.length}<div class="media__line" data-line={lines[0]} aria-hidden="true"></div>{/if}
+		{#if across || verso}{@render titleBlock()}{/if}
+		{#if boxes.length > 3}
+			<div class={['media__boxes', so_o?.print]} aria-hidden="true">
+				{#each boxes.slice(3) as name, i (i)}<div class="media__box" data-line={name}></div>{/each}
+			</div>
+		{/if}
+		{#if words || !(across || verso)}<div data-line={boxes[1]} class={['media__content', poster ? so_o?.posterContent : variant_layout === 'spread' ? so_o?.spreadContent : so_o?.content]}>
+			{#if !(across || verso)}{@render titleBlock()}{/if}
+			{#if words}
+				<div class={['media__text', so_o?.copyText]}>
 					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
 					{#if has(points)}
 						<ul class={['media__points', so_o?.points]}>
 							{#each points as point (point.id)}
-								<li class="media__point">
+								<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
 									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
 									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
 								</li>
@@ -81,10 +108,10 @@
 					{/if}
 				</div>
 			{/if}
-		</div>
+		</div>{/if}
 		{#if picture}
-			<figure class={['media__frame', so_o?.frame]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 64rem) 34vw, 100vw" class={['media__image', so_o?.media]} />
+			<figure data-line={boxes[2]} class={['media__frame', so_o?.frame]}>
+				<SoImage {image} eager={so_eager} sizes={variant_layout === 'spread' ? '(min-width: 64rem) 66vw, 100vw' : '(min-width: 64rem) 34vw, 100vw'} class={['media__image', so_o?.media, poster && so_o?.posterMedia]} />
 				{#if has(caption) || has(credit)}
 					<figcaption class={['media__caption', so_o?.caption]}>
 						{#if has(caption)}<span data-so-text={so_text?.('caption')} class="media__note">{caption}</span>{/if}
@@ -93,6 +120,7 @@
 				{/if}
 			</figure>
 		{/if}
+		{#if lines.length > 1}<div class="media__line" data-line={lines.at(-1)} aria-hidden="true"></div>{/if}
 	</div>
 </section>
 
@@ -120,6 +148,9 @@
 	}
 	.media__inner {
 		--media-split: 4;
+		--media-spread: 8;
+		--media-print: 8;
+		--media-poster-split: 5;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
@@ -282,6 +313,80 @@
 		}
 	}
 
+	/*
+	 * Poster: the picture fills five of twelve columns, the section's whole height and the page's edge; the heading takes
+	 * the first heading's size at the top of the other side and the text stands at its foot.
+	 */
+	.media:where(.media--layout-poster, .media--layout-poster-end) {
+		padding-block: 0;
+	}
+	.media__inner:where(:is(.media--layout-poster, .media--layout-poster-end) .media__inner) {
+		row-gap: 0;
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__frame {
+		order: -1;
+		max-inline-size: none;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+	}
+	:where(:is(.media--layout-poster, .media--layout-poster-end) .media__frame) :global(.media__image) {
+		aspect-ratio: 1;
+		border-radius: 0;
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__caption {
+		padding: 0 var(--so-container-gutter);
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__content {
+		padding-block: var(--so-space-lg) var(--so-space-section);
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__title {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.2), 13cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+	@container (min-width: 40rem) {
+		.media__inner:where(:is(.media--layout-poster, .media--layout-poster-end) .media__inner) {
+			/* The poster has a share of its own, five twelfths to begin with. */
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-poster-split) / 12)), 1);
+			--media-bleed: calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
+			align-items: stretch;
+		}
+		:where(.media--layout-poster, .media--layout-poster-end) .media__frame {
+			margin-inline: calc(-1 * var(--media-bleed)) 0;
+		}
+		:where(.media--layout-poster-end) .media__frame {
+			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
+			margin-inline: 0 calc(-1 * var(--media-bleed));
+		}
+		:where(:is(.media--layout-poster, .media--layout-poster-end) .media__frame) :global(.media__image) {
+			flex: 1 1 auto;
+			block-size: 0;
+			min-block-size: clamp(22rem, 42cqi, 34rem);
+			aspect-ratio: auto;
+		}
+		:where(.media--layout-poster, .media--layout-poster-end) .media__content {
+			justify-content: flex-end;
+			row-gap: var(--so-space-md);
+			padding-block: var(--so-space-xl);
+		}
+		:where(.media--layout-poster) .media__content {
+			padding-inline-start: var(--so-space-lg);
+		}
+		:where(.media--layout-poster-end) .media__content {
+			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
+			padding-inline-end: var(--so-space-lg);
+		}
+		:where(.media--layout-poster, .media--layout-poster-end) .media__text {
+			margin-block-start: 0;
+		}
+	}
+
 	/* On wider pages the title and text share the space beside the picture, on the publication’s heading rail. */
 	@container (min-width: 56rem) {
 		:where(.media--layout-media-end, .media--text-only) .media__content {
@@ -299,6 +404,266 @@
 		:where(.media--layout-media-end, .media--text-only) :where(.media__title) + .media__text {
 			margin-block-start: 0;
 			padding-block-start: calc(var(--so-space-sm) + 1px);
+		}
+	}
+
+	/*
+	 * Nameplate: a page about one person opens as a book's title page does. The heading runs across the whole width, as
+	 * large as the page allows a short name to be; under it the text reads in the middle of the page and the picture
+	 * stands upright at its shoulder.
+	 */
+	:where(.media--layout-nameplate) .media__title {
+		order: -2;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.media--layout-nameplate) .media__frame {
+		order: -1;
+	}
+	:where(.media--layout-nameplate .media__frame) :global(.media__image) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.media--layout-nameplate) .media__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 2.9), 16cqi);
+		line-height: 0.94;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+	.media__text:where(.media--layout-nameplate .media__text) {
+		margin-block-start: 0;
+	}
+	:where(.media--layout-nameplate .media__text) :global(.media__body) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	@container (min-width: 40rem) {
+		:where(.media--layout-nameplate) .media__title {
+			grid-column: 1 / -1;
+			grid-row: 1;
+		}
+		:where(.media--layout-nameplate) .media__content {
+			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
+			grid-row: 2;
+		}
+		:where(.media--layout-nameplate) .media__frame {
+			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
+			grid-row: 2;
+		}
+	}
+	@container (min-width: 56rem) {
+		/* A wide margin before the text, the measure the rest of the author's pages keep. */
+		:where(.media--layout-nameplate) .media__content {
+			display: grid;
+			grid-template-columns: subgrid;
+		}
+		.media__text:where(.media--layout-nameplate .media__text) {
+			grid-column: calc(round(var(--media-columns) / 4, 1) + 1) / -1;
+		}
+		.media__text:where(.media--layout-nameplate.media--text-only .media__text) {
+			padding-block-start: calc(var(--so-space-sm) + 1px);
+		}
+	}
+
+	/* A heading of more words than a name keeps the page's ordinary display size. */
+	.media__heading:where(.media--layout-nameplate.media--long .media__heading) {
+		font-size: min(calc(var(--so-text-display-size) * 1.4), 11cqi);
+		line-height: var(--so-text-display-line-height);
+	}
+
+	/* A poster with no picture is the heading across the page and the text under it, on the publication's heading rail. */
+	@container (min-width: 40rem) {
+		.media__content:where(:is(.media--layout-poster, .media--layout-poster-end).media--text-only .media__content) {
+			grid-column: 1 / -1;
+			padding-inline: 0;
+		}
+	}
+	@container (min-width: 56rem) {
+		.media__title:where(:is(.media--layout-poster, .media--layout-poster-end).media--text-only .media__title) {
+			grid-column: 1 / -1;
+		}
+		.media__text:where(:is(.media--layout-poster, .media--layout-poster-end).media--text-only .media__text) {
+			grid-column: calc(var(--media-rail) + 1) / -1;
+			padding-block-start: 0;
+		}
+	}
+
+	/* Spread: the heading across the page, then the cut-out, nearly as wide, with the words small at its foot. */
+	.media:where(.media--layout-spread) {
+		padding-block: var(--so-space-xl);
+	}
+	.media__inner:where(.media--layout-spread .media__inner) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg);
+	}
+	.media__title:where(.media--layout-spread .media__title) {
+		padding: 0;
+		border: 0;
+	}
+	.media__heading:where(.media--layout-spread .media__heading) {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.5), 13cqi);
+		line-height: 0.95;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:is(.media__title, .media__content, .media__frame):where(.media--layout-spread *) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+	}
+	.media__content:where(.media--layout-spread .media__content) {
+		order: 1;
+	}
+	.media__frame:where(.media--layout-spread .media__frame) {
+		width: 100%;
+		max-width: none;
+	}
+	:where(.media--layout-spread .media__frame) :global(.media__image) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: auto;
+		object-fit: contain;
+	}
+	@container (min-width: 56rem) {
+		.media__inner:where(.media--layout-spread .media__inner) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: end;
+		}
+		.media__title:where(.media--layout-spread .media__title) {
+			grid-column: 1 / -1;
+		}
+		.media__content:where(.media--layout-spread .media__content) {
+			order: 0;
+			grid-column: 1 / span calc(12 - var(--media-spread));
+			grid-row: 2;
+		}
+		.media__frame:where(.media--layout-spread .media__frame) {
+			grid-column: calc(13 - var(--media-spread)) / -1;
+			grid-row: 2;
+		}
+	}
+
+	/*
+	 * Back of a printed form: the section is the sheet. Its other side shows through in reverse: a title, boxes and an
+	 * instruction. The words and the picture stand inside boxes of their own, each with a strip above it for the box's
+	 * printed name, so no line or name ever runs under the text, whatever its size.
+	 */
+	.media:where(.media--layout-verso) {
+		padding-block: var(--so-space-sm);
+	}
+	.media__inner:where(.media--layout-verso .media__inner) {
+		--media-ghost: color-mix(in srgb, currentColor calc(var(--media-print) * 1%), transparent);
+		--media-rule: 2px solid color-mix(in srgb, currentColor calc(var(--media-print) * 0.75%), transparent);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		align-items: stretch;
+	}
+	:is(.media__title, .media__content, .media__frame, .media__box):where(.media--layout-verso *) {
+		grid-area: auto;
+		order: 0;
+		display: block;
+		width: auto;
+		max-width: none;
+		margin: 0;
+		margin-block-start: -2px;
+		padding: var(--so-space-xs) var(--so-space-sm) var(--so-space-md);
+		border: var(--media-rule);
+	}
+	/* The printed names, reversed: each in a line of its own above what stands in the box. */
+	:is(.media__title, .media__content, .media__frame, .media__box):where(.media--layout-verso *)::before,
+	.media__line::before {
+		content: attr(data-line);
+		display: block;
+		color: var(--media-ghost);
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-small-size);
+		line-height: 1.2;
+		font-weight: var(--so-text-h3-weight);
+		transform: scaleX(-1);
+		/* Ink seen through paper has no sharp edge. */
+		filter: blur(0.025em);
+	}
+	:is(.media__title, .media__content, .media__frame):where(.media--layout-verso *)::before {
+		margin-block-end: var(--so-space-sm);
+	}
+	.media__line::before {
+		padding-block: var(--so-space-sm);
+		font-size: min(calc(var(--so-text-display-size) * 1.1), 6.6cqi);
+		line-height: 1.1;
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.media__boxes {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.media__box {
+		min-height: 4.5rem;
+	}
+	/* Neighbours share one line. */
+	.media__box:where(:nth-child(even)) {
+		margin-inline-start: -2px;
+	}
+	.media__box:where(:last-child:nth-child(odd)) {
+		grid-column: 1 / -1;
+	}
+	.media__heading:where(.media--layout-verso .media__heading) {
+		max-width: none;
+		/* Room for the letters' own height past their lines, in step with their size. */
+		padding-block: 0.22em 0.2em;
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 2.1), 12.5cqi);
+		line-height: 0.96;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	.media__text:where(.media--layout-verso .media__text) {
+		margin: 0;
+		max-width: 36em;
+	}
+	:where(.media--layout-verso .media__text) :global(.media__body) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	:where(.media--layout-verso .media__frame) :global(.media__image) {
+		width: 100%;
+		max-width: 22rem;
+		aspect-ratio: 4 / 5;
+	}
+	@container (min-width: 44rem) {
+		.media__inner:where(.media--layout-verso .media__inner) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:is(.media__line, .media__title, .media__boxes):where(.media--layout-verso *) {
+			grid-column: 1 / -1;
+		}
+		.media__boxes {
+			grid-template-columns: none;
+			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-flow: column;
+		}
+		.media__box:where(:nth-child(n + 2)) {
+			grid-column: auto;
+			margin-inline-start: -2px;
+		}
+		.media__content:where(.media--layout-verso .media__content) {
+			grid-column: 1 / span calc(12 - var(--media-split));
+		}
+		.media__content:where(.media--layout-verso.media--text-only .media__content) {
+			grid-column: 1 / -1;
+		}
+		.media__frame:where(.media--layout-verso .media__frame) {
+			grid-column: calc(13 - var(--media-split)) / -1;
+			margin-inline-start: -2px;
+		}
+		:where(.media--layout-verso .media__frame) :global(.media__image) {
+			max-width: none;
 		}
 	}
 </style>

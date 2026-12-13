@@ -401,6 +401,15 @@
 				"justify"
 			]
 		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Tab",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"panels": {
 			"nodeId": "panels",
 			"label": "Panels",
@@ -440,6 +449,28 @@
 					]
 				}
 			}
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Panel",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			]
+		},
+		"panelCopy": {
+			"nodeId": "panelCopy",
+			"label": "Copy",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text",
+			"styleControls": [
+				"maxWidth"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",

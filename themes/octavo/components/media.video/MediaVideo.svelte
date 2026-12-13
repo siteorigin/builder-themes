@@ -128,9 +128,19 @@
 	/* design-lint-allow-component selector-weight: the runtime's frame rules weigh two classes (its own and Svelte's scope), so the skin that restyles them weighs three; a placement's styles on a part are important and still win */
 
 	.video :global(.so-video) {
+		aspect-ratio: 16 / 9;
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	/* The box owns its shape; what the runtime holds it open with keeps the least height a host's controls need. */
+	.video :global(.so-video)::before {
+		aspect-ratio: auto;
+	}
+	/* While its button shows, a long title makes the box taller than its shape, so no words are cut off. */
+	.video :global(.so-video.so-video:has(> .so-video__play)) {
+		min-height: auto;
+		overflow: clip;
 	}
 	.video :global(.so-video__icon) {
 		width: 3rem;

@@ -20,6 +20,7 @@
 		actionLink = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_marker = 'auto',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -29,6 +30,7 @@
 		class: className = ''
 	} = $props();
 
+	const iconOf = (step) => variant_marker !== 'number' && has(step.icon);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -55,10 +57,10 @@
 		{#if has(steps) || has(actionLabel)}
 			<div class={['steps__body', so_o?.body]}>
 				{#if has(steps)}
-					<ol class="steps__list">
+					<ol class={['steps__list', so_o?.list]}>
 						{#each steps as step (step.id)}
-							<li class={['steps__step', has(step.icon) && 'steps__step--icon']}>
-								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>{#if has(step.icon)}<SoIcon name={step.icon} />{/if}</span>
+							<li class={['steps__step', iconOf(step) && 'steps__step--icon', so_o?.step, so_oi?.[step.id]?.step]}>
+								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>{#if iconOf(step)}<SoIcon name={step.icon} />{/if}</span>
 								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
 								{#if has(step.description)}
 									<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>

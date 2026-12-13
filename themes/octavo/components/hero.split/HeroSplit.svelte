@@ -5,7 +5,8 @@
 	 * The strong move: the copy and the figure each hang from their own strong rule on the site grid, so the page opens
 	 * as two ruled columns of a spread rather than a picture banner. The copy takes the share of twelve its split sets;
 	 * with no picture the statement stands alone across the first eight columns, still on the grid. Below desktop the
-	 * columns stack, the picture first with Image first.
+	 * columns stack, the picture first with Image first. In the scene a wide picture stands on the section's foot from edge
+	 * to edge and the words are printed in its sky.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -41,7 +42,7 @@
 {#snippet picture()}
 	{#if hasPicture}
 		<figure class={['hero__figure', so_o?.figure]}>
-			<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media, variant_tone.startsWith('cover') && so_o?.coverMedia]} />
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
 	{/if}
@@ -54,6 +55,8 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		!hasPicture && 'hero--bare',
+		variant_layout === 'scene' && String(heading ?? '').length <= 14 && 'hero--brief',
+		variant_layout === 'scene' && String(heading ?? '').length > 30 && 'hero--told',
 		so_o?.root,
 		className
 	]}
@@ -109,7 +112,36 @@
 		--hero-kicker: var(--so-color-accent);
 	}
 
+	/*
+	 * A cover ink: the statement printed on a field that meets the picture with no gap, the picture off the page's edge and
+	 * the section's whole height, as a front page's lead story is.
+	 */
+	.hero:where(.hero--tone-cover) {
+		--hero-field: var(--so-color-cover, var(--so-color-brand));
+		--hero-on-field: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.hero:where(.hero--tone-cover-2) {
+		--hero-field: var(--so-color-cover-2, var(--so-color-inverse));
+		--hero-on-field: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.hero:where(.hero--tone-cover-3) {
+		--hero-field: var(--so-color-cover-3, var(--so-color-accent));
+		--hero-on-field: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	.hero:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) {
+		background-color: var(--hero-field);
+		color: var(--hero-on-field);
+		--so-surface-ink: var(--hero-on-field);
+		--so-surface-ink-text: var(--hero-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--hero-on-field) 86%, var(--hero-field));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--hero-muted: var(--hero-on-field);
+		--hero-kicker: var(--hero-on-field);
+	}
+
 	.hero {
+		container-type: inline-size;
 		align-content: center;
 		padding-block: var(--so-space-2xl);
 	}
@@ -134,6 +166,7 @@
 		border-block-start: 1px solid currentColor;
 	}
 	.hero__content {
+		--hero-sky: 21;
 		display: grid;
 		justify-items: start;
 		align-content: start;
@@ -182,6 +215,7 @@
 	}
 	/* A 3:2 cover: the figure's own box is the shape, the picture fills it. */
 	.hero__figure {
+		--hero-focus: 50;
 		display: grid;
 		align-content: start;
 		row-gap: var(--so-space-sm);
@@ -200,6 +234,30 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--hero-muted);
+	}
+
+	.hero:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) {
+		padding-block: 0;
+	}
+	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__container {
+		row-gap: 0;
+	}
+	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) :is(.hero__content, .hero__figure) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__content {
+		padding-block: var(--so-space-lg) var(--so-space-xl);
+	}
+	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure {
+		order: -1;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+	}
+	:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__caption {
+		padding-inline: var(--so-container-gutter);
+	}
+	:where(:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure) :global(.hero__media) {
+		border-radius: 0;
 	}
 
 	@media (min-width: 1024px) {
@@ -228,9 +286,173 @@
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
 		}
+		:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__container {
+			min-block-size: clamp(34rem, 100svh - 7rem, 44rem);
+		}
+		:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__content {
+			align-content: end;
+			padding-block: var(--so-space-xl);
+			padding-inline-end: var(--so-space-md);
+		}
+		:where(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure {
+			order: 0;
+			grid-template-rows: minmax(0, 1fr) auto;
+			margin-inline: 0 calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content) - 2 * var(--so-container-gutter)) / 2)));
+		}
+		:where(:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3).hero--layout-media-start) .hero__figure {
+			margin-inline: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content) - 2 * var(--so-container-gutter)) / 2))) 0;
+		}
+		:where(:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__figure) :global(.hero__media) {
+			height: 100%;
+			aspect-ratio: auto;
+		}
 		/* No picture: the statement stands alone across the first eight columns. */
 		:where(.hero--bare) .hero__content {
 			grid-column: 1 / calc(round(var(--hero-columns) * 8 / 12, 1) + 1);
+		}
+	}
+
+	/* A cover with no picture is the statement alone: larger, on a field as deep as its words need. */
+	@media (min-width: 1024px) {
+		.hero__container:where(.hero--bare:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__container) {
+			min-block-size: 26rem;
+		}
+		.hero__heading:where(.hero--bare:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__heading) {
+			font-size: min(calc(var(--so-text-display-size) * 1.6), 7.4cqi);
+		}
+	}
+
+	/* With no caption nothing is kept for one, so the picture meets the section's edge. */
+	.hero__figure:where(:not(:has(> .hero__caption))) {
+		row-gap: 0;
+		grid-template-rows: minmax(0, 1fr);
+	}
+
+	/*
+	 * Scene: the picture from edge to edge on the section's foot, the words in the sky above and beside it. Placed twice
+	 * with the same scene, the two stand in the same place, a screen apart.
+	 */
+	.hero:where(.hero--layout-scene) {
+		padding-block: 0;
+	}
+	.hero__container:where(.hero--layout-scene .hero__container) {
+		grid-template-columns: minmax(0, 1fr);
+		min-block-size: 0;
+		row-gap: 0;
+	}
+	.hero__content:where(.hero--layout-scene .hero__content) {
+		z-index: 1;
+		grid-area: auto;
+		align-content: start;
+		padding: var(--so-space-lg) 0 var(--so-space-md);
+		border-block-start: 0;
+	}
+	.hero__heading:where(.hero--layout-scene .hero__heading) {
+		max-width: none;
+		font-size: min(calc(var(--so-text-display-size) * 1.9), 14cqi);
+		line-height: 0.95;
+	}
+	.hero__figure:where(.hero--layout-scene .hero__figure) {
+		position: relative;
+		order: 1;
+		grid-area: auto;
+		row-gap: 0;
+		margin-inline: calc(50% - 50cqi);
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.hero--layout-scene .hero__figure) :global(.hero__media) {
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		object-position: calc(var(--hero-focus) * 1%) 0;
+		border-radius: 0;
+	}
+	.hero__caption:where(.hero--layout-scene .hero__caption) {
+		position: absolute;
+		inset-block-end: 35%;
+		inset-inline-start: max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2);
+		max-width: 18cqi;
+		padding-inline: 0;
+		font-family: var(--so-text-body-family);
+		font-style: italic;
+		color: inherit;
+	}
+	@container (min-width: 56rem) {
+		/* The words and the picture share one cell: the heading has the line above the roof, the rest the sky beside it. */
+		.hero__content:where(.hero--layout-scene .hero__content) {
+			grid-area: 1 / 1;
+			padding-block: var(--so-space-lg) 0;
+		}
+		.hero__heading:where(.hero--layout-scene .hero__heading) {
+			font-size: min(calc(var(--so-text-display-size) * 1.9), 9cqi);
+		}
+		.hero__lead:where(.hero--layout-scene .hero__lead) {
+			/* Counted from the page's edge, where the sky starts, to wherever the words do. */
+			max-width: max(15rem, calc(var(--hero-sky) * 1cqi + var(--so-container-gutter) - max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2)));
+			margin-block-start: var(--so-space-lg);
+		}
+		.hero__figure:where(.hero--layout-scene .hero__figure) {
+			grid-area: 1 / 1;
+			align-self: end;
+			padding-block-start: calc(min(var(--so-text-display-size) * 1.9, 9cqi) + var(--so-space-md));
+		}
+		:where(.hero--layout-scene .hero__figure) :global(.hero__media) {
+			aspect-ratio: 20 / 9;
+			max-height: 50rem;
+		}
+		.hero__caption:where(.hero--layout-scene .hero__caption) {
+			inset-block-end: 33%;
+			font-size: var(--so-text-lead-size);
+		}
+	}
+	/* On a very wide page the words start further in than the sky is clear, so beside a heading of a word or two they stand over the
+	   scene instead. */
+	@container (min-width: 96rem) {
+		.hero__content:where(.hero--brief .hero__content) {
+			grid-template-columns: auto minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
+		}
+		.hero__heading:where(.hero--brief .hero__heading) {
+			grid-column: 1;
+			grid-row: 1 / span 3;
+		}
+		.hero__eyebrow:where(.hero--brief .hero__eyebrow),
+		.hero__lead:where(.hero--brief .hero__lead),
+		.hero__actions:where(.hero--brief .hero__actions) {
+			grid-column: 2;
+		}
+		.hero__lead:where(.hero--brief .hero__lead) {
+			max-width: 34em;
+			margin-block-start: var(--so-space-xs);
+		}
+		.hero__actions:where(.hero--brief .hero__actions) {
+			margin-block-start: var(--so-space-sm);
+		}
+	}
+	/* A whole sentence needs the sky to itself: it stands over the scene at every width, and the scene under it. */
+	.hero__heading:where(.hero--told .hero__heading) {
+		font-size: min(calc(var(--so-text-display-size) * 1.6), 10.5cqi);
+		line-height: 1;
+		text-wrap: balance;
+	}
+	@container (min-width: 56rem) {
+		.hero__heading:where(.hero--told .hero__heading) {
+			font-size: min(calc(var(--so-text-display-size) * 1.6), 6.4cqi);
+		}
+		.hero__content:where(.hero--told .hero__content) {
+			grid-area: auto;
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+		}
+		.hero__lead:where(.hero--told .hero__lead) {
+			max-width: 34em;
+			margin-block-start: var(--so-space-md);
+		}
+		.hero__actions:where(.hero--told .hero__actions) {
+			margin-block-start: var(--so-space-sm);
+		}
+		.hero__figure:where(.hero--told .hero__figure) {
+			grid-area: auto;
+			padding-block-start: 0;
 		}
 	}
 </style>

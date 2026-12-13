@@ -35,7 +35,7 @@
 		<ul class={['download__list', so_o?.list]}>
 			{#each files as item (item.id)}
 				<li class="download__item">
-					<SoLink link={item.file} card="div" class={['download__row', !has(item.format) && 'download__row--bare']}>
+					<SoLink link={item.file} card="div" class={['download__row', !has(item.format) && 'download__row--bare', so_o?.row]}>
 						{#if has(item.title)}<p data-so-text={so_text?.('files.title', item.id)} class={['download__title', so_o?.title]}>{item.title}</p>{/if}
 						{#if has(item.format)}<p data-so-text={so_text?.('files.format', item.id)} class={['download__tile', so_o?.tile]}>{item.format}</p>{/if}
 						{#if has(item.size)}<p data-so-text={so_text?.('files.size', item.id)} class="download__size">{item.size}</p>{/if}
@@ -91,7 +91,7 @@
 	/* The row: the format tile, the name, the size; the line about the file under the name. */
 	:where(.download__item) :global(.download__row) {
 		display: grid;
-		grid-template-columns: 3rem minmax(0, 1fr) auto;
+		grid-template-columns: minmax(3rem, auto) minmax(0, 1fr) auto;
 		column-gap: var(--so-space-md);
 		row-gap: var(--so-space-xs);
 		align-items: start;

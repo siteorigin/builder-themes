@@ -236,5 +236,184 @@
 			}
 		},
 		"lang": "ar"
+	},
+	"opening": {
+		"props": {
+			"promiseKicker": "A free weekly email",
+			"promise": "One small, useful thing, every Friday",
+			"promiseLead": "A short email about what is worth buying, keeping or reading twice.",
+			"promiseLabel": "Get the Friday email",
+			"promiseLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"promiseNote": "A whole sample edition is here. Leave whenever you like.",
+			"actionLabel": "Browse every edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			}
+		},
+		"variants": {
+			"layout": "opening"
+		}
+	},
+	"opening-words-narrow": {
+		"props": {
+			"promiseKicker": "A free weekly email",
+			"promise": "One small, useful thing, every Friday",
+			"promiseLead": "A short email about what is worth buying, keeping or reading twice.",
+			"promiseLabel": "Get the Friday email",
+			"promiseLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"promiseNote": "A whole sample edition is here. Leave whenever you like.",
+			"actionLabel": "Browse every edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			}
+		},
+		"variants": {
+			"layout": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:promiseShare": 5
+				}
+			}
+		}
+	},
+	"opening-words-wide": {
+		"props": {
+			"promiseKicker": "A free weekly email",
+			"promise": "One small, useful thing, every Friday",
+			"promiseLead": "A short email about what is worth buying, keeping or reading twice.",
+			"promiseLabel": "Get the Friday email",
+			"promiseLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"promiseNote": "A whole sample edition is here. Leave whenever you like.",
+			"actionLabel": "Browse every edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			}
+		},
+		"variants": {
+			"layout": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:promiseShare": 8
+				}
+			}
+		}
+	},
+	"opening-picture-narrow": {
+		"props": {
+			"promiseKicker": "A free weekly email",
+			"promise": "One small, useful thing, every Friday",
+			"promiseLead": "A short email about what is worth buying, keeping or reading twice.",
+			"promiseLabel": "Get the Friday email",
+			"promiseLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"promiseNote": "A whole sample edition is here. Leave whenever you like.",
+			"actionLabel": "Browse every edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			},
+			"promiseImage": {
+				"assetId": "@media:envelope",
+				"alt": "An open envelope, a folded map and two keys"
+			}
+		},
+		"variants": {
+			"layout": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"opening-picture-wide": {
+		"props": {
+			"promiseKicker": "A free weekly email",
+			"promise": "One small, useful thing, every Friday",
+			"promiseLead": "A short email about what is worth buying, keeping or reading twice.",
+			"promiseLabel": "Get the Friday email",
+			"promiseLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"promiseNote": "A whole sample edition is here. Leave whenever you like.",
+			"actionLabel": "Browse every edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions"
+			},
+			"promiseImage": {
+				"assetId": "@media:envelope",
+				"alt": "An open envelope, a folded map and two keys"
+			}
+		},
+		"variants": {
+			"layout": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	},
+	"folio-narrow": {
+		"props": {
+			"heading": "How a small-town library, three borrowed folding tables and a Saturday morning rota rebuilt the high street, with a short list of what to copy",
+			"issue": "Special edition, issue number fourteen",
+			"date": "Friday 4 December 2026, early edition",
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		},
+		"overrides": {
+			"sheet": {
+				"base": {
+					"var:folioShare": 2
+				}
+			}
+		}
+	},
+	"folio-wide": {
+		"props": {
+			"heading": "How a small-town library, three borrowed folding tables and a Saturday morning rota rebuilt the high street, with a short list of what to copy",
+			"issue": "Special edition, issue number fourteen",
+			"date": "Friday 4 December 2026, early edition",
+			"actionLabel": "Read the full edition",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/editions/14"
+			}
+		},
+		"overrides": {
+			"sheet": {
+				"base": {
+					"var:folioShare": 5
+				}
+			}
+		}
 	}
 }

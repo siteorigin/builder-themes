@@ -237,7 +237,7 @@
 		:where(.alternating__row) > .alternating__copy {
 			flex: var(--alternating-split) 1 0;
 		}
-		:where(.alternating__row) > :global(.alternating__picture) {
+		:where(.alternating__row) :global(.alternating__picture) {
 			flex: calc(12 - var(--alternating-split)) 1 0;
 			min-width: 0;
 		}

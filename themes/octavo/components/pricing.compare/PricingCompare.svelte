@@ -233,6 +233,10 @@
 	.compare__plan--highlight {
 		border-block-start-width: 3px;
 	}
+	/* One plan's label opens a line over every plan's name, so the names and prices stay level across the table. */
+	.compare__plan:where(.compare__plans:has(.compare__flag) .compare__plan:not(:has(.compare__flag))) {
+		padding-block-start: calc(var(--so-space-md) + var(--so-space-xs) + 2px + var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
+	}
 	.compare__flag {
 		overflow-wrap: normal;
 		font-family: var(--so-text-eyebrow-family);

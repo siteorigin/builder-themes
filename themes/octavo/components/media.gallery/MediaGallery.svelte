@@ -5,7 +5,8 @@
 	 * fills as many columns as the width allows, with square corners and nothing laid over the picture. What a click
 	 * does is the runtime Action's: open it full size in the page's image viewer (one viewer for the whole gallery,
 	 * stepping from picture to picture, which loads the full-size file only then, so the list shows a smaller copy),
-	 * follow its link, or nothing. With the Settle in entrance each picture is marked for the site's entrances.
+	 * follow its link, or nothing. As Words the caption is the point and the picture says what it means: two or
+	 * three to a row on every screen, the words large under each. With the Settle in entrance each picture is marked for the site's entrances.
 	 */
 	import { has, thumbnail } from '../runtime/util.js';
 	import SoAction from '../runtime/Action.svelte';
@@ -19,6 +20,7 @@
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',
+		variant_layout = 'grid',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -34,7 +36,7 @@
 </script>
 
 <section
-	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]}
+	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['gallery__inner', so_o?.container]}>
@@ -163,6 +165,45 @@
 	}
 	:where(.gallery--tone-inverse) .gallery__caption {
 		color: inherit;
+	}
+
+	/* Words: two to a row on a phone and three on a desktop, each caption as large as its column lets it be. */
+	.gallery:where(.gallery--layout-words) {
+		container-type: inline-size;
+	}
+	.gallery__grid:where(.gallery--layout-words .gallery__grid) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: var(--so-space-lg) var(--so-space-md);
+	}
+	.gallery__caption:where(.gallery--layout-words .gallery__caption) {
+		font-family: var(--so-text-h2-family);
+		font-size: min(var(--so-text-h2-size), 6.2cqi);
+		font-weight: var(--so-text-h2-weight);
+		line-height: 1.05;
+		letter-spacing: var(--so-text-h2-tracking);
+		color: inherit;
+		text-wrap: balance;
+	}
+	.gallery__caption:where(.gallery--layout-words .gallery__item:focus-within .gallery__caption) {
+		text-decoration: underline;
+		text-decoration-thickness: 0.08em;
+		text-underline-offset: 0.14em;
+	}
+	@media (hover: hover) {
+		.gallery__caption:where(.gallery--layout-words .gallery__item:hover .gallery__caption) {
+			text-decoration: underline;
+			text-decoration-thickness: 0.08em;
+			text-underline-offset: 0.14em;
+		}
+	}
+	@container (min-width: 48rem) {
+		.gallery__grid:where(.gallery--layout-words .gallery__grid) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: var(--so-space-xl) var(--so-space-lg);
+		}
+		.gallery__caption:where(.gallery--layout-words .gallery__caption) {
+			font-size: min(calc(var(--so-text-h2-size) * 1.15), 3.4cqi);
+		}
 	}
 
 	/* The cue that a picture opens full size: smaller and square here, in the corner, never over what the picture shows. */

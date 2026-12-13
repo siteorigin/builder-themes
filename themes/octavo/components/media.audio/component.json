@@ -235,6 +235,14 @@
 				"gap"
 			]
 		},
+		"recordingCaption": {
+			"nodeId": "recordingCaption",
+			"label": "Recording title",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
 		"title": {
 			"nodeId": "title",
 			"label": "Title",
@@ -281,7 +289,10 @@
 			"label": "Download link",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},

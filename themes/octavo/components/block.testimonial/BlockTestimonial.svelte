@@ -45,7 +45,7 @@
 			{#if has(portrait)}
 				<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
 			{:else if has(initials)}
-				<span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span>
+				<span data-so-text={so_text?.('initials')} class={['testimonial__initials', so_o?.initials]}>{initials}</span>
 			{/if}
 			{#if has(name)}<p data-so-text={so_text?.('name')} class="testimonial__name">{name}</p>{/if}
 			{#if has(role)}<p data-so-text={so_text?.('role')} class="testimonial__role">{role}</p>{/if}
@@ -123,8 +123,9 @@
 	:where(.testimonial__attribution) :global(.testimonial__portrait) {
 		grid-row: 1 / span 4;
 		align-self: start;
-		inline-size: 3rem;
-		block-size: 3rem;
+		width: 3rem;
+		height: auto;
+		aspect-ratio: 1 / 1;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
@@ -133,8 +134,8 @@
 		align-self: start;
 		display: grid;
 		place-items: center;
-		inline-size: 3rem;
-		block-size: 3rem;
+		width: 3rem;
+		aspect-ratio: 1 / 1;
 		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 		border-radius: var(--so-radius-sm);
 		font-weight: var(--so-text-h3-weight);

@@ -22,6 +22,9 @@ const grounds: Array<[token: string, label: string]> = [
   ['color.surface-alt', 'alternate sections']
 ];
 
+/** The three cover inks: the text printed on each, and the button set on it, which reverses the two. */
+const covers: Array<[token: string, label: string]> = [['cover', 'cover ink 1'], ['cover-2', 'cover ink 2'], ['cover-3', 'cover ink 3']];
+
 export const OCTAVO_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'button', use: 'Button text', fg: 'color.on-brand', bg: 'color.brand', state: 'rest', group: 'button' },
   { id: 'button-hover', use: 'Button text on hover', fg: 'color.on-brand', bg: 'color.brand-strong', state: 'hover', group: 'button' },
@@ -46,6 +49,8 @@ export const OCTAVO_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
+  ...covers.map(([id, label]): ContrastPair => ({ id: `${id}-text`, use: `Text on ${label}`, fg: `color.on-${id}`, bg: `color.${id}`, state: 'rest', group: 'cover-text' })),
+  ...covers.map(([id, label]): ContrastPair => ({ id: `${id}-button-hover`, use: `Button text on ${label} on hover`, fg: `color.${id}`, bg: { mix: [`color.on-${id}`, 86, `color.${id}`] }, state: 'hover', group: 'cover-button', fixable: false, varyingGround: true })),
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },

@@ -498,6 +498,14 @@
 			],
 			"list": "plans"
 		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "plans"
+		},
 		"price": {
 			"nodeId": "price",
 			"label": "Price",

@@ -238,6 +238,30 @@
 							"label": "Wide introduction"
 						}
 					]
+				},
+				"coverIntroShare": {
+					"css": "--cta-cover-split",
+					"kind": "number",
+					"label": "Cover introduction width",
+					"description": "On a cover colour, how many of twelve columns the heading takes beside the text and actions.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						},
+						{
+							"value": 9,
+							"label": "Wide heading"
+						}
+					]
 				}
 			}
 		},
@@ -268,7 +292,17 @@
 		},
 		"body": {
 			"nodeId": "body",
-			"label": "Actions"
+			"label": "Actions",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"coverBody": {
+			"nodeId": "coverBody",
+			"label": "Cover text and actions",
+			"styleControls": [
+				"rowGap"
+			]
 		},
 		"actions": {
 			"nodeId": "actions",
@@ -323,6 +357,30 @@
 				},
 				"color": {
 					"token": "color.text"
+				}
+			},
+			"tone-cover": {
+				"background": {
+					"token": "color.cover"
+				},
+				"color": {
+					"token": "color.on-cover"
+				}
+			},
+			"tone-cover-2": {
+				"background": {
+					"token": "color.cover-2"
+				},
+				"color": {
+					"token": "color.on-cover-2"
+				}
+			},
+			"tone-cover-3": {
+				"background": {
+					"token": "color.cover-3"
+				},
+				"color": {
+					"token": "color.on-cover-3"
 				}
 			}
 		},
@@ -447,6 +505,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Cover heading and actions",
+			"part": "panel",
+			"variable": "coverIntroShare",
+			"between": [
+				"content",
+				"coverBody"
+			],
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {
@@ -463,6 +533,15 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"cover": {
+					"label": "Cover ink 1"
+				},
+				"cover-2": {
+					"label": "Cover ink 2"
+				},
+				"cover-3": {
+					"label": "Cover ink 3"
 				}
 			}
 		},

@@ -52,7 +52,7 @@
 				{#each slides as item (item.id)}
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-							<figure class="carousel__figure">
+							<figure class={['carousel__figure', so_o?.slideContent]}>
 								<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
@@ -84,6 +84,7 @@
 		padding-block: var(--so-space-section);
 	}
 	.carousel__inner {
+		--carousel-gap: 1;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
@@ -130,7 +131,7 @@
 	 */
 	:where(.carousel__inner) :global(.carousel__track) {
 		--carousel-visible: 1.15;
-		gap: var(--so-space-lg);
+		gap: calc(var(--so-space-lg) * var(--carousel-gap));
 	}
 	:where(.carousel--layout-one-column) :global(.carousel__track) {
 		--carousel-visible: 1.08;
@@ -146,7 +147,7 @@
 		}
 	}
 	.carousel__slide {
-		flex: 0 0 calc((100% - (var(--carousel-visible) - 1) * var(--so-space-lg)) / var(--carousel-visible));
+		flex: 0 0 calc((100% - (var(--carousel-visible) - 1) * var(--so-space-lg) * var(--carousel-gap)) / var(--carousel-visible));
 		min-inline-size: 0;
 	}
 	@media (min-width: 640px) {

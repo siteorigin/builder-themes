@@ -4,7 +4,8 @@
 	 * uppercase month over a large tabular day, the year under it) in a fixed-width start column, the title with its place
 	 * and time beside it, and the row's status (Upcoming, Past or Sold out, always in words) with an optional link at the
 	 * end. A past row is quieter than an upcoming one. A row with no date shows its time in the start column instead, so
-	 * the same list serves a day's programme: runs of items that name the same day sit under it as a heading.
+	 * the same list serves a day's programme: runs of items that name the same day sit under it as a heading. The poster
+	 * sets the date as one line as wide as the page, "February 18", and what happens that day under it.
 	 *
 	 * Used for an author's appearances, a publication's calendar or an event's programme. Dates are written
 	 * YYYY-MM-DD; the month is named in the page's language once the page is live (English until then).
@@ -24,6 +25,7 @@
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_layout = 'rows',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -53,6 +55,17 @@
 		}
 		return (date) => format.format(new Date(Date.UTC(2000, Number(date.slice(5, 7)) - 1, 1)));
 	});
+	const poster = $derived(variant_layout === 'poster');
+	/** The month and day as one line, in the order the page's language writes them. */
+	const longDate = (date) => {
+		const day = new Date(Date.UTC(Number(date.slice(0, 4)), Number(date.slice(5, 7)) - 1, Number(date.slice(8, 10))));
+		const parts = { month: 'long', day: 'numeric', timeZone: 'UTC', calendar: 'gregory' };
+		try {
+			return new Intl.DateTimeFormat(locale, parts).format(day);
+		} catch {
+			return new Intl.DateTimeFormat('en', parts).format(day);
+		}
+	};
 	/** An item's date as its parts, or null when it has none (or none a calendar knows). */
 	const stamp = (item) => {
 		const date = words(item?.date).slice(0, 10);
@@ -81,10 +94,10 @@
 </script>
 
 <section
-	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, so_o?.root, className]}
+	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, `schedule--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['schedule__inner', hasIntro && 'schedule__inner--rail', so_o?.container]}>
+	<div class={['schedule__inner', hasIntro && !poster && 'schedule__inner--rail', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['schedule__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="schedule__eyebrow">{eyebrow}</p>{/if}
@@ -97,7 +110,7 @@
 		{#if has(days) || has(actionLabel)}
 			<div class={['schedule__body', so_o?.body]}>
 				{#each days as day (day.id)}
-					<div class="schedule__day">
+					<div class={['schedule__day', so_o?.dayGroup]}>
 						{#if has(day.label)}
 							<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
 						{/if}
@@ -106,7 +119,13 @@
 								{@const when = stamp(item)}
 								{@const status = statusOf(item)}
 								<li class={['schedule__item', item.status === 'past' && 'schedule__item--past', item.status === 'sold-out' && 'schedule__item--sold-out', so_o?.item]}>
-									{#if when}
+									{#if when && poster}
+										<!-- Its letters set its size, so a long month and a short one both run the page's width. -->
+										{@const line = longDate(when.date)}
+										<p class={['schedule__date', so_o?.date]} style={`--schedule-letters: ${line.length}`}>
+											<time class="schedule__long-date" datetime={when.date}>{line}</time>
+										</p>
+									{:else if when}
 										<p class={['schedule__date', so_o?.date]}>
 											<time class="schedule__stamp" datetime={when.date}>
 												<span class="schedule__month">{when.month}</span>
@@ -126,7 +145,7 @@
 												{#if when && has(words(item.time))}<span class={['schedule__time', 'schedule__time--meta', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></span>{/if}
 											</p>
 										{/if}
-										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
+										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.itemDetails]}>{item.details}</p>{/if}
 									</div>
 									{#if has(status) || has(words(item.linkLabel))}
 										<div class="schedule__aside">
@@ -269,6 +288,7 @@
 
 	/* The date block: month over day over year, in the fixed start column, set in tabular figures. */
 	.schedule__date {
+		--schedule-date: 100;
 		grid-column: 1;
 		margin: 0;
 	}
@@ -447,5 +467,55 @@
 		.schedule__body {
 			grid-column: calc(var(--schedule-rail) + 1) / -1;
 		}
+	}
+
+	/* Poster: a line of invitation, the date as wide as the page, and what happens that day in one run under it. */
+	.schedule__inner:where(.schedule--layout-poster .schedule__inner) {
+		gap: var(--so-space-md);
+	}
+	.schedule__intro:where(.schedule--layout-poster .schedule__intro) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.schedule__items:where(.schedule--layout-poster .schedule__items) {
+		border-block-start: 0;
+	}
+	.schedule__item:where(.schedule--layout-poster .schedule__item) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-sm) var(--so-space-lg);
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	.schedule__date:where(.schedule--layout-poster .schedule__date) {
+		flex: 1 1 100%;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.schedule__date:where(.schedule--layout-poster.schedule--tone-inverse .schedule__date) {
+		color: var(--so-color-on-inverse);
+	}
+	.schedule__long-date {
+		display: block;
+		margin-inline-start: -0.04em;
+		font-family: var(--so-text-display-family);
+		font-size: calc(min(100cqi, var(--so-container-content)) * var(--schedule-date) / 100 / (var(--schedule-letters) * 0.515));
+		line-height: 0.98;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: lining-nums;
+		white-space: nowrap;
+	}
+	.schedule__main:where(.schedule--layout-poster .schedule__main) {
+		flex: 1 1 18rem;
+	}
+	.schedule__title:where(.schedule--layout-poster .schedule__title) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+	}
+	.schedule__details:where(.schedule--layout-poster .schedule__details) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
 	}
 </style>

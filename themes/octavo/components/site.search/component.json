@@ -2,7 +2,7 @@
 	"componentId": "site.search",
 	"contractVersion": 1,
 	"name": "Site search",
-	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as links with a passage of each page. Works in the exported website on any static host. Pages set to Hide from site search are never listed.",
+	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as links with a passage of each page. Works in the exported website on any static host. Pages set to Hide from site search are never listed. In its Finish the sentence layout the heading is the start of a line and the box is the rest of it, both as large as a headline, on cover ink.",
 	"category": "content",
 	"tags": [
 		"search",
@@ -172,7 +172,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"sentenceScale": {
+					"css": "--search-scale",
+					"kind": "number",
+					"label": "Sentence size",
+					"description": "In the Finish the sentence layout, the size of the heading and the words typed after it, as a percentage.",
+					"min": 50,
+					"max": 120,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -198,6 +224,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Search form",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
 			]
 		},
 		"label": {
@@ -227,7 +261,10 @@
 			"label": "Search text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -242,6 +279,47 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"results": {
+			"nodeId": "results",
+			"label": "Results",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"resultScale": {
+					"css": "--search-result-scale",
+					"kind": "number",
+					"label": "Result title size",
+					"description": "In the Finish the sentence layout, the size of each result’s title, as a percentage.",
+					"min": 60,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 130,
+							"label": "Large"
+						}
+					]
+				}
+			}
+		},
+		"result": {
+			"nodeId": "result",
+			"label": "Result",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
 			]
 		}
 	},
@@ -259,6 +337,35 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "box",
+			"options": {
+				"box": {
+					"label": "Box under the heading"
+				},
+				"sentence": {
+					"label": "Finish the sentence"
+				}
+			}
+		},
+		"ink": {
+			"label": "Cover ink",
+			"prop": "variant_ink",
+			"default": "first",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
 				}
 			}
 		}

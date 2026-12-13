@@ -74,6 +74,15 @@
 				},
 				"brand": {
 					"label": "Brand"
+				},
+				"cover": {
+					"label": "Cover ink 1"
+				},
+				"cover-2": {
+					"label": "Cover ink 2"
+				},
+				"cover-3": {
+					"label": "Cover ink 3"
 				}
 			}
 		},

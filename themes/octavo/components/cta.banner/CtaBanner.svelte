@@ -49,7 +49,7 @@
 				</div>
 			{/if}
 			{#if has(lead) || hasActions}
-			<div class={['cta__body', so_o?.body]}>
+			<div class={['cta__body', variant_tone.startsWith('cover') ? so_o?.coverBody : so_o?.body]}>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if hasActions}
 				<div class={['cta__actions', so_o?.actions]}>
@@ -84,6 +84,31 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/*
+	 * A cover ink: the band is a printed field, with no rule, and the ask is set at the first heading's size across the
+	 * start of it, its words and actions at the far end of the same line.
+	 */
+	.cta:where(.cta--tone-cover) {
+		--cta-field: var(--so-color-cover, var(--so-color-brand));
+		--cta-on-field: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.cta:where(.cta--tone-cover-2) {
+		--cta-field: var(--so-color-cover-2, var(--so-color-inverse));
+		--cta-on-field: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.cta:where(.cta--tone-cover-3) {
+		--cta-field: var(--so-color-cover-3, var(--so-color-accent));
+		--cta-on-field: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	.cta:where(.cta--tone-cover, .cta--tone-cover-2, .cta--tone-cover-3) {
+		background-color: var(--cta-field);
+		color: var(--cta-on-field);
+		--so-surface-ink: var(--cta-on-field);
+		--so-surface-ink-text: var(--cta-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--cta-on-field) 86%, var(--cta-field));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
 	.cta__inner {
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -91,6 +116,7 @@
 
 	.cta__panel {
 		--cta-split: 3;
+		--cta-cover-split: 7;
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -147,6 +173,24 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	:where(.cta--tone-cover, .cta--tone-cover-2, .cta--tone-cover-3) .cta__lead {
+		color: inherit;
+	}
+	:where(.cta--tone-cover, .cta--tone-cover-2, .cta--tone-cover-3) .cta__copy {
+		max-width: none;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.cta--tone-cover, .cta--tone-cover-2, .cta--tone-cover-3) .cta__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-wrap: balance;
+	}
+
 	/* The action and its text link share a baseline and wrap together; every target is at least 44 px. */
 	.cta__actions {
 		display: flex;
@@ -181,6 +225,10 @@
 		}
 		.cta__body {
 			grid-column: calc(var(--cta-rail) + 1) / -1;
+		}
+		.cta__panel:where(:is(.cta--tone-cover, .cta--tone-cover-2, .cta--tone-cover-3) .cta__panel) {
+			--cta-rail: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * var(--cta-cover-split) / 12)), 1);
+			align-items: end;
 		}
 		:where(.cta__copy) + .cta__body {
 			padding-block-start: calc(var(--so-space-sm) + 1px);

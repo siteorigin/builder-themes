@@ -349,7 +349,8 @@
 			"nodeId": "figure",
 			"label": "Figure",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -368,6 +369,14 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"styleControls": [
+				"maxWidth"
 			],
 			"list": "items"
 		},

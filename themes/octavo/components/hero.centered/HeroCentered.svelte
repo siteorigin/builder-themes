@@ -47,25 +47,31 @@
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element
-						this={headingLevel}
-						data-so-text={so_text?.('heading')}
-						data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						class={['hero__heading', so_o?.heading]}
-					>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if hasActions}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
+					<div class={['hero__title', so_o?.titleColumn]}>
+						<svelte:element
+							this={headingLevel}
+							data-so-text={so_text?.('heading')}
+							data-appear={headingEntrance === 'words' ? 'words' : undefined}
+							class={['hero__heading', so_o?.heading]}
+						>{heading}</svelte:element>
 					</div>
 				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+				{#if has(lead) || hasActions || has(note)}
+					<div class={['hero__deck', so_o?.deckColumn]}>
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if hasActions}
+							<div class={['hero__actions', so_o?.actions]}>
+								{#if has(primaryLabel)}
+									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+								{/if}
+								{#if has(secondaryLabel)}
+									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+								{/if}
+							</div>
+						{/if}
+						{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+					</div>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -111,9 +117,20 @@
 	}
 	/* The statement, under the masthead's rule rather than one of its own. */
 	.hero__content {
+		--hero-split: 6;
 		display: grid;
 		justify-items: start;
 		align-content: start;
+	}
+	/* The heading, then everything under it: stacked, they read as one column at the Content's own spacing. */
+	.hero__title,
+	.hero__deck {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: inherit;
+		row-gap: inherit;
+		justify-self: stretch;
+		min-width: 0;
 	}
 	.hero__eyebrow {
 		margin-block-end: var(--so-space-xs);
@@ -171,27 +188,34 @@
 	}
 
 	/*
-	 * Deck beside: the deck, actions and note take the second half of the site grid's columns, the headline the first
-	 * half less one empty column where there is room, so the deck stays close to the words it follows and a site of eight or sixteen columns
-	 * keeps the same proportions. The headline and the deck start on the same row, under the kicker when there is one.
-	 * Stacked below desktop.
+	 * Deck beside: the heading takes its share of the site grid's columns, less one empty column where there is room, so
+	 * the deck stays close to the words it follows; the deck, actions and note take the rest. A site of eight or sixteen
+	 * columns keeps the same proportions. Both start on the same row, under the kicker when there is one. Stacked below
+	 * desktop.
 	 */
 	@media (min-width: 1024px) {
 		:where(.hero--layout-start) .hero__content {
 			--hero-columns: max(2, var(--so-grid-columns));
-			--hero-deck: calc(round(var(--hero-columns) / 2, 1) + 1);
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.hero--layout-start) .hero__eyebrow {
 			grid-column: 1 / -1;
 		}
-		:where(.hero--layout-start) .hero__heading {
-			grid-column: 1 / max(2, var(--hero-deck) - 1);
-			grid-row: span 3;
+		:where(.hero--layout-start) .hero__title {
+			--hero-inset: clamp(0, var(--hero-span) - 1, 1);
+			grid-column: 1 / span var(--hero-span);
+			align-content: start;
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--hero-inset) / var(--hero-span));
 		}
-		:where(.hero--layout-start) :is(.hero__lead, .hero__actions, .hero__note) {
-			grid-column: var(--hero-deck) / -1;
+		/* Beside a longer heading, a deck of three parts opens out to its height; one or two stay together at the top. */
+		:where(.hero--layout-start) .hero__deck:where(:not(:has(> :nth-child(3)))) {
+			align-content: start;
+		}
+		:where(.hero--layout-start) .hero__deck {
+			grid-column: calc(var(--hero-span) + 1) / -1;
+			grid-template-rows: repeat(3, auto);
 		}
 		:where(.hero--layout-start) .hero__lead {
 			margin-block-start: 0;

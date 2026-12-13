@@ -248,7 +248,41 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--hero-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "With the text beside the heading, how many of twelve columns the heading takes, from desktop up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column"
+		},
+		"deckColumn": {
+			"nodeId": "deckColumn",
+			"label": "Text column"
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -366,5 +400,19 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and text",
+			"part": "content",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"deckColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	]
 }

@@ -34,7 +34,7 @@ export const OCTAVO_PATTERNS: Pattern[] = [
   pattern({ id: 'contributors-block', name: 'Contributors', description: 'The people who write or speak on the site: a portrait, a name, a role and a line of biography.', category: 'team', tags: ['contributors', 'authors', 'guests', 'people'] }, (b) => [b.place('team.grid', {}, muted)]),
 
   // Subscriptions and creators.
-  pattern({ id: 'newsletter-promise', name: 'Newsletter promise', description: 'The promise and cadence, a sample edition and the signup.', category: 'conversion', tags: ['newsletter', 'subscribe', 'promise', 'sample', 'signup'] }, (b) => [
+  pattern({ id: 'newsletter-promise', name: 'Newsletter promise', description: 'The promise and cadence, one edition to read and the signup.', category: 'conversion', tags: ['newsletter', 'subscribe', 'promise', 'sample', 'signup'] }, (b) => [
     b.place('edition.preview', {}, muted),
     signupSection(b, { endpoint: '', accessKey: '' })
   ]),
@@ -45,7 +45,7 @@ export const OCTAVO_PATTERNS: Pattern[] = [
   pattern({ id: 'appearance-list', name: 'Appearances', description: 'A dated list of readings, talks and appearances.', category: 'content', tags: ['events', 'appearances', 'readings', 'talks'] }, (b) => [b.place('content.schedule')]),
 
   // Episodes.
-  pattern({ id: 'episode-header', name: 'Episode header', description: 'The episode’s title and summary, with its player and transcript beside the notes.', category: 'media', tags: ['podcast', 'episode', 'player', 'transcript'] }, (b) => [
+  pattern({ id: 'episode-header', name: 'Episode header', description: 'The episode’s title, then its player, with room for a transcript.', category: 'media', tags: ['podcast', 'episode', 'player', 'transcript'] }, (b) => [
     b.place('intro.page', { eyebrow: 'Episode', heading: '{pageTitle}', lead: '' }),
     b.place('media.audio', { eyebrow: '' })
   ]),

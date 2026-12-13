@@ -37,9 +37,37 @@
 		}
 	},
 	"muted": {
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"inverse": {
-		"variants": { "tone": "inverse" }
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"sentence": {
+		"props": {
+			"heading": "Something about",
+			"headingLevel": "h1",
+			"lead": "",
+			"label": "What it is about",
+			"placeholder": "a word or two"
+		},
+		"variants": {
+			"layout": "sentence"
+		}
+	},
+	"sentence-second": {
+		"props": {
+			"heading": "Find the one where",
+			"headingLevel": "h1",
+			"lead": "A few words from it will do.",
+			"placeholder": "something happens"
+		},
+		"variants": {
+			"layout": "sentence",
+			"ink": "second"
+		}
 	}
 }

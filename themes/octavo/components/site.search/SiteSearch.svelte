@@ -8,6 +8,10 @@
 	 * around the whole of it) over results set as ruled rows, a headline link over a serif passage, the way an archive
 	 * lists stories. Its behaviour is the runtime's and is untouched.
 	 *
+	 * Finish the sentence sets the heading as the start of a line and the box as the rest of it, at the size of a
+	 * headline on a cover ink, so that a search is written rather than filled in. What it finds lies on a sheet of the
+	 * page's own paper under it, each title large.
+	 *
 	 * It searches through the runtime: the site's pages that are not hidden from site search, indexed each time the site
 	 * is generated, or the search service the site's settings name. It runs a search a link sends in the address (?q=),
 	 * clears with Escape, starts afresh on another page, and comes back as the visitor left it with Back. Where the
@@ -34,6 +38,8 @@
 		emptyMessage = '',
 		noResultsMessage = '',
 		variant_tone = 'default',
+		variant_layout = 'box',
+		variant_ink = 'first',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -173,7 +179,7 @@
 </script>
 
 <section
-	class={['site-search', 'so-section', `site-search--tone-${variant_tone}`, so_o?.root, className]}
+	class={['site-search', 'so-section', `site-search--tone-${variant_tone}`, `site-search--layout-${variant_layout}`, variant_layout === 'sentence' && `site-search--ink-${variant_ink}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['site-search__inner', so_o?.container]}>
@@ -194,7 +200,7 @@
 			<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
 		{/if}
 		<form
-			class="site-search__form"
+			class={['site-search__form', so_o?.form]}
 			role="search"
 			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
 			aria-label={has(heading) ? undefined : text().searchLandmark}
@@ -227,9 +233,9 @@
 		<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
 		<p class="site-search__status" id={uid + '-status'} role="status" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{noResultsMessage || text().searchAdvice}{/if}{/if}</p>
 		{#if status === 'done' && found && shown}
-			<ol class="site-search__results" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
+			<ol class={['site-search__results', so_o?.results]} aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
 				{#each found.results as result (result.route)}
-					<li class="site-search__result">
+					<li class={['site-search__result', so_o?.result]}>
 						<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
 						<a class="site-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 							<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
@@ -274,6 +280,8 @@
 	}
 
 	.site-search__inner {
+		--search-scale: 100;
+		--search-size: calc(clamp(3rem, 1.2rem + 8.4vw, 9rem) * var(--search-scale) / 100);
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -367,6 +375,10 @@
 	.site-search__input:where(:focus-visible) {
 		outline: none;
 	}
+	/* The browser's own cross would stand beside the button that clears the box. */
+	.site-search__input::-webkit-search-cancel-button {
+		display: none;
+	}
 	.site-search__input::placeholder {
 		color: var(--search-quiet);
 		opacity: 1;
@@ -406,6 +418,7 @@
 
 	/* Results are ruled rows, as an archive lists stories: the headline link, then the passage. */
 	.site-search__results {
+		--search-result-scale: 100;
 		width: 100%;
 		max-width: var(--so-container-reading);
 		border-block-start: 1px solid var(--search-edge);
@@ -447,6 +460,152 @@
 		color: var(--search-quiet);
 		overflow-wrap: anywhere;
 	}
+	/*
+	 * Finish the sentence: the heading, then the box as the next words of it, on one ink. The box is only the line it is
+	 * written on. Each ink sets every colour the shared buttons and links read on a ground of its own.
+	 */
+	.site-search:where(.site-search--layout-sentence) {
+		--search-ground: var(--so-color-cover, var(--so-color-inverse));
+		--search-ink: var(--so-color-on-cover, var(--so-color-on-inverse));
+		--search-quiet: color-mix(in srgb, currentColor 78%, transparent);
+		--search-edge: currentColor;
+		--search-field: transparent;
+		--so-surface-ink: var(--search-ink);
+		--so-surface-ink-text: var(--search-ground);
+		--so-surface-ink-hover: color-mix(in srgb, var(--search-ink) 88%, var(--search-ground));
+		--so-surface-ink-secondary: var(--search-ink);
+		--so-surface-ink-secondary-edge: var(--search-ink);
+		padding-block: var(--so-space-xl) var(--so-space-2xl);
+		background-color: var(--search-ground);
+		color: var(--search-ink);
+	}
+	.site-search:where(.site-search--layout-sentence.site-search--ink-second) {
+		--search-ground: var(--so-color-cover-2, var(--so-color-inverse));
+		--search-ink: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.site-search:where(.site-search--layout-sentence.site-search--ink-third) {
+		--search-ground: var(--so-color-cover-3, var(--so-color-inverse));
+		--search-ink: var(--so-color-on-cover-3, var(--so-color-on-inverse));
+	}
+	:where(.site-search--layout-sentence) .site-search__eyebrow {
+		color: inherit;
+	}
+	.site-search__heading:where(.site-search--layout-sentence *) {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: var(--search-size);
+		line-height: 0.95;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.site-search__lead:where(.site-search--layout-sentence *) {
+		order: 1;
+	}
+	.site-search__form:where(.site-search--layout-sentence *) {
+		max-width: none;
+		margin-block-start: calc(-1 * var(--so-space-xs));
+	}
+	.site-search__label:where(.site-search--layout-sentence *) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.site-search__field:where(.site-search--layout-sentence *) {
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: var(--so-space-sm);
+		border: 0;
+		border-radius: 0;
+	}
+	.site-search__field:where(.site-search--layout-sentence *):where(:focus-within) {
+		outline: none;
+	}
+	.site-search__input:where(.site-search--layout-sentence *) {
+		flex: 1 1 12rem;
+		padding: 0 0 0.06em;
+		border-block-end: 3px solid currentColor;
+		border-radius: 0;
+		font-family: var(--so-text-display-family);
+		font-size: var(--search-size);
+		line-height: 1.1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.site-search__input:where(.site-search--layout-sentence *):where(:focus) {
+		outline: none;
+		border-block-end-width: 6px;
+		margin-block-end: -3px;
+	}
+	:where(.site-search--layout-sentence) .site-search__input::placeholder {
+		color: color-mix(in srgb, var(--search-ink) 62%, var(--search-ground));
+	}
+	.site-search__clear:where(.site-search--layout-sentence *) {
+		min-height: 48px;
+		align-self: flex-end;
+		padding-inline: 0;
+	}
+	/* Where the line is short the words have all of it, and the buttons stand under it. */
+	@media (max-width: 767.98px) {
+		.site-search__input:where(.site-search--layout-sentence *) {
+			flex-basis: 100%;
+		}
+		.site-search__clear:where(.site-search--layout-sentence *) {
+			order: 1;
+			margin-inline-start: auto;
+		}
+	}
+	.site-search__button:where(.site-search--layout-sentence *) {
+		border-radius: var(--so-radius-sm);
+	}
+	.site-search__status:where(.site-search--layout-sentence *) {
+		order: 2;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	.site-search__results:where(.site-search--layout-sentence *) {
+		order: 3;
+		box-sizing: border-box;
+		max-width: none;
+		padding-inline: clamp(1.25rem, 4vw, 4rem);
+		border-block-start: 0;
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+		--search-quiet: var(--so-color-muted);
+		--so-surface-ink: var(--so-color-focus);
+		--so-surface-ink-text: var(--so-color-background);
+		--so-surface-ink-hover: var(--so-color-focus);
+		--so-surface-ink-secondary: var(--so-color-text);
+		--so-surface-ink-secondary-edge: var(--so-color-text);
+	}
+	.site-search__result:where(.site-search--layout-sentence *) {
+		padding-block: var(--so-space-lg);
+	}
+	.site-search__result:where(.site-search--layout-sentence *):where(:last-child) {
+		border-block-end: 0;
+	}
+	.site-search__link:where(.site-search--layout-sentence *) {
+		font-family: var(--so-text-h1-family);
+		font-size: calc(var(--so-text-h1-size) * 0.85 * var(--search-result-scale) / 100);
+		line-height: 1.08;
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-decoration: none;
+		text-wrap: balance;
+	}
+	.site-search__excerpt:where(.site-search--layout-sentence *) {
+		max-width: 44em;
+	}
+	@media (hover: hover) {
+		.site-search__link:where(.site-search--layout-sentence *):where(:hover) {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+		}
+	}
+
 	/* The searched words are marked by a tint and an underline, so the mark is never colour alone. */
 	.site-search__link :global(mark),
 	.site-search__excerpt :global(mark) {

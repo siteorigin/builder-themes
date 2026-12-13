@@ -2,7 +2,7 @@
   "componentId": "faq.list",
   "contractVersion": 1,
   "name": "FAQ",
-  "description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications.",
+  "description": "Expandable rows, each a heading that opens to formatted text: frequently asked questions, a syllabus, an itinerary or specifications. With its answers shown, the questions stand in two columns under a large heading, for a handful of short answers, with an illustration beside them if you add one. Answers large turns that round: each question is a small line, and the first words of its answer are the headline.",
   "category": "conversion",
   "tags": [
     "faq",
@@ -180,6 +180,15 @@
       "label": "Include in FAQ structured data",
       "default": true,
       "description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+    },
+    "image": {
+      "type": "image",
+      "label": "Illustration",
+      "default": {
+        "assetId": null,
+        "alt": ""
+      },
+      "description": "Shown only with the answers shown: a drawing that stands beside the questions and reaches up over the band above. A picture cut out of its background looks best. Complete with no picture."
     }
   },
   "copyFields": [
@@ -187,7 +196,8 @@
     "heading",
     "lead",
     "items.question",
-    "items.answer"
+    "items.answer",
+    "image"
   ],
   "outline": {
     "root": {
@@ -315,6 +325,34 @@
               "label": "Equal"
             }
           ]
+        },
+        "pictureShare": {
+          "css": "--faq-picture-split",
+          "kind": "number",
+          "label": "Picture width",
+          "description": "How many elevenths of the width the picture takes beside the answers, from tablet up.",
+          "min": 3,
+          "max": 6,
+          "step": 1,
+          "default": 5,
+          "presets": [
+            {
+              "value": 3,
+              "label": "Small picture"
+            },
+            {
+              "value": 4,
+              "label": "Wide answers"
+            },
+            {
+              "value": 5,
+              "label": "Standard"
+            },
+            {
+              "value": 6,
+              "label": "Wide picture"
+            }
+          ]
         }
       }
     },
@@ -346,7 +384,9 @@
     "list": {
       "nodeId": "list",
       "label": "List",
-      "styleControls": []
+      "styleControls": [
+        "gap"
+      ]
     },
     "item": {
       "nodeId": "item",
@@ -364,7 +404,8 @@
       "nodeId": "summary",
       "label": "Question row",
       "styleControls": [
-        "paddingBlock"
+        "paddingBlock",
+        "minHeight"
       ],
       "list": "items"
     },
@@ -386,6 +427,15 @@
         "maxWidth"
       ],
       "list": "items"
+    },
+    "image": {
+      "nodeId": "image",
+      "label": "Illustration",
+      "styleControls": [
+        "objectFit",
+        "objectPosition",
+        "marginBlockStart"
+      ]
     }
   },
   "handles": [
@@ -400,6 +450,18 @@
       ],
       "of": 12,
       "sizing": "tracks"
+    },
+    {
+      "kind": "split",
+      "label": "Picture and answers",
+      "part": "container",
+      "variable": "pictureShare",
+      "between": [
+        "image",
+        "list"
+      ],
+      "of": 11,
+      "sizing": "space"
     }
   ],
   "variantAxes": {
@@ -416,6 +478,22 @@
         },
         "inverse": {
           "label": "Dark"
+        }
+      }
+    },
+    "layout": {
+      "label": "Layout",
+      "prop": "variant_layout",
+      "default": "rows",
+      "options": {
+        "rows": {
+          "label": "Questions that open"
+        },
+        "open": {
+          "label": "Answers shown"
+        },
+        "answers": {
+          "label": "Answers large"
         }
       }
     }
