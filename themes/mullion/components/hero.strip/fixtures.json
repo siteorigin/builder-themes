@@ -18,7 +18,7 @@
 			},
 			"heading": "Mira Field",
 			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
-			"caption": "A test strip. The fourth step is the right one.",
+			"caption": "At six seconds the detail in the hair begins to show.",
 			"steps": 3,
 			"rightStep": 2
 		}
@@ -31,9 +31,10 @@
 			},
 			"heading": "Mira Field",
 			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
-			"caption": "A test strip. The fourth step is the right one.",
+			"caption": "A longer exposure. The last step gives the best print.",
 			"steps": 9,
-			"rightStep": 9
+			"rightStep": 9,
+			"exposure": 10
 		}
 	},
 	"no-picture": {
@@ -44,7 +45,7 @@
 			},
 			"heading": "Mira Field",
 			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
-			"caption": ""
+			"caption": "A caption left behind when the picture is cleared."
 		}
 	},
 	"title-only": {
@@ -65,7 +66,7 @@
 				"alt": "The photographer looking straight into the lens"
 			},
 			"heading": "Alexandrina Featherstonehaugh-Montgomery and the people she photographs",
-			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition. She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
+			"lead": "Her portraits start as small proofs pinned to the wall. Only when the sitter has picked a frame does she make a full print, testing it in the light of the room where it will hang.",
 			"caption": "A test strip. The fourth step is the right one."
 		}
 	},
@@ -111,6 +112,87 @@
 			"content": {
 				"base": {
 					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"heading": "",
+			"caption": "",
+			"lead": ""
+		}
+	},
+	"first-on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ph-mira-strip",
+				"alt": "The photographer looking straight into the lens"
+			},
+			"heading": "Mira Field",
+			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
+			"caption": "The unaltered frame comes first.",
+			"rightStep": 1,
+			"steps": 9
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"var:lineWeight": 1
+				}
+			}
+		}
+	},
+	"no-scale": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ph-mira-strip",
+				"alt": "The photographer looking straight into the lens"
+			},
+			"exposure": 0,
+			"heading": "",
+			"lead": "",
+			"caption": "A contact print from the first roll of film."
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"var:lineWeight": 0
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ph-mira-strip",
+				"alt": "المصورة تنظر إلى العدسة"
+			},
+			"heading": "ميرا فيلد",
+			"lead": "بدأت ميرا رحلتها في غرفة الطباعة قبل أن تتجه إلى التصوير.",
+			"caption": "التعريض الرابع هو الأقرب إلى الأصل.",
+			"steps": 9,
+			"rightStep": 4,
+			"exposure": 10
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"var:lineWeight": 4
 				}
 			}
 		}

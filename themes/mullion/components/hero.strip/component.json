@@ -2,7 +2,7 @@
 	"componentId": "hero.strip",
 	"contractVersion": 1,
 	"name": "Test strip",
-	"description": "One photograph across the window in steps of exposure, too pale to too dark with one step just right, as a printmaker proves a print, and the title and words under it. For a photographer, a printmaker or anyone who works by trying.",
+	"description": "A photograph divided into exposures, with a ring around the best print. Follow it with a title and a short introduction.",
 	"category": "hero",
 	"tags": [
 		"photographer",
@@ -34,12 +34,12 @@
 		},
 		"rightStep": {
 			"type": "number",
-			"label": "The right one",
+			"label": "True exposure",
 			"default": 4,
 			"min": 1,
 			"max": 9,
 			"step": 1,
-			"description": "Which step, counted from the start, shows the picture exactly as it is."
+			"description": "The step that shows the original photograph, counting from the start. If you choose fewer steps, the last one is used."
 		},
 		"exposure": {
 			"type": "number",
@@ -48,7 +48,7 @@
 			"min": 0,
 			"max": 10,
 			"step": 1,
-			"description": "The seconds written under the steps, adding up from the first. At 0 nothing is written."
+			"description": "Seconds added at each step. Set to zero to hide the scale."
 		},
 		"caption": {
 			"type": "string",
@@ -58,7 +58,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Who you are",
+			"default": "Mira Field",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -151,6 +151,34 @@
 						{
 							"value": 0.28,
 							"label": "Strong"
+						}
+					]
+				},
+				"lineWeight": {
+					"css": "--strip-line",
+					"kind": "number",
+					"label": "Paper between steps",
+					"description": "Width of each dividing line in pixels.",
+					"min": 0,
+					"max": 4,
+					"step": 1,
+					"default": 2,
+					"presets": [
+						{
+							"value": 0,
+							"label": "None"
+						},
+						{
+							"value": 1,
+							"label": "Fine"
+						},
+						{
+							"value": 2,
+							"label": "Original"
+						},
+						{
+							"value": 4,
+							"label": "Broad"
 						}
 					]
 				}
@@ -247,6 +275,38 @@
 			"sizing": "tracks"
 		}
 	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"figure",
+					"caption"
+				]
+			]
+		}
+	},
 	"copyFields": [
 		"heading",
 		"lead",
@@ -259,28 +319,70 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
+					"kind": "element",
+					"id": "figure",
+					"tag": "figure",
+					"children": [
+						{
+							"kind": "text",
+							"id": "caption",
+							"tag": "figcaption",
+							"text": {
+								"$prop": "caption"
+							},
+							"when": {
+								"$prop": "caption"
+							}
+						}
+					],
 					"when": {
-						"$prop": "heading"
+						"$prop": "image"
 					}
 				},
 				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					},
-					"when": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "content",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "headingColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "leadColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						}
+					]
 				}
 			]
 		}
