@@ -295,11 +295,14 @@ function aDoorForEachEnding(o: { id: string; name: string; description: string; 
 /** The articles by the one paragraph of each worth having: the passage itself, then whose it is and where the rest is. */
 function oneParagraphEach(o: { id: string; name: string; description: string; lead: string; rest: string; close: Close }): CollectionLayout {
   return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: ['index', 'articles', 'insights', 'list'], target: 'archive', kind: 'editorial' }, (b) => {
-    const passage = b.el('passage', 'div', { name: 'Article', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { color: tok('color.brand') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
-      b.text('passage-words', 'p', { $item: 'field.passage' } as never, { name: 'One paragraph', when: { $item: 'field.passage' } as never, styles: { base: { textStyle: tok('text.h2'), fontWeight: '400', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '8', columnStart: '5', order: '2' } } }),
-      b.el('passage-from', 'div', { name: 'Where it is from', styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0' }, desktop: { columnSpan: '3', customCss: 'padding-block-start: 0.5rem' } } }, [
-        b.text('passage-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.body'), fontWeight: '600', customCss: 'text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-wrap: balance' } }),
-        b.text('passage-author', 'p', { $item: 'author' } as never, { name: 'Written by', when: { $item: 'author' } as never, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+    const passage = b.el('passage', 'div', { name: 'Article', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.md'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { color: tok('color.brand') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'center' } } }, [
+      b.image('passage-object', { $item: 'field.object' } as never, { name: 'What it looks like', when: { $item: 'field.object' } as never, styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover', customCss: 'display: block' }, desktop: { columnSpan: '6' } } }),
+      b.el('passage-side', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0' }, desktop: { columnSpan: '6', customCss: 'padding-inline-start: var(--so-grid-gutter)' } } }, [
+        b.text('passage-words', 'p', { $item: 'field.passage' } as never, { name: 'One paragraph', when: { $item: 'field.passage' } as never, styles: { base: { textStyle: tok('text.h2'), fontWeight: '400', customCss: 'text-wrap: pretty' } } }),
+        b.el('passage-from', 'div', { name: 'Where it is from', styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0' } } }, [
+          b.text('passage-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.body'), fontWeight: '600', customCss: 'text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-wrap: balance' } }),
+          b.text('passage-author', 'p', { $item: 'author' } as never, { name: 'Written by', when: { $item: 'author' } as never, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+        ])
       ])
     ]);
     return [
@@ -307,7 +310,7 @@ function oneParagraphEach(o: { id: string; name: string; description: string; le
         b.el('index-column', 'div', { name: 'Articles', styles: { base: column({ gap: tok('space.2xl') }), desktop: { gap: tok('space.3xl') } } }, [
           b.text('lead', 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.display'), maxWidth: '14em', customCss: 'letter-spacing: -0.04em; text-wrap: balance' } }),
           each(b, 'each', 'Articles', { $archive: true }, passage),
-          b.text('rest', 'p', o.rest, { name: 'What these are', styles: { base: { textStyle: tok('text.small'), color: tok('color.muted'), maxWidth: '34rem' }, desktop: { customCss: 'margin-inline-start: calc((100% + var(--so-grid-gutter)) / 3)' } } })
+          b.text('rest', 'p', o.rest, { name: 'What these are', styles: { base: { textStyle: tok('text.small'), color: tok('color.muted'), maxWidth: '34rem' } } })
         ])
       ]),
       closingBand(b, { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT, note: 'We reply by email.' }, false, true)
@@ -484,7 +487,7 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   oneParagraphEach({
     id: 'law-firm-insight-archive',
     name: 'Law firm: insights index',
-    description: 'The one paragraph of each article worth having, set large, with the article’s title and author beside it and the whole of it a link, then a closing band to contact the firm.',
+    description: 'The one paragraph of each article worth having, set large beside a picture of what it means, with the article’s title and author under it and the whole of it a link, then a closing band to contact the firm.',
     lead: 'If you only read one paragraph of each.',
     rest: 'These are general points, not advice on your own matter. Your own paperwork may have something quite different to say.',
     close: { heading: 'Questions about your own situation?', lead: 'An article can only explain the general position. Tell the firm what has happened and it will say whether it can help.', label: 'Contact the firm' }

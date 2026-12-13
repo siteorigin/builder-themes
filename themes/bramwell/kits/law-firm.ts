@@ -572,6 +572,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           },
           fields: {
             passage: { type: 'string', label: 'One paragraph', multiline: true, description: 'The paragraph worth having if they read no further. Set large on the insights page.' },
+            object: { type: 'image', label: 'What it looks like', default: { assetId: null, alt: '' }, description: 'On the insights page, the paragraph’s picture: an ordinary thing that shows what it means.' },
             sayLead: { type: 'string', label: 'Before the words', description: 'The line that introduces them: “You can begin with this.”' },
             sayThis: { type: 'string', label: 'Something to say', multiline: true, description: 'What a reader could say to a solicitor, just as it is. Set large at the top of the article.' },
             takeThis: { type: 'string', label: 'Something to say when they ring', multiline: true, description: 'At the end of the article.' }
@@ -593,6 +594,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             excerpt: 'Start with the agreement and the most recent email. If something has to happen by a particular date, have that to hand too.',
             featuredImage: sampleRef('bring-papers'),
             values: {
+              object: sampleRef('march-ringed'),
               passage: 'If you are not sure when something happened, say so. A rough date is useful. A precise one you have had to guess can be rather unhelpful.',
               sayLead: 'You can begin with this.',
               sayThis: '“I’ve got the agreement. I’ve got most of the emails. I’m a bit hazy about which came first.”',
@@ -625,6 +627,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Helen Marsh' }],
             excerpt: 'The rent is usually easy to find. The cost of looking after the building can take a little longer. Here are five places worth a second read.',
             values: {
+              object: sampleRef('roof-lift-bins'),
               passage: 'The rent may be perfectly clear. Find out what else you are being asked to pay towards the building, and how that amount is worked out.',
               sayLead: 'You can put it this plainly.',
               sayThis: '“I know what the rent is. I don’t know what I’m paying towards the roof.”',
@@ -654,6 +657,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ingrid Solberg' }],
             excerpt: 'Choosing somebody to carry out a will is a decision of its own. It is worth having the conversation before you put their name down.',
             values: {
+              object: sampleRef('drawer-for-jo'),
               passage: 'Someone may be very happy to receive your piano and rather less keen to sort out your affairs. You can ask different people to do those two things.',
               sayLead: 'It is quite all right to say this.',
               sayThis: '“I know who I’d like to leave things to. I haven’t the faintest idea who’d be willing to sort it all out.”',

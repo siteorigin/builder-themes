@@ -4,7 +4,7 @@
  * a general-information note that makes no promise about investments.
  */
 import type { CollectionLayout } from '@catalogue/content';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { closingBand, column, each, entryLayout, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, QUIET, wayBack, type B } from './entry';
 import { recordArchiveLayout } from './law-firm';
@@ -152,7 +152,7 @@ function blankStatement(): CollectionLayout {
   return collectionLayout({
     id: 'financial-adviser-resource-archive',
     name: 'Financial adviser: resources index',
-    description: 'A statement with its amounts still to find: under each guide, the figures it helps with and a blank line for each, then a closing band to arrange an introduction.',
+    description: 'A sum on the back of an envelope, as far as somebody got with it, then a statement with its amounts still to find: under each guide, the figures it helps with and a blank line for each, then a closing band to arrange an introduction.',
     tags: ['index', 'articles', 'guides', 'list'],
     target: 'archive',
     kind: 'editorial'
@@ -171,9 +171,13 @@ function blankStatement(): CollectionLayout {
       ])
     ]);
     return [
-      b.el('index', 'section', { name: 'Figures to find', styles: { base: { ...INTRO_GROUND, paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
+      // The sum everybody has done on the back of something, as far as they got with it.
+      b.el('sum', 'section', { name: 'A sum on an envelope', styles: { base: { ...INTRO_GROUND, customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' } } }, [
+        b.image('sum-picture', sampleImage('envelope-canoe'), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: '9/5', objectFit: 'cover', objectPosition: '100% 50%', customCss: 'display: block; grid-column: 1; grid-row: 1; max-height: 76rem' }, tablet: { aspectRatio: '2/1', customCss: 'display: block; grid-column: 1; grid-row: 2' }, phone: { aspectRatio: '1/1', objectPosition: '100% 50%', customCss: 'display: block; grid-column: 1; grid-row: 2' } } }),
+        b.text('lead', 'p', 'Figures worth finding out.', { name: 'Lead', styles: { base: { textStyle: tok('text.display'), color: '#F1F7F2', customCss: 'grid-column: 1; grid-row: 1; width: 48vw; padding-block-start: clamp(2rem, 4.5vw, 5.5rem); padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2)); font-size: clamp(3.25rem, 6vw, 5rem); line-height: 0.98; text-wrap: balance' }, tablet: { color: 'inherit', textStyle: tok('text.display'), paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.xl'), customCss: 'grid-column: 1; grid-row: 1; width: auto; text-wrap: balance' }, phone: { color: 'inherit', textStyle: tok('text.display'), paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.lg'), customCss: 'grid-column: 1; grid-row: 1; width: auto; text-wrap: balance' } } })
+      ]),
+      b.el('index', 'section', { name: 'Figures to find', styles: { base: { ...INTRO_GROUND, paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
         b.el('index-column', 'div', { name: 'Figures to find', styles: { base: column({ gap: tok('space.2xl') }), desktop: { gap: tok('space.3xl') } } }, [
-          b.text('lead', 'p', 'Figures worth finding out.', { name: 'Lead', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
           each(b, 'each', 'Guides', { $archive: true }, guide),
           b.text('rest', 'p', 'The blanks are yours to think about: nothing is typed or kept here. The guides are general information, not advice on your own circumstances.', { name: 'What the blanks are', styles: { base: { textStyle: tok('text.body'), maxWidth: '34em', customCss: QUIET }, desktop: { customCss: `${QUIET}; margin-inline-start: calc((100% + var(--so-grid-gutter)) / 3)` } } })
         ])
