@@ -3163,5 +3163,581 @@
 				}
 			}
 		}
+	},
+	"compact-index": {
+		"props": {
+			"eyebrow": "Work",
+			"heading": "Selected work",
+			"lead": "Projects and series from the last three years.",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "A baker kneads dough on a floury bench beside a window"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "A man in a knitted cardigan holding a mug by the window"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Terracotta roofs fading into the morning haze"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Early light over the counter and hanging lamps of an empty café"
+					},
+					"category": "Commercial"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted",
+			"phone": "rows"
+		}
+	},
+	"compact-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أعمال",
+			"heading": "أعمال مختارة",
+			"lead": "مشاريع وسلاسل من السنوات الثلاث الأخيرة.",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "مخبز عند السادسة",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "A baker kneads dough on a floury bench beside a window"
+					},
+					"category": "توثيقي"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "بيت في الصباح",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "بورتريه"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "غرفة الطلاء",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
+					},
+					"category": "طبيعة صامتة"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "مد وجزر",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
+					},
+					"category": "منظر طبيعي"
+				}
+			]
+		},
+		"variants": {
+			"layout": "masonry",
+			"tone": "inverse",
+			"phone": "rows"
+		}
+	},
+	"mounted": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"heading": "Along the tideline",
+			"showReadMore": true,
+			"readMoreLabel": "See this print",
+			"imageShape": "1/1",
+			"imageFit": "contain",
+			"columns": "2",
+			"items": [
+				{
+					"id": "cliff",
+					"title": "Cliff path",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/cliff"
+					},
+					"category": "Tide",
+					"dateLabel": "2025",
+					"date": "2025-09-01",
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls circle a cliff face drawn in layers of ink blue and cream."
+					}
+				},
+				{
+					"id": "shore",
+					"title": "Shore",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/shore"
+					},
+					"category": "Tide",
+					"dateLabel": "2025",
+					"date": "2025-07-01",
+					"image": {
+						"assetId": "@media:ac-tide-3",
+						"alt": "Blue wave lines follow the long curve of a grey shore."
+					}
+				}
+			]
+		}
+	},
+	"sequence-with-note": {
+		"variants": {
+			"layout": "sequence"
+		},
+		"props": {
+			"heading": "Concept projects",
+			"lead": "Unbuilt studies. Each says what it is for, where it would stand, and what we would need to know to build it.",
+			"imageShape": "auto",
+			"showExcerpt": true,
+			"showCategories": false,
+			"showDate": false,
+			"linkLabel": "All projects",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/projects/"
+			},
+			"items": [
+				{
+					"id": "project-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/1"
+					},
+					"title": "Meadow House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a long, low house on a sloping meadow, one room deep so every room has light on two sides.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A low timber house lit from within at dusk"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/2"
+					},
+					"title": "Courtyard Extension",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a glazed room that turns the end of a brick terrace into a courtyard.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/3"
+					},
+					"title": "Terrace House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a house that steps down a hillside, each room opening onto its own terrace.",
+					"image": {
+						"assetId": "@media:ar-terrace-1",
+						"alt": "A concrete and timber house stepping down a hillside"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/4"
+					},
+					"title": "Corner Bakery",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a small shopfront that is mostly window, with a lime plaster counter inside.",
+					"image": {
+						"assetId": "@media:ar-corner-1",
+						"alt": "A corner shopfront with tall windows at dusk"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "project-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/5"
+					},
+					"title": "Workshop Studio",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a studio raised above a workshop yard, under a single zinc roof.",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "A timber studio raised above a workshop yard"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "project-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/6"
+					},
+					"title": "Orchard Pavilion",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for an open timber pavilion and a long table in a village orchard.",
+					"image": {
+						"assetId": "@media:ar-orchard-1",
+						"alt": "An open timber pavilion among fruit trees in the evening"
+					},
+					"category": "Community"
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"items": []
+		}
+	},
+	"title-only": {
+		"variants": {
+			"layout": "text"
+		},
+		"props": {
+			"heading": "Index",
+			"showExcerpt": false,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "A baker kneads dough on a floury bench beside a window"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "A man in a knitted cardigan holding a mug by the window"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Terracotta roofs fading into the morning haze"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Early light over the counter and hanging lamps of an empty café"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "post-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/7"
+					},
+					"title": "The long house",
+					"date": "2025-01-15",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A low timber house lit from within at dusk"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "post-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/8"
+					},
+					"title": "Courtyard extension",
+					"date": "2025-03-03",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "A low glazed extension opening onto a brick terrace’s back garden"
+					},
+					"category": "Residential"
+				}
+			],
+			"showDate": false,
+			"showCategories": false,
+			"showAuthor": false,
+			"showReadMore": false
+		}
+	},
+	"narrow-index": {
+		"variants": {
+			"layout": "sequence",
+			"phone": "rows"
+		},
+		"props": {
+			"heading": "Along the tideline",
+			"showReadMore": true,
+			"readMoreLabel": "See this print",
+			"imageShape": "1/1",
+			"imageFit": "contain",
+			"columns": "2",
+			"items": [
+				{
+					"id": "cliff",
+					"title": "Cliff path",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/cliff"
+					},
+					"category": "Tide",
+					"dateLabel": "2025",
+					"date": "2025-09-01",
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls circle a cliff face drawn in layers of ink blue and cream."
+					}
+				},
+				{
+					"id": "shore",
+					"title": "Shore",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.org/shore"
+					},
+					"category": "Tide",
+					"dateLabel": "2025",
+					"date": "2025-07-01",
+					"image": {
+						"assetId": "@media:ac-tide-3",
+						"alt": "Blue wave lines follow the long curve of a grey shore."
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"maxWidth": "28rem"
+				}
+			}
+		}
 	}
 }
