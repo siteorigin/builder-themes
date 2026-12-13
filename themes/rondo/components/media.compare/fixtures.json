@@ -1,0 +1,213 @@
+{
+	"press": {
+		"props": {
+			"firstImage": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+			"secondImage": {
+				"assetId": "@media:fs-kettle-made",
+				"alt": "The Kettle & Fold mark, its left half flat artwork and its right half printed on creased kraft paper"
+			}
+		},
+		"variants": { "tone": "default", "shape": "square", "layout": "split" }
+	},
+	"tins": {
+		"props": {
+			"firstImage": { "assetId": "@media:ar-tern-blue", "alt": "The front of a pale blue tea tin: the black tern, the name and a slanted cobalt block" },
+			"secondImage": { "assetId": "@media:ar-tern-cream", "alt": "The front of a cream tea tin: the black tern, the name and a slanted red block" },
+			"eyebrow": "Tern & Co.",
+			"heading": "One bird, two tins",
+			"lead": "The bird stays in the same place. The block of colour climbs the tin at exactly the same angle.",
+			"firstLabel": "Blue",
+			"firstNote": "Cobalt on the light blue tin.",
+			"secondLabel": "Cream",
+			"secondNote": "Red ink on the cream tin.",
+			"start": 37
+		},
+		"variants": { "tone": "brand", "shape": "print", "layout": "split" }
+	},
+	"paired": {
+		"props": {
+			"firstImage": { "assetId": "@media:ar-tern-blue", "alt": "The front of a pale blue tea tin: the black tern, the name and a slanted cobalt block" },
+			"secondImage": { "assetId": "@media:ar-tern-cream", "alt": "The front of a cream tea tin: the black tern, the name and a slanted red block" },
+			"eyebrow": "Tern & Co.",
+			"heading": "One bird, two tins",
+			"lead": "The bird stays in the same place. The block of colour climbs the tin at exactly the same angle.",
+			"firstLabel": "Blue",
+			"firstNote": "Cobalt on the light blue tin.",
+			"secondLabel": "Cream",
+			"secondNote": "Red ink on the cream tin."
+		},
+		"variants": { "layout": "pair", "shape": "print", "tone": "muted" }
+	},
+	"shutter": {
+		"props": {
+			"firstImage": { "assetId": "@media:fs-lowtide-mark", "alt": "The Lowtide mark, half a spoked wheel over two waves, in orange on navy" },
+			"secondImage": {
+				"assetId": "@media:fs-lowtide-made",
+				"alt": "The Lowtide mark, its left half flat artwork and its right half sprayed across a ribbed navy shutter"
+			},
+			"eyebrow": "Low Tide",
+			"heading": "A sun across the ribs",
+			"lead": "Take the same drawing from the screen to a corrugated shutter.",
+			"firstNote": "Two strokes of the same width.",
+			"secondLabel": "On the shutter",
+			"secondNote": "The shadow runs through the waves."
+		},
+		"variants": { "layout": "wide", "tone": "inverse", "shape": "landscape" }
+	},
+	"film": {
+		"props": {
+			"firstImage": { "assetId": "@media:fc-kiln-wait", "alt": "A potter on a low stool, waiting across a dark workshop from a closed kiln" },
+			"secondImage": { "assetId": "@media:fc-kiln-lid", "alt": "Orange light through the narrow gap of an opening kiln" },
+			"eyebrow": "Kiln Season",
+			"heading": "The kiln opens",
+			"lead": "Two frames taken either side of the cut.",
+			"firstLabel": "Before",
+			"firstNote": "The workshop is still.",
+			"secondLabel": "After",
+			"secondNote": "Light comes up from the kiln."
+		},
+		"variants": { "layout": "wide", "shape": "wide", "tone": "inverse" }
+	},
+	"first": {
+		"props": {
+			"firstImage": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+			"secondImage": {
+				"assetId": "@media:fs-kettle-made",
+				"alt": "The Kettle & Fold mark, its left half flat artwork and its right half printed on creased kraft paper"
+			},
+			"start": 100
+		},
+		"overrides": { "container": { "base": { "var:copyShare": 3 } } }
+	},
+	"second": {
+		"props": {
+			"firstImage": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+			"secondImage": {
+				"assetId": "@media:fs-kettle-made",
+				"alt": "The Kettle & Fold mark, its left half flat artwork and its right half printed on creased kraft paper"
+			},
+			"start": 0
+		},
+		"overrides": { "container": { "base": { "var:copyShare": 7 } } }
+	},
+	"labels-only": {
+		"props": {
+			"firstImage": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+			"secondImage": {
+				"assetId": "@media:fs-kettle-made",
+				"alt": "The Kettle & Fold mark, its left half flat artwork and its right half printed on creased kraft paper"
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"firstNote": "",
+			"secondNote": "",
+			"controlLabel": ""
+		}
+	},
+	"unlabelled": {
+		"props": {
+			"firstImage": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+			"secondImage": {
+				"assetId": "@media:fs-kettle-made",
+				"alt": "The Kettle & Fold mark, its left half flat artwork and its right half printed on creased kraft paper"
+			},
+			"firstLabel": "",
+			"secondLabel": "",
+			"firstNote": "",
+			"secondNote": ""
+		}
+	},
+	"no-first-label": {
+		"props": {
+			"firstImage": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+			"secondImage": {
+				"assetId": "@media:fs-kettle-made",
+				"alt": "The Kettle & Fold mark, its left half flat artwork and its right half printed on creased kraft paper"
+			},
+			"firstLabel": "",
+			"firstNote": ""
+		}
+	},
+	"text-only": { "props": { "eyebrow": "", "heading": "Print at full size", "lead": "" } },
+	"empty": { "props": { "eyebrow": "", "heading": "", "lead": "" } },
+	"one": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"firstImage": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" }
+		}
+	},
+	"second-only": {
+		"props": {
+			"secondImage": {
+				"assetId": "@media:fs-kettle-made",
+				"alt": "The Kettle & Fold mark, its left half flat artwork and its right half printed on creased kraft paper"
+			}
+		},
+		"variants": { "layout": "pair", "tone": "brand" }
+	},
+	"mixed": {
+		"props": {
+			"firstImage": { "assetId": "@media:ar-tern-cream", "alt": "The front of a cream tea tin: the black tern, the name and a slanted red block" },
+			"secondImage": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens in violet, lime and black pinned to a studio wall" },
+			"heading": "From the tin to the wall",
+			"eyebrow": "In use",
+			"lead": "",
+			"firstLabel": "Package",
+			"firstNote": "",
+			"secondLabel": "Poster",
+			"secondNote": ""
+		},
+		"variants": { "layout": "pair", "shape": "landscape" }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"firstImage": { "assetId": "@media:ar-tern-blue", "alt": "The front of a pale blue tea tin: the black tern, the name and a slanted cobalt block" },
+			"secondImage": { "assetId": "@media:ar-tern-cream", "alt": "The front of a cream tea tin: the black tern, the name and a slanted red block" },
+			"eyebrow": "لونان",
+			"heading": "الطائر نفسه",
+			"lead": "يتغير الحبر وتبقى العلامة في الموضع نفسه على كل عبوة.",
+			"firstLabel": "أزرق",
+			"firstNote": "أزرق فاتح",
+			"secondLabel": "أحمر",
+			"secondNote": "لون العاج",
+			"start": 26,
+			"controlLabel": "قارن الصورتين"
+		},
+		"variants": { "tone": "inverse", "shape": "print" }
+	},
+	"long-labels": {
+		"props": {
+			"firstImage": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+			"secondImage": {
+				"assetId": "@media:fs-kettle-made",
+				"alt": "The Kettle & Fold mark, its left half flat artwork and its right half printed on creased kraft paper"
+			},
+			"heading": "Letterpress printing on uncoated paper for the smallest applications",
+			"firstLabel": "FirstVersionOfTheHandPrintedBagsForTheSaturdayMarket",
+			"secondLabel": "SecondEditionOfTheHandPrintedBagsForTheSaturdayMarket",
+			"secondNote": "A sheet with a much more open grain takes a little less of the ink, for a softer edge to the bread mark."
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"firstImage": { "assetId": "@media:fs-kettle-mark", "alt": "The Kettle & Fold mark, an upright and two leaves forming a K, in brown on kraft" },
+			"secondImage": {
+				"assetId": "@media:fs-kettle-made",
+				"alt": "The Kettle & Fold mark, its left half flat artwork and its right half printed on creased kraft paper"
+			},
+			"eyebrow": "印刷テスト",
+			"heading": "画面から紙へ",
+			"lead": "同じ図案のデータと印刷の仕上がりを見比べる。",
+			"firstLabel": "原稿",
+			"firstNote": "単色の図案。",
+			"secondLabel": "印刷",
+			"secondNote": "紙の手触り。"
+		},
+		"variants": { "tone": "muted" }
+	}
+}

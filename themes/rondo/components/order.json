@@ -37,6 +37,7 @@
 	"media.sequence",
 	"media.frames",
 	"media.variants",
+	"media.compare",
 	"media.carousel",
 	"media.video",
 	"media.audio",
