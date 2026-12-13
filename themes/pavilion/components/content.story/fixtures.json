@@ -6,7 +6,7 @@
 				"type": "url",
 				"target": "https://example.com/stories"
 			},
-			"lead": "A lamp, a chair and the question we ask about both.",
+			"lead": "A toaster, a chair and the question we ask about both.",
 			"author": "The repair workshop volunteers",
 			"date": "November 4, 2026",
 			"aboutLabel": "Repair workshop",
@@ -16,7 +16,7 @@
 			},
 			"image": {
 				"assetId": "@media:charity-repair",
-				"alt": "Volunteers repairing a lamp at a workbench"
+				"alt": "A volunteer opening a toaster at the workbench beside a bicycle wheel"
 			}
 		}
 	},
@@ -33,7 +33,7 @@
 	},
 	"no-author-no-headings": {
 		"props": {
-			"lead": "Notes from the first week of planting.",
+			"lead": "Notes from the first Thursday back at the repair bench.",
 			"body": [
 				{
 					"type": "p",
@@ -140,7 +140,7 @@
 				"type": "url",
 				"target": "https://example.com/stories"
 			},
-			"lead": "A lamp, a chair and the question we ask about both.",
+			"lead": "A toaster, a chair and the question we ask about both.",
 			"author": "The repair workshop volunteers",
 			"date": "November 4, 2026",
 			"aboutLabel": "Repair workshop",
@@ -150,7 +150,7 @@
 			},
 			"image": {
 				"assetId": "@media:charity-repair",
-				"alt": "Volunteers repairing a lamp at a workbench"
+				"alt": "A volunteer opening a toaster at the workbench beside a bicycle wheel"
 			}
 		},
 		"overrides": {
@@ -168,7 +168,7 @@
 				"type": "url",
 				"target": "https://example.com/stories"
 			},
-			"lead": "A lamp, a chair and the question we ask about both.",
+			"lead": "A toaster, a chair and the question we ask about both.",
 			"author": "The repair workshop volunteers",
 			"date": "November 4, 2026",
 			"aboutLabel": "Repair workshop",
@@ -178,7 +178,7 @@
 			},
 			"image": {
 				"assetId": "@media:charity-repair",
-				"alt": "Volunteers repairing a lamp at a workbench"
+				"alt": "A volunteer opening a toaster at the workbench beside a bicycle wheel"
 			}
 		},
 		"overrides": {
@@ -216,6 +216,274 @@
 					"maxWidth": "800px"
 				}
 			}
+		}
+	},
+	"garden": {
+		"variants": {
+			"layout": "reading",
+			"tone": "page"
+		},
+		"props": {
+			"heading": "The first harvest",
+			"lead": "Our first crop of carrots went straight to the kitchen.",
+			"author": "Saturday garden group",
+			"aboutLabel": "Join the garden group",
+			"aboutLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "It took a whole morning to lift the carrots. We washed them in a bucket by the gate."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Enough for the table"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "On Wednesday, the kitchen team turned them into soup. A few went home in school lunch boxes."
+						}
+					]
+				}
+			]
+		}
+	},
+	"caption": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"backLabel": "All stories",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			},
+			"lead": "A toaster, a chair and the question we ask about both.",
+			"author": "The repair workshop volunteers",
+			"date": "November 4, 2026",
+			"aboutLabel": "Repair workshop",
+			"aboutLink": {
+				"type": "url",
+				"target": "https://example.com/repair"
+			},
+			"image": {
+				"assetId": "@media:charity-repair",
+				"alt": "A volunteer opening a toaster at the workbench beside a bicycle wheel"
+			},
+			"caption": "At the Thursday workshop, the owner and a volunteer take a first look at a toaster."
+		}
+	},
+	"rtl-story": {
+		"lang": "ar",
+		"props": {
+			"backLabel": "كل القصص",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.org/stories"
+			},
+			"byLabel": "بقلم",
+			"author": "مجموعة الحديقة",
+			"aboutLabel": "الحديقة",
+			"aboutLink": {
+				"type": "url",
+				"target": "https://example.org/garden"
+			},
+			"heading": "من الحديقة إلى المائدة",
+			"lead": "أخذنا الجزر إلى المطبخ.",
+			"date": "الأربعاء ١٧ مارس ٢٠٢٧",
+			"body": [
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "في الحديقة"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "بدأنا بجمع الجزر في سلال صغيرة صباح يوم السبت."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "في المطبخ"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "أعددنا حساءً ساخناً وقدمناه في الغداء يوم الأربعاء."
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:charity-garden",
+				"alt": "نباتات الخس في الحديقة"
+			},
+			"caption": "حوض الخس قرب باب المطبخ."
+		}
+	},
+	"body-only": {
+		"props": {
+			"heading": "",
+			"body": [
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "The first table"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Four neighbours came for soup."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A second table"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The next week we put out more chairs."
+						}
+					]
+				}
+			]
+		}
+	},
+	"words-only": {
+		"props": {
+			"heading": "",
+			"lead": "Read more about the shared table.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "Hidden without the picture.",
+			"body": [],
+			"aboutLabel": "Wednesday lunch",
+			"aboutLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"picture-only": {
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": "@media:charity-repair",
+				"alt": "A volunteer opening a toaster at the workbench beside a bicycle wheel"
+			},
+			"caption": "A toaster at the repair bench.",
+			"body": []
+		}
+	},
+	"long-caption": {
+		"props": {
+			"backLabel": "All stories",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			},
+			"lead": "A toaster, a chair and the question we ask about both.",
+			"author": "NorthumberlandNeighbourhoodOrganisation",
+			"date": "November 4, 2026",
+			"aboutLabel": "Repair workshop",
+			"aboutLink": {
+				"type": "url",
+				"target": "https://example.com/repair"
+			},
+			"image": {
+				"assetId": "@media:charity-repair",
+				"alt": "A volunteer opening a toaster at the workbench beside a bicycle wheel"
+			},
+			"caption": "Our first volunteer repair session at Millbrook Community Hall on a Thursday evening. The long workbench has space for owners to sit beside the volunteer who is working on their item."
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:photoOverlap": 150,
+					"var:marginShare": 6
+				}
+			}
+		}
+	},
+	"narrow-headings": {
+		"props": {
+			"backLabel": "All stories",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			},
+			"lead": "A toaster, a chair and the question we ask about both.",
+			"author": "The repair workshop volunteers",
+			"date": "November 4, 2026",
+			"aboutLabel": "Repair workshop",
+			"aboutLink": {
+				"type": "url",
+				"target": "https://example.com/repair"
+			},
+			"image": {
+				"assetId": "@media:charity-repair",
+				"alt": "A volunteer opening a toaster at the workbench beside a bicycle wheel"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:photoOverlap": 50,
+					"var:marginShare": 3
+				}
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"body": [],
+			"backLabel": "All stories",
+			"backLink": {
+				"type": "none",
+				"target": ""
+			},
+			"caption": "No image"
 		}
 	}
 }
