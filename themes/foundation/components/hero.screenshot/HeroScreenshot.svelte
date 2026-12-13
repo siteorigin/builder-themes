@@ -1,9 +1,7 @@
 <script>
 	/**
-	 * Screenshot hero: the heading beside its copy and buttons from desktop up, over a wide picture of the product in a
-	 * window frame (a bar of three dots and a title), with a caption beneath. The heading and the copy each lie across whole
-	 * columns of the site's grid (seven and five of twelve by default, or the split the owner drags), so their edges meet
-	 * the sections around it. The centred layout stacks the introduction in the middle; the plain frame leaves out the window's bar.
+	 * A screenshot, a print or a photograph across the window. The title and
+	 * supporting copy can share the site's columns above or below the picture.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -22,6 +20,8 @@
 		image = { src: null, alt: 'A floor plan laid out with fabric, timber and stone samples for one room' },
 		frameTitle = 'Living room · Materials',
 		caption = 'Oak, linen and stone laid out beside the floor plan to see how the colours work together.',
+		imageCrop = 'adaptive',
+		captionPosition = 'auto',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
@@ -43,8 +43,10 @@
 	const hasCopy = $derived(has(lead) || hasActions);
 	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
 	const pictured = $derived(has(image) || so_editing);
-	// A phone's frame is 4:3, so a picture wider than that is cropped to its height and needs a wider copy to stay sharp.
-	const phoneWidth = $derived(Math.round(Math.max(1, (image?.width / image?.height) * 0.75 || 1) * 100));
+	// Choose enough pixels to fill a narrow crop without requesting a large
+	// source for a diagram shown whole.
+	const phoneRatio = $derived(imageCrop === 'square' ? 1 : imageCrop === 'panorama' ? 2 : 4 / 3);
+	const phoneWidth = $derived(imageCrop === 'natural' ? 100 : Math.round(Math.max(1, image?.width / image?.height / phoneRatio || 1) * 100));
 </script>
 
 <section
@@ -54,6 +56,8 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		`hero--crop-${imageCrop}`,
+		`hero--caption-${captionPosition}`,
 		so_o?.root,
 		className
 	]}
@@ -106,7 +110,12 @@
 							{#if has(frameTitle)}<span data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</span>{/if}
 						</div>
 					{/if}
-					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, (min-width: 768px) 100vw, {phoneWidth}vw" class={['hero__media', so_o?.media]} />
+					<SoImage
+						{image}
+						eager={so_eager}
+						sizes="(min-width: 1280px) {variant_frame === 'edge' ? '100vw' : '1200px'}, (min-width: 768px) 100vw, {phoneWidth}vw"
+						class={['hero__media', so_o?.media]}
+					/>
 				</div>
 				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 			</figure>
@@ -149,6 +158,7 @@
 	.hero__intro {
 		--hero-split: 7;
 		display: grid;
+		container: showcase-intro / inline-size;
 		flex-basis: 100%;
 		min-width: 0;
 		grid-template-columns: minmax(0, 1fr);
@@ -238,7 +248,8 @@
 		width: 100%;
 	}
 
-	/* A figure crop includes its caption. The gap belongs between the picture and caption alone. */
+	/* The crop belongs to the image. The bar and caption add their own height,
+	   even on a narrow window with enlarged text. */
 	.hero__figure {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -250,12 +261,10 @@
 		object-fit: cover;
 	}
 
-	/* A light window, whatever the section's tone. Reserve space for the window bar and some picture under it.
-	   On narrow frames let the image's own crop set the minimum so enlarged labels never squeeze it out. */
+	/* A light window, whatever the section's tone. */
 	.hero__frame {
 		display: flex;
 		flex-direction: column;
-		min-height: 10rem;
 		object-fit: inherit;
 		object-position: inherit;
 		overflow: clip;
@@ -266,15 +275,8 @@
 		box-shadow: var(--so-shadow-md);
 	}
 
-	@media (max-width: 767.98px) {
-		.hero__frame {
-			min-height: auto;
-		}
-	}
-
 	/* With no window round it the picture is a stage: the width of the page, in the theme's picture corners and edge. */
 	.hero__frame:where(.hero--frame-plain *) {
-		min-height: 6rem;
 		border: var(--so-border-mat, 1px solid transparent);
 		border-radius: var(--so-radius-frame, var(--so-radius-lg));
 		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
@@ -296,7 +298,7 @@
 	.hero__dots {
 		display: flex;
 		align-items: center;
-		gap: var(--so-space-2xs);
+		gap: min(var(--so-space-xs), 12%);
 	}
 	.hero__dot {
 		width: 8px;
@@ -319,9 +321,8 @@
 	}
 
 	:where(.hero__frame) :global(.hero__media) {
-		flex: 1 1 auto;
+		flex: none;
 		width: 100%;
-		min-height: 0;
 		aspect-ratio: 4 / 3;
 		object-fit: inherit;
 		object-position: inherit;
@@ -347,12 +348,18 @@
 		row-gap: var(--so-space-lg);
 	}
 	@media (min-width: 768px) {
-		.hero__figure:where(.hero--frame-plain *):where(:has(figcaption)) {
+		.hero__figure:where(.hero--frame-plain.hero--caption-auto *):where(:has(figcaption)) {
 			grid-template-rows: auto 1fr;
 		}
-		.hero__frame:where(.hero--frame-plain *) {
+		.hero__frame:where(.hero--frame-plain.hero--caption-auto *) {
 			grid-row: -2 / -1;
 		}
+	}
+	:where(.hero--caption-above) .hero__figure:where(:has(figcaption)) {
+		grid-template-rows: auto 1fr;
+	}
+	:where(.hero--caption-above) .hero__frame {
+		grid-row: -2 / -1;
 	}
 	:where(.hero--frame-plain) .hero__caption {
 		max-width: 76ch;
@@ -447,6 +454,91 @@
 		.hero__copy:where(:only-child) {
 			grid-column: 1 / -1;
 		}
+	}
+
+	/* A chosen column span or a large reading size can leave less than a
+	   desktop width. Give the title and copy one row each in that space. */
+	@container showcase-intro (max-width: 44rem) {
+		.hero__title,
+		.hero__copy {
+			grid-column: 1 / -1;
+		}
+	}
+	@container showcase-intro (max-width: 26rem) {
+		.hero__heading {
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+		}
+	}
+	:where(.hero--layout-stacked) .hero__title,
+	:where(.hero--layout-stacked) .hero__copy {
+		grid-column: 1 / -1;
+	}
+	:where(.hero--layout-below) .hero__figure {
+		order: -1;
+		grid-row: 1;
+	}
+	:where(.hero--layout-below) .hero__intro {
+		grid-row: auto;
+	}
+
+	/* A photograph as wide as the window has no surround. The introduction
+	   and the caption still start on the same grid line as the next section. */
+	.hero:where(.hero--frame-edge:has(.hero__figure)) {
+		padding-inline: 0;
+		padding-block-end: 0;
+	}
+	.hero:where(.hero--frame-edge.hero--layout-below:has(.hero__figure)) {
+		padding-block: 0 var(--so-space-2xl);
+	}
+	.hero:where(.hero--frame-edge:has(.hero__figure:only-child)) {
+		padding-block: 0;
+	}
+	:where(.hero--frame-edge) .hero__inner:where(:has(.hero__figure)) {
+		max-width: 100%;
+		row-gap: var(--so-space-xl);
+	}
+	:where(.hero--frame-edge) .hero__intro:where(:has(+ .hero__figure)),
+	:where(.hero--frame-edge) .hero__caption {
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		padding-inline: var(--so-container-gutter);
+		margin-inline: auto;
+		width: 100%;
+	}
+	:where(.hero--frame-edge:not(.hero--layout-below, .hero--caption-above)) .hero__caption {
+		padding-block-end: var(--so-space-lg);
+	}
+	:where(.hero--frame-edge.hero--caption-above) .hero__caption {
+		padding-block-start: var(--so-space-lg);
+	}
+	:where(.hero--frame-edge) .hero__frame {
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	:where(.hero--frame-edge) .hero__heading {
+		max-width: 100%;
+	}
+	:where(.hero--frame-edge .hero__frame) :global(.hero__media) {
+		aspect-ratio: 3 / 2;
+	}
+	@media (min-width: 768px) {
+		:where(.hero--frame-edge .hero__frame) :global(.hero__media) {
+			aspect-ratio: 2 / 1;
+		}
+	}
+	:where(.hero--crop-natural .hero__frame) :global(.hero__media) {
+		aspect-ratio: auto;
+		object-fit: contain;
+	}
+	:where(.hero--crop-landscape .hero__frame) :global(.hero__media) {
+		aspect-ratio: 4 / 3;
+	}
+	:where(.hero--crop-panorama .hero__frame) :global(.hero__media) {
+		aspect-ratio: 2 / 1;
+	}
+	:where(.hero--crop-square .hero__frame) :global(.hero__media) {
+		aspect-ratio: 1;
 	}
 
 	/* With no picture the introduction is the whole section, with a section's room above and below it. */

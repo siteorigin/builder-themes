@@ -44,24 +44,13 @@ const closing = (b: ContentBuilder, heading: string, lead: string, label: string
     }
   });
 
-/** A painted shopfront: the words across its sign board as large as the board is wide, and the front itself edge to edge under them. */
+/** Letter the shop sign across the whole window, even beyond the usual text column. */
 const SHOPFRONT = {
-  root: { base: { paddingInline: '0px', paddingBlockStart: tok('space.xl'), paddingBlockEnd: '0px' }, phone: { paddingBlockStart: tok('space.lg') } },
-  container: { base: { maxWidth: '100%', rowGap: '0px' } },
-  content: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.lg') } },
-  heading: { base: { maxWidth: '100%', fontSize: 'min(10vw, 14rem)', lineHeight: '1' }, phone: { fontSize: '17vw', lineHeight: '0.95' } },
-  frame: { base: { border: '0px solid transparent', radius: '0px', shadow: 'none', background: 'transparent' } },
+  root: { base: { paddingBlockStart: tok('space.xl') }, phone: { paddingBlockStart: tok('space.lg') } },
+  container: { base: { rowGap: tok('space.lg') } },
+  content: { base: { maxWidth: '100%' } },
+  heading: { base: { fontSize: 'min(10vw, 14rem)', lineHeight: '1' }, phone: { fontSize: '17vw', lineHeight: '0.95' } },
   media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '1/1' } }
-};
-
-/** The table as wide as the window, close under its words. */
-const TABLETOP = {
-  root: { base: { paddingInline: '0px', paddingBlockStart: tok('space.3xl'), paddingBlockEnd: '0px' }, phone: { paddingBlockStart: tok('space.2xl') } },
-  container: { base: { maxWidth: '100%', rowGap: '0px' } },
-  content: { base: { paddingBlockEnd: tok('space.xl'), ...ACROSS } },
-  heading: { base: { maxWidth: '100%' } },
-  frame: SHOPFRONT.frame,
-  media: { base: { aspectRatio: '2/1', objectPosition: '50% 30%' }, phone: { aspectRatio: '3/2' } }
 };
 
 /** The three in the picture, and what each is doing in it. */
@@ -121,7 +110,11 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           lead: 'The stonemason got the piece of card. The curve you walk past is the one you tried.',
           image: sampleImage('green-kitchen'),
           caption: ''
-        }, { variant: { frame: 'plain' }, anchor: 'work', overrides: { ...SHOPFRONT, root: { base: { paddingInline: '0px', paddingBlockStart: '0px', paddingBlockEnd: '0px' } }, heading: { base: { textStyle: tok('text.h1'), maxWidth: '100%' } }, content: { base: { ...ACROSS, paddingBlockEnd: tok('space.xl') } }, media: { base: { aspectRatio: '2/1', objectPosition: '50% 60%' }, phone: { aspectRatio: '1/1', objectPosition: '70% 50%' } } } }),
+        }, { variant: { frame: 'edge' }, anchor: 'work', overrides: {
+          root: { base: { paddingBlockStart: '0px' } },
+          heading: { base: { textStyle: tok('text.h1') } },
+          media: { base: { objectPosition: '50% 60%' }, phone: { aspectRatio: '1/1', objectPosition: '70% 50%' } }
+        } }),
         // What can be bought, in the order a project takes it, each with its price.
         b.place('pricing.menu', {
           eyebrow: '',
@@ -145,7 +138,10 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           lead: '',
           image: sampleImage('team'),
           caption: ''
-        }, { variant: { frame: 'plain' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.lg') } }, heading: { base: { maxWidth: '100%' } }, container: { base: { rowGap: tok('space.lg') } }, media: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '3/2' } } } }),
+        }, { variant: { frame: 'edge' }, overrides: {
+          root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.lg') } },
+          container: { base: { rowGap: tok('space.lg') } }
+        } }),
         // Who is who, said as the picture shows them, and what came of it: a strip of wall cut short and pieced out with tape.
         b.el('too-short', 'section', { name: 'The wall cut too short', styles: { base: { paddingBlockEnd: tok('space.section') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
           b.el('too-short-inner', 'div', { name: 'Content', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.xl') }, phone: { gap: tok('space.lg') } } }, [
@@ -202,7 +198,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           image: sampleImage('green-door'),
           caption: ''
-        }, { variant: { frame: 'plain', layout: 'centered', tone: 'inverse' }, overrides: SHOPFRONT }),
+        }, { variant: { frame: 'edge', layout: 'centered', tone: 'inverse' }, overrides: SHOPFRONT }),
         // What is painted by a shop's door, in letters to read from across the road: how to ring, how to write, then where and when.
         b.el('door-lettering', 'section', { name: 'Ring, write or call in', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
           b.el('door-lines', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(37%, 1fr) auto', columnGap: tok('space.2xl'), rowGap: tok('space.md'), align: 'baseline' }, tablet: { layout: 'stack', gap: tok('space.xs') } } }, [
@@ -267,7 +263,10 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           image: sampleImage('bring'),
           caption: ''
-        }, { variant: { frame: 'plain' }, overrides: TABLETOP }),
+        }, { variant: { frame: 'edge' }, overrides: {
+          root: { base: { paddingBlockStart: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.2xl') } },
+          media: { base: { objectPosition: '50% 30%' } }
+        } }),
         b.el('bring-words', 'section', { name: 'What to bring', styles: { base: { background: tok('color.mat-soft'), color: tok('color.text'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } }, [
           b.el('bring-inner', 'div', { name: 'Words', styles: { base: ACROSS } }, [
             b.text('bring-text', 'p', 'A rough plan on a napkin. A photo from each corner, dishes and all. Something old that has to stay. If you have none of those, come anyway.', { name: 'Text', styles: { base: { textStyle: tok('text.h1'), maxWidth: '24em', fontWeight: '400', lineHeight: '1.22' }, phone: { fontWeight: '400', fontSize: '1.75rem', lineHeight: '1.3' } } })

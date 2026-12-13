@@ -1,8 +1,8 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Screenshot hero",
-	"description": "Heading, supporting copy and actions above a large framed picture of the product: a screenshot, a sample page or a photograph of the work, in a window frame or a plain one.",
+	"name": "Showcase hero",
+	"description": "Introduce a product, room or project with a browser window, a plain picture or a photograph from edge to edge.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -15,7 +15,10 @@
 		"preview",
 		"demo",
 		"intro",
-		"landing"
+		"landing",
+		"photo",
+		"showcase",
+		"project"
 	],
 	"icon": "app-window",
 	"properties": {
@@ -24,14 +27,16 @@
 			"label": "Eyebrow",
 			"default": "The design pack",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Every room drawn, specified and priced before work begins",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -89,13 +94,15 @@
 			"default": "Take one set of plans to your builder. It includes elevations, a list of finishes and a price for each fitting.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 64
 		},
 		"primaryLink": {
 			"type": "link",
@@ -111,7 +118,8 @@
 			"type": "string",
 			"label": "Secondary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 64
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -139,15 +147,76 @@
 			"default": "Living room · Materials",
 			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty for a bar with only its dots.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 128,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
+		},
+		"imageCrop": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "adaptive",
+			"options": [
+				{
+					"value": "adaptive",
+					"label": "Adapt to the screen"
+				},
+				{
+					"value": "natural",
+					"label": "Original proportions"
+				},
+				{
+					"value": "panorama",
+					"label": "Panorama"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				}
+			],
+			"group": "Picture",
+			"description": "Original proportions keeps diagrams and screenshots whole. Set the focal point for crops."
 		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
 			"default": "Oak, linen and stone laid out beside the floor plan to see how the colours work together.",
-			"description": "Explain one detail the picture helps a visitor understand. In a plain frame this line moves above the picture on wider screens.",
+			"description": "Name the work, credit the photographer or point out a detail. Leave empty to omit the caption.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 320
+		},
+		"captionPosition": {
+			"type": "enum",
+			"label": "Caption location",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Follow the frame"
+				},
+				{
+					"value": "above",
+					"label": "Above the picture"
+				},
+				{
+					"value": "below",
+					"label": "Below the picture"
+				}
+			],
+			"group": "Picture",
+			"description": "Follow the frame puts a plain picture’s caption above it on wide screens. Other captions go underneath."
 		}
 	},
 	"copyFields": [
@@ -333,6 +402,10 @@
 						{
 							"value": 7,
 							"label": "Wide heading"
+						},
+						{
+							"value": 8,
+							"label": "Widest heading"
 						}
 					]
 				}
@@ -426,11 +499,10 @@
 		},
 		"figure": {
 			"nodeId": "figure",
-			"label": "Screenshot",
+			"label": "Picture and caption",
 			"styleControls": [
 				"width",
 				"maxWidth",
-				"aspectRatio",
 				"columnSpan",
 				"rowGap"
 			]
@@ -455,7 +527,7 @@
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Picture",
+			"label": "Picture crop",
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition"
@@ -511,7 +583,13 @@
 					"label": "Split introduction"
 				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Centred introduction"
+				},
+				"stacked": {
+					"label": "Stacked introduction"
+				},
+				"below": {
+					"label": "Picture first"
 				}
 			}
 		},
@@ -524,7 +602,10 @@
 					"label": "Window"
 				},
 				"plain": {
-					"label": "Plain"
+					"label": "Plain picture"
+				},
+				"edge": {
+					"label": "Edge to edge"
 				}
 			}
 		}

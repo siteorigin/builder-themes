@@ -9,16 +9,6 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { ACROSS } from '../content-styles';
 
-/** A picture the width of the window with nothing round it, close under its words. */
-const EDGE_TO_EDGE = {
-  root: { base: { paddingInline: '0px', paddingBlockEnd: '0px' } },
-  container: { base: { maxWidth: '100%', rowGap: '0px' } },
-  heading: { base: { textStyle: tok('text.h1'), maxWidth: '100%' } },
-  content: { base: { 'var:headingShare': 7, paddingBlockEnd: tok('space.xl'), ...ACROSS } },
-  frame: { base: { border: '0px solid transparent', radius: '0px', shadow: 'none' } },
-  media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '2/1' } }
-};
-
 /**
  * The light of each strip carried down into its column: the ground, and the ink that reads on it. Dawn is a shade under
  * the look's alternate ground and noon most of the way to white, so the two stay apart where a look's pale grounds are close.
@@ -237,7 +227,10 @@ export const STUDIO_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           image: sampleImage('hours'),
           caption: ''
-        }, { variant: { frame: 'plain' }, overrides: EDGE_TO_EDGE }),
+        }, { variant: { frame: 'edge' }, overrides: {
+          heading: { base: { textStyle: tok('text.h1') } },
+          media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '2/1' } }
+        } }),
         lit(b, b.place('features.grid', {
           eyebrow: '',
           heading: '',
