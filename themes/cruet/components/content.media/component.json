@@ -2,7 +2,7 @@
 	"componentId": "content.media",
 	"contractVersion": 1,
 	"name": "Story with picture",
-	"description": "A story block: a 3:2 picture on a paper mat beside the copy, a short italic note, an optional ruled list of points and up to two actions. Use it for where the food comes from, how it is made or the room it is served in. The picture can be placed first or last. Without a picture the copy is set as a spread: the heading and text at the start, the note, points and actions beside them; with no note or points, the actions follow the text in one column.",
+	"description": "Set a story beside a matted picture, with an optional caption, a note and a ruled list. Without a picture, the text fills a reading column or splits across a dotted rule. Parking space frames a truck between painted lines.",
 	"category": "content",
 	"tags": [
 		"story",
@@ -90,10 +90,12 @@
 		},
 		"note": {
 			"type": "string",
-			"label": "Italic note",
-			"default": "Cooked on the day, in small batches.",
-			"description": "A short note shown in italics below the text, in the voice of a line pencilled on a menu.",
-			"sampleDefault": true
+			"label": "Short note",
+			"default": "Only as much as we can bake in a morning.",
+			"description": "An italic note like a line pencilled on a menu. In Parking space it sits under the heading.",
+			"sampleDefault": true,
+			"group": "Text",
+			"maxLength": 360
 		},
 		"points": {
 			"type": "list",
@@ -126,6 +128,35 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"markers": {
+			"type": "enum",
+			"label": "Point marks",
+			"group": "Text",
+			"default": "check",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rail"
+					},
+					"value": "diamond"
+				}
+			],
+			"options": [
+				{
+					"label": "Ticks",
+					"value": "check"
+				},
+				{
+					"label": "Diamonds",
+					"value": "diamond"
+				},
+				{
+					"label": "No marks",
+					"value": "none"
+				}
+			]
+		},
 		"image": {
 			"type": "image",
 			"label": "Image",
@@ -136,11 +167,20 @@
 			"group": "Media",
 			"description": "A natural-light photograph, about 3:2, on a thin paper mat. Left empty, there is no mat: the copy takes the whole width."
 		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"description": "Printed on the lower edge of the mat when a picture is present.",
+			"group": "Media",
+			"default": "",
+			"maxLength": 280
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 85
 		},
 		"actionLink": {
 			"type": "link",
@@ -155,7 +195,8 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 100
 		},
 		"link": {
 			"type": "link",
@@ -175,7 +216,8 @@
 		"image",
 		"points.text",
 		"actionLabel",
-		"linkLabel"
+		"linkLabel",
+		"caption"
 	],
 	"outline": {
 		"root": {
@@ -185,66 +227,142 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "content",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "rich",
-							"id": "body",
-							"text": {
-								"$prop": "body"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "points",
-							"tag": "ul",
+							"id": "content",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-points",
-									"list": "points",
+									"kind": "element",
+									"id": "head",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
+								},
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "detail",
+									"tag": "div",
 									"children": [
 										{
 											"kind": "element",
-											"id": "md-point",
-											"tag": "li",
+											"id": "points",
+											"tag": "ul",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-point-text",
-													"tag": "span",
-													"text": {
-														"$item": "text"
+													"kind": "repeat",
+													"id": "md-points",
+													"list": "points",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-point",
+															"tag": "li",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "pointText",
+																	"tag": "span",
+																	"text": {
+																		"$item": "text"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-button",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "action",
+															"link": {
+																"$prop": "actionLink"
+															},
+															"label": {
+																"$prop": "actionLabel"
+															},
+															"appearance": "primary",
+															"when": {
+																"$prop": "actionLabel"
+															}
+														}
+													],
+													"when": {
+														"$prop": "actionLink"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "md-link",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "link",
+															"link": {
+																"$prop": "link"
+															},
+															"label": {
+																"$prop": "linkLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$prop": "linkLabel"
+															}
+														}
+													],
+													"when": {
+														"$prop": "link"
 													}
 												}
 											]
@@ -254,31 +372,21 @@
 							]
 						},
 						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
+							"kind": "element",
+							"id": "frame",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "p",
+									"text": {
+										"$prop": "caption"
+									}
+								}
+							],
 							"when": {
-								"$prop": "actionLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "link",
-							"link": {
-								"$prop": "link"
-							},
-							"label": {
-								"$prop": "linkLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "linkLabel"
+								"$prop": "image"
 							}
 						}
 					]
@@ -379,6 +487,14 @@
 				"rowGap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
 		"detail": {
 			"nodeId": "detail",
 			"label": "Note, points and buttons",
@@ -422,6 +538,15 @@
 			],
 			"list": "points"
 		},
+		"pointText": {
+			"nodeId": "pointText",
+			"label": "Point text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "points"
+		},
 		"actions": {
 			"nodeId": "actions",
 			"label": "Buttons",
@@ -446,7 +571,21 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"action": {
@@ -551,6 +690,73 @@
 					"label": "Parking space (the picture between painted lines)"
 				}
 			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Landscape (wide in Parking space)"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait (4:5)"
+				},
+				"wide": {
+					"label": "Wide (2:1)"
+				}
+			}
+		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"frame",
+					"caption"
+				]
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"detail",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"link"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"detail",
+					"actions",
+					"link"
+				]
+			]
 		}
 	}
 }
