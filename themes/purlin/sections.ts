@@ -133,3 +133,31 @@ export const extensionStages = [
   { title: 'The build', description: 'We agree a start date, set up the site and keep you updated as each stage finishes.', image: sampleImage('oakline-build-3') },
   { title: 'Handover', description: 'We walk through the finished work with you and put right what needs it.', image: sampleImage('oakline-build-4') }
 ];
+
+/** The switch label stays short. With no pictures or scripts, each room still has its own heading and example. */
+export function lightingTabs(b: ContentBuilder, projects?: [LinkValue, LinkValue, LinkValue]): string {
+  const rooms = [
+    {
+      label: 'Kitchen', icon: 'house', heading: 'Light along the worktop',
+      copy: ['Stand where you chop and wash up. We plan the fittings around the cupboards so the light falls on the work in front of you.'],
+      image: sampleImage('circuit-lighting')
+    },
+    {
+      label: 'Office', icon: 'briefcase', heading: 'Light above the desks',
+      copy: ['A new desk layout can leave people working in their own shadow. We mark the desks and screens on the plan before placing the ceiling panels.'],
+      image: sampleImage('circuit-office')
+    },
+    {
+      label: 'Garden', icon: 'leaf', heading: 'A path after dark',
+      copy: ['Walk the route from the back door to the gate. We pick out the steps and bends with low lights and leave the rest of the garden dark.'],
+      image: sampleImage('circuit-garden')
+    }
+  ];
+  return b.place('tabs.showcase', {
+    eyebrow: 'Lighting', heading: 'Where do you need light?', headingLevel: projects ? 'h1' : 'h2',
+    lead: 'Choose a space to see how we plan the lighting around the way you use it.',
+    tabs: rooms.map((room, i) => projects
+      ? { ...room, actionLabel: ['See the Riverside kitchen', 'See the Fernhill office', 'See the Marlow path'][i], actionLink: projects[i] }
+      : room)
+  }, { variant: { layout: 'switches', tone: 'inverse' } });
+}

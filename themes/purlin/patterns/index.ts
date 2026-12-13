@@ -4,7 +4,7 @@ import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 import { AREA_SHORT, EMAIL, HOURS, PHONE, TEL } from '../kits/harbour-details';
 import { PRIVACY } from '../kits/request-page';
 import {
-  areaIndex, call, extensionStages, gardenJobs, gardenSeasons, kitchenPair, kitchenRecord, officeHours,
+  areaIndex, call, extensionStages, gardenJobs, gardenSeasons, kitchenPair, kitchenRecord, lightingTabs, officeHours,
   phoneAction, quote, quoteSteps, repairOrPlan, repairSheet, servicesInPictures, visitTasks
 } from '../sections';
 
@@ -35,6 +35,10 @@ export const PURLIN_PATTERNS: Pattern[] = [
 
   pattern({ id: 'service-tabs', name: 'Services in pictures', description: 'A tab for each kind of job, with an example and a photograph.', category: 'content', tags: ['services', 'repairs', 'tabs', 'pictures'] }, (b) => [
     servicesInPictures(b)
+  ]),
+
+  pattern({ id: 'lighting', name: 'Lighting switches', description: 'A bank of wall switches that show the lighting choices for a kitchen, an office and a garden path.', category: 'content', tags: ['electrician', 'lighting', 'switches', 'tabs', 'photographs'] }, (b) => [
+    lightingTabs(b)
   ]),
 
   pattern({ id: 'job-scope', name: 'What a repair covers', description: 'Separate included work from extras around a pipe fitting, and give the customer a number for questions.', category: 'content', tags: ['service', 'scope', 'included', 'extras', 'terms', 'repair'] }, (b) => [

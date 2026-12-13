@@ -3,13 +3,14 @@
  * fictional place (Fernhill, and the areas Ashgrove, Riverside and Marlow), so every name, number and hour is sample
  * data the owner replaces.
  *
- * Pages: Home, Residential, Commercial, Projects (a list of the four project entries), Service areas and Contact. The
+ * Pages: Home, Residential, Commercial, Lighting, Projects (a list of the four project entries), Service areas and Contact. The
  * collection `projects` holds three home jobs and one business job on the `project` layout. There is no qualifications
  * section: the owner adds their own licence details only if they have them, and nothing here claims any.
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { lightingTabs } from '../sections';
 import { areasStrip } from './areas-page';
 import { PROJECT_WORDS, workFields, jobFacts } from './work';
 import { requestPage } from './request-page';
@@ -62,7 +63,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
   {
     id: 'circuit-electrical',
     name: 'Circuit & Co',
-    description: 'An electrician’s website for homes and businesses: it opens on hands fitting a socket, with four services under it, then example projects, a services page each for homes and businesses, service areas and a quote request form.',
+    description: 'An electrician’s website for homes and shops. Follow cables into the wall, switch between lighting projects and find a local job on the area diagram. Includes a site visit sheet and a quote form.',
     variation: 'workshop',
     siteTypes: ['business'],
     tags: ['electrician', 'electrical contractor', 'rewiring', 'lighting', 'consumer unit', 'residential', 'commercial', 'trades', 'quote form'],
@@ -74,7 +75,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Electricians for Fernhill homes and shops',
-          lead: 'Something has stopped working, or you want something wired in.',
+          lead: 'Fault finding, new sockets and lighting for homes and businesses in and around Fernhill.',
           primaryLabel: 'Request a quote',
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
@@ -83,7 +84,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           services: [
             { label: 'Fault finding', note: 'Trips, flickers, dead sockets', link: pageLink('contact') },
             { label: 'Consumer units', note: 'Replaced, tested, labelled', link: entryLink('en_ceunit') },
-            { label: 'Garden lighting', note: 'Paths, walls and patios', link: entryLink('en_cegarden') },
+            { label: 'Lighting', note: 'Kitchens, paths and offices', link: pageLink('lighting') },
             { label: 'Shops and offices', note: 'Power, data and lighting', link: pageLink('commercial') }
           ]
         }, { variant: { layout: 'wall' }, overrides: { container: { base: { 'var:bandHeight': 40, 'var:cableScale': 215 } } } }),
@@ -92,7 +93,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
         b.place('data.table', {
           eyebrow: '',
           heading: 'What each switch is for',
-          lead: 'Every board we leave has a chart inside the lid. This is ours.',
+          lead: 'The chart inside a board tells you what each circuit feeds. This one shows the jobs you can call us about.',
           caption: 'The electrical jobs we take on',
           table: CIRCUIT_CHART,
           rowHeaders: true
@@ -122,9 +123,9 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           image: sampleImage('circuit-wall'),
           services: [
             { label: 'Rewires and consumer units', note: 'Replace an old fuse board, or rewire a room or a whole house.', link: entryLink('en_ceunit') },
-            { label: 'Sockets and extra circuits', note: 'More sockets for a kitchen, an office corner or a workshop.', link: pageLink('contact') },
-            { label: 'Lighting', note: 'Downlights, pendants and under-cabinet lighting.', link: pageLink('contact') },
-            { label: 'Garden lighting', note: 'Path, wall and patio lights, wired for outdoor use.', link: pageLink('contact') },
+            { label: 'Sockets and extra circuits', note: 'More sockets for a kitchen, an office corner or a workshop.', link: entryLink('en_cekitchen') },
+            { label: 'Lighting', note: 'Downlights, pendants and under-cabinet lighting.', link: pageLink('lighting') },
+            { label: 'Garden lighting', note: 'Path, wall and patio lights, wired for outdoor use.', link: entryLink('en_cegarden') },
             { label: 'Faults', note: 'Tripping circuits, dead sockets and lights that flicker.', link: pageLink('contact') }
           ]
         }, { variant: { layout: 'wall' } }),
@@ -133,10 +134,10 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           heading: 'What happens at home',
           lead: '',
           steps: [
-            { icon: 'phone', title: 'Tell us the job', description: 'Call or use the form.' },
-            { icon: 'clipboard-list', title: 'We look and quote', description: 'We see the job first.' },
-            { icon: 'zap', title: 'We do the work', description: 'Each circuit isolated, wired and labelled.' },
-            { icon: 'circle-check', title: 'We test it', description: 'We test it and show you.' }
+            { icon: 'phone', title: 'Tell us the job', description: 'Describe what has stopped working or what you want to add.' },
+            { icon: 'clipboard-list', title: 'We look and quote', description: 'We visit the house and list the circuits, fittings and testing in the quote.' },
+            { icon: 'zap', title: 'We agree a time', description: 'We tell you which rooms will be affected and when we need the power off.' },
+            { icon: 'circle-check', title: 'We test the work', description: 'We check the installation and show you what each new switch does.' }
           ]
         }, { variant: { tone: 'muted', layout: 'split' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Planning work at home?', lead: 'Tell us what you want done and where.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact'), secondaryLabel: `Call ${PHONE}`, secondaryLink: TEL })
@@ -145,24 +146,57 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
       kitPage({ key: 'commercial', title: 'Commercial services', route: '/commercial/', description: 'Electrical work for shops and offices: fit-out wiring, lighting upgrades and distribution boards.' }, (b) => [
         // An office ceiling with a panel alight for each thing the firm does in one.
         b.place('intro.page', { eyebrow: '', heading: 'Commercial electrical services', lead: 'Work for shops, offices and small premises, planned around how you use them.', choices: [
-            { label: 'Office and shop wiring', note: 'Sockets, data points and cable tray', link: pageLink('contact') },
-            { label: 'Lighting upgrades', note: 'LED panels, downlights and the wiring behind', link: pageLink('contact') },
+            { label: 'Office and shop wiring', note: 'Sockets, data points and cable tray', link: entryLink('en_ceoffice') },
+            { label: 'Lighting upgrades', note: 'LED panels, downlights and the wiring behind', link: pageLink('lighting') },
             { label: 'Distribution boards', note: 'Replaced or added to, and labelled', link: pageLink('contact') }
           ] }, { variant: { layout: 'panels' } }),
         b.place('content.media', {
           eyebrow: '',
-          heading: 'We start when you close',
-          body: ['Tell us when the premises are quiet, and when you are open. We see the site first, quote the work in writing and plan it to fit.'],
+          heading: 'Planning around trading hours',
+          body: ['Tell us when the premises are quiet and who can let us in. We visit first and agree a plan with the person running the site.'],
           points: [
-            { text: 'Work done while the premises are quiet' },
-            { text: 'Power off only by agreement, and you hear early' },
-            { text: 'Tested, then we show you what changed' }
+            { text: 'A written quote for the work in each room' },
+            { text: 'An agreed time for any interruption to power' },
+            { text: 'A walk round together after testing' }
           ],
           image: sampleImage('circuit-hero'),
-          actionLabel: '',
-          actionLink: NO_LINK
+          actionLabel: 'See the Fernhill office',
+          actionLink: entryLink('en_ceoffice')
         }, { variant: { tone: 'muted', layout: 'media-end' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Planning work for your business?', lead: 'Tell us about the premises and what you need.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact'), secondaryLabel: `Call ${PHONE}`, secondaryLink: TEL })
+      ]),
+
+      kitPage({ key: 'lighting', title: 'Lighting', route: '/lighting/', description: 'Lighting for kitchens, offices and gardens. See local examples and plan a walk round with {siteName}.' }, (b) => [
+        lightingTabs(b, [entryLink('en_cekitchen'), entryLink('en_ceoffice'), entryLink('en_cegarden')]),
+        b.place('layout.job-sheet', {
+          eyebrow: 'Site visit', heading: 'Walk the space with us', reference: 'Lighting plan',
+          lead: 'We start with what you do in each space. Bring a sketch if you have one.',
+          note: 'We agree the fittings with you and list the work in a written quote.'
+        }, {
+          variant: { binding: 'tear' },
+          slots: {
+            work: [b.place('content.checklist', {
+              eyebrow: '', heading: 'Three things to mark on the plan', headingLevel: 'h3', lead: '',
+              items: [
+                { title: 'Where you need light', detail: 'Mark desks, worktops, paths and steps.' },
+                { title: 'What gets in the way', detail: 'Show us any shadows or reflections you notice.' },
+                { title: 'Where you come and go', detail: 'Tell us where you want to turn each set of lights on and off.' }
+              ]
+            }, { variant: { layout: 'stack' }, overrides: { heading: { base: { textStyle: tok('text.h3') } } } })],
+            details: [b.place('block.facts', {
+              heading: 'Arrange a visit', items: [
+                { label: 'Call', value: PHONE, link: TEL },
+                { label: 'Office hours', value: HOURS },
+                { label: 'Where we work', value: AREAS, link: pageLink('areas') }
+              ]
+            })]
+          }
+        }),
+        b.place('cta.banner', {
+          eyebrow: 'Lighting quote', heading: 'What would you like to light?',
+          lead: 'Tell us about the space and when we can come and look.', primaryLabel: 'Request a quote', primaryLink: pageLink('contact'),
+          secondaryLabel: 'Browse projects', secondaryLink: pageLink('projects')
+        }, { variant: { tone: 'accent', spacing: 'compact' } })
       ]),
 
       kitPage({ key: 'projects', title: 'Projects', route: '/projects/', description: 'Finished electrical projects from {siteName}: homes and a business.' }, (b) => [
@@ -214,15 +248,15 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
         ...requestPage(b, {
           intro: {
             eyebrow: '',
-            heading: 'Which switch is it?',
-            lead: 'Press one, then say what you want done or what has stopped working. We come and look, then price the circuits, the fittings and the testing in writing.'
+            heading: 'Choose a switch for your job',
+            lead: 'Tell us what needs doing or what stopped working. We’ll arrange a visit and put the price for the circuits, fittings and testing in writing.'
           },
           call: {
             heading: 'Rather call?',
             items: [
               { icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
               { icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
-              { icon: 'map-pin', label: 'Service area', value: AREAS, link: NO_LINK },
+              { icon: 'map-pin', label: 'Service area', value: AREAS, link: pageLink('areas') },
               { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ]
           },
@@ -232,7 +266,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
             fields: [
               { label: 'Type of job', name: 'job', type: 'choice', required: true, options: ['Consumer unit or rewire', 'Lighting', 'Sockets or extra circuits', 'Garden lighting', 'Fault finding or repair', 'Office or shop wiring', 'Distribution board', 'Something else'] },
               { label: 'What needs doing?', name: 'message', type: 'textarea', required: true, hint: 'Say what you want done, or what has stopped working and when.' },
-              { label: 'Is this for', name: 'sector', type: 'choice', required: true, options: ['A home', 'A business'] },
+              { label: 'Where is the job?', name: 'sector', type: 'choice', required: true, options: ['A home', 'A business'] },
               { label: 'Area', name: 'area', type: 'select', required: true, options: ['Fernhill', 'Ashgrove', 'Riverside', 'Marlow', 'Somewhere else'], hint: 'Somewhere else? Name the town in your notes.' },
               { label: 'Name', name: 'name', type: 'text', required: true },
               { label: 'Phone', name: 'phone', type: 'tel', required: true },
@@ -249,9 +283,9 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
             items: [
               { question: 'How do you price a job?', answer: 'We quote each job after we have seen it, and list the circuits, fittings and testing it includes.' },
               { question: 'Do you work in homes and businesses?', answer: 'Yes. Homes and small businesses each have a page that says what we take on.' },
-              { question: 'What should I tell you about a fault?', answer: 'What stopped working, when it started, and whether a switch in the consumer unit has tripped. Do not open the unit yourself.' },
+              { question: 'What should I tell you about a fault?', answer: 'Just tell us what stopped working, where and when. Leave the checks to the electrician.' },
               { question: 'Can you work around opening hours?', answer: 'Tell us when the premises are quiet in the form. We will plan around that where we can.' },
-              { question: 'Which areas do you cover?', answer: `${AREAS}. Ask us if you are close to those.` }
+              { question: 'Which areas do you cover?', answer: `${AREAS}. Call us if you’re just outside.` }
             ]
           },
           { variant: { tone: 'muted' } }
@@ -352,6 +386,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
         links: [
           { label: 'Residential', link: pageLink('residential') },
           { label: 'Commercial', link: pageLink('commercial') },
+          { label: 'Lighting', link: pageLink('lighting') },
           { label: 'Projects', link: pageLink('projects') },
           { label: 'Service areas', link: pageLink('areas') }
         ],
@@ -366,13 +401,15 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Electrical work for homes and businesses in Fernhill.',
-        linksHeading: 'Explore',
+        linksHeading: 'Our work',
+        links2Heading: 'Plan a job',
         links: [
           { label: 'Residential', link: pageLink('residential'), column: '1' },
           { label: 'Commercial', link: pageLink('commercial'), column: '1' },
-          { label: 'Projects', link: pageLink('projects'), column: '1' },
-          { label: 'Service areas', link: pageLink('areas'), column: '1' },
-          { label: 'Contact', link: pageLink('contact'), column: '1' }
+          { label: 'Lighting', link: pageLink('lighting'), column: '1' },
+          { label: 'Projects', link: pageLink('projects'), column: '2' },
+          { label: 'Service areas', link: pageLink('areas'), column: '2' },
+          { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         contactHeading: 'Contact',
         contact: [
