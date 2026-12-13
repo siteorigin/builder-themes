@@ -33,6 +33,7 @@
 	"trip.itinerary",
 	"trip.route",
 	"trip.departures",
+	"trip.checklist",
 	"area.guide",
 	"place.arrival",
 	"place.access",

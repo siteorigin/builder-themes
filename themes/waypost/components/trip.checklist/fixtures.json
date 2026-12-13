@@ -1,0 +1,1017 @@
+{
+	"walk": {
+		"props": {
+			"heading": "Before the walk",
+			"lead": "Tick things off as you go, or print the list to take with you.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Check the meeting point",
+					"group": "The evening before",
+					"detail": "Save a copy of the map to use offline."
+				},
+				{
+					"id": "item-2",
+					"name": "Lay out walking shoes",
+					"group": "The evening before",
+					"detail": "Choose a pair you’ve already worn."
+				},
+				{
+					"id": "item-3",
+					"name": "Fill a water bottle",
+					"group": "Before you leave",
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"name": "Pack a jacket",
+					"group": "Before you leave",
+					"detail": "The wind picks up on the headland."
+				}
+			],
+			"countLabel": "Checked",
+			"doneLabel": "All done",
+			"resetLabel": "Clear ticks"
+		}
+	},
+	"studio": {
+		"props": {
+			"heading": "A weekend in the studio",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": "@media:tq-materials",
+				"alt": "Watercolours, brushes and a sketchbook on a wooden table"
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			]
+		}
+	},
+	"sheet": {
+		"props": {
+			"heading": "A weekend in the studio",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": "@media:tq-materials",
+				"alt": "Watercolours, brushes and a sketchbook on a wooden table"
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "muted"
+		}
+	},
+	"compact": {
+		"props": {
+			"heading": "Before the walk",
+			"lead": "Tick things off as you go, or print the list to take with you.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Check the meeting point",
+					"group": "The evening before",
+					"detail": "Save a copy of the map to use offline."
+				},
+				{
+					"id": "item-2",
+					"name": "Lay out walking shoes",
+					"group": "The evening before",
+					"detail": "Choose a pair you’ve already worn."
+				},
+				{
+					"id": "item-3",
+					"name": "Fill a water bottle",
+					"group": "Before you leave",
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"name": "Pack a jacket",
+					"group": "Before you leave",
+					"detail": "The wind picks up on the headland."
+				}
+			],
+			"countLabel": "Checked",
+			"doneLabel": "All done",
+			"resetLabel": "Clear ticks"
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"single": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "shoes",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "قائمة الأمتعة",
+			"eyebrow": "قبل الرحلة",
+			"lead": "ضع علامة بجانب كل غرض.",
+			"items": [
+				{
+					"id": "shoes",
+					"name": "حذاء للمشي",
+					"group": "الملابس",
+					"detail": "اختر حذاءً مريحًا."
+				},
+				{
+					"id": "jacket",
+					"name": "سترة دافئة",
+					"group": "الملابس"
+				},
+				{
+					"id": "drink",
+					"name": "زجاجة ماء",
+					"group": "الحقيبة"
+				}
+			],
+			"countLabel": "تم تجهيزها",
+			"doneLabel": "اكتملت القائمة",
+			"resetLabel": "مسح العلامات"
+		},
+		"lang": "ar"
+	},
+	"maximum": {
+		"props": {
+			"heading": "Before the walk",
+			"lead": "Tick things off as you go, or print the list to take with you.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "item-2",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-3",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-4",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "item-5",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				},
+				{
+					"id": "item-6",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "item-7",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-8",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-9",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "item-10",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				},
+				{
+					"id": "item-11",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "item-12",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-13",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-14",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "item-15",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				},
+				{
+					"id": "item-16",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "item-17",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-18",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-19",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "item-20",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				},
+				{
+					"id": "item-21",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "item-22",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-23",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-24",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "item-25",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				},
+				{
+					"id": "item-26",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "item-27",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-28",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "item-29",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "item-30",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				},
+				{
+					"id": "item-31",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "item-32",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				}
+			],
+			"countLabel": "Checked",
+			"doneLabel": "All done",
+			"resetLabel": "Clear ticks"
+		}
+	},
+	"on-muted": {
+		"props": {
+			"heading": "A weekend in the studio",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": "@media:tq-materials",
+				"alt": "Watercolours, brushes and a sketchbook on a wooden table"
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"heading": "A weekend in the studio",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": "@media:tq-materials",
+				"alt": "Watercolours, brushes and a sketchbook on a wooden table"
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-photo": {
+		"props": {
+			"heading": "A weekend in the studio",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "one",
+					"name": "Walking shoes"
+				},
+				{
+					"id": "two",
+					"name": "Water bottle"
+				}
+			]
+		}
+	},
+	"no-name": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "shoes",
+					"name": " ",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				}
+			]
+		}
+	},
+	"no-groups": {
+		"props": {
+			"heading": "Before the walk",
+			"lead": "Tick things off as you go, or print the list to take with you.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Check the meeting point",
+					"group": "",
+					"detail": "Save a copy of the map to use offline."
+				},
+				{
+					"id": "item-2",
+					"name": "Lay out walking shoes",
+					"group": "",
+					"detail": "Choose a pair you’ve already worn."
+				},
+				{
+					"id": "item-3",
+					"name": "Fill a water bottle",
+					"group": "",
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"name": "Pack a jacket",
+					"group": "",
+					"detail": "The wind picks up on the headland."
+				}
+			],
+			"countLabel": "Checked",
+			"doneLabel": "All done",
+			"resetLabel": "Clear ticks"
+		}
+	},
+	"no-count": {
+		"props": {
+			"heading": "A weekend in the studio",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": "@media:tq-materials",
+				"alt": "Watercolours, brushes and a sketchbook on a wooden table"
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			],
+			"showCount": false
+		}
+	},
+	"no-labels": {
+		"props": {
+			"heading": "A weekend in the studio",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": "@media:tq-materials",
+				"alt": "Watercolours, brushes and a sketchbook on a wooden table"
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			],
+			"countLabel": "",
+			"resetLabel": "",
+			"doneLabel": ""
+		}
+	},
+	"hidden-item": {
+		"props": {
+			"heading": "Before the walk",
+			"lead": "Tick things off as you go, or print the list to take with you.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Check the meeting point",
+					"group": "The evening before",
+					"detail": "Save a copy of the map to use offline."
+				},
+				{
+					"id": "skip",
+					"name": " ",
+					"group": "Hidden"
+				},
+				{
+					"id": "item-2",
+					"name": "Lay out walking shoes",
+					"group": "The evening before",
+					"detail": "Choose a pair you’ve already worn."
+				},
+				{
+					"id": "item-3",
+					"name": "Fill a water bottle",
+					"group": "Before you leave",
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"name": "Pack a jacket",
+					"group": "Before you leave",
+					"detail": "The wind picks up on the headland."
+				}
+			],
+			"countLabel": "Checked",
+			"doneLabel": "All done",
+			"resetLabel": "Clear ticks"
+		}
+	},
+	"compact-count": {
+		"props": {
+			"heading": "Before the walk",
+			"lead": "Tick things off as you go, or print the list to take with you.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Check the meeting point",
+					"group": "The evening before",
+					"detail": "Save a copy of the map to use offline."
+				},
+				{
+					"id": "item-2",
+					"name": "Lay out walking shoes",
+					"group": "The evening before",
+					"detail": "Choose a pair you’ve already worn."
+				},
+				{
+					"id": "item-3",
+					"name": "Fill a water bottle",
+					"group": "Before you leave",
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"name": "Pack a jacket",
+					"group": "Before you leave",
+					"detail": "The wind picks up on the headland."
+				}
+			],
+			"countLabel": "Checked",
+			"doneLabel": "All done",
+			"resetLabel": "Clear ticks",
+			"showCount": true
+		},
+		"variants": {
+			"layout": "compact",
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "VerylingeringunbrokensentenceVerylingeringunbrokensentence",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": "@media:tq-materials",
+				"alt": "Watercolours, brushes and a sketchbook on a wooden table"
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "VerylingeringunbrokensentenceVerylingeringunbrokensentence",
+					"group": "VerylingeringunbrokensentenceVerylingeringunbrokensentence",
+					"detail": "VerylingeringunbrokensentenceVerylingeringunbrokensentence"
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			],
+			"resetLabel": "VerylingeringunbrokensentenceVerylingeringunbrokensentence",
+			"countLabel": "VerylingeringunbrokensentenceVerylingeringunbrokensentence",
+			"doneLabel": "VerylingeringunbrokensentenceVerylingeringunbrokensentence"
+		}
+	},
+	"long-sheet": {
+		"props": {
+			"heading": "VerylingeringunbrokensentenceVerylingeringunbrokensentence",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": "@media:tq-materials",
+				"alt": "Watercolours, brushes and a sketchbook on a wooden table"
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "VerylingeringunbrokensentenceVerylingeringunbrokensentence",
+					"group": "VerylingeringunbrokensentenceVerylingeringunbrokensentence",
+					"detail": "VerylingeringunbrokensentenceVerylingeringunbrokensentence"
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			],
+			"resetLabel": "VerylingeringunbrokensentenceVerylingeringunbrokensentence",
+			"countLabel": "VerylingeringunbrokensentenceVerylingeringunbrokensentence",
+			"doneLabel": "VerylingeringunbrokensentenceVerylingeringunbrokensentence"
+		},
+		"variants": {
+			"layout": "sheet"
+		}
+	},
+	"wide-picture": {
+		"props": {
+			"heading": "A weekend in the studio",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": "@media:tq-materials",
+				"alt": "Watercolours, brushes and a sketchbook on a wooden table"
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"narrow-picture": {
+		"props": {
+			"heading": "A weekend in the studio",
+			"eyebrow": "Packing list",
+			"lead": "We have paper, watercolours and brushes for everyone.",
+			"image": {
+				"assetId": "@media:tq-materials",
+				"alt": "Watercolours, brushes and a sketchbook on a wooden table"
+			},
+			"items": [
+				{
+					"id": "shoes",
+					"name": "Shoes for the quay",
+					"group": "Outdoors",
+					"detail": "Wear a pair with a good grip on the stone."
+				},
+				{
+					"id": "jacket",
+					"name": "A warm jacket",
+					"group": "Outdoors"
+				},
+				{
+					"id": "hat",
+					"name": "A sun hat",
+					"group": "Outdoors"
+				},
+				{
+					"id": "shirt",
+					"name": "An old shirt",
+					"group": "Indoors",
+					"detail": "For painting in."
+				},
+				{
+					"id": "pencil",
+					"name": "A favourite pencil",
+					"group": "Indoors",
+					"detail": "We have extras if you need one."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"after": {
+		"props": {
+			"heading": "Before the walk",
+			"lead": "Tick things off as you go, or print the list to take with you.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "Check the meeting point",
+					"group": "The evening before",
+					"detail": "Save a copy of the map to use offline."
+				},
+				{
+					"id": "item-2",
+					"name": "Lay out walking shoes",
+					"group": "The evening before",
+					"detail": "Choose a pair you’ve already worn."
+				},
+				{
+					"id": "item-3",
+					"name": "Fill a water bottle",
+					"group": "Before you leave",
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"name": "Pack a jacket",
+					"group": "Before you leave",
+					"detail": "The wind picks up on the headland."
+				}
+			],
+			"countLabel": "Checked",
+			"doneLabel": "All done",
+			"resetLabel": "Clear ticks"
+		},
+		"slots": {
+			"notes": [
+				{
+					"kind": "link",
+					"label": "Ask about the walk",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					},
+					"appearance": "secondary"
+				}
+			]
+		}
+	},
+	"no-list": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		},
+		"slots": {
+			"notes": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Ask for a copy of the list."
+				}
+			]
+		}
+	}
+}
