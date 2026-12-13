@@ -10,6 +10,8 @@
 	 * unusable address shows nothing: published, or in Preview, the figure then goes and the heading group keeps one
 	 * column; Edit keeps the frame's note to the author.
 	 */
+	import SoRichText from '../runtime/RichText.svelte';
+	import { parseEmbedUrl } from '../runtime/embed.js';
 	import { has } from '../runtime/util.js';
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
 
@@ -17,6 +19,7 @@
 		eyebrow = '',
 		heading = 'The winter reading at Mercer Street Books',
 		headingLevel = 'h2',
+		details = [],
 		lead = 'Ruth Ainsley, Daniel Reyes and Tomas Lindqvist read from their winter-issue essays in the back room of Mercer Street Books on 18 December at seven, with questions afterwards. Admission is free.',
 		url = '',
 		title = 'Booking for the winter reading at Mercer Street Books',
@@ -33,11 +36,13 @@
 		class: className = ''
 	} = $props();
 
-	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead) || has(details));
+	const hasFrame = $derived(so_editing || !!parseEmbedUrl(url));
 </script>
 
 <section
-	class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, so_editing && 'embed-section--editing', so_o?.root, className]}
+	hidden={!hasHead && !hasFrame}
+	class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['embed-section__inner', so_o?.container]}>
@@ -48,11 +53,14 @@
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(details)}<SoRichText data-so-text={so_text?.('details')} value={details} class={['embed-section__details', so_o?.details]} />{/if}
 			</div>
 		{/if}
-		<figure class={['embed-section__figure', so_o?.figure]}>
-			<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
-		</figure>
+		{#if hasFrame}
+			<figure class={['embed-section__figure', so_o?.figure]}>
+				<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -164,11 +172,9 @@
 		padding: var(--so-space-lg) !important;
 		text-align: start !important;
 	}
-	/* With no heading group beside it, the unloaded panel keeps to its words, up to the reading measure, rather than
-	   stretching across the page, and its words start a small space in, level with the link under it. */
+	/* With inline containment the panel needs an explicit measure. Give the one-column form the reading width. */
 	:where(.embed-section__inner:not(:has(> .embed-section__head)) .embed-section__figure) :global(.so-embed__frame:where(:has(> .so-embed__show))) {
-		inline-size: fit-content !important;
-		max-inline-size: min(100%, var(--so-container-reading));
+		inline-size: min(100%, var(--so-container-reading)) !important;
 	}
 	:where(.embed-section__inner:not(:has(> .embed-section__head)) .embed-section__figure) :global(.so-embed__show) {
 		padding-inline: var(--so-space-sm) !important;
@@ -349,19 +355,41 @@
 
 	/* From desktop, align the introduction with the top of the figure. */
 	@media (min-width: 1024px) {
-		.embed-section__inner:where(:has(> .embed-section__head)) {
+		.embed-section__inner:where(:has(> .embed-section__head):has(> .embed-section__figure)) {
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--embed-section-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
 	}
 
-	/* Published, or in Preview, with nothing to embed: the figure goes and the heading group keeps one column. */
-	.embed-section__figure:where(:not(.embed-section--editing *)):where(:not(:has(:global(.so-embed:not([data-so-editor-only]))))) {
-		display: none;
+	:where(.embed-section__head) :global(.embed-section__details) {
+		max-width: var(--so-container-reading);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
 	}
-	@media (min-width: 1024px) {
-		.embed-section__inner:where(:not(.embed-section--editing *)):where(:not(:has(:global(.so-embed:not([data-so-editor-only]))))) {
-			grid-template-columns: minmax(0, 1fr);
-		}
+	:where(.embed-section__head) :global(.embed-section__details:where(:not(:first-child))) {
+		margin-block-start: var(--so-space-md);
+	}
+	.embed-section__lead:where(:first-child) {
+		margin-block-start: 0;
+	}
+	.embed-section__eyebrow:where(:only-child) {
+		margin-block-end: 0;
+	}
+	/* Long provider names and translated labels still fit in a narrow column. */
+	:where(.embed-section__figure) :global(.so-embed__label),
+	:where(.embed-section__figure) :global(.so-embed__note),
+	:where(.embed-section__figure) :global(.so-embed__title),
+	:where(.embed-section__figure) :global(.so-embed__open) {
+		box-sizing: border-box;
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	:where(.embed-section__figure) :global(.so-embed__open:where(:focus-visible)) {
+		outline-offset: -2px;
 	}
 </style>
