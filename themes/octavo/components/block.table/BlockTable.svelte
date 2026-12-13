@@ -27,9 +27,9 @@
 
 {#if has(table?.columns) || so_editing}
 	<div class={['table-block', `table-block--density-${variant_density}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-		<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} groupHeadClass={so_o?.groupHead} cellClass={so_o?.cell} />
+		<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} groupHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
 		{#if has(source)}
-			<p data-so-text={so_text?.('source')} class={['table-block__source', so_o?.source]}>
+			<p data-so-text={so_text?.('source')} class="table-block__source">
 				{#if has(sourceLink)}
 					<SoLink link={sourceLink} appearance="link" class="table-block__credit">{source}</SoLink>
 				{:else}
