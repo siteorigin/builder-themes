@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "Open with one story, chosen by date or pinned by the editor. Run the picture above or beside it, set it entirely in type, or give it a full-width cover. Add a signed note from the editor. Drafts and the current entry stay out of the feed.",
+	"description": "Open with one story, chosen by date or pinned by the editor. Run the picture above or beside it, set it entirely in type as a spread or quietly, or give it a full-width cover. Add a signed note from the editor. Drafts and the current entry stay out of the feed.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -245,6 +245,13 @@
 					"when": {
 						"axis": "layout",
 						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text-brief"
 					}
 				}
 			]
@@ -775,13 +782,16 @@
 				"text": {
 					"label": "Text only"
 				},
+				"text-brief": {
+					"label": "Text only, quiet"
+				},
 				"cover": {
 					"label": "Cover"
 				}
 			}
 		},
 		"initial": {
-			"label": "Editor’s initial in text-only stories",
+			"label": "Editor’s initial in the text-only spread",
 			"prop": "variant_initial",
 			"default": "default",
 			"options": {
