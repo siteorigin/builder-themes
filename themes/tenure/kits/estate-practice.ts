@@ -306,11 +306,12 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'What people ask before they begin',
+          openFirst: true,
           lead: 'If yours is not here, call us. We are glad to answer it.',
           items: [
-            { question: 'What happens if I never make a will?', answer: 'The law decides who inherits, in a fixed order. Someone you live with but have not married may receive nothing.' },
+            { question: 'What happens if I never make a will?', answer: 'Tell us who you would like to provide for. We can explain how your estate would pass without a will and where that differs from your wishes.' },
             { question: 'Can my children come to the meeting?', answer: 'They can come with you. We will also want some time with you alone, so that what we write down is yours.' },
-            { question: 'Am I too young to choose an attorney?', answer: 'No. It can only be made while you are able to make it, and nobody knows how long that will be. You can change it later.' }
+            { question: 'How do I choose an attorney?', answer: 'We can talk about the decisions you want help with, who you trust to make them and who could step in if that person is unavailable.' }
           ]
         }, muted),
         b.place('cta.banner', { ...consult('Ask Catherine where to start', 'She will tell you in one call which of these you need, what each would cost, and what can wait.'), primaryLabel: 'Write to Catherine', primaryLink: { type: 'email', target: 'catherine@ashbyestates.example' }, secondaryLabel: ACTION, secondaryLink: pageLink('contact'), portrait: sampleImage('p-catherine-ashby') }, closing)
@@ -356,15 +357,16 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           { variant: { tone: 'muted', layout: 'split', numbering: 'plain' } }
         ),
         b.place('faq.list', {
-          eyebrow: 'Questions',
+          eyebrow: '',
           heading: 'Questions families ask',
+          numbered: false,
           lead: 'If yours is not here, call us. We are glad to answer it.',
           items: [
-            { question: 'What if there is no will?', answer: 'The law decides who inherits and who can deal with the estate. We will explain who that is in your family and what they need to do.' },
-            { question: 'Can we use the money for the funeral?', answer: 'Usually, yes. Most banks will pay a funeral director’s bill from the person’s account before the grant.' },
+            { question: 'What if there is no will?', answer: 'Tell us what you know about the family and any papers you have found. We can help check for a will and explain who can deal with the estate if there is none.' },
+            { question: 'Can we use the money for the funeral?', answer: 'We can help you ask the bank whether it will pay the funeral director directly and what documents it needs.' },
             { question: 'Do we need a solicitor at all?', answer: 'Not always. A simple estate can often be settled by the family. We will say so if we think you can manage without us.' }
           ]
-        }),
+        }, { variant: { layout: 'ledger' } }),
         b.place('cta.banner', { ...consult('Talk to someone', 'Call or write when you are ready. The first conversation carries no charge, and nothing is decided in it.'), primaryLabel: `Call ${PHONE}`, primaryLink: tel, secondaryLabel: 'Write to us', secondaryLink: pageLink('contact') }, closing)
       ]),
 

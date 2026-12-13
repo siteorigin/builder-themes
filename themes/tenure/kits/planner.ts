@@ -262,7 +262,8 @@ export const PLANNER_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'What people ask before they begin',
-          lead: 'If yours is not here, ring us. A planner will answer it, usually the same day.',
+          openFirst: true,
+          lead: 'If you have another question, ring us and ask to speak to a planner.',
           items: [
             { question: 'Do I need a lot of money to work with you?', answer: 'No. What matters is that there is a decision worth planning for. If we are not the right fit, we will say so in the first conversation and suggest where to go instead.' },
             { question: 'Will I always see the same person?', answer: 'Yes. Your planner leads every meeting and every review, with a colleague who knows your plan when they are away.' },
@@ -410,11 +411,11 @@ export const PLANNER_KIT: SiteKit = siteKit(
           heading: 'Questions about fees',
           lead: 'If yours is not here, ring us. A planner will answer it, usually the same day.',
           items: [
-            { question: 'What if I stop ongoing advice?', answer: 'You can stop at any time: a message to your planner is enough. You pay for advice up to that date and nothing after it. Your investments stay in your name, and we will help you move them if you wish.' },
+            { question: 'What if I stop ongoing advice?', answer: 'You can stop at any time. A message to your planner is enough. You pay for advice up to that date and nothing after it. Your investments stay in your name, and we will help you move them if you wish.' },
             { question: 'Can I pay from my investments?', answer: 'You can, if you prefer, but it is your choice, and we will show you what it would cost either way.' },
             { question: 'Is tax added to these fees?', answer: 'No. Where tax is due on our fee, it is already in the amount we quote you.' }
           ]
-        }),
+        }, { variant: { layout: 'ledger' } }),
         b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within a week. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: 'What to expect', secondaryLink: pageLink('first-meeting') }, closing)
       ]),
 

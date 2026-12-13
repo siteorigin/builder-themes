@@ -373,9 +373,10 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             {
               eyebrow: 'Questions',
               heading: 'What people ask about claiming',
+              openFirst: true,
               lead: 'If yours is not here, call us and a broker will answer it.',
               items: [
-                { question: 'How long does a claim take?', answer: 'It depends on the cover and the evidence needed: some are settled in weeks, others take longer while medical reports are gathered. We will tell you what to expect at the start.' },
+                { question: 'How long does a claim take?', answer: 'It depends on the cover and the evidence needed. We will tell you what the insurer is waiting for and when we expect to hear from them.' },
                 { question: 'What if the insurer turns the claim down?', answer: 'We will ask for the reasons in writing and explain them. If you disagree, we help you complain to the insurer, and then to the independent complaints service if needed.' },
                 { question: 'Is there a charge for helping with a claim?', answer: 'No. Help with a claim is part of looking after the policy.' }
               ]
@@ -501,9 +502,10 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             {
               eyebrow: 'Questions',
               heading: 'About using a broker',
+              numbered: true,
               lead: 'If yours is not here, call us and a broker will answer it.',
               items: [
-                { question: 'Will it cost me more?', answer: 'The insurer’s price already includes what it pays us, and we show you that amount before you decide.' },
+                { question: 'How much does the insurer pay you?', answer: 'That depends on the policy. Our written recommendation shows you how much the insurer will pay us if you go ahead.' },
                 { question: 'Do you look at every insurer?', answer: 'We compare policies from a wide range of insurers, but not every one. We name every insurer we looked at in our written recommendation.' },
                 { question: 'Can you look at cover I already have?', answer: 'Yes, and that is where we usually start. Sometimes the best advice is to keep what you have.' }
               ]
