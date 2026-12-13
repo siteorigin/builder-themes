@@ -196,7 +196,7 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     id: 'tabs-showcase-recycling',
     componentId: 'tabs.showcase',
     keywords: ['tabs', 'tabbed', 'showcase', 'services', 'process', 'stages', 'steps', 'compare', 'options', 'features', 'tour'],
-    description: 'Two to six tabs that each open a picture beside a heading, text and an optional action. Each tab: label, icon, heading, copy, actionLabel, actionLink, image',
+    description: 'A set of departments with short tab names, optional icons, a heading, copy, picture and optional action. The firstTab position starts at one.',
     props: {
       heading: 'What goes in which bin',
       tabs: [

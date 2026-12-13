@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image, a heading, rich text and an optional action.",
+	"description": "Up to six departments, each with its own heading, text, picture and action. Pick the opening tab. A single department stands alone.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -77,18 +77,58 @@
 			"default": false,
 			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
 		},
+		"firstTab": {
+			"type": "number",
+			"label": "Opening tab",
+			"min": 1,
+			"max": 6,
+			"step": 1,
+			"default": 1,
+			"description": "Position among visible tabs, starting at one. If there are fewer tabs, the last one opens."
+		},
+		"fit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "crop",
+			"options": [
+				{
+					"value": "crop",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "whole",
+					"label": "Show the whole picture"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Media",
+			"description": "Keep the frame and crop to the focal point, fit the whole picture inside it, or let the picture set its own height.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": "original"
+				}
+			]
+		},
 		"tabs": {
 			"type": "list",
 			"label": "Tabs",
 			"itemLabel": "Tab",
 			"titleField": "label",
-			"description": "Two to six. The first tab is open when the page loads.",
+			"description": "Clearing a tab’s name uses its heading. Tabs with nothing to show stay out of the published list.",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Tab label",
 					"default": "Reviews",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Keep this short so the names read together on a phone."
 				},
 				"icon": {
 					"type": "icon",
@@ -242,7 +282,7 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 1,
 			"max": 6,
 			"sampleDefault": true
 		}
@@ -413,7 +453,7 @@
 					"css": "--tabs-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns each panel's copy takes beside its picture, from tablet up; the picture takes the rest.",
+					"description": "Width of the panel text beside the picture on larger screens, in twelfths.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -491,17 +531,20 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
-			"label": "Panel image",
-			"list": "tabs",
+			"label": "Picture",
 			"styleControls": [
-				"aspectRatio",
 				"objectPosition",
-				"radius"
-			]
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
 		},
 		"action": {
 			"nodeId": "action",
@@ -527,6 +570,15 @@
 			"styleControls": [
 				"rowGap"
 			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			],
+			"list": "tabs"
 		}
 	},
 	"variantAxes": {
@@ -545,7 +597,40 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Text first"
+				},
+				"media-first": {
+					"label": "Picture first"
+				},
+				"stacked": {
+					"label": "Full-width picture"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"image"
+	],
+	"shownWhen": {
+		"tabs.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"showcase",
+					"panels",
+					"panel",
+					"action"
+				]
+			]
+		}
+	}
 }
