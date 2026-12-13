@@ -14,10 +14,10 @@
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Visit the Acorns room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/acorns"
 					}
 				},
 				{
@@ -29,10 +29,10 @@
 						"assetId": "@media:preschool-mud-kitchen",
 						"alt": "A mud kitchen in the garden"
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "Visit the Saplings room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/saplings"
 					}
 				},
 				{
@@ -44,10 +44,10 @@
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Visit the Oaks room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/oaks"
 					}
 				}
 			]
@@ -66,10 +66,10 @@
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Visit the Acorns room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/acorns"
 					}
 				},
 				{
@@ -81,10 +81,10 @@
 						"assetId": "@media:preschool-mud-kitchen",
 						"alt": "A mud kitchen in the garden"
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "Visit the Saplings room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/saplings"
 					}
 				},
 				{
@@ -96,10 +96,10 @@
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Visit the Oaks room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/oaks"
 					}
 				}
 			]
@@ -120,10 +120,10 @@
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Visit the Acorns room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/acorns"
 					}
 				},
 				{
@@ -135,10 +135,10 @@
 						"assetId": "@media:preschool-mud-kitchen",
 						"alt": "A mud kitchen in the garden"
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "Visit the Saplings room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/saplings"
 					}
 				}
 			]
@@ -159,10 +159,10 @@
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Visit the Acorns room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/acorns"
 					}
 				},
 				{
@@ -174,10 +174,10 @@
 						"assetId": "@media:preschool-mud-kitchen",
 						"alt": "A mud kitchen in the garden"
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "Visit the Saplings room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/saplings"
 					}
 				},
 				{
@@ -189,25 +189,25 @@
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Visit the Oaks room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/oaks"
 					}
 				},
 				{
 					"id": "item-4",
-					"label": "About 6 to 18 months",
-					"title": "Neighbourhood after-school club",
-					"description": "A much longer description that runs to several lines, to show how the ground keeps level over a group with a great deal more to say than the others.",
+					"label": "For ages 5 to 7",
+					"title": "After school",
+					"description": "Time to unwind, read or play in the garden.",
 					"image": {
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Explore after-school care",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/after-school"
 					}
 				}
 			]
@@ -217,7 +217,7 @@
 		"props": {
 			"eyebrow": "",
 			"heading": "From the neighbourhood nursery to the after-school club",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"lead": "Children spend a few mornings getting to know the next room before a move. A familiar adult comes along and families can visit too.",
 			"items": [
 				{
 					"id": "item-1",
@@ -228,10 +228,10 @@
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Visit the Acorns room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/acorns"
 					}
 				},
 				{
@@ -243,10 +243,10 @@
 						"assetId": "@media:preschool-mud-kitchen",
 						"alt": "A mud kitchen in the garden"
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "Visit the Saplings room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/saplings"
 					}
 				},
 				{
@@ -258,55 +258,55 @@
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Visit the Oaks room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/oaks"
 					}
 				},
 				{
 					"id": "item-4",
-					"label": "About 6 to 18 months",
-					"title": "Neighbourhood after-school club",
-					"description": "A much longer description that runs to several lines, to show how the ground keeps level over a group with a great deal more to say than the others.",
+					"label": "For ages 5 to 7",
+					"title": "After school",
+					"description": "Time to unwind, read or play in the garden.",
 					"image": {
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Explore after-school care",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/after-school"
 					}
 				},
 				{
 					"id": "item-5",
-					"label": "About 18 months to 3 years",
-					"title": "Holidays",
-					"description": "A lively room for toddlers, with messy play and the garden.",
+					"label": "For ages 5 to 9",
+					"title": "School holidays",
+					"description": "Longer projects in the art room and outdoors.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "See school holiday activities",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/school-holidays"
 					}
 				},
 				{
 					"id": "item-6",
-					"label": "About 3 to 5 years",
+					"label": "Moving on",
 					"title": "Leavers",
-					"description": "The pre-school room, getting ready for school through play.",
+					"description": "A goodbye picnic with friends and family.",
 					"image": {
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Join the leavers’ picnic",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/leavers"
 					}
 				}
 			]
@@ -316,7 +316,7 @@
 		"props": {
 			"eyebrow": "",
 			"heading": "From the neighbourhood nursery to the after-school club",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"lead": "Children spend a few mornings getting to know the next room before a move. A familiar adult comes along and families can visit too.",
 			"items": [
 				{
 					"id": "item-1",
@@ -327,10 +327,10 @@
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Visit the Acorns room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/acorns"
 					}
 				},
 				{
@@ -342,10 +342,10 @@
 						"assetId": "@media:preschool-mud-kitchen",
 						"alt": "A mud kitchen in the garden"
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "Visit the Saplings room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/saplings"
 					}
 				},
 				{
@@ -357,55 +357,55 @@
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Visit the Oaks room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/oaks"
 					}
 				},
 				{
 					"id": "item-4",
-					"label": "About 6 to 18 months",
+					"label": "For ages 5 to 7",
 					"title": "Neighbourhood after-school club",
-					"description": "A much longer description that runs to several lines, to show how the ground keeps level over a group with a great deal more to say than the others.",
+					"description": "Time to unwind, read or play in the garden.",
 					"image": {
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Explore after-school care",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/neighbourhood-after-school-club"
 					}
 				},
 				{
 					"id": "item-5",
-					"label": "About 18 months to 3 years",
+					"label": "For ages 5 to 9",
 					"title": "Holidays",
-					"description": "A lively room for toddlers, with messy play and the garden.",
+					"description": "Longer projects in the art room and outdoors.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "See school holiday activities",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/holidays"
 					}
 				},
 				{
 					"id": "item-6",
-					"label": "About 3 to 5 years",
+					"label": "Moving on",
 					"title": "Leavers",
-					"description": "The pre-school room, getting ready for school through play.",
+					"description": "A goodbye picnic with friends and family.",
 					"image": {
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Join the leavers’ picnic",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/leavers"
 					}
 				}
 			]
@@ -422,7 +422,7 @@
 		"props": {
 			"eyebrow": "",
 			"heading": "From the neighbourhood nursery to the after-school club",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"lead": "Children spend a few mornings getting to know the next room before a move. A familiar adult comes along and families can visit too.",
 			"items": [
 				{
 					"id": "item-1",
@@ -433,10 +433,10 @@
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Visit the Acorns room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/acorns"
 					}
 				},
 				{
@@ -448,10 +448,10 @@
 						"assetId": "@media:preschool-mud-kitchen",
 						"alt": "A mud kitchen in the garden"
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "Visit the Saplings room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/saplings"
 					}
 				},
 				{
@@ -463,55 +463,55 @@
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Visit the Oaks room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/oaks"
 					}
 				},
 				{
 					"id": "item-4",
-					"label": "About 6 to 18 months",
+					"label": "For ages 5 to 7",
 					"title": "Neighbourhood after-school club",
-					"description": "A much longer description that runs to several lines, to show how the ground keeps level over a group with a great deal more to say than the others.",
+					"description": "Time to unwind, read or play in the garden.",
 					"image": {
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Explore after-school care",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/neighbourhood-after-school-club"
 					}
 				},
 				{
 					"id": "item-5",
-					"label": "About 18 months to 3 years",
+					"label": "For ages 5 to 9",
 					"title": "Holidays",
-					"description": "A lively room for toddlers, with messy play and the garden.",
+					"description": "Longer projects in the art room and outdoors.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "See school holiday activities",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/holidays"
 					}
 				},
 				{
 					"id": "item-6",
-					"label": "About 3 to 5 years",
+					"label": "Moving on",
 					"title": "Leavers",
-					"description": "The pre-school room, getting ready for school through play.",
+					"description": "A goodbye picnic with friends and family.",
 					"image": {
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Join the leavers’ picnic",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/leavers"
 					}
 				}
 			]
@@ -539,10 +539,10 @@
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Visit the Acorns room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/acorns"
 					}
 				},
 				{
@@ -554,10 +554,10 @@
 						"assetId": "@media:preschool-mud-kitchen",
 						"alt": "A mud kitchen in the garden"
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "Visit the Saplings room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/saplings"
 					}
 				},
 				{
@@ -569,10 +569,10 @@
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Visit the Oaks room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/oaks"
 					}
 				}
 			]
@@ -652,7 +652,7 @@
 		"props": {
 			"eyebrow": "",
 			"heading": "From the neighbourhood nursery to the after-school club",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"lead": "Children spend a few mornings getting to know the next room before a move. A familiar adult comes along and families can visit too.",
 			"items": [
 				{
 					"id": "item-1",
@@ -663,10 +663,10 @@
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Visit the Acorns room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/acorns"
 					}
 				},
 				{
@@ -678,10 +678,10 @@
 						"assetId": "@media:preschool-mud-kitchen",
 						"alt": "A mud kitchen in the garden"
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "Visit the Saplings room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/saplings"
 					}
 				},
 				{
@@ -693,55 +693,55 @@
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Visit the Oaks room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/oaks"
 					}
 				},
 				{
 					"id": "item-4",
-					"label": "About 6 to 18 months",
+					"label": "For ages 5 to 7",
 					"title": "Neighbourhood after-school club",
-					"description": "A much longer description that runs to several lines, to show how the ground keeps level over a group with a great deal more to say than the others.",
+					"description": "Time to unwind, read or play in the garden.",
 					"image": {
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Explore after-school care",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/neighbourhood-after-school-club"
 					}
 				},
 				{
 					"id": "item-5",
-					"label": "About 18 months to 3 years",
+					"label": "For ages 5 to 9",
 					"title": "Holidays",
-					"description": "A lively room for toddlers, with messy play and the garden.",
+					"description": "Longer projects in the art room and outdoors.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "See school holiday activities",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/holidays"
 					}
 				},
 				{
 					"id": "item-6",
-					"label": "About 3 to 5 years",
+					"label": "Moving on",
 					"title": "Leavers",
-					"description": "The pre-school room, getting ready for school through play.",
+					"description": "A goodbye picnic with friends and family.",
 					"image": {
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Join the leavers’ picnic",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/leavers"
 					}
 				}
 			]
@@ -763,7 +763,7 @@
 		"props": {
 			"eyebrow": "",
 			"heading": "From the neighbourhood nursery to the after-school club",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"lead": "Children spend a few mornings getting to know the next room before a move. A familiar adult comes along and families can visit too.",
 			"items": [
 				{
 					"id": "item-1",
@@ -774,10 +774,10 @@
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Visit the Acorns room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/acorns"
 					}
 				},
 				{
@@ -789,10 +789,10 @@
 						"assetId": "@media:preschool-mud-kitchen",
 						"alt": "A mud kitchen in the garden"
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "Visit the Saplings room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/saplings"
 					}
 				},
 				{
@@ -804,55 +804,55 @@
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Visit the Oaks room",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/oaks"
 					}
 				},
 				{
 					"id": "item-4",
-					"label": "About 6 to 18 months",
+					"label": "For ages 5 to 7",
 					"title": "Neighbourhood after-school club",
-					"description": "A much longer description that runs to several lines, to show how the ground keeps level over a group with a great deal more to say than the others.",
+					"description": "Time to unwind, read or play in the garden.",
 					"image": {
 						"assetId": "@media:preschool-reading",
 						"alt": "A reading corner with floor cushions"
 					},
-					"linkLabel": "See the Acorns group",
+					"linkLabel": "Explore after-school care",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/neighbourhood-after-school-club"
 					}
 				},
 				{
 					"id": "item-5",
-					"label": "About 18 months to 3 years",
+					"label": "For ages 5 to 9",
 					"title": "Holidays",
-					"description": "A lively room for toddlers, with messy play and the garden.",
+					"description": "Longer projects in the art room and outdoors.",
 					"image": {
 						"assetId": null,
 						"alt": ""
 					},
-					"linkLabel": "See the Saplings group",
+					"linkLabel": "See school holiday activities",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/holidays"
 					}
 				},
 				{
 					"id": "item-6",
-					"label": "About 3 to 5 years",
+					"label": "Moving on",
 					"title": "Leavers",
-					"description": "The pre-school room, getting ready for school through play.",
+					"description": "A goodbye picnic with friends and family.",
 					"image": {
 						"assetId": "@media:preschool-art-table",
 						"alt": "A low table set out with paint"
 					},
-					"linkLabel": "See the Oaks group",
+					"linkLabel": "Join the leavers’ picnic",
 					"link": {
 						"type": "url",
-						"target": "https://example.com/"
+						"target": "https://example.org/groups/leavers"
 					}
 				}
 			]
@@ -868,6 +868,363 @@
 					"aspectRatio": "1 / 1"
 				}
 			}
+		}
+	},
+	"one-group": {
+		"variants": {
+			"tone": "page"
+		},
+		"props": {
+			"heading": "Ready for school",
+			"items": [
+				{
+					"id": "item-3",
+					"label": "About 3 to 5 years",
+					"title": "Oaks",
+					"description": "The pre-school room, getting ready for school through play.",
+					"image": {
+						"assetId": "@media:preschool-art-table",
+						"alt": "A low table set out with paint"
+					},
+					"linkLabel": "Visit the Oaks room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/oaks"
+					}
+				}
+			]
+		}
+	},
+	"no-photos": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Three groups, three rooms",
+			"lead": "Children move up when they are ready, with visits to the next room first.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "About 6 to 18 months",
+					"title": "Acorns",
+					"description": "A calm, home-like room for our youngest children.",
+					"image": {
+						"assetId": "@media:preschool-reading",
+						"alt": "A reading corner with floor cushions"
+					},
+					"linkLabel": "Visit the Acorns room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/acorns"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "About 18 months to 3 years",
+					"title": "Saplings",
+					"description": "A lively room for toddlers, with messy play and the garden.",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": "A mud kitchen in the garden"
+					},
+					"linkLabel": "Visit the Saplings room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/saplings"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "About 3 to 5 years",
+					"title": "Oaks",
+					"description": "The pre-school room, getting ready for school through play.",
+					"image": {
+						"assetId": "@media:preschool-art-table",
+						"alt": "A low table set out with paint"
+					},
+					"linkLabel": "Visit the Oaks room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/oaks"
+					}
+				}
+			],
+			"showPictures": false
+		}
+	},
+	"mixed": {
+		"props": {
+			"heading": "Our rooms",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "About 6 to 18 months",
+					"title": "Acorns",
+					"description": "A calm, home-like room for our youngest children.",
+					"image": {
+						"assetId": "@media:preschool-reading",
+						"alt": "A reading corner with floor cushions"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/acorns"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "About 18 months to 3 years",
+					"title": "Saplings",
+					"description": "A lively room for toddlers, with messy play and the garden.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Visit the Saplings room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "About 3 to 5 years",
+					"title": "",
+					"description": "The pre-school room, getting ready for school through play.",
+					"image": {
+						"assetId": "@media:preschool-art-table",
+						"alt": "A low table set out with paint"
+					},
+					"linkLabel": "Explore the Oaks room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/oaks"
+					}
+				}
+			]
+		}
+	},
+	"five-groups": {
+		"props": {
+			"eyebrow": "",
+			"heading": "From the neighbourhood nursery to the after-school club",
+			"lead": "Children spend a few mornings getting to know the next room before a move. A familiar adult comes along and families can visit too.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "About 6 to 18 months",
+					"title": "Acorns",
+					"description": "A calm, home-like room for our youngest children.",
+					"image": {
+						"assetId": "@media:preschool-reading",
+						"alt": "A reading corner with floor cushions"
+					},
+					"linkLabel": "Visit the Acorns room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/acorns"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "About 18 months to 3 years",
+					"title": "Saplings",
+					"description": "A lively room for toddlers, with messy play and the garden.",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": "A mud kitchen in the garden"
+					},
+					"linkLabel": "Visit the Saplings room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/saplings"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "About 3 to 5 years",
+					"title": "Oaks",
+					"description": "The pre-school room, getting ready for school through play.",
+					"image": {
+						"assetId": "@media:preschool-art-table",
+						"alt": "A low table set out with paint"
+					},
+					"linkLabel": "Visit the Oaks room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/oaks"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "For ages 5 to 7",
+					"title": "After school",
+					"description": "Time to unwind, read or play in the garden.",
+					"image": {
+						"assetId": "@media:preschool-reading",
+						"alt": "A reading corner with floor cushions"
+					},
+					"linkLabel": "Explore after-school care",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/after-school"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "For ages 5 to 9",
+					"title": "School holidays",
+					"description": "Longer projects in the art room and outdoors.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "See school holiday activities",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/school-holidays"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "What to expect as your child grows from baby to school age",
+			"lead": "When it is time for the next room, families can visit with their child and get to know the adults there.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "For babies under eighteen months",
+					"title": "Baby and toddler mornings in the garden room",
+					"description": "A calm, home-like room for our youngest children.",
+					"image": {
+						"assetId": "@media:preschool-reading",
+						"alt": "A reading corner with floor cushions"
+					},
+					"linkLabel": "Plan your first morning in the garden room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/acorns"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "About 18 months to 3 years",
+					"title": "NorthumberlandNeighbourhoodPreschool",
+					"description": "Outdoor play and stories around the table.",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": "A mud kitchen in the garden"
+					},
+					"linkLabel": "Explore the preschool rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/saplings"
+					}
+				}
+			]
+		}
+	},
+	"rtl-rooms": {
+		"lang": "ar",
+		"variants": {
+			"tone": "page"
+		},
+		"props": {
+			"heading": "غرفنا",
+			"lead": "نبدأ بزيارة قصيرة مع العائلة.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "للصغار",
+					"title": "البذور",
+					"description": "نقرأ قصة معاً.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "غرفة البذور",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/acorns"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "من سنة إلى ثلاث",
+					"title": "البراعم",
+					"description": "نلعب في الحديقة.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "غرفة البراعم",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/saplings"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "من ثلاث إلى خمس سنوات",
+					"title": "الأشجار",
+					"description": "نرسم ونلعب مع الأصدقاء.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "غرفة الأشجار",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/groups/oaks"
+					}
+				}
+			]
+		}
+	},
+	"empty-links": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "About 6 to 18 months",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:preschool-reading",
+						"alt": "A reading corner with floor cushions"
+					},
+					"linkLabel": "Visit the Acorns room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "About 18 months to 3 years",
+					"title": "Saplings",
+					"description": "A lively room for toddlers, with messy play and the garden.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Visit the Saplings room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"items": []
 		}
 	}
 }

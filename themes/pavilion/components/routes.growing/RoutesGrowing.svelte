@@ -11,10 +11,12 @@
 
 	let {
 		eyebrow = '',
-		heading = 'From the first group to the last',
+		heading = 'How children move through our rooms',
 		headingLevel = 'h2',
 		lead = '',
+		showPictures = true,
 		items,
+		variant_tone = 'opening',
 		so_text,
 		so_editing,
 		so_oi = undefined,
@@ -26,7 +28,7 @@
 	} = $props();
 
 	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
-	const groups = $derived((Array.isArray(items) ? items : []).filter((item) => has(item?.title) || has(item?.description)));
+	const groups = $derived((Array.isArray(items) ? items : []).filter((item) => has(item?.title) || has(item?.description) || (has(item?.linkLabel) && has(item?.link)) || so_editing));
 	const shown = $derived(hasHead || groups.length > 0 || !!so_editing);
 	const groupHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	/** How far the tree has grown over group `n`: 0 the acorn, 5 the oak. */
@@ -55,7 +57,7 @@
 
 {#if shown}
 <section
-	class={['growing', 'so-section', so_o?.root, className]}
+	class={['growing', 'so-section', `growing--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['growing__inner', so_o?.container]}>
@@ -76,8 +78,8 @@
 					{#if groups.includes(item)}
 						<li class={['growing__group', so_o?.group, so_oi?.[item.id]?.group]}>
 							<svg class={['growing__tree', stage(groups.indexOf(item)) < 3 && 'growing__tree--young']} viewBox="0 0 300 300" aria-hidden="true">{@render tree(stage(groups.indexOf(item)))}</svg>
-							{#if item.image?.src}
-								<div class={['growing__frame', so_o?.picture, so_oi?.[item.id]?.picture]}><SoImage image={item.image} sizes="(min-width: 768px) 33vw, 100vw" fallbackAlt="" class="growing__picture" /></div>
+							{#if showPictures && item.image?.src}
+								<div class={['growing__frame', so_o?.picture, so_oi?.[item.id]?.picture]}><SoImage image={item.image} sizes="(min-width: 768px) 33vw, 100vw" fallbackAlt="" class={['growing__picture', so_o?.media, so_oi?.[item.id]?.media]} /></div>
 							{/if}
 							<div class={['growing__text', so_o?.text, so_oi?.[item.id]?.text]}>
 								{#if has(item.label)}<p data-so-text={so_text?.('items.label', item.id)} class={['growing__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</p>{/if}
@@ -102,11 +104,19 @@
 	.growing {
 		--growing-ground: var(--so-color-opening, var(--so-color-background));
 		align-content: center;
+		overflow-wrap: anywhere;
 		overflow: clip;
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background: var(--growing-ground);
 		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.growing:where(.growing--tone-page, .growing--tone-muted) {
+		--growing-ground: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.growing:where(.growing--tone-muted) {
+		--growing-ground: var(--so-color-surface-alt);
 	}
 	.growing__inner {
 		max-width: var(--so-container-content);
@@ -145,10 +155,10 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.growing__lead {
-		max-width: 30em;
+		max-width: min(100%, 30em);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -195,7 +205,8 @@
 		padding-block-end: var(--so-space-md);
 	}
 	.growing__frame {
-		position: relative;
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 		grid-column: 1 / -1;
 		grid-row: 3;
 		width: 100%;
@@ -205,8 +216,9 @@
 		border-radius: var(--so-radius-md);
 	}
 	:where(.growing__frame) :global(.growing__picture) {
-		position: absolute;
-		inset: 0;
+		contain: size;
+		min-height: 0;
+		min-width: 0;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
@@ -244,8 +256,18 @@
 	}
 	/* The whole group is its link. */
 	:where(.growing__text) :global(a.growing__link) {
+		display: inline-flex;
+		align-items: center;
+		min-width: min(100%, 44px);
+		min-height: 44px;
+		max-width: 100%;
 		color: inherit;
 		text-decoration: none;
+	}
+	:where(.growing__text:not(:has(.growing__cue))) :global(a.growing__link) {
+		text-decoration: underline;
+		text-underline-offset: 0.18em;
+		text-decoration-thickness: 0.06em;
 	}
 	:where(.growing__text) :global(a.growing__link)::after {
 		content: '';
@@ -256,21 +278,24 @@
 		outline: none;
 	}
 	:where(.growing__text) :global(a.growing__link:where(:focus-visible))::after {
-		outline: 3px solid currentColor;
+		outline: 3px solid var(--so-color-text);
 		outline-offset: 3px;
+		box-shadow: 0 0 0 3px var(--so-color-surface);
 	}
 	.growing__description {
-		max-width: 32em;
+		max-width: min(100%, 32em);
 		text-wrap: pretty;
 	}
 	.growing__cue {
+		max-width: 100%;
 		margin-block-start: var(--so-space-xs);
 		font-weight: var(--so-text-button-weight);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
 	}
 	@media (hover: hover) {
-		.growing__cue:where(.growing__group:hover *) {
+		.growing__cue:where(.growing__group:hover *),
+		:where(.growing__text:not(:has(.growing__cue))) :global(a.growing__link:where(:hover)) {
 			text-decoration-thickness: 2px;
 		}
 	}
@@ -303,7 +328,7 @@
 	}
 	.growing__tie,
 	.growing__rope {
-		stroke: var(--so-color-on-opening, var(--so-color-text));
+		stroke: currentColor;
 		stroke-width: 4;
 	}
 	.growing__seat {
@@ -348,9 +373,6 @@
 		.growing__tree--young {
 			scale: none;
 		}
-		.growing__text:where(.growing__list--rows *) {
-			padding-block-end: var(--so-space-2xl);
-		}
 		.growing__tree {
 			justify-self: center;
 			max-width: 21rem;
@@ -365,14 +387,20 @@
 			padding-block: var(--so-space-md) 0;
 			color: var(--so-color-text);
 		}
+		:where(.growing__list--three.growing__list--rows .growing__group:nth-child(-n+3)) .growing__text {
+			padding-block-end: var(--so-space-xl);
+		}
 		.growing__group::after {
+			/* Only the final row carries the page colour to the section foot. */
 			grid-row: 3 / span 2;
-			margin-block-end: -100vh;
 		}
 	}
 	@media (min-width: 768px) and (max-width: 1023px) {
 		.growing__list:where(.growing__list--four) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.growing__list--four .growing__group:nth-child(-n+2)) .growing__text {
+			padding-block-end: var(--so-space-xl);
 		}
 	}
 </style>
