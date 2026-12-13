@@ -13,6 +13,7 @@
 		heading = 'Saturday morning host',
 		headingLevel = 'h1',
 		hours = 'One Saturday morning a month, 09:30 to 13:30',
+		showClock = true,
 		lead = '',
 		actionLabel = '',
 		actionLink = null,
@@ -27,22 +28,35 @@
 	} = $props();
 
 	const TIME = String.raw`(\d{1,2})(?:[:.](\d{2}))?(?:\s*([ap])\.?m\.?)?`;
-	const SPAN = new RegExp(String.raw`(?<![\d:.])${TIME}\s*(?:to|until|till|-|–|—)\s*${TIME}(?![\d:])`, 'i');
+	const SPAN = new RegExp(String.raw`(?<![\d:.])${TIME}\s*(?:to|until|till|إلى|تا|-|–|—)\s*${TIME}(?![\d:])`, 'i');
 	/** The start and the length of the hours in `text`, in minutes, or nothing a clock face can show. */
 	const span = (text) => {
-		const found = SPAN.exec(String(text ?? ''));
+		// Keep the written hours intact and read Arabic-Indic and Persian digits on the face too.
+		const digits = String(text ?? '').replace(/[٠-٩۰-۹]/g, (n) => String(n.charCodeAt(0) % 16));
+		const found = SPAN.exec(digits);
 		if (!found) return null;
 		const [, h1, m1, half1, h2, m2, half2] = found;
-		if (!(m1 || half1 || m2 || half2) || h1 > 24 || h2 > 24 || m1 > 59 || m2 > 59) return null;
+		const valid = (h, m, half) => {
+			const hour = Number(h);
+			const minute = Number(m ?? 0);
+			if (minute > 59) return false;
+			if (half) return hour >= 1 && hour <= 12;
+			return hour < 24 || (hour === 24 && minute === 0);
+		};
+		if (!(m1 || half1 || m2 || half2) || !valid(h1, m1, half1) || !valid(h2, m2, half2)) return null;
 		const at = (h, m, half) => ((half ? (Number(h) % 12) + (half.toLowerCase() === 'p' ? 12 : 0) : Number(h)) % 24) * 60 + Number(m ?? 0);
-		const end = at(h2, m2, half2);
-		let start = at(h1, m1, half1 ?? half2);
+		let end = at(h2, m2, half2);
+		let start = at(h1, m1, half1 ?? (Number(h1) <= 12 ? half2 : undefined));
 		// "11:30 to 1:30 pm" starts in the morning: the half of the day was only said once.
-		if (!half1 && half2 && start > end) start -= 720;
+		if (!half1 && half2 && Number(h1) <= 12 && start > end) start -= 720;
+		// Likewise, “6 pm to 9” ends in the evening.
+		if (half1 && !half2 && Number(h2) <= 12 && (end - start + 1440) % 1440 > 720) end += 720;
 		const length = (end - start + 1440) % 1440;
 		return length > 0 && length <= 720 ? { start: (start + 1440) % 1440, length } : null;
 	};
-	const shift = $derived(span(hours));
+	const shift = $derived(showClock ? span(hours) : null);
+	// A range separated by a dash keeps its start before its end on a right-to-left page.
+	const RANGE = /(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})/u;
 	const point = (degrees, radius) => `${(200 + radius * Math.sin((degrees * Math.PI) / 180)).toFixed(1)} ${(200 - radius * Math.cos((degrees * Math.PI) / 180)).toFixed(1)}`;
 	const from = $derived(shift ? shift.start / 2 : 0);
 	const to = $derived(shift ? from + shift.length / 2 : 0);
@@ -61,7 +75,11 @@
 		<div class={['clock__words', so_o?.words]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['clock__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['clock__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-			{#if has(hours)}<p data-so-text={so_text?.('hours')} class={['clock__hours', so_o?.hours]}>{hours}</p>{/if}
+			{#if has(hours)}
+				<p data-so-text={so_text?.('hours')} class={['clock__hours', so_o?.hours]}>
+					{#each hours.split(RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}
+				</p>
+			{/if}
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['clock__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if action}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['clock__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
 		</div>
@@ -86,6 +104,7 @@
 <style>
 	.clock {
 		align-content: center;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-lg) var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-opening, var(--so-color-background));
@@ -94,6 +113,11 @@
 	.clock:where(.clock--tone-page) {
 		padding-block: var(--so-space-2xl);
 		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.clock:where(.clock--tone-muted) {
+		padding-block: var(--so-space-section);
+		background: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	/* --clock-heading-share: how many of twelve columns the words take beside the clock. */
@@ -130,13 +154,13 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
-	.clock__heading:where(.clock--tone-page *) {
+	.clock__heading:where(:is(.clock--tone-page, .clock--tone-muted) *) {
 		font-size: min(12.5cqi, var(--so-text-display-size));
 	}
 	.clock__hours {
-		max-width: 22em;
+		max-width: min(100%, 22em);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -146,7 +170,7 @@
 		text-wrap: balance;
 	}
 	.clock__lead {
-		max-width: 30em;
+		max-width: min(100%, 30em);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
