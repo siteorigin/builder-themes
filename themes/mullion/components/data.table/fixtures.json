@@ -862,5 +862,710 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"compact": {
+		"variants": {
+			"density": "compact",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Prints for the home",
+			"table": {
+				"columns": [
+					{
+						"id": "size",
+						"label": "Sheet"
+					},
+					{
+						"id": "single",
+						"label": "Single print",
+						"align": "end"
+					},
+					{
+						"id": "pair",
+						"label": "Pair",
+						"align": "end"
+					},
+					{
+						"id": "edge",
+						"label": "Border"
+					},
+					{
+						"id": "link",
+						"label": "Availability"
+					}
+				],
+				"rows": [
+					{
+						"id": "group-0",
+						"groupColumnId": "size",
+						"cells": {
+							"size": [
+								{
+									"text": "On cotton rag"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-1",
+						"cells": {
+							"size": [
+								{
+									"text": "A3"
+								}
+							],
+							"single": [
+								{
+									"text": "£95"
+								}
+							],
+							"pair": [
+								{
+									"text": "£170"
+								}
+							],
+							"edge": [
+								{
+									"text": "15 mm"
+								}
+							],
+							"link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row-2",
+						"cells": {
+							"size": [
+								{
+									"text": "A2"
+								}
+							],
+							"single": [
+								{
+									"text": "£160"
+								}
+							],
+							"pair": [
+								{
+									"text": "£280"
+								}
+							],
+							"edge": [
+								{
+									"text": "30 mm"
+								}
+							],
+							"link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "group-3",
+						"groupColumnId": "size",
+						"cells": {
+							"size": [
+								{
+									"text": "On handmade paper, with four deckle edges"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-4",
+						"cells": {
+							"size": [
+								{
+									"text": "20 × 20 cm"
+								}
+							],
+							"single": [
+								{
+									"text": "£75"
+								}
+							],
+							"pair": [
+								{
+									"text": "£125"
+								}
+							],
+							"edge": [
+								{
+									"text": "10 mm"
+								}
+							],
+							"link": [
+								{
+									"text": "Sold out"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-5",
+						"cells": {
+							"size": [
+								{
+									"text": "30 × 30 cm"
+								}
+							],
+							"single": [
+								{
+									"text": "£110"
+								}
+							],
+							"pair": [
+								{
+									"text": "£195"
+								}
+							],
+							"edge": [
+								{
+									"text": "15 mm"
+								}
+							],
+							"link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Prices per sheet, including a white border"
+		}
+	},
+	"one-column": {
+		"props": {
+			"heading": "Ready to collect",
+			"lead": "Ask at the desk for the print with your number.",
+			"caption": "Proof numbers",
+			"table": {
+				"columns": [
+					{
+						"id": "proof",
+						"label": "Proof"
+					}
+				],
+				"rows": [
+					{
+						"id": "r220",
+						"cells": {
+							"proof": [
+								{
+									"text": "220"
+								}
+							]
+						}
+					},
+					{
+						"id": "r221",
+						"cells": {
+							"proof": [
+								{
+									"text": "221"
+								}
+							]
+						}
+					},
+					{
+						"id": "r222",
+						"cells": {
+							"proof": [
+								{
+									"text": "222"
+								}
+							]
+						}
+					},
+					{
+						"id": "r223",
+						"cells": {
+							"proof": [
+								{
+									"text": "223"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"long-unpinned": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"caption": "A caption that runs a little longer than most, to show how it wraps above the table",
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_1",
+						"label": "Second column",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Third column"
+					},
+					{
+						"id": "col_3",
+						"label": "Fourth column",
+						"align": "end"
+					},
+					{
+						"id": "col_4",
+						"label": "Fifth column"
+					},
+					{
+						"id": "col_5",
+						"label": "Sixth column",
+						"align": "end"
+					},
+					{
+						"id": "col_6",
+						"label": "Seventh column"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$125"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$250"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Bold",
+									"strong": true
+								},
+								{
+									"text": ", "
+								},
+								{
+									"text": "italic",
+									"em": true
+								},
+								{
+									"text": " and "
+								},
+								{
+									"text": "a link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "$750"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,250"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,125"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fourth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$500"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,500"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$2,500"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fifth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$3,125"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": false
+		}
+	},
+	"price-groups": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Unframed prints",
+			"table": {
+				"columns": [
+					{
+						"id": "size",
+						"label": "Sheet"
+					},
+					{
+						"id": "single",
+						"label": "Single print",
+						"align": "end"
+					},
+					{
+						"id": "pair",
+						"label": "Pair",
+						"align": "end"
+					},
+					{
+						"id": "edge",
+						"label": "Border"
+					},
+					{
+						"id": "link",
+						"label": "Availability"
+					}
+				],
+				"rows": [
+					{
+						"id": "group-0",
+						"groupColumnId": "size",
+						"cells": {
+							"size": [
+								{
+									"text": "On cotton rag"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-1",
+						"cells": {
+							"size": [
+								{
+									"text": "A3"
+								}
+							],
+							"single": [
+								{
+									"text": "£95"
+								}
+							],
+							"pair": [
+								{
+									"text": "£170"
+								}
+							],
+							"edge": [
+								{
+									"text": "15 mm"
+								}
+							],
+							"link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row-2",
+						"cells": {
+							"size": [
+								{
+									"text": "A2"
+								}
+							],
+							"single": [
+								{
+									"text": "£160"
+								}
+							],
+							"pair": [
+								{
+									"text": "£280"
+								}
+							],
+							"edge": [
+								{
+									"text": "30 mm"
+								}
+							],
+							"link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "group-3",
+						"groupColumnId": "size",
+						"cells": {
+							"size": [
+								{
+									"text": "On handmade paper, with four deckle edges"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-4",
+						"cells": {
+							"size": [
+								{
+									"text": "20 × 20 cm"
+								}
+							],
+							"single": [
+								{
+									"text": "£75"
+								}
+							],
+							"pair": [
+								{
+									"text": "£125"
+								}
+							],
+							"edge": [
+								{
+									"text": "10 mm"
+								}
+							],
+							"link": [
+								{
+									"text": "Sold out"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-5",
+						"cells": {
+							"size": [
+								{
+									"text": "30 × 30 cm"
+								}
+							],
+							"single": [
+								{
+									"text": "£110"
+								}
+							],
+							"pair": [
+								{
+									"text": "£195"
+								}
+							],
+							"edge": [
+								{
+									"text": "15 mm"
+								}
+							],
+							"link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Print prices on our two papers, including the unprinted border around each picture",
+			"rowHeaders": true
+		}
 	}
 }
