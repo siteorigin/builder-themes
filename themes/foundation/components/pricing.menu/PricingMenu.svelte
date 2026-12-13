@@ -1,9 +1,6 @@
 <script>
-	/**
-	 * Menu / price list: items grouped under their course or category, each a row of its name, dots leading to its price
-	 * at the row's end, a short description and badges (GF, Vegan, 45 min). The categories stand beside their items, or
-	 * over them in two columns that read down the first, then the second.
-	 */
+	/** Menu or price list. A short list sits beside the introduction. Longer menus can read down two columns. */
+	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
 
 	let {
@@ -12,10 +9,13 @@
 		headingLevel = 'h2',
 		lead = 'Book one visit or the whole project. Every price is agreed in writing before work begins.',
 		items,
+		priceStyle = 'default',
+		leader = 'default',
 		note = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -24,8 +24,8 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each category's heading sits one level below the section's (Heading 6 at most), so the page's outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** Categories take the section’s heading level when the title is empty, so the page's outline skips none. */
+	const itemHeading = $derived(!has(heading) ? headingLevel : `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
@@ -51,7 +51,8 @@
 </script>
 
 <section
-	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
+	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, `menu--style-${priceStyle}`, `menu--leader-${leader}`, so_o?.root, className]}
+	hidden={!so_editing && !hasIntro && !groups.length && !has(note)}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', so_o?.container]}>
@@ -77,19 +78,24 @@
 							<ul class="menu__items">
 								{#each group.items as item (item.id)}
 									<li class={['menu__item', so_o?.item]}>
-										<div class="menu__row">
-											{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-											{#if has(item.price)}
-												<span class="menu__leader" aria-hidden="true"></span>
-												<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-												<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>
-											{/if}
-										</div>
+										{#if has(item.name) || has(item.price) || item.price === 0}
+											<div class="menu__row">
+												{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
+												{#if has(item.price) || item.price === 0}
+													{#if has(item.name)}<span class="menu__leader" aria-hidden="true"></span>{/if}
+													<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+													<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>
+												{/if}
+											</div>
+										{/if}
 										{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
 										{#if has(badges(item.tags))}
 											<ul class="menu__badges">
 												{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
 											</ul>
+										{/if}
+										{#if has(item.actionLabel) && (has(item.actionLink) || so_editing)}
+											<SoLink link={item.actionLink} appearance="text" class={['menu__action', so_o?.action]} data-so-text={so_text?.('items.actionLabel', item.id)}>{item.actionLabel}</SoLink>
 										{/if}
 									</li>
 								{/each}
@@ -121,6 +127,8 @@
 	}
 
 	.menu__inner {
+		container: prices / inline-size;
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -141,7 +149,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 760px;
+		max-width: var(--so-container-reading);
 	}
 	.menu__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -165,7 +173,7 @@
 	}
 	.menu__lead {
 		margin-block-start: var(--so-space-xs);
-		max-width: 620px;
+		max-width: 36em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -205,7 +213,8 @@
 	}
 	/* The room between items is all below each one, so an item that starts a second column starts at its top. */
 	.menu__item {
-		padding-block: 0 var(--so-space-xl);
+		container: rate / inline-size;
+		padding-block: 0 var(--menu-gap, var(--so-space-xl));
 	}
 	.menu__item:where(:last-child) {
 		padding-block-end: 0;
@@ -243,6 +252,21 @@
 		font-variant-numeric: tabular-nums;
 		text-align: end;
 		overflow-wrap: anywhere;
+	}
+	.menu__price:where(:only-child) {
+		max-width: 100%;
+		text-align: start;
+	}
+	:where(.menu--leader-solid) .menu__leader {
+		border-block-end-style: solid;
+	}
+	:where(.menu--leader-none) .menu__leader {
+		border-block-end: none;
+	}
+	:where(.menu__item) :global(.menu__action) {
+		min-height: 44px;
+		max-width: 100%;
+		margin-block-start: var(--so-space-2xs);
 	}
 	.menu__description {
 		max-width: 34em;
@@ -287,7 +311,61 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	@media screen and (min-width: 768px) {
+	:where(.menu--layout-reading) .menu__ledger {
+		width: 100%;
+		max-width: var(--so-container-reading);
+		margin-inline: auto;
+	}
+	:where(.menu--layout-reading) .menu__category {
+		padding-block-end: var(--so-space-sm);
+		border-block-end: 1px solid currentColor;
+	}
+	:where(.menu--style-compact) .menu__groups {
+		--menu-gap: var(--so-space-sm);
+	}
+	:where(.menu--style-display) .menu__name,
+	:where(.menu--style-display) .menu__price {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.menu--style-display) .menu__price {
+		color: var(--so-color-brand);
+	}
+	:where(.menu--style-display.menu--tone-inverse) .menu__price {
+		color: var(--so-color-accent);
+	}
+	@container rate (min-width: 30rem) {
+		:where(.menu--style-display) .menu__name,
+		:where(.menu--style-display) .menu__price {
+			font-family: var(--so-text-h2-family);
+			font-size: calc(var(--so-text-h2-size) * 0.72);
+			font-weight: var(--so-text-h2-weight);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
+		:where(.menu--style-display) .menu__price {
+			font-size: calc(var(--so-text-h2-size) * 0.8);
+		}
+	}
+	/* Keep a price and its currency together on narrow cards and when the reader enlarges the type. */
+	@container rate (width < 18rem) {
+		.menu__row {
+			flex-direction: column;
+			align-items: start;
+			gap: var(--so-space-2xs);
+		}
+		.menu__price {
+			max-width: 100%;
+			text-align: start;
+		}
+		.menu__leader {
+			display: none;
+		}
+	}
+	@container prices (min-width: 40rem) {
 		/* Each category in a rail at the start, its items beside it: a price is never a page's width from its name. */
 		:where(.menu--layout-default) .menu__group {
 			display: grid;
@@ -300,7 +378,7 @@
 		/* Without a category there is no rail to stand beside. */
 		:where(.menu--layout-default .menu__groups--single) .menu__group:where(:not(:has(.menu__category))) {
 			display: flex;
-			max-width: 760px;
+			max-width: var(--so-container-reading);
 		}
 
 		/* Columns fill downwards, each category kept whole; a list with no second category breaks between its items.
@@ -335,7 +413,7 @@
 
 	/* From desktop a list in one part stands beside its introduction rather than under it at half the page's width, each
 	   item under a rule, so a short list is a ledger. */
-	@media screen and (min-width: 1024px) {
+	@container prices (min-width: 60rem) {
 		.menu__ledger:where(.menu--layout-default *):where(:has(> .menu__side + .menu__groups--single > .menu__group > .menu__items:only-child)) {
 			display: grid;
 			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--menu-split) / 12) minmax(0, 1fr);
@@ -346,7 +424,7 @@
 			max-width: none;
 		}
 		:where(.menu--layout-default .menu__side + .menu__groups--single) .menu__item:where(.menu__items:only-child > *) {
-			padding-block: var(--so-space-md) var(--so-space-lg);
+			padding-block: var(--menu-gap, var(--so-space-md)) var(--menu-gap, var(--so-space-lg));
 			border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 		}
 		:where(.menu--layout-default .menu__side + .menu__groups--single + *) {
@@ -356,6 +434,12 @@
 
 	/* Printed, a menu is one column, whichever its layout on screen. */
 	@media print {
+		.menu__inner {
+			container-type: normal;
+		}
+		.menu__item {
+			break-inside: avoid;
+		}
 		.menu__category {
 			break-after: avoid;
 		}

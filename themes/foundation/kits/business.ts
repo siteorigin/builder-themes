@@ -26,12 +26,6 @@ const PLAIN_PICTURE = { width: 'fill', minHeight: '0px', aspectRatio: '5/4', obj
 /** A strip of the card turned over along the top, its other side the brand's, cut off at a slant at its far end. */
 const FOLD = 'background-image: linear-gradient(to bottom right, var(--so-color-inverse) 50%, transparent 50%), linear-gradient(var(--so-color-inverse), var(--so-color-inverse)); background-repeat: no-repeat; background-size: 1.75rem 1.75rem, calc(100% - 1.75rem) 1.75rem; background-position: 100% 0, 0 0';
 
-/** The price list set large, as a shop window would letter it: the name and the price in the display face. */
-const PRICE_LEDGER = {
-  name: { base: { textStyle: tok('text.h2'), fontSize: 'calc(var(--so-text-h2-size) * 0.72)' }, phone: { textStyle: tok('text.h3') } },
-  price: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), fontSize: 'calc(var(--so-text-h2-size) * 0.8)' }, phone: { textStyle: tok('text.h3') } }
-};
-
 /** The way out of a page: the surround's color from edge to edge, with nothing boxed in. */
 const closing = (b: ContentBuilder, heading: string, lead: string, label: string) =>
   b.place('cta.banner', { eyebrow: '', heading, lead, primaryLabel: label, primaryLink: pageLink('contact'), secondaryLabel: '' }, {
@@ -126,8 +120,9 @@ export const BUSINESS_KIT: SiteKit = siteKit(
             { category: '', name: 'One room', price: 'From $1,900', description: 'Three weeks, for the model, the drawings, and every color and fabric chosen.', tags: '' },
             { category: '', name: 'The whole house', price: 'By quote', description: 'Six to ten weeks to draw every room, then we run the trades until the keys come back.', tags: '' }
           ],
-          note: ''
-        }, { variant: { tone: 'muted' }, overrides: PRICE_LEDGER }),
+          note: '',
+          priceStyle: 'display'
+        }, { variant: { tone: 'muted' } }),
         closing(b, 'Bring a sketch. A napkin will do.', 'Tell us a little about the room. We reply within two working days to arrange the free call.', 'Tell us about it')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Meet the team behind {siteName}.' }, (b) => [

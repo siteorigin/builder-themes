@@ -124,5 +124,9 @@
 			"items": [],
 			"note": ""
 		}
+	},
+	"reading": {
+		"props": { "priceStyle": "display", "leader": "solid" },
+		"variants": { "layout": "reading" }
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Menu / price list",
-	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"description": "Group prices by service or course. Add badges and an optional link per item. Choose a large list for a short offer, or keep a long menu compact.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -25,12 +25,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Prices"
+			"default": "Prices",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -69,7 +71,8 @@
 			"label": "Supporting text",
 			"default": "A sentence on how prices are set and what they include.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 520
 		},
 		"items": {
 			"type": "list",
@@ -80,32 +83,52 @@
 					"type": "string",
 					"label": "Course or category",
 					"default": "",
-					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first.",
+					"maxLength": 100
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
 					"default": "Item name",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 160
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none.",
+					"maxLength": 80
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 520
 				},
 				"tags": {
 					"type": "string",
 					"label": "Badges",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas.",
+					"maxLength": 200
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"maxLength": 96,
+					"description": "For example, “Meet the tutor”. Choose a destination to show the link."
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Link destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
@@ -167,7 +190,46 @@
 			"label": "Note under the list",
 			"default": "",
 			"multiline": true,
-			"description": "A short line under the items, such as what the badges mean or how to ask about allergies."
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"maxLength": 480
+		},
+		"priceStyle": {
+			"type": "enum",
+			"label": "Price list style",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Standard"
+				},
+				{
+					"value": "display",
+					"label": "Large names and prices"
+				},
+				{
+					"value": "compact",
+					"label": "Tight rows"
+				}
+			]
+		},
+		"leader": {
+			"type": "enum",
+			"label": "Line to price",
+			"default": "default",
+			"options": [
+				{
+					"value": "default",
+					"label": "Dots"
+				},
+				{
+					"value": "solid",
+					"label": "Solid"
+				},
+				{
+					"value": "none",
+					"label": "None"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -208,7 +270,7 @@
 					"css": "--menu-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the introduction takes beside one list of prices with no category, from desktop up; the prices take the rest.",
+					"description": "How many of twelve columns the introduction takes beside one list of prices with no category, when there is room. The prices take the rest.",
 					"min": 4,
 					"max": 7,
 					"step": 1,
@@ -331,6 +393,14 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Item links",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -374,6 +444,9 @@
 				},
 				"columns": {
 					"label": "Two columns"
+				},
+				"reading": {
+					"label": "Centered list, categories above"
 				}
 			}
 		}

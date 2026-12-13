@@ -9,6 +9,7 @@
 	 * none come first, under the section's own heading. An item's badges are the words between the commas of its
 	 * Badges field.
 	 */
+	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
 
 	let {
@@ -17,10 +18,13 @@
 		headingLevel = 'h2',
 		lead = 'A sentence on how prices are set and what they include.',
 		items,
+		priceStyle = 'default',
+		leader = 'default',
 		note = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -29,7 +33,7 @@
 	} = $props();
 
 	/** Each category's heading sits one level below the section's (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const itemHeading = $derived(!has(heading) ? headingLevel : `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
 	const words = (value) => (value && (typeof value === 'string' || typeof value === 'number') ? String(value).trim() : '');
 	/** An item's badges, each of the words between its commas (Arabic, Chinese and Japanese ones too). */
@@ -55,7 +59,8 @@
 </script>
 
 <section
-	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
+	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, `menu--style-${priceStyle}`, `menu--leader-${leader}`, so_o?.root, className]}
+	hidden={!so_editing && !hasIntro && !groups.length && !has(note)}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', so_o?.container]}>
@@ -82,12 +87,15 @@
 								<li class={['menu__item', so_o?.item]}>
 									{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
 									<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-									{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
+									{#if has(item.price) || item.price === 0}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
 									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
 									{#if has(badges(item.tags))}
 										<ul class="menu__badges">
 											{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
 										</ul>
+									{/if}
+									{#if has(item.actionLabel) && (has(item.actionLink) || so_editing)}
+										<SoLink link={item.actionLink} appearance="text" class={['menu__action', so_o?.action]} data-so-text={so_text?.('items.actionLabel', item.id)}>{item.actionLabel}</SoLink>
 									{/if}
 								</li>
 							{/each}
