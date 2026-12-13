@@ -48,6 +48,8 @@ export const CRUET_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-control-edge', use: 'Search and shop field edges in dark sections', fg: 'color.on-inverse', opacity: 0.6, bg: 'color.inverse', state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'dark-quiet', use: 'Small print and form hints in dark sections', fg: 'color.on-inverse', opacity: 0.78, bg: 'color.inverse', state: 'rest', group: 'dark-text', fixable: false },
   { id: 'dark-visit', use: 'Visit details in dark sections', fg: 'color.on-inverse', opacity: 0.72, bg: 'color.inverse', state: 'rest', group: 'dark-text', fixable: false },
+  { id: 'team-initials', use: 'Initials on a portrait mat', fg: 'color.muted', bg: { mix: ['color.text', 6, 'color.surface'] }, state: 'rest', group: 'muted', fixable: false },
+  { id: 'dark-initials', use: 'Initials on a dark portrait mat', fg: 'color.accent', bg: darkField, state: 'rest', group: 'dark-accent', fixable: false },
   { id: 'dark-field', use: 'Text in form fields on dark paper', fg: 'color.on-inverse', bg: darkField, state: 'rest', group: 'dark-text', fixable: false },
   { id: 'dark-field-edge', use: 'Form field edges on dark paper', fg: 'color.on-inverse', opacity: 0.62, bg: darkField, state: 'rest', group: 'control-edge', fixable: false, min: 3 },
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
