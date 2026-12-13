@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A dish, service or event on a paper card. Place a picture above the text or to either side. A narrow card stacks automatically. Use a short badge for the day or service.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,8 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "sparkles"
+			"default": "chef-hat",
+			"description": "Shown when the card has no picture."
 		},
 		"image": {
 			"type": "image",
@@ -72,7 +73,8 @@
 			"type": "string",
 			"label": "Badge",
 			"default": "Weekends",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 60
 		},
 		"description": {
 			"type": "string",
@@ -84,7 +86,8 @@
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
-			"default": ""
+			"default": "",
+			"maxLength": 85
 		},
 		"link": {
 			"type": "link",
@@ -92,7 +95,8 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"description": "Add a label and a destination to show a link."
 		}
 	},
 	"copyFields": [
@@ -109,62 +113,69 @@
 			"tag": "div",
 			"children": [
 				{
-					"kind": "text",
-					"id": "title",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "title"
-					},
-					"when": {
-						"$prop": "title"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "md-badge",
-					"tag": "p",
+					"tag": "div",
+					"id": "content",
 					"children": [
 						{
 							"kind": "text",
-							"id": "badge",
-							"tag": "span",
+							"id": "title",
+							"tag": {
+								"$prop": "headingLevel"
+							},
 							"text": {
-								"$prop": "badge"
+								"$prop": "title"
+							},
+							"when": {
+								"$prop": "title"
 							}
-						}
-					]
-				},
-				{
-					"kind": "text",
-					"id": "description",
-					"tag": "p",
-					"text": {
-						"$prop": "description"
-					}
-				},
-				{
-					"kind": "element",
-					"id": "md-foot",
-					"tag": "div",
-					"when": {
-						"$prop": "link"
-					},
-					"children": [
+						},
 						{
-							"kind": "link",
-							"id": "link",
-							"link": {
+							"kind": "element",
+							"id": "md-badge",
+							"tag": "p",
+							"children": [
+								{
+									"kind": "text",
+									"id": "badge",
+									"tag": "span",
+									"text": {
+										"$prop": "badge"
+									}
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "description",
+							"tag": "p",
+							"text": {
+								"$prop": "description"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "md-foot",
+							"tag": "div",
+							"when": {
 								"$prop": "link"
 							},
-							"label": {
-								"$prop": "linkLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "linkLabel"
-							}
+							"children": [
+								{
+									"kind": "link",
+									"id": "link",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "linkLabel"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -214,6 +225,26 @@
 				"transitionEasing"
 			]
 		},
+		"mat": {
+			"nodeId": "mat",
+			"label": "Picture mat",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Card text",
+			"styleControls": [
+				"gap",
+				"align",
+				"justify"
+			]
+		},
 		"title": {
 			"nodeId": "title",
 			"label": "Title",
@@ -230,7 +261,8 @@
 				"color",
 				"background",
 				"border",
-				"paddingInline"
+				"paddingInline",
+				"paddingBlock"
 			]
 		},
 		"description": {
@@ -244,7 +276,11 @@
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Link"
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -263,7 +299,148 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture above"
+				},
+				"start": {
+					"label": "Picture at start"
+				},
+				"end": {
+					"label": "Picture at end"
+				}
+			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"clippedPictures": [
+		"image"
+	],
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			],
+			"parts": [
+				[
+					"root",
+					"content",
+					"link"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"feature"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"feature__content"
+				],
+				"part": "content",
+				"children": [
+					{
+						"tag": "h3",
+						"classes": [
+							"feature__title"
+						],
+						"part": "title",
+						"rules": {
+							"base": {
+								"textStyle": "text.h3"
+							}
+						},
+						"text": {
+							"prop": "title",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"feature__badge"
+						],
+						"part": "badge",
+						"rules": {
+							"base": {
+								"color": {
+									"token": "color.muted"
+								},
+								"textStyle": "text.eyebrow"
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "badge"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"feature__description"
+						],
+						"part": "description",
+						"rules": {
+							"base": {
+								"color": {
+									"token": "color.muted"
+								},
+								"textStyle": "text.body"
+							},
+							"tone-default": {
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "description"
+						}
+					}
+				]
+			}
+		]
+	}
 }

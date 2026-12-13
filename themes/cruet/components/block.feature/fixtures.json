@@ -66,5 +66,108 @@
 			"description": "",
 			"icon": ""
 		}
+	},
+	"picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:dish-tart",
+				"alt": "A plum and almond tart with one slice cut, on a stoneware plate with cream"
+			},
+			"title": "Plum and almond tart"
+		}
+	},
+	"picture-and-link": {
+		"variants": {
+			"layout": "start",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:dish-tart",
+				"alt": "A plum and almond tart with one slice cut, on a stoneware plate with cream"
+			},
+			"title": "Plum and almond tart",
+			"linkLabel": "See the pastry case",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/pastry"
+			}
+		}
+	},
+	"crop-and-frame": {
+		"variants": {
+			"layout": "end",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:dish-tart",
+				"alt": "A plum and almond tart with one slice cut, on a stoneware plate with cream"
+			},
+			"title": "Plum and almond tart"
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "3 / 4"
+				}
+			}
+		}
+	},
+	"missing-picture": {
+		"variants": {
+			"layout": "end"
+		},
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"icon": "",
+			"linkLabel": "Find a table",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"layout": "start"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:dish-tart",
+				"alt": "تارت البرقوق واللوز مع الكريمة"
+			},
+			"title": "تارت البرقوق واللوز",
+			"badge": "يوم الجمعة",
+			"description": "تُخبز في الصباح وتُقدّم مع الكريمة بين 14:30–16:30.",
+			"linkLabel": "قائمة الحلوى",
+			"link": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"picture-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:dish-tart",
+				"alt": "A plum and almond tart with one slice cut, on a stoneware plate with cream"
+			},
+			"title": "",
+			"description": "",
+			"badge": ""
+		}
+	},
+	"cleared": {
+		"props": {
+			"title": "",
+			"badge": "",
+			"description": "",
+			"linkLabel": "See the pastry case"
+		}
 	}
 }
