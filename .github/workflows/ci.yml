@@ -105,7 +105,7 @@ jobs:
             jobs='[]'
           fi
           # A JSON array of at most 256 jobs (a matrix's limit), or the step fails here rather than in the matrix.
-          if ! jq -e 'type == "array" and length <= 256 and all(.[]; (.theme | type) == "string" and (.shard | type) == "string")' <<<"$jobs" > /dev/null; then
+          if ! jq -s -e 'length == 1 and (.[0] | type == "array" and length <= 256 and all(.[]; (.theme | type) == "string" and (.shard | type) == "string"))' <<<"$jobs" > /dev/null; then
             echo "::error title=Kit picture themes::The selector printed no list of jobs: $jobs"
             exit 1
           fi

@@ -58,13 +58,15 @@ describe('the published themes a change reaches', () => {
   });
 
   it('reaches every theme through the Builder pin, the installed packages, the aliases and the drawing code', () => {
-    for (const path of ['builder', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts', 'scripts/kit-pictures.ts', 'shared/kit-pictures.ts', 'shared/release.ts', 'shared/media.ts', 'shared/commit-time.ts'])
+    for (const path of ['builder', 'package-lock.json', 'tsconfig.json', 'shared/build.ts', 'shared/previews.ts', 'scripts/kit-pictures.ts', 'shared/kit-pictures.ts', 'shared/release.ts', 'shared/media.ts'])
       expect(reach([path]), path).toEqual(published);
+    expect(reach(['docs/DESIGN.md', `themes/${published[1]}/pack.ts`, 'builder'])).toEqual(published);
   });
 
   it('reaches a theme the change publishes, and none when a theme in progress is added or the list is only reformatted', () => {
     const last = published.at(-1)!;
     expect(reach([REGISTRY], published.slice(0, -1))).toEqual([last]);
+    expect(reach([REGISTRY], published.slice(1, -1))).toEqual([published[0], last]);
     expect(reach([REGISTRY], [...published].reverse())).toEqual([]);
     expect(reach([REGISTRY, 'themes/newcomer/index.ts'])).toEqual([]);
   });
@@ -182,6 +184,11 @@ describe('drawing kit pictures', () => {
     await expect(drawKitPictures(authored, root, '/cache')).rejects.toThrow('0 of its 20 kit covers were drawn.');
     render.fn.mockResolvedValue({ covers: rendered(21), captures: rendered(20) });
     await expect(drawKitPictures(authored, root, '/cache')).rejects.toThrow('21 of its 20 kit covers were drawn.');
+    render.fn.mockResolvedValue({ covers: rendered(20), captures: rendered(21) });
+    await expect(drawKitPictures(authored, root, '/cache')).rejects.toThrow('21 of its 20 full-length captures were made.');
+    // Both kits, in pack order whatever order they are asked for in.
+    render.fn.mockResolvedValue({ covers: rendered(20), captures: rendered(20) });
+    await expect(drawKitPictures(authored, root, '/cache', ['two', 'one'])).resolves.toMatchObject({ kits: ['one', 'two'] });
   });
 
   it('refuses a kit the theme does not have, or a release missing a sample picture, before drawing', async () => {
