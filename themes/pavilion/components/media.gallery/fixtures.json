@@ -1,4 +1,94 @@
 {
+	"week-at-the-hall": {
+		"props": {
+			"eyebrow": "Open Hands Initiative",
+			"heading": "A week at the hall",
+			"images": [
+				{
+					"id": "pic-1",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
+					},
+					"caption": "Saturday starts in the garden.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-2",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "The last crate goes to the kitchen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-3",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Four people sharing bread and soup at a long table"
+					},
+					"caption": "Soup and bread at the shared table.",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/shared-table"
+					}
+				},
+				{
+					"id": "pic-4",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
+					},
+					"caption": "A second look at a broken toaster.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-5",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A trowel and watering can beside rows of lettuce and kale"
+					},
+					"caption": "New leaves after a week of rain.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-6",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "Folding tables, chairs and a tea urn in the hall"
+					},
+					"caption": "The hall is ready for Wednesday.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"imageEntrance": "settle"
+		},
+		"variants": {
+			"layout": "board"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -8,8 +98,8 @@
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
 					},
 					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 					"action": "image",
@@ -21,8 +111,8 @@
 				{
 					"id": "item-2",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
 					},
 					"caption": "A caption for the second picture",
 					"action": "link",
@@ -34,8 +124,8 @@
 				{
 					"id": "item-3",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-meal",
+						"alt": "Four people sharing bread and soup at a long table"
 					},
 					"caption": "A caption for the third picture",
 					"action": "none",
@@ -47,8 +137,8 @@
 				{
 					"id": "item-4",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
 					},
 					"caption": "",
 					"action": "image",
@@ -60,8 +150,8 @@
 				{
 					"id": "item-5",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-garden",
+						"alt": "A trowel and watering can beside rows of lettuce and kale"
 					},
 					"caption": "A caption for the fifth picture",
 					"action": "image",
@@ -73,8 +163,8 @@
 				{
 					"id": "item-6",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-hall",
+						"alt": "Folding tables, chairs and a tea urn in the hall"
 					},
 					"caption": "A caption for the sixth picture",
 					"action": "image",
@@ -86,8 +176,8 @@
 				{
 					"id": "item-7",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-seeds",
+						"alt": "A wooden tray of seed envelopes next to pots of seedlings"
 					},
 					"caption": "",
 					"action": "image",
@@ -99,8 +189,8 @@
 				{
 					"id": "item-8",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-bench",
+						"alt": "A lamp and a chair leg on the repair bench"
 					},
 					"caption": "A caption for the eighth picture",
 					"action": "image",
@@ -120,8 +210,8 @@
 				{
 					"id": "item-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
 					},
 					"caption": "A caption for the first picture",
 					"action": "image",
@@ -133,8 +223,8 @@
 				{
 					"id": "item-2",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
 					},
 					"caption": "A caption for the second picture",
 					"action": "image",
@@ -146,8 +236,8 @@
 				{
 					"id": "item-3",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-meal",
+						"alt": "Four people sharing bread and soup at a long table"
 					},
 					"caption": "A caption for the third picture",
 					"action": "image",
@@ -159,8 +249,8 @@
 				{
 					"id": "item-4",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
 					},
 					"caption": "A caption for the fourth picture",
 					"action": "image",
@@ -172,8 +262,8 @@
 				{
 					"id": "item-5",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-garden",
+						"alt": "A trowel and watering can beside rows of lettuce and kale"
 					},
 					"caption": "A caption for the fifth picture",
 					"action": "image",
@@ -185,8 +275,8 @@
 				{
 					"id": "item-6",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-hall",
+						"alt": "Folding tables, chairs and a tea urn in the hall"
 					},
 					"caption": "A caption for the sixth picture",
 					"action": "image",
@@ -200,16 +290,15 @@
 	},
 	"one-item": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
+			"heading": "Saturday morning",
 			"images": [
 				{
-					"id": "item-1",
+					"id": "pic-1",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
 					},
-					"caption": "A caption for the first picture",
+					"caption": "Saturday starts in the garden.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -221,9 +310,875 @@
 	},
 	"empty": {
 		"props": {
-			"heading": "A heading for this section",
-			"lead": "A sentence or two that introduces this section.",
+			"heading": "",
+			"lead": "",
 			"images": []
+		}
+	},
+	"two-pictures": {
+		"props": {
+			"images": [
+				{
+					"id": "pic-1",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
+					},
+					"caption": "Saturday starts in the garden.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-2",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "The last crate goes to the kitchen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pairs",
+			"tone": "muted",
+			"crop": "portrait"
+		}
+	},
+	"pictures-only": {
+		"props": {
+			"images": [
+				{
+					"id": "pic-1",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-2",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-3",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Four people sharing bread and soup at a long table"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-4",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-5",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A trowel and watering can beside rows of lettuce and kale"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "inverse",
+			"crop": "wide"
+		}
+	},
+	"odd-row": {
+		"props": {
+			"heading": "In and around the hall",
+			"images": [
+				{
+					"id": "pic-1",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
+					},
+					"caption": "Saturday starts in the garden.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-2",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "The last crate goes to the kitchen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-3",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Four people sharing bread and soup at a long table"
+					},
+					"caption": "Soup and bread at the shared table.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-4",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
+					},
+					"caption": "A second look at a broken toaster.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-5",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A trowel and watering can beside rows of lettuce and kale"
+					},
+					"caption": "New leaves after a week of rain.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-6",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "Folding tables, chairs and a tea urn in the hall"
+					},
+					"caption": "The hall is ready for Wednesday.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-7",
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": "A wooden tray of seed envelopes next to pots of seedlings"
+					},
+					"caption": "Swapping seeds for spring.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"crop": "square"
+		}
+	},
+	"four-pictures": {
+		"props": {
+			"images": [
+				{
+					"id": "pic-1",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
+					},
+					"caption": "Saturday starts in the garden.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-2",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "The last crate goes to the kitchen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-3",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Four people sharing bread and soup at a long table"
+					},
+					"caption": "Soup and bread at the shared table.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-4",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
+					},
+					"caption": "A second look at a broken toaster.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "inverse"
+		}
+	},
+	"missing-picture": {
+		"props": {
+			"images": [
+				{
+					"id": "pic-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday starts in the garden.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-2",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "The last crate goes to the kitchen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Soup and bread at the shared table.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-4",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
+					},
+					"caption": "A second look at a broken toaster.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-images": {
+		"props": {
+			"heading": "Photographs to come",
+			"images": [
+				{
+					"id": "pic-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Saturday starts in the garden.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The last crate goes to the kitchen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"links": {
+		"props": {
+			"images": [
+				{
+					"id": "pic-1",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
+					},
+					"caption": "Saturday starts in the garden.",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					}
+				},
+				{
+					"id": "pic-2",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/crate"
+					}
+				},
+				{
+					"id": "pic-3",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": ""
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/meal"
+					}
+				}
+			]
+		}
+	},
+	"close-crop": {
+		"props": {
+			"images": [
+				{
+					"id": "pic-5",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A trowel and watering can beside rows of lettuce and kale"
+					},
+					"caption": "New leaves after a week of rain.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-7",
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": "A wooden tray of seed envelopes next to pots of seedlings"
+					},
+					"caption": "Swapping seeds for spring.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-8",
+					"image": {
+						"assetId": "@media:charity-bench",
+						"alt": "A lamp and a chair leg on the repair bench"
+					},
+					"caption": "Rounding off the repairs.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"aspectRatio": "16 / 9"
+				}
+			},
+			"image": {
+				"base": {
+					"scale": 1.18
+				}
+			}
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "Life at Millbrook",
+			"images": [
+				{
+					"id": "pic-1",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
+					},
+					"caption": "Saturday starts in the garden.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-2",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "The last crate goes to the kitchen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-3",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Four people sharing bread and soup at a long table"
+					},
+					"caption": "Soup and bread at the shared table.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-4",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
+					},
+					"caption": "A second look at a broken toaster.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-5",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A trowel and watering can beside rows of lettuce and kale"
+					},
+					"caption": "New leaves after a week of rain.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-6",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "Folding tables, chairs and a tea urn in the hall"
+					},
+					"caption": "The hall is ready for Wednesday.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-7",
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": "A wooden tray of seed envelopes next to pots of seedlings"
+					},
+					"caption": "Swapping seeds for spring.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-8",
+					"image": {
+						"assetId": "@media:charity-bench",
+						"alt": "A lamp and a chair leg on the repair bench"
+					},
+					"caption": "Rounding off the repairs.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-9",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
+					},
+					"caption": "Saturday starts in the garden.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-10",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "The last crate goes to the kitchen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-11",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Four people sharing bread and soup at a long table"
+					},
+					"caption": "Soup and bread at the shared table.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-12",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
+					},
+					"caption": "A second look at a broken toaster.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-13",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A trowel and watering can beside rows of lettuce and kale"
+					},
+					"caption": "New leaves after a week of rain.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-14",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "Folding tables, chairs and a tea urn in the hall"
+					},
+					"caption": "The hall is ready for Wednesday.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-15",
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": "A wooden tray of seed envelopes next to pots of seedlings"
+					},
+					"caption": "Swapping seeds for spring.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-16",
+					"image": {
+						"assetId": "@media:charity-bench",
+						"alt": "A lamp and a chair leg on the repair bench"
+					},
+					"caption": "Rounding off the repairs.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-17",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
+					},
+					"caption": "Saturday starts in the garden.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-18",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "The last crate goes to the kitchen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-19",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Four people sharing bread and soup at a long table"
+					},
+					"caption": "Soup and bread at the shared table.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-20",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
+					},
+					"caption": "A second look at a broken toaster.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-21",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A trowel and watering can beside rows of lettuce and kale"
+					},
+					"caption": "New leaves after a week of rain.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-22",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": "Folding tables, chairs and a tea urn in the hall"
+					},
+					"caption": "The hall is ready for Wednesday.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-23",
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": "A wooden tray of seed envelopes next to pots of seedlings"
+					},
+					"caption": "Swapping seeds for spring.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-24",
+					"image": {
+						"assetId": "@media:charity-bench",
+						"alt": "A lamp and a chair leg on the repair bench"
+					},
+					"caption": "Rounding off the repairs.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أسبوع في الحديقة",
+			"lead": "نزرع البذور ونوزّع الخضار على الجيران.",
+			"images": [
+				{
+					"id": "pic-1",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "Volunteers tucking seedlings into the raised beds"
+					},
+					"caption": "صباح السبت",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-2",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two volunteers handing over a crate of vegetables"
+					},
+					"caption": "من الحديقة إلى المطبخ",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-3",
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "Four people sharing bread and soup at a long table"
+					},
+					"caption": "الغداء مع الجيران",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-4",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A volunteer opening a toaster beside a bicycle wheel"
+					},
+					"caption": "ورشة التصليح",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "pic-5",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "A trowel and watering can beside rows of lettuce and kale"
+					},
+					"caption": "نبتة جديدة",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "inverse"
 		}
 	}
 }

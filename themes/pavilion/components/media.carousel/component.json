@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"description": "A strip of photographs visitors can swipe or step through at their own pace. Show one, two or three at once. Each picture can link to another page. Let visitors enlarge the others in a viewer.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -85,7 +85,8 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"maxLength": 360
 				},
 				"link": {
 					"type": "link",
@@ -93,18 +94,72 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "A link opens this page instead of enlarging the picture."
 				}
 			},
 			"default": [],
 			"max": 24,
-			"titleField": "caption"
+			"titleField": "caption",
+			"description": "Empty pictures stay available in the editor and are left out of the published section. Give a picture a caption or alternative text to make it a link."
+		},
+		"expand": {
+			"type": "boolean",
+			"label": "Open full size",
+			"default": false,
+			"description": "Open pictures in the viewer. A link on a slide takes priority."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"lead",
+		"slides.caption"
 	],
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"lead"
+				]
+			]
+		},
+		"slides.caption": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"slide",
+					"slideFigure",
+					"caption"
+				]
+			],
+			"has": [
+				"slides.image"
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -180,6 +235,119 @@
 					]
 				}
 			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"carousel",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"carousel__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"carousel__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"carousel__eyebrow"
+								],
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"carousel__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"carousel__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
 		}
 	},
 	"parts": {
@@ -268,21 +436,32 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "slides"
 		},
 		"slideFigure": {
 			"nodeId": "slideFigure",
 			"label": "Picture and caption",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "slides"
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"border"
+			],
+			"list": "slides"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
-				"aspectRatio",
-				"radius",
+				"objectPosition",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -296,7 +475,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "slides"
 		}
 	},
 	"variantAxes": {
@@ -331,6 +511,28 @@
 					"label": "One at a time"
 				}
 			}
+		},
+		"crop": {
+			"label": "Picture crop",
+			"prop": "variant_crop",
+			"default": "landscape",
+			"options": {
+				"landscape": {
+					"label": "Landscape"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait"
+				},
+				"wide": {
+					"label": "Wide"
+				}
+			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }
