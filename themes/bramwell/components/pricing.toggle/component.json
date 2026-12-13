@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
-	"name": "Pricing with billing switch",
-	"description": "Subscription plans as ruled rows, with a square Monthly and Annual switch in the heading rail that changes every plan’s price and billing note, the recommended plan set on the dark ground. There is no checkout.",
+	"name": "Plans by billing period",
+	"description": "Show monthly and annual amounts with a switch or together in each plan. Start on either period. A list with any single-period price shows the available rates together.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -21,13 +21,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Memberships",
+			"default": "Payment options",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Retained advice, monthly or annual",
+			"default": "Advice throughout the year",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -67,20 +67,20 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Pay month to month, or pay for the year and keep two months of the fee.",
+			"default": "We agree how often we meet and how you pay before the first call.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"monthlyLabel": {
 			"type": "string",
-			"label": "Monthly button",
+			"label": "Monthly label",
 			"default": "Monthly",
 			"group": "Billing switch"
 		},
 		"annualLabel": {
 			"type": "string",
-			"label": "Annual button",
+			"label": "Annual label",
 			"default": "Annual",
 			"group": "Billing switch"
 		},
@@ -89,7 +89,16 @@
 			"label": "Switch name",
 			"default": "Billing period",
 			"description": "What screen readers call the pair of buttons.",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "period",
+						"equals": "both"
+					}
+				}
+			]
 		},
 		"plans": {
 			"type": "list",
@@ -112,27 +121,31 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "Highlights this row and gives it a filled button. Leave empty on other plans."
 				},
 				"monthlyPrice": {
 					"type": "string",
 					"label": "Monthly price",
-					"default": ""
+					"default": "",
+					"description": "Set both monthly and annual prices on each priced plan to offer the switch."
 				},
 				"monthlyNote": {
 					"type": "string",
 					"label": "Monthly billing note",
-					"default": "per month"
+					"default": "",
+					"description": "Include the period and any terms, such as per month. Clear this note when removing the price."
 				},
 				"annualPrice": {
 					"type": "string",
 					"label": "Annual price",
-					"default": ""
+					"default": "",
+					"description": "Set both monthly and annual prices on each priced plan to offer the switch."
 				},
 				"annualNote": {
 					"type": "string",
 					"label": "Annual billing note",
-					"default": "per year"
+					"default": "",
+					"description": "Include the period and any terms, such as per year. Clear this note when removing the price."
 				},
 				"features": {
 					"type": "richtext",
@@ -156,7 +169,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"description": "A short invitation naming the plan or the next step. Choose a link to publish the button."
 				},
 				"actionLink": {
 					"type": "link",
@@ -292,7 +306,11 @@
 		"plans.name",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"plans.monthlyPrice",
+		"plans.monthlyNote",
+		"plans.annualPrice",
+		"plans.annualNote"
 	],
 	"outline": {
 		"root": {
@@ -346,12 +364,15 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-name",
+											"id": "name",
 											"tag": "h3",
 											"text": {
 												"$item": "name"
 											},
-											"itemHeading": true
+											"itemHeading": true,
+											"when": {
+												"$item": "name"
+											}
 										},
 										{
 											"kind": "text",
@@ -363,7 +384,7 @@
 										},
 										{
 											"kind": "text",
-											"id": "md-description",
+											"id": "description",
 											"tag": "p",
 											"text": {
 												"$item": "description"
@@ -424,7 +445,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "md-action",
+											"id": "action",
 											"link": {
 												"$item": "actionLink"
 											},
@@ -566,7 +587,7 @@
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan card",
+			"label": "Plan row",
 			"styleControls": [
 				"background",
 				"border",
@@ -584,6 +605,33 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			],
+			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "plans"
 		}
@@ -616,6 +664,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"period": {
+			"label": "Prices to show",
+			"prop": "variant_period",
+			"default": "monthly",
+			"options": {
+				"monthly": {
+					"label": "Monthly first"
+				},
+				"annual": {
+					"label": "Annual first"
+				},
+				"both": {
+					"label": "Both together"
 				}
 			}
 		}
@@ -652,10 +716,10 @@
 								]
 							}
 						],
-						"actionLabel": "Get started",
+						"actionLabel": "Ask about sole trader fees",
 						"actionLink": {
 							"type": "url",
-							"target": "https://example.com/start"
+							"target": "https://example.com/contact/sole-trader"
 						}
 					},
 					{
@@ -687,14 +751,21 @@
 								]
 							}
 						],
-						"actionLabel": "Get started",
+						"actionLabel": "Discuss company accounts",
 						"actionLink": {
 							"type": "url",
-							"target": "https://example.com/start"
+							"target": "https://example.com/contact/company"
 						}
 					}
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"plans.actionLabel": {
+			"has": [
+				"plans.actionLink"
+			]
+		}
+	}
 }

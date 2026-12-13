@@ -1,7 +1,7 @@
 {
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
-	"name": "Pricing",
+	"name": "Fee plans",
 	"description": "Simple static pricing plans as ruled rows with their features and a call to action, the recommended plan set on the dark ground. There is no checkout.",
 	"category": "conversion",
 	"tags": [
@@ -60,7 +60,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Each engagement has a fee agreed in writing first. Nothing is added without your say-so.",
+			"default": "We agree the fee in writing. If the work changes, you decide whether to go ahead at the new price.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -109,7 +109,7 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "Highlights this row and gives it a filled button. Leave empty on other plans."
 				},
 				"features": {
 					"type": "richtext",
@@ -133,7 +133,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"description": "A short invitation naming the plan or the next step. Choose a link to publish the button."
 				},
 				"actionLink": {
 					"type": "link",
@@ -326,12 +327,15 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "md-name",
+											"id": "name",
 											"tag": "h3",
 											"text": {
 												"$item": "name"
 											},
-											"itemHeading": true
+											"itemHeading": true,
+											"when": {
+												"$item": "name"
+											}
 										},
 										{
 											"kind": "text",
@@ -343,7 +347,7 @@
 										},
 										{
 											"kind": "text",
-											"id": "md-description",
+											"id": "description",
 											"tag": "p",
 											"text": {
 												"$item": "description"
@@ -360,6 +364,9 @@
 													"tag": "span",
 													"text": {
 														"$item": "pricePrefix"
+													},
+													"when": {
+														"$item": "price"
 													}
 												},
 												{
@@ -376,6 +383,9 @@
 													"tag": "span",
 													"text": {
 														"$item": "period"
+													},
+													"when": {
+														"$item": "price"
 													}
 												},
 												{
@@ -397,7 +407,7 @@
 										},
 										{
 											"kind": "link",
-											"id": "md-action",
+											"id": "action",
 											"link": {
 												"$item": "actionLink"
 											},
@@ -517,7 +527,7 @@
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan card",
+			"label": "Plan row",
 			"styleControls": [
 				"background",
 				"border",
@@ -544,6 +554,24 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			],
+			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "plans"
 		}
@@ -722,5 +750,22 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"plans.actionLabel": {
+			"has": [
+				"plans.actionLink"
+			]
+		},
+		"plans.period": {
+			"has": [
+				"plans.price"
+			]
+		},
+		"plans.pricePrefix": {
+			"has": [
+				"plans.price"
+			]
+		}
+	}
 }
