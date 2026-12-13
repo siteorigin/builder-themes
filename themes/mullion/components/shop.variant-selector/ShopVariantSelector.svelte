@@ -29,10 +29,8 @@
 
 <style>
 	.variant-selector {
-		--variant-selector-muted: var(--so-color-muted);
-	}
-	:where(.so-surface--inverse, [class*='--tone-inverse']) .variant-selector {
-		--variant-selector-muted: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	/* Each option's name in small medium type over its values, the chosen one set off by a heavier edge. */
@@ -43,7 +41,8 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--variant-selector-muted);
+		color: inherit;
+		opacity: 0.78;
 	}
 	/* design-lint-allow selector-weight: as above */
 	.variant-selector :global(.shop-options__value),
@@ -58,5 +57,52 @@
 	.variant-selector :global(.shop-options__select) {
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
+	}
+	/* A block outside its product or without any choices takes no space on the page. */
+	:global(:where(html:not([data-so-editing]))) .variant-selector:where(:not(:has(> :global(*)))) {
+		display: none;
+	}
+	:where(.variant-selector) :global(.shop-options__value),
+	:where(.variant-selector) :global(.shop-options__legend),
+	:where(.variant-selector) :global(.shop-options__select) {
+		max-width: 100%;
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+	/* design-lint-allow selector-weight: the radio inside the runtime label needs a 44px target inside its border */
+	.variant-selector :global(.shop-options__value) {
+		min-width: 46px;
+		min-height: 46px;
+		flex-wrap: wrap;
+	}
+	:where(.variant-selector) :global(.shop-options__select) {
+		width: 100%;
+	}
+	/* design-lint-allow selector-weight: override the runtime's fixed colour on a dark ground */
+	.variant-selector :global(.shop-options__value:where(:focus-within)) {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	/* Native menu buttons can ignore their minimum height on WebKit. */
+	/* design-lint-allow selector-weight: the runtime sets the field's background and padding on a scoped class */
+	.variant-selector :global(.shop-options__select) {
+		appearance: none;
+		min-height: 44px;
+		padding-inline-end: calc(var(--so-space-md) + 1.5rem);
+		background-image: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0);
+		background-position: calc(100% - var(--so-space-md)) 50%;
+		background-size: 12px 6px;
+		background-repeat: no-repeat;
+	}
+	/* design-lint-allow selector-weight: place that same arrow at the other end in right-to-left text */
+	.variant-selector :global(.shop-options__select:where(:dir(rtl))) {
+		background-position: var(--so-space-md) 50%;
+	}
+	@media (forced-colors: active) {
+		/* design-lint-allow selector-weight: restore the browser's arrow in forced colours */
+		.variant-selector :global(.shop-options__select) {
+			appearance: auto;
+			background-image: none;
+		}
 	}
 </style>

@@ -128,4 +128,26 @@
 			width: auto;
 		}
 	}
+	/* Native menu buttons can ignore their minimum height on WebKit. */
+	/* design-lint-allow selector-weight: the runtime sets the field's background and padding on a scoped class */
+	.collection-filters :global(.shop-filters__sort select) {
+		appearance: none;
+		min-height: 44px;
+		padding-inline-end: calc(var(--so-space-md) + 1.5rem);
+		background-image: conic-gradient(from -45deg at 50% 100%, currentColor 90deg, transparent 0);
+		background-position: calc(100% - var(--so-space-md)) 50%;
+		background-size: 12px 6px;
+		background-repeat: no-repeat;
+	}
+	/* design-lint-allow selector-weight: place that same arrow at the other end in right-to-left text */
+	.collection-filters :global(.shop-filters__sort select:where(:dir(rtl))) {
+		background-position: var(--so-space-md) 50%;
+	}
+	@media (forced-colors: active) {
+		/* design-lint-allow selector-weight: restore the browser's arrow in forced colours */
+		.collection-filters :global(.shop-filters__sort select) {
+			appearance: auto;
+			background-image: none;
+		}
+	}
 </style>

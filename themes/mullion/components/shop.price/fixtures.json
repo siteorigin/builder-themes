@@ -3,5 +3,19 @@
 		"props": {
 			"showCompareAt": false
 		}
+	},
+	"compact": {
+		"variants": {
+			"size": "compact"
+		},
+		"props": {
+			"showCompareAt": true
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"showCompareAt": true
+		}
 	}
 }

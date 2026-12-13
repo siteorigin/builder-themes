@@ -11,5 +11,46 @@
 		"variants": {
 			"thumbnails": "beside"
 		}
+	},
+	"beside": {
+		"variants": {
+			"fit": "contain",
+			"thumbnails": "beside"
+		},
+		"props": {
+			"showThumbnails": true,
+			"pictureShape": "landscape"
+		}
+	},
+	"square": {
+		"props": {
+			"showThumbnails": true,
+			"pictureShape": "square"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"thumbnails": "beside",
+			"fit": "contain"
+		},
+		"props": {
+			"showThumbnails": true
+		}
+	},
+	"narrow": {
+		"variants": {
+			"thumbnails": "beside"
+		},
+		"props": {
+			"showThumbnails": true
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			}
+		}
 	}
 }

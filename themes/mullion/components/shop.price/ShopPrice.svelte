@@ -10,6 +10,7 @@
 
 	let {
 		showCompareAt = true,
+		variant_size = 'default',
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -18,7 +19,7 @@
 	const shop = productAround();
 </script>
 
-<div class={['product-price', so_o?.root, className]} id={so_id}>
+<div class={['product-price', `product-price--size-${variant_size}`, so_o?.root, className]} id={so_id}>
 	{#if shop}
 		<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} {showCompareAt} compareClass={so_o?.compare} />
 	{:else}
@@ -28,13 +29,10 @@
 
 <style>
 	.product-price {
-		--product-price-muted: var(--so-color-muted);
-	}
-	:where(.so-surface--inverse, [class*='--tone-inverse']) .product-price {
-		--product-price-muted: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
-	}
-
-	:where(.product-price) :global(.shop-price) {
+		min-width: 0;
+		overflow-wrap: anywhere;
+		font-family: var(--so-text-lead-family);
+		font-weight: var(--so-text-lead-weight);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
@@ -44,6 +42,17 @@
 	}
 	/* design-lint-allow selector-weight: as above */
 	.product-price :global(.shop-price__was) {
-		color: var(--product-price-muted);
+		color: inherit;
+		opacity: 0.78;
+	}
+	/* A block outside its product or without any choices takes no space on the page. */
+	:global(:where(html:not([data-so-editing]))) .product-price:where(:not(:has(> :global(*)))) {
+		display: none;
+	}
+	.product-price--size-compact {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
 	}
 </style>

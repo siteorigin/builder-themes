@@ -1,13 +1,41 @@
 {
 	"own-labels": {
 		"props": {
-			"quantityLabel": "A quantity label",
-			"buttonLabel": "A button label"
+			"quantityLabel": "Number of prints",
+			"buttonLabel": "Add print to bag"
 		}
 	},
 	"no-quantity": {
 		"props": {
 			"showQuantity": false
+		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "stacked"
+		},
+		"props": {
+			"quantityLabel": "Copies",
+			"buttonLabel": "Add the selected edition to the basket"
+		}
+	},
+	"narrow": {
+		"props": {
+			"buttonLabel": "Add to cart"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quantityLabel": "عدد النسخ",
+			"buttonLabel": "إضافة إلى السلة"
 		}
 	}
 }

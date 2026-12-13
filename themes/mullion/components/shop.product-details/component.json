@@ -2,7 +2,7 @@
 	"componentId": "shop.product-details",
 	"contractVersion": 1,
 	"name": "Product details",
-	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns.",
+	"description": "A Shopify product with its gallery, current price, options and ordering controls. Compose your own gallery and purchase area with blocks or use the built-in arrangement.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -20,7 +20,7 @@
 			"label": "Product",
 			"bindingKind": "product",
 			"default": null,
-			"description": "Empty: the product the page’s address names."
+			"description": "Leave blank on a product page to use the product at that address."
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -72,64 +72,254 @@
 					"label": "Swatches"
 				}
 			],
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"description": "Swatches show colours where Shopify supplies them. Other choices keep their names."
 		},
 		"showVendor": {
 			"type": "boolean",
 			"label": "Show vendor",
 			"default": false
 		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Frame shape",
+			"default": "upright",
+			"options": [
+				{
+					"value": "upright",
+					"label": "Upright (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			],
+			"group": "Built-in arrangement",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": "landscape"
+				}
+			]
+		},
+		"pictureFit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Whole picture"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			],
+			"group": "Built-in arrangement",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "stacked"
+					},
+					"value": "contain"
+				}
+			]
+		},
+		"thumbnailPosition": {
+			"type": "enum",
+			"label": "Thumbnails",
+			"default": "below",
+			"options": [
+				{
+					"value": "below",
+					"label": "Below the picture"
+				},
+				{
+					"value": "beside",
+					"label": "Beside the picture"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "showThumbnails",
+						"equals": false
+					}
+				}
+			],
+			"group": "Built-in arrangement"
+		},
 		"showThumbnails": {
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "content",
+						"equals": "built-in"
+					}
+				}
+			]
 		},
 		"showQuantity": {
 			"type": "boolean",
 			"label": "Show quantity",
 			"default": true,
-			"group": "Built-in arrangement"
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
 		},
 		"showDescription": {
 			"type": "boolean",
 			"label": "Show description",
 			"default": true
 		},
+		"quantityLabel": {
+			"type": "string",
+			"label": "Quantity label",
+			"default": "",
+			"description": "The name a screen reader announces for the quantity field.",
+			"maxLength": 100,
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
+		},
+		"showCompareAt": {
+			"type": "boolean",
+			"label": "Show the regular price on sale",
+			"default": true,
+			"group": "Built-in arrangement",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			]
+		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Add to cart label",
 			"default": "",
 			"group": "Built-in arrangement",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "content",
+						"equals": "blocks"
+					}
+				}
+			],
+			"maxLength": 100
+		},
+		"storeNotice": {
+			"type": "richtext",
+			"label": "Before the shop opens",
+			"group": "Messages",
+			"codeForm": "blocks",
+			"default": [],
+			"description": "Shown on the published page when no store or item is connected. Add opening dates or a link for enquiries. Leave blank to hide the section."
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording."
 		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording."
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording."
 		},
 		"retryLabel": {
 			"type": "string",
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 100
 		}
 	},
 	"parts": {
@@ -160,7 +350,7 @@
 					"css": "--product-split",
 					"kind": "number",
 					"label": "Gallery width",
-					"description": "How many of twelve columns the gallery takes beside the details in the split layout, from tablet up; the details take the rest.",
+					"description": "Number of columns out of twelve for the gallery when there is space for the gallery and details side by side.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -303,6 +493,64 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"quantity": {
+			"nodeId": "quantity",
+			"label": "Quantity",
+			"styleControls": [
+				"border",
+				"radius"
+			]
+		},
+		"stock": {
+			"nodeId": "stock",
+			"label": "Stock",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Option",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"legend": {
+			"nodeId": "legend",
+			"label": "Option name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"swatch": {
+			"nodeId": "swatch",
+			"label": "Swatch",
+			"styleControls": [
+				"radius",
+				"border",
+				"width",
+				"height"
+			]
+		},
+		"compare": {
+			"nodeId": "compare",
+			"label": "Regular price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Before the shop opens",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -322,11 +570,11 @@
 	"slots": {
 		"gallery": {
 			"label": "Gallery column",
-			"description": "Shown with your own gallery or your own blocks."
+			"description": "Choose Your own gallery or Your own blocks to place a Product gallery or other content here."
 		},
 		"details": {
 			"label": "Details column",
-			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
+			"description": "Add a lead time or delivery note after the built-in controls. With Your own blocks, place the price, options and Add to cart here."
 		}
 	},
 	"variantAxes": {
@@ -336,7 +584,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
