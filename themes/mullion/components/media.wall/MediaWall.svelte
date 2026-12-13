@@ -14,7 +14,14 @@
 		heading = 'Wading Birds, Low Tide',
 		headingLevel = 'h2',
 		facts = [],
+		year = '',
+		yearLabel = 'Year',
+		availability = '',
+		availabilityLabel = 'Availability',
 		showTerms = false,
+		showSize = true,
+		sizeLabel = 'Size',
+		unit = 'cm',
 		image = undefined,
 		matColor = 'var(--so-color-surface)',
 		width = 0,
@@ -22,6 +29,7 @@
 		furniture = undefined,
 		furnitureWidth = 140,
 		scaleNote = '',
+		showFurnitureWidth = false,
 		linkLabel = '',
 		link = { type: 'none', target: '' },
 		variant_tone = 'default',
@@ -48,7 +56,9 @@
 	const lines = $derived((Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.value)));
 	const hung = $derived(has(image) || so_editing === true);
 	const showScale = $derived(has(scaleNote) && has(image) && has(furniture) && measured);
-	const details = $derived(has(lines) || has(linkLabel) || showScale);
+	const dimensions = $derived(measured && has(showSize));
+	const labelled = $derived(has(lines) || dimensions || has(year) || has(availability));
+	const details = $derived(labelled || has(linkLabel) || showScale);
 	const tableWidth = $derived(Math.max(10, Math.min(400, Number(furnitureWidth) || 140)));
 	// Leave room for the top of the furniture. A tall cutout continues below the edge of the wall.
 	const tableHeight = $derived(tableWidth * (Number(furniture?.width) > 0 && Number(furniture?.height) > 0 ? Number(furniture.height) / Number(furniture.width) : 0.3));
@@ -78,22 +88,54 @@
 				{/if}
 				{#if details}
 					<div class={['wall__details', so_o?.details]}>
-						{#if has(lines)}
-							<ul class="wall__facts" role="list">
-								{#each facts as fact (fact.id)}
-									{#if has(fact.value)}
-										<li class={['wall__caption', so_o?.caption, so_oi?.[fact.id]?.caption]}>
-											{#if has(fact.label)}
-												<span data-so-text={so_text?.('facts.label', fact.id)} class={showTerms ? 'wall__term' : 'so-visually-hidden'}>{fact.label}</span>
+						{#if labelled}
+							<div class="wall__description">
+								{#if has(lines)}
+									<ul class="wall__facts" role="list">
+										{#each facts as fact (fact.id)}
+											{#if has(fact.value)}
+												<li class={['wall__caption', so_o?.caption, so_oi?.[fact.id]?.caption]}>
+													{#if has(fact.label)}
+														<span data-so-text={so_text?.('facts.label', fact.id)} class={showTerms ? 'wall__term' : 'so-visually-hidden'}>{fact.label}</span>
+													{/if}
+													<span data-so-text={so_text?.('facts.value', fact.id)}>{fact.value}</span>
+												</li>
 											{/if}
-											<span data-so-text={so_text?.('facts.value', fact.id)}>{fact.value}</span>
-										</li>
-									{/if}
-								{/each}
-							</ul>
+										{/each}
+									</ul>
+								{/if}
+								{#if dimensions}
+									<p class={['wall__caption', so_o?.size]}>
+										{#if has(sizeLabel)}
+											<span data-so-text={so_text?.('sizeLabel')} class={showTerms ? 'wall__term' : 'so-visually-hidden'}>{sizeLabel}</span>
+										{/if}
+										<span><bdi dir="ltr">{width} × {height}</bdi>{#if has(unit)}{' '}{unit}{/if}</span>
+									</p>
+								{/if}
+								{#if has(year)}
+									<p class={['wall__caption', so_o?.year]}>
+										{#if has(yearLabel)}
+											<span data-so-text={so_text?.('yearLabel')} class={showTerms ? 'wall__term' : 'so-visually-hidden'}>{yearLabel}</span>
+										{/if}
+										<span data-so-text={so_text?.('year')}>{year}</span>
+									</p>
+								{/if}
+								{#if has(availability)}
+									<p class={['wall__caption', so_o?.availability]}>
+										{#if has(availabilityLabel)}
+											<span data-so-text={so_text?.('availabilityLabel')} class={showTerms ? 'wall__term' : 'so-visually-hidden'}>{availabilityLabel}</span>
+										{/if}
+										<span data-so-text={so_text?.('availability')}>{availability}</span>
+									</p>
+								{/if}
+							</div>
 						{/if}
 						{#if has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['wall__action', so_o?.action]}>{linkLabel}</SoLink>{/if}
-						{#if showScale}<p data-so-text={so_text?.('scaleNote')} class={['wall__note', so_o?.note]}>{scaleNote}</p>{/if}
+						{#if showScale}
+							<p class={['wall__note', so_o?.note]}>
+								<span data-so-text={so_text?.('scaleNote')}>{scaleNote}</span>{#if showFurnitureWidth}{' '}<bdi>({tableWidth}{#if has(unit)}{' '}{unit}{/if})</bdi>{/if}
+							</p>
+						{/if}
 					</div>
 				{/if}
 			</div>
@@ -110,7 +152,7 @@
 	}
 	.wall:where(:not(:has(> :global(*)))),
 	.wall__details:where(:not(:has(> :global(*)))),
-	.wall__paper:where(:not(:has(.wall__heading, .wall__facts, :global(.wall__action), .wall__note))) {
+	.wall__paper:where(:not(:has(.wall__heading, .wall__caption, :global(.wall__action), .wall__note))) {
 		display: none;
 	}
 	.wall:where(.wall--tone-muted) {
@@ -223,6 +265,9 @@
 		min-width: 0;
 		row-gap: var(--so-space-xs);
 		max-width: 100%;
+	}
+	.wall__description {
+		width: 100%;
 	}
 	.wall__facts {
 		margin: 0;

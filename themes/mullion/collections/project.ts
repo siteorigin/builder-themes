@@ -158,7 +158,10 @@ function artwork(b: ContentBuilder): string[] {
       height: { $entry: 'field.height' },
       furniture: sampleImage('ac-table'),
       furnitureWidth: 140,
-      scaleNote: 'Shown to scale, over a table 140 cm wide.',
+      scaleNote: 'Table shown at the same scale',
+      showFurnitureWidth: true,
+      year: { $entry: 'field.year' },
+      availability: { $entry: 'field.availability' },
       linkLabel: 'Ask about this work',
       link: pageLink('contact')
     },

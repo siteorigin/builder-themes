@@ -12,7 +12,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -23,23 +23,11 @@
 					"id": "f0",
 					"label": "",
 					"value": "Gouache and linocut on paper"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "42 × 40 cm"
-				},
-				{
-					"id": "f2",
-					"label": "",
-					"value": "2026"
-				},
-				{
-					"id": "f3",
-					"label": "",
-					"value": "Available"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"year": "2026",
+			"availability": "Available"
 		}
 	},
 	"upright": {
@@ -55,7 +43,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -66,23 +54,11 @@
 					"id": "f0",
 					"label": "",
 					"value": "Gouache and linocut on paper"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "28 × 60 cm"
-				},
-				{
-					"id": "f2",
-					"label": "",
-					"value": "2026"
-				},
-				{
-					"id": "f3",
-					"label": "",
-					"value": "Available"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"year": "2026",
+			"availability": "Available"
 		}
 	},
 	"panorama": {
@@ -98,7 +74,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -109,23 +85,11 @@
 					"id": "f0",
 					"label": "",
 					"value": "Gouache and linocut on paper"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "90 × 30 cm"
-				},
-				{
-					"id": "f2",
-					"label": "",
-					"value": "2026"
-				},
-				{
-					"id": "f3",
-					"label": "",
-					"value": "Available"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"year": "2026",
+			"availability": "Available"
 		}
 	},
 	"small": {
@@ -141,7 +105,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -152,23 +116,11 @@
 					"id": "f0",
 					"label": "",
 					"value": "Gouache and linocut on paper"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "25 × 25 cm"
-				},
-				{
-					"id": "f2",
-					"label": "",
-					"value": "2025"
-				},
-				{
-					"id": "f3",
-					"label": "",
-					"value": "Available"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"year": "2025",
+			"availability": "Available"
 		}
 	},
 	"very-large": {
@@ -184,7 +136,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -195,23 +147,11 @@
 					"id": "f0",
 					"label": "",
 					"value": "Gouache on canvas"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "240 × 80 cm"
-				},
-				{
-					"id": "f2",
-					"label": "",
-					"value": "2025"
-				},
-				{
-					"id": "f3",
-					"label": "",
-					"value": "Available"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"year": "2025",
+			"availability": "Available"
 		}
 	},
 	"no-sizes": {
@@ -227,7 +167,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -238,13 +178,10 @@
 					"id": "f0",
 					"label": "",
 					"value": "Gouache on paper"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "Available"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"availability": "Available"
 		}
 	},
 	"no-furniture": {
@@ -260,24 +197,15 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
 				"target": "https://example.com/"
 			},
-			"facts": [
-				{
-					"id": "f0",
-					"label": "",
-					"value": "35 × 35 cm"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "Available"
-				}
-			]
+			"facts": [],
+			"showFurnitureWidth": true,
+			"availability": "Available"
 		}
 	},
 	"dark": {
@@ -293,24 +221,15 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
 				"target": "https://example.com/"
 			},
-			"facts": [
-				{
-					"id": "f0",
-					"label": "",
-					"value": "40 × 42 cm"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "Available"
-				}
-			]
+			"facts": [],
+			"showFurnitureWidth": true,
+			"availability": "Available"
 		},
 		"variants": {
 			"tone": "inverse"
@@ -329,7 +248,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -355,23 +274,11 @@
 					"id": "f3",
 					"label": "",
 					"value": "float-mounted"
-				},
-				{
-					"id": "f4",
-					"label": "",
-					"value": "29 × 40 cm"
-				},
-				{
-					"id": "f5",
-					"label": "",
-					"value": "2024 to 2026"
-				},
-				{
-					"id": "f6",
-					"label": "",
-					"value": "Available"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"year": "2024 to 2026",
+			"availability": "Available"
 		}
 	},
 	"missing-image": {
@@ -387,24 +294,15 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
 				"target": "https://example.com/"
 			},
-			"facts": [
-				{
-					"id": "f0",
-					"label": "",
-					"value": "42 × 40 cm"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "Available"
-				}
-			]
+			"facts": [],
+			"showFurnitureWidth": true,
+			"availability": "Available"
 		}
 	},
 	"rtl": {
@@ -420,8 +318,8 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
-			"linkLabel": "Ask about this work",
+			"scaleNote": "عرض الطاولة",
+			"linkLabel": "اسأل عن هذه اللوحة",
 			"link": {
 				"type": "url",
 				"target": "https://example.com/"
@@ -431,18 +329,16 @@
 					"id": "f0",
 					"label": "",
 					"value": "غواش على ورق"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "28 × 60 سم"
-				},
-				{
-					"id": "f2",
-					"label": "",
-					"value": "متاح"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"sizeLabel": "المقاس",
+			"unit": "سم",
+			"year": "٢٠٢٦",
+			"yearLabel": "السنة",
+			"availabilityLabel": "التوفر",
+			"showTerms": true,
+			"availability": "متاح"
 		},
 		"lang": "ar"
 	},
@@ -459,7 +355,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -470,23 +366,11 @@
 					"id": "f0",
 					"label": "",
 					"value": "Gouache and linocut on paper"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "42 × 40 cm"
-				},
-				{
-					"id": "f2",
-					"label": "",
-					"value": "2026"
-				},
-				{
-					"id": "f3",
-					"label": "",
-					"value": "Available"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"year": "2026",
+			"availability": "Available"
 		},
 		"overrides": {
 			"wall": {
@@ -509,7 +393,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -520,23 +404,11 @@
 					"id": "f0",
 					"label": "",
 					"value": "Gouache and linocut on paper"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "28 × 60 cm"
-				},
-				{
-					"id": "f2",
-					"label": "",
-					"value": "2026"
-				},
-				{
-					"id": "f3",
-					"label": "",
-					"value": "Available"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"year": "2026",
+			"availability": "Available"
 		},
 		"overrides": {
 			"wall": {
@@ -559,7 +431,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -570,23 +442,11 @@
 					"id": "f0",
 					"label": "",
 					"value": "Gouache and linocut on paper"
-				},
-				{
-					"id": "f1",
-					"label": "",
-					"value": "42 × 40 cm"
-				},
-				{
-					"id": "f2",
-					"label": "",
-					"value": "2026"
-				},
-				{
-					"id": "f3",
-					"label": "",
-					"value": "Available"
 				}
-			]
+			],
+			"showFurnitureWidth": true,
+			"year": "2026",
+			"availability": "Available"
 		},
 		"overrides": {
 			"labelBand": {
@@ -635,7 +495,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -646,11 +506,6 @@
 					"id": "f0",
 					"label": "Medium",
 					"value": "Gouache and linocut on paper"
-				},
-				{
-					"id": "f1",
-					"label": "Size",
-					"value": "42 × 40 cm"
 				},
 				{
 					"id": "f2",
@@ -681,12 +536,18 @@
 					"id": "f7",
 					"label": "Series",
 					"value": "Tide Lines"
+				},
+				{
+					"id": "fo",
+					"label": "Edition",
+					"value": "12 impressions"
 				}
 			],
 			"showTerms": true,
 			"matColor": {
 				"token": "color.brand"
-			}
+			},
+			"showFurnitureWidth": true
 		},
 		"overrides": {
 			"wall": {
@@ -806,14 +667,15 @@
 				"assetId": "@media:in-chair",
 				"alt": "An upholstered armchair"
 			},
-			"scaleNote": "A chair 80 cm wide.",
+			"scaleNote": "Chair width",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
 				"target": "https://example.com/"
 			},
 			"facts": [],
-			"furnitureWidth": 80
+			"furnitureWidth": 80,
+			"showFurnitureWidth": true
 		}
 	},
 	"bare-print": {
@@ -832,7 +694,7 @@
 				"assetId": "@media:ac-table",
 				"alt": "An old oak side table"
 			},
-			"scaleNote": "Shown to scale, over a table 140 cm wide.",
+			"scaleNote": "Table shown at the same scale",
 			"linkLabel": "Ask about this work",
 			"link": {
 				"type": "url",
@@ -848,17 +710,128 @@
 					"id": "f1",
 					"label": "Size",
 					"value": "42 × 40 cm"
-				},
-				{
-					"id": "f2",
-					"label": "Year",
-					"value": "2026"
 				}
 			],
 			"matColor": {
 				"token": "color.accent"
 			},
+			"showTerms": true,
+			"showFurnitureWidth": true,
+			"showSize": false,
+			"year": "2026"
+		}
+	},
+	"work-label": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Table shown at the same scale",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Medium",
+					"value": "Gouache and linocut on paper"
+				}
+			],
+			"showFurnitureWidth": true,
+			"year": "2026",
+			"availability": "Enquiry only"
+		}
+	},
+	"partial-size": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 0,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Table shown at the same scale",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Medium",
+					"value": "Gouache and linocut on paper"
+				}
+			],
+			"showFurnitureWidth": true,
+			"year": "2026",
+			"availability": "Enquiry only"
+		}
+	},
+	"dimensions-only": {
+		"props": {
+			"heading": "",
+			"width": 14.8,
+			"height": 21,
+			"sizeLabel": "Sheet dimensions",
 			"showTerms": true
+		}
+	},
+	"wider-table": {
+		"props": {
+			"heading": "Wading Birds, Low Tide",
+			"image": {
+				"assetId": "@media:ac-tide-1",
+				"alt": "Wading birds"
+			},
+			"width": 42,
+			"height": 40,
+			"furniture": {
+				"assetId": "@media:ac-table",
+				"alt": "An old oak side table"
+			},
+			"scaleNote": "Table shown at the same scale",
+			"linkLabel": "Ask about this work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Medium",
+					"value": "Gouache and linocut on paper"
+				}
+			],
+			"showFurnitureWidth": true,
+			"year": "2019–2026",
+			"availability": "Enquire about the next edition of this linocut",
+			"showTerms": true,
+			"furnitureWidth": 188,
+			"yearLabel": "Printed",
+			"availabilityLabel": "Edition"
+		}
+	},
+	"status-only": {
+		"props": {
+			"heading": "",
+			"year": "",
+			"availability": "Edition of twenty, hand coloured and numbered in pencil."
 		}
 	}
 }

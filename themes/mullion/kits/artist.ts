@@ -32,17 +32,13 @@ const ARTWORK_FIELDS = {
   pictures: PICTURES,
   facts: {
     type: 'list' as const,
-    label: 'Facts',
+    label: 'Medium and other details',
     itemLabel: 'Fact',
     titleField: 'label',
     fields: { label: { ...text('Label'), required: true }, value: text('Value') },
     default: []
   }
 };
-
-/** A work's facts, beginning with the tombstone caption a gallery would hang beside it. */
-const tombstone = (medium: string, size: string, year: string, availability: string) =>
-  facts([['Medium', medium], ['Size', size], ['Year', year], ['Availability', availability]]);
 
 const NAV: NavLink[] = [['Work', collectionLink('work')], ['Commissions', pageLink('commissions')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
 const SHELL = shellFor({ nav: NAV, action: 'Ask about a commission', actionLink: pageLink('contact'), tagline: 'Illustration and printmaking', prompt: 'Looking for something made for you? Tell me what you have in mind.', email: 'studio@rowanvale.example' });
@@ -286,7 +282,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               availability: AVAILABLE,
               width: 42,
               height: 40,
-              facts: tombstone('Gouache and linocut on paper', '42 × 40 cm', '2026', 'Available'),
+              facts: facts([['Medium', 'Gouache and linocut on paper']]),
               pictures: shots([['ac-tide-1', 'Wading Birds, Low Tide, 2026.']])
             },
             body: 'The first of the Tide Lines series: a stretch of shore drawn as flat bands, with the birds the only things that move.'
@@ -303,7 +299,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               availability: ENQUIRY,
               width: 28,
               height: 60,
-              facts: tombstone('Gouache and linocut on paper', '28 × 60 cm', '2026', 'Enquiry only'),
+              facts: facts([['Medium', 'Gouache and linocut on paper']]),
               pictures: shots([['ac-tide-2', 'Strata, 2026.']])
             },
             body: 'A tall, narrow piece, made to hang in a hall or beside a door. Ask about it, or about a commission in the same vein.'
@@ -320,7 +316,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               availability: AVAILABLE,
               width: 90,
               height: 30,
-              facts: tombstone('Gouache and linocut on paper', '90 × 30 cm', '2026', 'Available'),
+              facts: facts([['Medium', 'Gouache and linocut on paper']]),
               pictures: shots([['ac-tide-3', 'Long Shore, 2026.']])
             },
             body: 'The widest piece in the series, made to run along a wall above a sofa or a table.'
@@ -337,7 +333,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               availability: AVAILABLE,
               width: 40,
               height: 42,
-              facts: tombstone('Gouache and linocut on paper', '40 × 42 cm', '2026', 'Available'),
+              facts: facts([['Medium', 'Gouache and linocut on paper']]),
               pictures: shots([['ac-garden-1', 'Night Garden I, 2026.']])
             },
             body: 'One of the Night Garden pieces: the same plants as the day garden, seen once the colour has gone.'
@@ -354,7 +350,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               availability: ENQUIRY,
               width: 35,
               height: 35,
-              facts: tombstone('Gouache and linocut on paper', '35 × 35 cm', '2026', 'Enquiry only'),
+              facts: facts([['Medium', 'Gouache and linocut on paper']]),
               pictures: shots([['ac-garden-2', 'Lantern Moths, 2026.']])
             },
             body: 'A square piece with the lantern at the centre and every other shape arranged around its light.'
@@ -371,7 +367,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               availability: AVAILABLE,
               width: 40,
               height: 40,
-              facts: tombstone('Gouache and linocut on paper', '40 × 40 cm', '2025', 'Available'),
+              facts: facts([['Medium', 'Gouache and linocut on paper']]),
               pictures: shots([['ac-garden-3', 'The Greenhouse at Night, 2025.']])
             },
             body: 'The most detailed of the series. The plants inside were carved on a separate block so the glass could be painted over them.'
@@ -388,7 +384,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               availability: AVAILABLE,
               width: 25,
               height: 25,
-              facts: tombstone('Gouache and linocut on paper', '25 × 25 cm', '2025', 'Available'),
+              facts: facts([['Medium', 'Gouache and linocut on paper']]),
               pictures: shots([['ac-weather-1', 'Small Cloud, Field, 2025.'], ['ac-cloud-block', 'The block it was printed from, the other way round, as blocks are.']])
             },
             body: 'The smallest piece, and the quietest: a study in leaving most of the paper alone.'
@@ -405,7 +401,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
               availability: AVAILABLE,
               width: 29,
               height: 40,
-              facts: tombstone('Gouache and linocut on paper', '29 × 40 cm', '2025', 'Available'),
+              facts: facts([['Medium', 'Gouache and linocut on paper']]),
               pictures: shots([['ac-weather-2', 'Wind in the Grass, 2025.'], ['ac-stones', 'The first drawing. Four stones and a boot.']])
             },
             body: 'A piece about direction: every line in the picture leans the same way, and so does the eye.'

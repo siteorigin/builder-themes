@@ -68,7 +68,7 @@
 					"label": "What it tells",
 					"maxLength": 150,
 					"default": "",
-					"description": "A term such as Medium or Size. Screen readers announce it even when the label shows only the values."
+					"description": "A term such as Medium or Edition. Screen readers announce it even when the label shows only the values."
 				},
 				"value": {
 					"type": "string",
@@ -79,7 +79,35 @@
 				}
 			},
 			"default": [],
-			"description": "What it is made of, its size, its year and whether it can be bought, a line each, as a gallery label gives them."
+			"description": "Add a line for the medium, the edition or the mount. The size comes from the measurements below."
+		},
+		"year": {
+			"type": "string",
+			"label": "Year",
+			"group": "Label",
+			"maxLength": 60,
+			"default": ""
+		},
+		"yearLabel": {
+			"type": "string",
+			"label": "Year label",
+			"group": "Label",
+			"maxLength": 60,
+			"default": "Year"
+		},
+		"availability": {
+			"type": "string",
+			"label": "Availability",
+			"group": "Label",
+			"maxLength": 96,
+			"default": ""
+		},
+		"availabilityLabel": {
+			"type": "string",
+			"label": "Availability label",
+			"group": "Label",
+			"maxLength": 60,
+			"default": "Availability"
 		},
 		"showTerms": {
 			"type": "boolean",
@@ -130,6 +158,37 @@
 			"max": 1000,
 			"group": "Scale"
 		},
+		"showSize": {
+			"type": "boolean",
+			"label": "Print the measurements on the label",
+			"group": "Label",
+			"default": true,
+			"description": "Uses the width and height above. Leave either at zero to omit the size."
+		},
+		"sizeLabel": {
+			"type": "string",
+			"label": "Size label",
+			"group": "Label",
+			"maxLength": 60,
+			"default": "Size",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showSize",
+						"equals": true
+					}
+				}
+			]
+		},
+		"unit": {
+			"type": "string",
+			"label": "Centimetres, abbreviated",
+			"group": "Scale",
+			"maxLength": 12,
+			"default": "cm",
+			"description": "Used for both the work and the furniture. All dimensions are in centimetres."
+		},
 		"furniture": {
 			"type": "image",
 			"label": "Furniture",
@@ -153,8 +212,15 @@
 			"label": "Note on the size",
 			"maxLength": 180,
 			"default": "",
-			"description": "The size of the furniture for comparison. Shown only with both pictures and both dimensions of the work.",
+			"description": "A comparison with the furniture. Shown only with both pictures and both dimensions of the work.",
 			"group": "Scale"
+		},
+		"showFurnitureWidth": {
+			"type": "boolean",
+			"label": "Add the furniture width to the note",
+			"group": "Scale",
+			"description": "Puts its current width in brackets at the end of the note.",
+			"default": false
 		},
 		"linkLabel": {
 			"type": "string",
@@ -175,6 +241,8 @@
 		"heading",
 		"facts.label",
 		"facts.value",
+		"year",
+		"availability",
 		"scaleNote"
 	],
 	"outline": {
@@ -255,6 +323,150 @@
 											]
 										},
 										{
+											"kind": "element",
+											"id": "md-measured",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-tall",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "size",
+															"tag": "div",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "sizeLabel",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "sizeLabel"
+																	},
+																	"when": {
+																		"$prop": "sizeLabel"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-w",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "width"
+																	},
+																	"when": {
+																		"$prop": "width"
+																	}
+																},
+																{
+																	"id": "md-cross",
+																	"kind": "text",
+																	"tag": "span",
+																	"text": "×"
+																},
+																{
+																	"kind": "text",
+																	"id": "md-h",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "height"
+																	},
+																	"when": {
+																		"$prop": "height"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "unit",
+																	"tag": "span",
+																	"text": {
+																		"$prop": "unit"
+																	},
+																	"when": {
+																		"$prop": "unit"
+																	}
+																}
+															],
+															"when": {
+																"$prop": "showSize"
+															}
+														}
+													],
+													"when": {
+														"$prop": "height"
+													}
+												}
+											],
+											"when": {
+												"$prop": "width"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "year",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "yearLabel",
+													"tag": "span",
+													"text": {
+														"$prop": "yearLabel"
+													},
+													"when": {
+														"$prop": "yearLabel"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-year",
+													"tag": "span",
+													"text": {
+														"$prop": "year"
+													},
+													"when": {
+														"$prop": "year"
+													}
+												}
+											],
+											"when": {
+												"$prop": "year"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "availability",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "availabilityLabel",
+													"tag": "span",
+													"text": {
+														"$prop": "availabilityLabel"
+													},
+													"when": {
+														"$prop": "availabilityLabel"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-availability",
+													"tag": "span",
+													"text": {
+														"$prop": "availability"
+													},
+													"when": {
+														"$prop": "availability"
+													}
+												}
+											],
+											"when": {
+												"$prop": "availability"
+											}
+										},
+										{
 											"kind": "link",
 											"id": "action",
 											"link": {
@@ -289,12 +501,54 @@
 																	"tag": "div",
 																	"children": [
 																		{
-																			"kind": "text",
-																			"id": "note",
-																			"tag": "p",
-																			"text": {
-																				"$prop": "scaleNote"
-																			},
+																			"kind": "element",
+																			"id": "md-note",
+																			"tag": "div",
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "note",
+																					"tag": "span",
+																					"text": {
+																						"$prop": "scaleNote"
+																					},
+																					"when": {
+																						"$prop": "scaleNote"
+																					}
+																				},
+																				{
+																					"kind": "element",
+																					"id": "md-size",
+																					"tag": "div",
+																					"children": [
+																						{
+																							"kind": "text",
+																							"id": "furnitureWidth",
+																							"tag": "span",
+																							"text": {
+																								"$prop": "furnitureWidth"
+																							},
+																							"when": {
+																								"$prop": "furnitureWidth"
+																							}
+																						},
+																						{
+																							"kind": "text",
+																							"id": "md-scale-unit",
+																							"tag": "span",
+																							"text": {
+																								"$prop": "unit"
+																							},
+																							"when": {
+																								"$prop": "unit"
+																							}
+																						}
+																					],
+																					"when": {
+																						"$prop": "showFurnitureWidth"
+																					}
+																				}
+																			],
 																			"when": {
 																				"$prop": "scaleNote"
 																			}
@@ -448,6 +702,33 @@
 			],
 			"list": "facts"
 		},
+		"size": {
+			"nodeId": "size",
+			"label": "Work dimensions",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"year": {
+			"nodeId": "year",
+			"label": "Year",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"availability": {
+			"nodeId": "availability",
+			"label": "Availability",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Link",
@@ -540,6 +821,50 @@
 					"container",
 					"details",
 					"caption"
+				]
+			]
+		},
+		"sizeLabel": {
+			"has": [
+				"width",
+				"height",
+				"showSize"
+			],
+			"parts": [
+				[
+					"root",
+					"labelBand",
+					"container",
+					"details",
+					"size"
+				]
+			]
+		},
+		"yearLabel": {
+			"has": [
+				"year"
+			],
+			"parts": [
+				[
+					"root",
+					"labelBand",
+					"container",
+					"details",
+					"year"
+				]
+			]
+		},
+		"availabilityLabel": {
+			"has": [
+				"availability"
+			],
+			"parts": [
+				[
+					"root",
+					"labelBand",
+					"container",
+					"details",
+					"availability"
 				]
 			]
 		}
