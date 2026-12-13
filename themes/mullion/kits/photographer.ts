@@ -111,6 +111,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           lead: 'A portrait session, as you would receive it. There are three ways of working: two with a starting price, and longer projects quoted after a first conversation.',
           images: SHEET.map((alt, i) => ({ id: `s-${i + 1}`, image: sampleImage(`ph-sheet-${String(i + 1).padStart(2, '0')}`, alt), caption: '', action: 'image' }))
         }, { variant: { layout: 'contact' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } } } }),
+        // What comes through your door for each: one hall, three times.
         b.place('pricing.plans', {
           eyebrow: '',
           heading: '',
@@ -120,7 +121,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           plans: [
             {
               id: 'service-portrait',
-              image: sampleImage('ph-shore-2', 'One of two friends in an indigo jacket leaning against a weathered sea wall, looking out of the picture'),
+              image: sampleImage('ph-hall-portrait', 'A hallway with one canvas camera bag, a flask and a pair of shoes on the doormat'),
               name: 'Portrait session',
               pricePrefix: 'From',
               price: '£320',
@@ -134,7 +135,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             },
             {
               id: 'service-commercial',
-              image: sampleImage('ph-ceramics-2', 'A tall stoneware vase holding a dry branch against a warm grey wall'),
+              image: sampleImage('ph-hall-day', 'The same hallway nearly blocked by camera cases, light stands, a reflector and a tall roll of backdrop paper, the canvas bag in front'),
               name: 'Commercial day',
               pricePrefix: 'From',
               price: '£780',
@@ -148,7 +149,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             },
             {
               id: 'service-places',
-              image: sampleImage('ph-estuary-1', 'A wide estuary at low tide at dawn, wet mud reflecting a pale sky'),
+              image: sampleImage('ph-hall-place', 'The same hallway with muddy boots, a muddy wooden tripod and a dripping coat beside the canvas bag'),
               name: 'Places and landscape',
               pricePrefix: '',
               price: 'By commission',
@@ -175,9 +176,9 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             { id: 'q-6', question: 'What if the weather is poor?', answer: answer('Most sessions work in any light. If a particular day matters, a backup date is agreed at booking at no cost.') }
           ],
           structuredData: true,
-          image: sampleImage('ph-roofs-2', 'A narrow alley between tall brick houses with a washing line, low light on the upper walls'),
-          caption: 'Rooftops, October, 2025'
-        }, { variant: { tone: 'muted', layout: 'picture' } })
+          image: sampleImage('ph-umbrella', 'Mira standing soaked on a rainy beach, holding the umbrella over the camera on its tripod'),
+          caption: 'The weather was poor.'
+        }, { variant: { tone: 'muted', layout: 'picture' }, overrides: { image: { phone: { aspectRatio: '4/5' } } } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Mira Field and how a session works.' }, (b) => [
         // She was a printmaker first, so her own portrait is a test strip: one picture in seven exposures, one of them right.
@@ -195,7 +196,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Slow sessions, honest pictures',
           body: [
-            'Mira works with natural light and a single camera and lens, which keeps sessions calm and keeps the focus on the person in front of it.',
+            'For portraits Mira works with natural light and a single camera and lens, which keeps sessions calm and keeps the focus on the person in front of it.',
             'Outside commissions she photographs the estuary near her studio, a long-running personal project.'
           ].join('\n\n')
         }),

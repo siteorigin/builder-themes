@@ -228,7 +228,20 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'What you keep',
           body: answer('Each stage leaves you with something of your own: the brief, the model, the drawings. You can stop after any of them, build later, or take the drawings to a builder you already know.')
-        })
+        }, { overrides: { root: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl') } } } }),
+        // The model goes home with the client, belted in.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('ar-seatbelt', 'A black card model of a house on its contoured base, belted into the passenger seat of a car on a wet day'),
+          frameTitle: '',
+          captionTitle: 'Moor House',
+          captionLink: NO_LINK,
+          caption: 'The model, on its way home with the client'
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') } }, frame: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '50% 46%' } } } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Discuss a project with Fieldline Architecture.' }, (b) => [
         // The enquiry is set out where a house would be: pegs and string on the empty site every project starts from.
