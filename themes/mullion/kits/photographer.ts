@@ -40,6 +40,9 @@ const SHEET = [
   'The two friends on the beach, seen from high on the wall'
 ];
 
+/** The sheet in the order it is laid out: the frame that gets printed, the laugh, comes third. */
+const SHEET_ORDER = [0, 1, 18, ...SHEET.map((_, i) => i).filter((i) => ![0, 1, 18].includes(i))];
+
 export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
   {
     id: 'mullion-photographer',
@@ -109,8 +112,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           heading: 'Twenty pictures, two hours',
           headingLevel: 'h1',
           lead: 'A portrait session, as you would receive it. There are three ways of working: two with a starting price, and longer projects quoted after a first conversation.',
-          images: SHEET.map((alt, i) => ({ id: `s-${i + 1}`, image: sampleImage(`ph-sheet-${String(i + 1).padStart(2, '0')}`, alt), caption: '', action: 'image' }))
-        }, { variant: { layout: 'contact' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } } } }),
+          // The one that gets printed, third in the first row: seven frames across leave exactly its room.
+          pick: 3,
+          images: SHEET_ORDER.map((i) => [SHEET[i], i] as const).map(([alt, i]) => ({ id: `s-${i + 1}`, image: sampleImage(`ph-sheet-${String(i + 1).padStart(2, '0')}`, alt), caption: '', action: 'image' }))
+        }, { variant: { layout: 'contact' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } }, grid: { base: { 'var:sheetColumns': 7 } } } }),
         // What comes through your door for each: one hall, three times.
         b.place('pricing.plans', {
           eyebrow: '',

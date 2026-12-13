@@ -30,6 +30,7 @@
 		lead = '',
 		images = [],
 		imageEntrance = 'none',
+		pick = 0,
 		variant_tone = 'default',
 		variant_layout = 'staggered',
 		variant_fit = 'crop',
@@ -95,6 +96,8 @@
 	});
 	const sequence = $derived(variant_layout === 'sequence');
 	const story = $derived(variant_layout === 'story');
+	// The one picture of a contact sheet set three frames wide and three high, counted from 1; with 0 they are all alike.
+	const picked = $derived(variant_layout === 'contact' ? Math.round(Number(pick) || 0) - 1 : -1);
 	// A story's uprights take turns at the two sides.
 	const uprights = $derived(shown.slice(1).filter((item) => tall(item.image)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
@@ -104,7 +107,8 @@
 	const sizesOf = (image, index) => {
 		if (story) return index ? (tall(image) ? '(min-width: 1320px) 728px, (min-width: 768px) 57vw, 100vw' : '(min-width: 1320px) 1256px, 100vw') : cropped(image, 2, '100vw');
 		// A sheet's frames are a fifth of the window, a quarter on a phone; an owner may set them larger.
-		if (variant_layout === 'contact') return '(min-width: 768px) 25vw, 34vw';
+		// The picked one is three frames wide.
+		if (variant_layout === 'contact') return index === picked ? '(min-width: 768px) 45vw, 76vw' : '(min-width: 768px) 25vw, 34vw';
 		if (variant_layout === 'sequence' || variant_fit === 'contain') return sizes;
 		// Staggered, every other picture is smaller and may be cut to an upright slot.
 		if (variant_layout === 'staggered' && index % 2) return cropped(image, 4 / 5, '(min-width: 768px) 50vw, 72vw');
@@ -157,7 +161,7 @@
 						{@const row = sequence ? rows.get(item.id) : undefined}
 						<!-- In a sequence each picture is a plate or one of a pair; a pair's share of the row and shown ratio ride along. -->
 						<li
-							class={['gallery__item', tall(item.image) && 'gallery__item--tall', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens', story && uprights.indexOf(item) % 2 === 1 && 'gallery__item--far', so_o?.tile, so_oi?.[item.id]?.tile]}
+							class={['gallery__item', tall(item.image) && 'gallery__item--tall', picked >= 0 && shown.indexOf(item) === picked && 'gallery__item--picked', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens', story && uprights.indexOf(item) % 2 === 1 && 'gallery__item--far', so_o?.tile, so_oi?.[item.id]?.tile]}
 							style:--gallery-own={ratio(item.image)}
 							style:--gallery-share={row?.pair ? row.share : undefined}
 						>
@@ -520,6 +524,22 @@
 		grid-template-columns: repeat(var(--gallery-sheet-across-phone), minmax(0, 1fr));
 		gap: 2px;
 	}
+	/* One picked out of the sheet, as a photographer rings the frame to print: three frames wide and three high, the
+	   others closing up round it. */
+	.gallery__grid:where(.gallery--layout-contact *):where(:has(> .gallery__item--picked)) {
+		grid-auto-flow: dense;
+	}
+	.gallery__item--picked {
+		grid-column: span min(3, var(--gallery-sheet-across-phone));
+		grid-row: span 3;
+	}
+	:where(.gallery__item--picked) :is(.gallery__figure, :global(.so-action)) {
+		height: 100%;
+	}
+	:where(.gallery__item--picked .gallery__figure) :global(.gallery__image) {
+		height: 100%;
+		object-fit: cover;
+	}
 	/* The frames are too small to carry a badge each: it would lie over the faces. */
 	:where(.gallery--layout-contact .gallery__item) > :global(.so-action--image)::after {
 		content: none;
@@ -531,6 +551,9 @@
 		.gallery__grid:where(.gallery--layout-contact *) {
 			grid-template-columns: repeat(var(--gallery-sheet-across), minmax(0, 1fr));
 			gap: 4px;
+		}
+		.gallery__item--picked {
+			grid-column: span min(3, var(--gallery-sheet-across));
 		}
 		/* A shade shallower than the frames themselves, so twenty leave room for the title in a laptop's first screen. */
 		.gallery__item:where(.gallery--layout-contact *) {

@@ -554,23 +554,23 @@
 					"css": "--hero-detail-inset",
 					"kind": "number",
 					"label": "Second picture inset",
-					"description": "How far in the second of two pictures starts on a phone, as a percentage of the page. The captions stand in the ground beside it.",
-					"min": 32,
-					"max": 60,
+					"description": "How far in the second of two pictures starts on a phone, as a percentage of the page. The title stands beside it.",
+					"min": 44,
+					"max": 66,
 					"step": 1,
-					"default": 42,
+					"default": 54,
 					"presets": [
 						{
-							"value": 34,
-							"label": "Large detail"
+							"value": 46,
+							"label": "Larger second picture"
 						},
 						{
 							"value": 54,
-							"label": "Small detail"
+							"label": "Original"
 						},
 						{
-							"value": 42,
-							"label": "Original"
+							"value": 62,
+							"label": "Smaller second picture"
 						}
 					]
 				},

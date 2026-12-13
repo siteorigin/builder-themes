@@ -50,6 +50,13 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           caption: 'Concept interior, 2026',
           detail: sampleImage('in-pink-seat', 'A worn dark green armchair against a rose pink wall, half in sun'),
           detailCaption: 'Reading Room, one pink and one green chair'
+        }, {
+          // The blue room leads; the pink one is clearly the second.
+          overrides: {
+            plate: { base: { 'var:mainPictureShare': 6 } },
+            figure: { base: { aspectRatio: '1/1' }, phone: { aspectRatio: '8/7' } },
+            media: { base: { objectPosition: '50% 80%' }, phone: { objectPosition: '50% 80%' } }
+          }
         }),
         // The rooms come straight after the opening room: one large, then two more as a pair.
         b.place('blog.posts', {

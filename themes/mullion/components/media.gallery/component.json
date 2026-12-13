@@ -183,6 +183,15 @@
 				}
 			],
 			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
+		},
+		"pick": {
+			"type": "number",
+			"label": "Picked picture",
+			"default": 0,
+			"min": 0,
+			"max": 24,
+			"step": 1,
+			"description": "On a contact sheet, which picture is set three times the size of the rest, counted from the first. 0 keeps them all alike."
 		}
 	},
 	"copyFields": [

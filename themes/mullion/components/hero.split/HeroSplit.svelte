@@ -18,8 +18,8 @@
 	 * Cut into the picture, one photograph takes the whole window under the header, and the words stand in a small piece
 	 * of the page cut out of its bottom corner: the title and the action there, the caption and the statement under it.
 	 *
-	 * On a phone the picture opens the page edge to edge, its caption under it, and the copy follows, then the second
-	 * picture of a pair, large against the end edge. With no picture chosen yet the frame holds its place as a quiet plate while the page is being edited, where the owner drops one
+	 * On a phone the picture opens the page edge to edge, its caption under it, and the copy follows; with a pair the
+	 * title stands beside the second picture, which keeps to the end edge. With no picture chosen yet the frame holds its place as a quiet plate while the page is being edited, where the owner drops one
 	 * in; everywhere else (the editor's Preview, the published site) the plate and its caption are left out and the
 	 * copy is a type-only opener across the grid, rather than an empty box.
 	 */
@@ -148,7 +148,7 @@
 			{/if}
 			{#if paired}
 				<div class={['hero__figure', 'hero__figure--detail', so_o?.detailFigure]}>
-					<SoImage image={detail} eager={so_eager} sizes={`${cropped(detail, 5 / 6, '(min-width: 1024px) 440px, (min-width: 768px) 42vw')}, ${cropped(detail, 5 / 6, '62vw')}`} class={['hero__media', so_o?.detailMedia]} />
+					<SoImage image={detail} eager={so_eager} sizes={`${cropped(detail, 5 / 6, '(min-width: 1024px) 440px, (min-width: 768px) 42vw')}, ${cropped(detail, 5 / 6, '50vw')}`} class={['hero__media', so_o?.detailMedia]} />
 				</div>
 				{#if has(detailCaption)}<p data-so-text={so_text?.('detailCaption')} class={['hero__caption', 'hero__caption--detail', so_o?.detailCaption]}>{detailCaption}</p>{/if}
 			{/if}
@@ -242,7 +242,7 @@
 	   stands in by a share of the page. On the wall the picture takes ten of thirteen parts, its label the rest. */
 	.hero__plate {
 		--hero-pair-share: 5;
-		--hero-detail-inset: 42;
+		--hero-detail-inset: 54;
 		--hero-wall-share: 10;
 		order: 0;
 		min-width: 0;
@@ -409,39 +409,76 @@
 		:where(.hero__plate--upright) .hero__caption {
 			max-width: none;
 		}
-		/* A pair stays a pair: the room edge to edge, and its detail close under it against the end edge, both captions
-		   in the ground left beside the detail. */
+		/* A pair: the first picture edge to edge with its caption, then the title beside the second, so the words start on
+		   the first screen and no ground is left empty. The title, and under it the second picture's caption, stand on
+		   the near side; the statement and the actions follow across the page. */
+		.hero__container:where(:has(.hero__plate--pair)) {
+			display: grid;
+			/* The second picture gives way to a long word in the title, down to 5rem and its run to the edge. What spans
+			   both columns is kept out of their sizing. */
+			grid-template-columns: minmax(min-content, 1fr) auto;
+			grid-template-rows: auto auto auto 1fr;
+			gap: 0 var(--so-space-md);
+		}
+		:where(.hero__container:has(.hero__plate--pair)) .hero__content,
 		.hero__plate:where(.hero__plate--pair) {
-			grid-template-columns: max(7.5rem, calc(var(--hero-detail-inset) * 1%)) minmax(0, 1fr);
-			column-gap: var(--so-space-sm);
-			align-items: start;
-			margin-inline-end: calc(-1 * var(--so-container-gutter));
+			display: contents;
+		}
+		:where(.hero__container:has(.hero__plate--pair)) .hero__eyebrow {
+			grid-area: 3 / 1;
+			margin-block-end: var(--so-space-xs);
+		}
+		:where(.hero__container:has(.hero__plate--pair)) .hero__heading {
+			grid-area: 4 / 1;
+			max-width: calc(100vw - 2 * var(--so-container-gutter) - 5rem - var(--so-space-md));
+			overflow-wrap: break-word;
+		}
+		:where(.hero__container:has(.hero__plate--pair)) .hero__lead {
+			grid-area: 6 / 1 / auto / -1;
+			contain: inline-size;
+			margin-block-start: var(--so-space-md);
+		}
+		:where(.hero__container:has(.hero__plate--pair)) .hero__actions {
+			grid-area: 7 / 1 / auto / -1;
+			contain: inline-size;
+			margin-block-start: var(--so-space-md);
 		}
 		:where(.hero__plate--pair) .hero__figure {
-			grid-column: 1 / -1;
+			grid-area: 1 / 1 / auto / -1;
+			width: 0;
+			min-width: calc(100% + 2 * var(--so-container-gutter));
 			aspect-ratio: 8 / 7;
 		}
-		.hero__figure:where(.hero__plate--pair > :not(.hero__figure--detail)) {
-			margin-inline-end: 0;
-		}
 		:where(.hero__plate--pair) .hero__caption {
-			grid-column: 1;
-			grid-row: 2;
-			flex-direction: column;
-			align-items: flex-start;
-			margin-block-start: var(--so-space-sm);
+			grid-area: 2 / 1 / auto / -1;
+			contain: inline-size;
+			margin-block: var(--so-space-xs) var(--so-space-md);
 		}
 		:where(.hero__plate--pair) .hero__figure--detail {
-			grid-column: 2;
-			grid-row: 2 / span 2;
-			margin-block-start: var(--hero-pair-gap);
+			grid-area: 3 / 2 / span 3 / auto;
+			position: relative;
+			align-self: start;
+			width: auto;
+			min-width: calc(5rem + var(--so-container-gutter));
+			margin-inline-end: calc(-1 * var(--so-container-gutter));
+			overflow: clip;
 			border-radius: 0;
 			aspect-ratio: 5 / 6;
 		}
+		/* The width it asks for, which its column grants as far as the title's longest word leaves room. */
+		:where(.hero__plate--pair) .hero__figure--detail::before {
+			content: '';
+			display: block;
+			width: calc((100 - var(--hero-detail-inset)) * 1vw);
+		}
+		:where(.hero__plate--pair .hero__figure--detail) :global(.hero__media) {
+			position: absolute;
+			inset: 0;
+		}
 		:where(.hero__plate--pair) .hero__caption--detail {
-			grid-row: 3;
+			grid-area: 5 / 1;
 			align-self: end;
-			margin-block-start: 0;
+			margin-block: var(--so-space-sm) 0;
 		}
 	}
 	/* A tablet: the plate across the page, then the title and the statement side by side under it. */
