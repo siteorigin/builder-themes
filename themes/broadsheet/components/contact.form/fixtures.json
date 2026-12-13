@@ -1147,5 +1147,565 @@
 				}
 			}
 		}
+	},
+	"correction": {
+		"props": {
+			"heading": "Did we get something wrong?",
+			"lead": "A corrected table says so in its source line.",
+			"fields": [
+				{
+					"id": "a",
+					"label": "In",
+					"name": "report",
+					"type": "text",
+					"required": true,
+					"placeholder": "a report or a table"
+				},
+				{
+					"id": "b",
+					"label": "you say",
+					"name": "quote",
+					"type": "text",
+					"required": true,
+					"placeholder": "the words or the figure"
+				},
+				{
+					"id": "c",
+					"label": "My name is",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "d",
+					"label": "and you can answer me at",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "e",
+					"label": "What I think it should say, and why",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your name and address to follow up on the correction."
+						}
+					]
+				}
+			],
+			"submitLabel": "Send a correction",
+			"successMessage": "Thank you. Your letter has reached the editors, and we will write back if we print it.",
+			"errorMessage": "Your letter did not send. Please try again, or write to letters@example.com."
+		},
+		"variants": {
+			"layout": "sentence",
+			"tone": "muted"
+		}
+	},
+	"postcard-rtl": {
+		"props": {
+			"eyebrow": "",
+			"heading": "أرسل رسالة",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "الاسم",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "الرسالة",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"stamp": {
+				"assetId": "@media:issue-14-cover",
+				"alt": ""
+			},
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نستخدم بياناتك للرد على رسالتك."
+						}
+					]
+				}
+			]
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "postcard",
+			"tone": "inverse"
+		}
+	},
+	"postcard-private": {
+		"props": {
+			"eyebrow": "Letters",
+			"heading": "Write back to any essay",
+			"lead": "Agree, disagree or tell us what we missed. Say which essay you are answering.",
+			"submitLabel": "Send letter",
+			"fields": [
+				{
+					"label": "Dear editors,",
+					"name": "letter",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Town",
+					"name": "town",
+					"type": "text",
+					"required": false,
+					"placeholder": "",
+					"options": []
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "",
+					"options": []
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"accessKey": "",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep your letter and address only to reply and to print what you allow. Read the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"successMessage": "Thank you. Your letter has reached the editors, and we will write back if we print it.",
+			"errorMessage": "Your letter did not send. Please try again, or write to letters@example.com.",
+			"stamp": {
+				"assetId": "@media:issue-14-cover",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "postcard"
+		}
+	},
+	"postcard-max-fields": {
+		"props": {
+			"heading": "Reserve time with an editor",
+			"lead": "",
+			"fields": [
+				{
+					"id": "name",
+					"label": "Your name",
+					"type": "text",
+					"name": "name",
+					"required": true
+				},
+				{
+					"id": "email",
+					"label": "Your email",
+					"type": "email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "url",
+					"label": "Where can we read your work?",
+					"type": "url",
+					"name": "url",
+					"required": true
+				},
+				{
+					"id": "tel",
+					"label": "A number to reach you on",
+					"type": "tel",
+					"name": "tel",
+					"required": true
+				},
+				{
+					"id": "date",
+					"label": "Preferred date",
+					"type": "date",
+					"name": "date",
+					"required": true
+				},
+				{
+					"id": "time",
+					"label": "Preferred time",
+					"type": "time",
+					"name": "time",
+					"required": true
+				},
+				{
+					"id": "number",
+					"label": "Number of pages",
+					"type": "number",
+					"name": "number",
+					"required": true
+				},
+				{
+					"id": "brief",
+					"label": "What are you working on?",
+					"type": "textarea",
+					"name": "brief",
+					"required": true
+				},
+				{
+					"id": "option",
+					"label": "Meeting place",
+					"type": "select",
+					"name": "option",
+					"required": true,
+					"options": [
+						{
+							"id": "a",
+							"label": "Reading room",
+							"value": "library"
+						},
+						{
+							"id": "b",
+							"label": "Editorial office",
+							"value": "office"
+						}
+					]
+				},
+				{
+					"id": "file",
+					"label": "Attach a sample",
+					"type": "file",
+					"name": "file",
+					"required": true,
+					"accept": ".pdf",
+					"hint": "A PDF of up to 5 MB."
+				},
+				{
+					"id": "permission",
+					"label": "I’m happy for the editors to get in touch about this draft.",
+					"type": "checkbox",
+					"name": "permission",
+					"required": true
+				},
+				{
+					"id": "source",
+					"label": "Source",
+					"name": "source",
+					"type": "hidden",
+					"required": false,
+					"value": "workshop"
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep your letter and address only to reply and to print what you allow. Read the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"submitLabel": "Send letter",
+			"successMessage": "Thank you. Your letter has reached the editors, and we will write back if we print it.",
+			"errorMessage": "Your letter did not send. Please try again, or write to letters@example.com."
+		},
+		"variants": {
+			"layout": "postcard",
+			"tone": "muted"
+		}
+	},
+	"max-fields": {
+		"props": {
+			"heading": "Bring your project",
+			"fields": [
+				{
+					"id": "name",
+					"label": "Your name",
+					"type": "text",
+					"name": "name",
+					"required": true
+				},
+				{
+					"id": "email",
+					"label": "Your email",
+					"type": "email",
+					"name": "email",
+					"required": true
+				},
+				{
+					"id": "url",
+					"label": "Where can we read your work?",
+					"type": "url",
+					"name": "url",
+					"required": true
+				},
+				{
+					"id": "tel",
+					"label": "A number to reach you on",
+					"type": "tel",
+					"name": "tel",
+					"required": true
+				},
+				{
+					"id": "date",
+					"label": "Preferred date",
+					"type": "date",
+					"name": "date",
+					"required": true
+				},
+				{
+					"id": "time",
+					"label": "Preferred time",
+					"type": "time",
+					"name": "time",
+					"required": true
+				},
+				{
+					"id": "number",
+					"label": "Number of pages",
+					"type": "number",
+					"name": "number",
+					"required": true
+				},
+				{
+					"id": "brief",
+					"label": "What are you working on?",
+					"type": "textarea",
+					"name": "brief",
+					"required": true
+				},
+				{
+					"id": "option",
+					"label": "Meeting place",
+					"type": "select",
+					"name": "option",
+					"required": true,
+					"options": [
+						{
+							"id": "a",
+							"label": "Reading room",
+							"value": "library"
+						},
+						{
+							"id": "b",
+							"label": "Editorial office",
+							"value": "office"
+						}
+					]
+				},
+				{
+					"id": "file",
+					"label": "Attach a sample",
+					"type": "file",
+					"name": "file",
+					"required": true,
+					"accept": ".pdf",
+					"hint": "A PDF of up to 5 MB."
+				},
+				{
+					"id": "permission",
+					"label": "I’m happy for the editors to get in touch about this draft.",
+					"type": "checkbox",
+					"name": "permission",
+					"required": true
+				},
+				{
+					"id": "source",
+					"label": "Source",
+					"name": "source",
+					"type": "hidden",
+					"required": false,
+					"value": "workshop"
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep your letter and address only to reply and to print what you allow. Read the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"submitLabel": "Send letter",
+			"successMessage": "Thank you. Your letter has reached the editors, and we will write back if we print it.",
+			"errorMessage": "Your letter did not send. Please try again, or write to letters@example.com."
+		}
+	},
+	"one-field": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"fields": [
+				{
+					"id": "message",
+					"label": "Ask the desk",
+					"type": "textarea",
+					"name": "message",
+					"required": true
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep your letter and address only to reply and to print what you allow. Read the "
+						},
+						{
+							"text": "privacy policy",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/privacy"
+							}
+						},
+						{
+							"text": "."
+						}
+					]
+				}
+			],
+			"submitLabel": "Send letter",
+			"successMessage": "Thank you. Your letter has reached the editors, and we will write back if we print it.",
+			"errorMessage": "Your letter did not send. Please try again, or write to letters@example.com."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"rtl-sentence": {
+		"props": {
+			"eyebrow": "",
+			"heading": "أرسل رسالة",
+			"lead": "",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "الاسم",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "الرسالة",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "إرسال الرسالة"
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "sentence",
+			"tone": "inverse"
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "ContributorsAndCorrespondents",
+			"lead": "YourLetterToTheTravelCorrespondent",
+			"fields": [
+				{
+					"id": "email",
+					"label": "YourReplyAddress",
+					"type": "email",
+					"name": "email",
+					"required": true,
+					"placeholder": "writer@example.com"
+				}
+			],
+			"submitLabel": "SendMyMessageToTheManagingEditor",
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "sentence"
+		}
 	}
 }

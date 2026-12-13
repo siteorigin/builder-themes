@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "Collect letters, tips or corrections in a regular form, a postcard or a sentence readers fill in. Connect an HTTPS endpoint, Web3Forms or Netlify Forms to receive replies.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -79,7 +79,16 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "The picture on the stamp, in the Postcard layout. With none the stamp is plain, in the brand color."
+			"description": "The picture on the stamp, in the Postcard layout. With none the stamp is plain, in the brand color.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "postcard"
+					}
+				}
+			]
 		},
 		"fields": {
 			"type": "list",
@@ -341,7 +350,7 @@
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Tell people how you use their answers and link to your privacy policy.",
 			"group": "Messages"
 		},
 		"redirect": {
