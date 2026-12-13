@@ -89,7 +89,7 @@ describe("Foundation's content", () => {
       ['hours', 'One room, four hours', 'One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp', 'CC0-1.0'],
       ['green-door', 'Green door in the rain', 'A dark green shopfront on a wet morning, its door half open and its windows lit', 'CC0-1.0'],
       ['bring', 'Things to bring', 'A floor plan drawn on a napkin, four instant photographs and an old brass lamp on an oak table', 'CC0-1.0'],
-      ['drawn-chair', 'Drawing of a chair', 'Pencil sketch of a round armchair and a lamp, the gap to the wall and the way past marked in blue', 'CC0-1.0'],
+      ['drawn-chair', 'Drawing of a chair', 'Pencil sketch of a round armchair painted deep blue, the gap to the wall marked with an arrow', 'CC0-1.0'],
       ['drawn-kitchen', 'Drawing of a kitchen', 'Pencil sketch of a small kitchen with a dog asleep by the counter and daylight on the worktop in blue', 'CC0-1.0'],
       ['drawn-white', 'Drawing of two walls', 'Pencil sketch of a corner with a test square of paint on each wall, outlined in blue', 'CC0-1.0'],
       ['drawn-corner', 'Drawing of a reading corner', 'Pencil sketch from above of a chair, a table and a lamp inside a square drawn in blue', 'CC0-1.0'],
