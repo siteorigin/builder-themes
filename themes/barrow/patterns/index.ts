@@ -14,6 +14,17 @@ export const BARROW_PATTERNS: Pattern[] = [
     b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 11%' } } } }),
     b.place('shop.product-grid', { heading: '', lead: '', linkLabel: '', source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'shelf' } })
   ]),
+  pattern({ id: 'shop-the-room', name: 'Shop the room', description: 'An uncropped picture with three numbered pieces. Choose a product for each or keep the short descriptions and link them to a page.', category: 'commerce', tags: ['home', 'lookbook', 'pins', 'shop'] }, (b) => [
+    b.place('shop.lookbook', {
+      eyebrow: 'The sitting room', heading: 'Start low', lead: 'One broad table, one reading light and a vase with room for a branch.',
+      image: sampleImage('form-room'),
+      products: [
+        { name: 'Oak coffee table', x: 35, y: 78, note: '120 cm across', image: sampleImage('form-table') },
+        { name: 'Floor lamp', x: 75, y: 13, note: '155 cm high', image: sampleImage('form-lamp') },
+        { name: 'Stoneware vase', x: 51, y: 53, note: '34 cm high', image: sampleImage('form-vase') }
+      ]
+    })
+  ]),
   pattern({ id: 'compare-grinds', name: 'Compare two grinds', description: 'A sliding comparison of two pictures at the same scale, with a name for each and a shared caption.', category: 'hero', tags: ['comparison', 'slider', 'grind', 'coffee', 'details'] }, (b) => [
     b.place('hero.screenshot', {
       eyebrow: 'Grind guide', heading: 'From coarse to fine', lead: 'The plunger takes the larger pieces. Use the finer grind for an espresso machine.',

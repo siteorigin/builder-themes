@@ -160,28 +160,22 @@ export const FORM_AND_GRAIN_SHOP = {
 /** The shop window: the first three pieces on one floor, against one wall, in one light. */
 const WINDOW = sampleImage('form-window', 'The tall oak shelving, the turned oak stool with a stoneware bowl on it and the floor lamp standing together on one pale floor, against a burnt-orange wall');
 
-/** What each piece in a room is called and how large it stands, the first thing to know before it goes in one. */
-const PIECES = {
-  'oak-coffee-table': { title: 'Oak coffee table', link: 'See the table', size: '120\u00a0cm wide, 32\u00a0cm high', image: sampleImage('form-table', 'A wide low oak coffee table, seen at an angle') },
-  'floor-lamp': { title: 'Floor lamp', link: 'See the lamp', size: '155\u00a0cm high', image: sampleImage('form-lamp', 'A tall slim oak and linen floor lamp') },
-  'stoneware-vase': { title: 'Tall vase', link: 'See the vase', size: 'About 34\u00a0cm high', image: sampleImage('form-vase', 'A tall matt stoneware vase with a speckled pale glaze') },
-  'wool-throw': { title: 'Wool throw', link: 'See the throw', size: '130\u00a0×\u00a0180\u00a0cm', image: sampleImage('form-throw', 'An oat wool throw folded in a stack') },
-  'linen-cushion': { title: 'Linen cushion', link: 'See the cushion', size: '50\u00a0×\u00a050\u00a0cm', image: sampleImage('form-cushion', 'A square linen cushion in sage green') },
-  'oak-stool': { title: 'Oak stool', link: 'See the stool', size: '35\u00a0cm across, 46\u00a0cm high', image: sampleImage('form-stool', 'A round oak stool with turned legs') },
-  'round-mirror': { title: 'Round mirror', link: 'See the mirror', size: '60 or 80\u00a0cm across', image: sampleImage('form-mirror', 'A round mirror with a slim oak frame leaning on a wall') }
-};
-
-/** One room: the picture the width of the page, then the very pieces standing in it, taken out and laid side by side. */
-const room = (b: ContentBuilder, what: { level?: 'h1' | 'h2'; heading: string; lead: string; image: typeof ROOM; position: string; pieces: Array<keyof typeof PIECES> }): string[] => [
-  b.place('intro.page', { eyebrow: '', heading: what.heading, headingLevel: what.level ?? 'h2', lead: what.lead, image: what.image }, { variant: { layout: 'panorama' }, overrides: { figure: { base: { aspectRatio: '5/3' } }, media: { base: { objectPosition: what.position } } } }),
-  b.place('features.grid', {
-    eyebrow: '',
-    heading: '',
-    headingLevel: 'h3',
-    lead: '',
-    items: what.pieces.map((handle) => ({ image: PIECES[handle].image, title: PIECES[handle].title, description: PIECES[handle].size, linkLabel: PIECES[handle].link, link: productRoute(handle) }))
-  }, { variant: { cards: 'frames', layout: what.pieces.length === 2 ? 'two-columns' : 'default' }, overrides: { cardFrame: { base: { aspectRatio: what.pieces.length === 2 ? '1/1' : '4/5' } }, grid: { phone: { columns: what.pieces.length } } } })
-];
+/** A photograph keeps its original proportions. Its key works before the shop is connected, too. */
+function room(
+  b: ContentBuilder,
+  what: { level?: 'h1'; heading: string; lead: string; image: typeof ROOM; layout: 'window' | 'beside' | 'end'; pieces: [handle: string, x: number, y: number, note: string][] }
+): string {
+  return b.place('shop.lookbook', {
+    heading: what.heading,
+    headingLevel: what.level ?? 'h2',
+    lead: what.lead,
+    image: what.image,
+    products: what.pieces.map(([handle, x, y, note]) => {
+      const piece = STANDING.flat().find((item) => item.handle === handle)!;
+      return { name: piece.title, image: sampleImage(`form-${piece.picture}`), link: productRoute(handle), sampleHandle: handle, x, y, note };
+    })
+  }, { variant: { layout: what.layout, tone: what.layout === 'end' ? 'muted' : 'default' } });
+}
 
 export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
   {
@@ -278,9 +272,28 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         })
       ),
       kitPage({ key: 'rooms', title: 'Rooms', route: '/rooms/', description: 'The pieces from {siteName} in use.' }, (b) => [
-        ...room(b, { level: 'h1', heading: 'A room starts low', lead: 'Choose the table first. The lamp stands a little behind it, and one tall vase is enough on top.', image: ROOM, position: '50% 45%', pieces: ['oak-coffee-table', 'floor-lamp', 'stoneware-vase'] }),
-        ...room(b, { heading: 'Something to fold, something to lean on', lead: 'A heavy throw at the foot of the bed and one cushion in a colour. The bedroom needs nothing else.', image: sampleImage('form-bedroom', 'An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed'), position: '50% 80%', pieces: ['wool-throw', 'linen-cushion'] }),
-        ...room(b, { heading: 'Somewhere to stop on the way out', lead: 'A stool to tie your shoes on and a mirror at eye height. The hallway keeps its floor.', image: sampleImage('form-hallway', 'A narrow hallway: a round oak mirror on a limewashed wall, a turned oak stool and a tall stoneware vase under it'), position: '50% 60%', pieces: ['oak-stool', 'round-mirror'] })
+        room(b, {
+          level: 'h1', heading: 'A room starts low', layout: 'window',
+          lead: 'Choose the table first. Stand the lamp a little behind it and leave space for one tall vase.',
+          image: ROOM,
+          pieces: [
+            ['oak-coffee-table', 35, 78, '120\u00a0cm wide, 32\u00a0cm high'],
+            ['floor-lamp', 75, 13, '155\u00a0cm high'],
+            ['stoneware-vase', 51, 53, 'About 34\u00a0cm high']
+          ]
+        }),
+        room(b, {
+          heading: 'Fold the throw, prop up the cushion', layout: 'end',
+          lead: 'A low bench keeps an extra layer within reach of the bed. The sage cushion picks up the green from the next room.',
+          image: sampleImage('form-bedroom', 'An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed'),
+          pieces: [['wool-throw', 34, 60, '130\u00a0×\u00a0180\u00a0cm'], ['linen-cushion', 64, 52, '50\u00a0×\u00a050\u00a0cm']]
+        }),
+        room(b, {
+          heading: 'A seat by the door', layout: 'beside',
+          lead: 'A stool to tie your shoes on and a mirror at eye level. Leave the rest of the hall clear.',
+          image: sampleImage('form-hallway', 'A round oak mirror on a limewashed wall above an oak stool and a stoneware vase'),
+          pieces: [['oak-stool', 45, 63, '35\u00a0cm across, 46\u00a0cm high'], ['round-mirror', 48, 28, '60 or 80\u00a0cm across'], ['stoneware-vase', 62, 72, 'About 34\u00a0cm high']]
+        })
       ]),
       // Three materials, each with its picture, then one sheet of how to look after them.
       kitPage({ key: 'materials-and-care', title: 'Materials and care', route: '/materials-and-care/', description: 'Materials and care at {siteName}.' }, (b) => [
