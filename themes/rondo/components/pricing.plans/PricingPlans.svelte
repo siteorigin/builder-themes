@@ -587,6 +587,8 @@
 		--so-surface-ink: var(--so-color-inverse);
 		--so-surface-ink-text: var(--so-color-on-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-inverse) 88%, var(--so-color-accent));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		background: var(--so-color-accent);
 		color: var(--so-color-inverse);
 	}
