@@ -16,7 +16,7 @@
 		text = 'The side entrance on Cedar Lane stays open until the last person leaves. Ring the bell if you would like a hand with the door.',
 		actionLabel = '',
 		actionLink = null,
-		edgeColor = '',
+		edgeColor,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_editing = false,
