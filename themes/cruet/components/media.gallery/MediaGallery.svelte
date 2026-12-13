@@ -510,7 +510,22 @@
 			padding-inline: var(--so-container-gutter);
 			text-align: start;
 		}
+		/* The first picture says it goes on: an arrow at the end of its caption, gone once it has been followed. */
+		.gallery__caption:where(.gallery--layout-panorama:not(.gallery--text) .gallery__item:first-child *)::before {
+			content: '→';
+			content: '→' / '';
+			float: inline-end;
+			color: var(--so-color-brand);
+		}
+		.gallery__caption:where(.gallery--layout-panorama:not(.gallery--text) .gallery__item:first-child *):where(:dir(rtl))::before {
+			content: '←';
+			content: '←' / '';
+		}
 		@supports (animation-timeline: scroll(nearest inline)) {
+			.gallery__caption:where(.gallery--layout-panorama:not(.gallery--text) .gallery__item:first-child *)::before {
+				animation: gallery-followed linear both;
+				animation-timeline: scroll(nearest inline);
+			}
 			:where(.gallery--layout-panorama:not(.gallery--text)) .gallery__caption::after {
 				content: '';
 				display: block;
@@ -525,6 +540,12 @@
 		}
 	}
 	/* Moved by the reader's own finger, never by itself. */
+	@keyframes gallery-followed {
+		60%,
+		100% {
+			opacity: 0;
+		}
+	}
 	@keyframes gallery-along {
 		to {
 			background-position: 100% 50%, 0 50%;

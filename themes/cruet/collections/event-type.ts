@@ -1,9 +1,10 @@
 /**
  * The layouts for a caterer's types of event.
  *
- * One type: the title across the page, then its picture in the shape of what comes to the guest's hands
- * (`servingPiece`), with how many it feeds at one side and how it is served at the other; the line that sums it up;
- * the description in one column with the notice it needs and the way to ask for a quote; and the neighbouring types.
+ * One type: the title on the dresser's green, and what stood on the shelf (`SHELF_FIELD`) brought forward onto the edge
+ * of a sheet that says how many it feeds, how it is served, the notice it needs and where to ask for a quote; then the
+ * line that sums it up, the description, the entry's own photograph and the neighbouring types. An entry with no
+ * picture for the shelf stands its own there, in the shape its owner chose (`servingPiece`).
  * The index: a dresser, a shelf to each type with what is served standing on it, its name and its usual size.
  *
  * Everything reads the entry's own fields, and a part whose field is empty is left out.
@@ -17,50 +18,47 @@ export const EVENT_TYPE_LAYOUT = collectionLayout(
   {
     id: 'event-type',
     name: 'Event type',
-    description: 'The title over its picture, set in the shape of what is served (a platter, a lunch box, a tray or a plate), with the usual size and the service at its sides; then the description, the notice needed and a link to ask for a quote.',
+    description: 'What is served, taken down from the index’s shelf and stood on a sheet with the usual size, the service, the notice needed and a link to ask for a quote; then the description and a photograph of it in use.',
     tags: ['event', 'catering', 'service', 'offer'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const centred = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', marginInline: 'auto', textAlign: 'center', ...extra });
-    const side = (id: string, name: string, field: string, end: boolean) =>
-      b.text(id, 'p', { $entry: field }, {
-        name,
-        when: { $entry: field },
-        styles: {
-          base: { textStyle: tok('text.h3'), customCss: `flex: 1 1 0; min-width: 0; text-wrap: balance; text-align: ${end ? 'start' : 'end'}` },
-          phone: { customCss: `order: ${end ? 3 : 2}; flex: 0 0 100%; text-wrap: balance; text-align: center` }
-        }
-      });
-    const opening = b.el('opening', 'header', { name: 'Opening', styles: { base: { paddingBlockStart: tok('space.md'), paddingInline: tok('container.gutter') } } }, [
-      b.el('opening-width', 'div', { name: 'Width', styles: { base: centred({ align: 'center', maxWidth: tok('container.content') }) } }, [
-        b.link('up', collectionLink('event-types'), 'All event types', 'link', { name: 'Back to the index', styles: { textStyle: tok('text.small'), customCss: TAP_TARGET } }),
-        b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
-        b.el('served', 'div', { name: 'Picture, size and service', collapseEmpty: true, styles: {
-          base: { layout: 'row', width: 'fill', align: 'center', justify: 'center', columnGap: tok('space.xl'), marginBlockStart: tok('space.xl') },
-          phone: { wrap: true, rowGap: '0px', marginBlockStart: tok('space.lg') }
-        } }, [
-          side('guests', 'Usual size', 'field.guests', false),
-          b.el('stand', 'div', { name: 'Piece', when: { $entry: 'featuredImage' }, styles: { base: { customCss: 'flex: 0 1 37rem; min-width: 0' }, tablet: { customCss: 'flex: 0 0 24rem; min-width: 0' }, phone: { customCss: 'order: 1; flex: 0 0 100%; margin-block-end: var(--so-space-lg)' } } }, [servingPiece(b, '$entry')]),
-          side('service', 'How it is served', 'field.service', true)
-        ])
-      ])
-    ]);
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: 'var(--so-space-2xl) var(--so-space-section)', paddingInline: tok('container.gutter') } } }, [
-      b.el('column', 'div', { name: 'Description', styles: { base: { layout: 'stack', width: 'fill', maxWidth: '38rem', marginInline: 'auto', gap: tok('space.lg') } } }, [
-        b.text('summary', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } }),
-        b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead') } }),
-        b.el('notice', 'p', { name: 'Notice', when: { $entry: 'field.notice' }, styles: { base: { textStyle: tok('text.h3'), customCss: 'font-style: italic; text-wrap: balance' } } }, [
-          b.text('notice-label', 'span', 'Notice we need: ', { name: 'Label', styles: { color: tok('color.brand') } }),
+    const line = (id: string, name: string, field: string, textStyle: string, phone: string, customCss = '') =>
+      b.text(id, 'p', { $entry: field }, { name, when: { $entry: field }, styles: { base: { textStyle: tok(textStyle), customCss: `text-wrap: balance${customCss}` }, phone: { textStyle: tok(phone) } } });
+    // The dresser's own green. What stood on the shelf stands on the edge of the sheet, at its own height, and the sheet
+    // says what anyone asks first: how many, how it is served, how much notice, and where to ask.
+    const opening = b.el('opening', 'header', { name: 'Opening', styles: { base: { layout: 'stack', align: 'center', paddingBlockStart: tok('space.lg'), paddingInline: tok('container.gutter'), customCss: 'background-color: var(--so-color-opening); color: var(--so-color-on-opening); text-align: center' }, phone: { paddingBlockStart: tok('space.md') } } }, [
+      b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.display'), paddingBlockEnd: tok('space.sm'), customCss: 'text-wrap: balance' } } }),
+      b.el('stand', 'div', { name: 'From the shelf', when: { $entry: 'field.shelf' }, styles: { base: { width: 'fill', maxWidth: '40rem' } } }, [
+        b.image('shelf-picture', { $entry: 'field.shelf' } as never, { name: 'Picture', styles: { width: 'fill', customCss: 'display: block; height: auto' } })
+      ]),
+      // With no picture for the shelf, the entry's own stands here in the shape of what is served.
+      b.el('piece-stand', 'div', { name: 'Piece', when: { $entry: 'featuredImage' }, unless: { $entry: 'field.shelf' }, styles: { base: { width: 'fill', maxWidth: '30rem', marginBlock: 'var(--so-space-sm) var(--so-space-lg)' } } } as never, [servingPiece(b, '$entry')]),
+      b.el('sheet', 'div', { name: 'Sheet', styles: { base: { layout: 'stack', width: 'fill', maxWidth: '60rem', align: 'center', gap: tok('space.2xs'), paddingBlock: 'var(--so-space-lg) var(--so-space-md)', paddingInline: tok('space.md'), customCss: 'background-color: var(--so-color-background); color: var(--so-color-text)' } } }, [
+        line('guests', 'Usual size', 'field.guests', 'text.h1', 'text.h1'),
+        line('service', 'How it is served', 'field.service', 'text.h3', 'text.h3'),
+        b.el('notice', 'p', { name: 'Notice', when: { $entry: 'field.notice' }, styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), marginBlockStart: tok('space.xs'), customCss: 'font-style: italic; text-wrap: balance' } } }, [
+          b.text('notice-label', 'span', 'Notice we need: ', { name: 'Label' }),
           b.text('notice-value', 'span', { $entry: 'field.notice' }, { name: 'Notice we need' })
         ]),
-        b.link('quote', pageLink('quote'), 'Request a quote for this event', 'primary', { name: 'Request a quote', styles: { alignSelf: 'start' } })
+        b.link('quote', pageLink('quote'), 'Request a quote for this event', 'primary', { name: 'Request a quote', styles: { base: { marginBlockStart: tok('space.sm') }, phone: { width: 'fill' } } })
+      ])
+    ]);
+    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: 'var(--so-space-xl) var(--so-space-2xl)', paddingInline: tok('container.gutter') }, phone: { paddingBlock: 'var(--so-space-lg) var(--so-space-xl)' } } }, [
+      b.el('column', 'div', { name: 'Description', styles: { base: { layout: 'stack', width: 'fill', maxWidth: '38rem', marginInline: 'auto', gap: tok('space.lg') }, phone: { gap: tok('space.md') } } }, [
+        b.text('summary', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+        b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead') } }),
+        // The same food in use, plainly, where the piece has not already shown it.
+        b.el('in-use', 'div', { name: 'In use', when: { $entry: 'featuredImage' } }, [
+          b.image('in-use-picture', { $entry: 'featuredImage' } as never, { name: 'Picture', when: { $entry: 'field.shelf' }, styles: { width: 'fill', customCss: 'display: block; height: auto' } } as never)
+        ])
       ])
     ]);
     const neighbour = (id: string, field: string, end: boolean) =>
       b.link(id, { $entry: field }, { $entry: `${field}.label` }, 'link', { name: end ? 'Next entry' : 'Previous entry', when: { $entry: field }, styles: { customCss: `${TAP_TARGET}${end ? '; margin-inline-start: auto' : ''}` } });
-    const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+    const nav = b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { layout: 'stack', align: 'center', gap: tok('space.sm'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+      b.link('up', collectionLink('event-types'), 'All event types', 'link', { name: 'Back to the index', styles: { textStyle: tok('text.h3'), customCss: TAP_TARGET } }),
       b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', columnGap: tok('space.lg') } } }, [
         neighbour('prev', 'prevEntry', false),
         neighbour('next', 'nextEntry', true)
