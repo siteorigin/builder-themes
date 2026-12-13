@@ -80,5 +80,14 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"story-above": {
+		"props": {
+			"heading": "From the job sheet"
+		},
+		"variants": {
+			"layout": "standard",
+			"tone": "muted"
+		}
 	}
 }

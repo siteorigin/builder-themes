@@ -4018,5 +4018,308 @@
 			"tone": "inverse"
 		},
 		"lang": "ar"
+	},
+	"drawing-unlit": {
+		"variants": {
+			"frame": "drawing",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Tell us about your project",
+			"headingLevel": "h1",
+			"eyebrow": "Request a quote",
+			"lead": "We’ll talk it through and arrange a visit before we write your quote.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "project",
+					"label": "Project type",
+					"name": "project-type",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "type-extension",
+							"label": "House extension",
+							"value": "extension"
+						},
+						{
+							"id": "type-loft",
+							"label": "Loft conversion",
+							"value": "loft"
+						},
+						{
+							"id": "type-kitchen",
+							"label": "Kitchen renovation",
+							"value": "kitchen"
+						},
+						{
+							"id": "type-bathroom",
+							"label": "Bathroom renovation",
+							"value": "bathroom"
+						},
+						{
+							"id": "type-refurb",
+							"label": "General refurbishment",
+							"value": "refurbishment"
+						},
+						{
+							"id": "type-other",
+							"label": "Something else",
+							"value": "other"
+						}
+					]
+				},
+				{
+					"id": "description",
+					"label": "About the project",
+					"name": "description",
+					"type": "textarea",
+					"required": true
+				},
+				{
+					"id": "location",
+					"label": "Where is the property?",
+					"name": "location",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "timeframe",
+					"label": "When would you like to start?",
+					"name": "timeframe",
+					"type": "text"
+				},
+				{
+					"id": "size",
+					"label": "Size of the project",
+					"name": "size",
+					"type": "text"
+				},
+				{
+					"id": "name",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "phone",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true
+				},
+				{
+					"id": "email",
+					"label": "Email",
+					"name": "email",
+					"type": "email"
+				}
+			],
+			"houseAnswers": "off"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"var:drawingShare": 45
+				}
+			}
+		}
+	},
+	"plan-unlit": {
+		"variants": {
+			"frame": "plan"
+		},
+		"props": {
+			"heading": "Request a site visit",
+			"headingLevel": "h1",
+			"lead": "We’ll come and look at the garden with you, then quote for design and maintenance separately.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "service",
+					"label": "What does the garden need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "garden-design",
+							"label": "Garden design",
+							"value": "Garden design"
+						},
+						{
+							"id": "garden-patio",
+							"label": "Patio, wall or paving",
+							"value": "Patio, wall or paving"
+						},
+						{
+							"id": "garden-lawn",
+							"label": "Lawn and planting",
+							"value": "Lawn and planting"
+						},
+						{
+							"id": "garden-maintenance",
+							"label": "Regular maintenance",
+							"value": "Regular maintenance"
+						},
+						{
+							"id": "garden-seasonal",
+							"label": "Seasonal clear-up",
+							"value": "Seasonal clear-up"
+						},
+						{
+							"id": "garden-other",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					]
+				},
+				{
+					"id": "message",
+					"label": "What would you like done?",
+					"name": "message",
+					"type": "textarea",
+					"required": true
+				},
+				{
+					"id": "name",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "phone",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true
+				},
+				{
+					"id": "email",
+					"label": "Email",
+					"name": "email",
+					"type": "email"
+				}
+			],
+			"gardenAnswers": "off"
+		}
+	},
+	"rota-unlit": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How often?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "clean-once",
+							"label": "One-off",
+							"value": "One-off"
+						},
+						{
+							"id": "clean-weekly",
+							"label": "Every week",
+							"value": "Every week"
+						},
+						{
+							"id": "clean-fortnightly",
+							"label": "Every two weeks",
+							"value": "Every two weeks"
+						},
+						{
+							"id": "clean-monthly",
+							"label": "Every month",
+							"value": "Every month"
+						},
+						{
+							"id": "clean-other",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			],
+			"rotaAnswers": "off"
+		},
+		"variants": {
+			"tone": "brand",
+			"frame": "rota"
+		}
+	},
+	"no-fields": {
+		"props": {
+			"fields": [],
+			"heading": "Ask about your visit",
+			"lead": "Please phone the office while we update the form."
+		}
 	}
 }

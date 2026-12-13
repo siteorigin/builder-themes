@@ -176,5 +176,16 @@
 				}
 			]
 		}
+	},
+	"one-suggestion": {
+		"props": {
+			"heading": "What needs fixing?",
+			"suggestions": [
+				{
+					"id": "tap",
+					"term": "Dripping tap"
+				}
+			]
+		}
 	}
 }

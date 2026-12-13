@@ -747,5 +747,68 @@
 			"heading": "اتصل بنا",
 			"lead": ""
 		}
+	},
+	"wide-lead": {
+		"props": {
+			"actionLabel": "Check availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"headingLevel": "h1",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Call us",
+					"value": "(555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@harbourplumbing.example",
+					"link": {
+						"type": "email",
+						"target": "hello@harbourplumbing.example"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"label": "Service area",
+					"value": "Harbour Bay, Millbrook, Eastside and North Quay",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Hours",
+					"value": "Mon–Fri, 7:30–17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sign",
+			"tone": "brand"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
 	}
 }

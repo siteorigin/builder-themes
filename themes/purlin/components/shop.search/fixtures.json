@@ -87,5 +87,11 @@
 			"label": "Search by name or collection",
 			"placeholder": "Enter at least two letters"
 		}
+	},
+	"plain-results": {
+		"props": {
+			"showBadge": false,
+			"showVendor": true
+		}
 	}
 }

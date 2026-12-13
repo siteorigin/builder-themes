@@ -5264,5 +5264,281 @@
 			"layout": "reach",
 			"tone": "muted"
 		}
+	},
+	"wide-work-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a kitchen sink"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"heading": "Repairs in Harbour Bay"
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"small-portrait": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Dog grooming in Birchfield",
+			"lead": "Baths, trims and tidy-ups, matched to your dog’s size and coat.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"image": {
+				"assetId": "@media:paw-half",
+				"alt": "One side of a ginger dog’s face is neatly trimmed and the longer curls on the other side cover one eye"
+			},
+			"services": [
+				{
+					"label": "Grooming services",
+					"note": "Baths, trims and tidy-ups",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "See the gallery",
+					"note": "The salon and finished grooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "First visit",
+					"note": "What people ask before they come",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Packages",
+					"note": "Three ways to groom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "portrait",
+			"tone": "reversed"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:portraitScale": 80
+				}
+			}
+		}
+	},
+	"wide-wipe": {
+		"props": {
+			"eyebrow": "Cleaning in Brightwater",
+			"heading": "One clean sweep.",
+			"lead": "A written checklist for every home and workplace we clean.",
+			"primaryLabel": "Get a cleaning quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"image": {
+				"assetId": "@media:clearday-wipe",
+				"alt": "A blue-gloved hand drawing a squeegee across a soapy window"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Home cleaning",
+					"note": "Houses and flats",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-cleaning/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Commercial cleaning",
+					"note": "Offices, shops and studios",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cleaning options",
+					"note": "One-off, regular or deep",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-options/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wipe"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:wipeClearance": 5
+				}
+			}
+		}
+	},
+	"narrow-wipe": {
+		"props": {
+			"eyebrow": "Cleaning in Brightwater",
+			"heading": "Regular and one-off cleaning for homes, shops and offices across Brightwater",
+			"lead": "Tell us which rooms to clean and how often. We’ll send a list and a price.",
+			"primaryLabel": "Get a cleaning quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"secondaryLabel": "See our service areas",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/service-areas/"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Houses and flats",
+					"note": "A one-off or regular clean",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-cleaning/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Moving in or out",
+					"note": "Empty rooms, ready for the next person",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-cleaning/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Offices and studios",
+					"note": "Desks, floors and kitchens",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Shops",
+					"note": "Before or after you open",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Shared areas",
+					"note": "Stairs, halls and entrances",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/commercial-cleaning/"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Deep cleaning",
+					"note": "Oven, grout and skirting boards",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service-options/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wipe"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:wipeClearance": -5
+				}
+			}
+		}
 	}
 }

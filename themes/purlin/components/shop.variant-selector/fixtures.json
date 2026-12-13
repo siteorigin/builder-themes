@@ -6,5 +6,10 @@
 		"variants": {
 			"presentation": "swatches"
 		}
+	},
+	"dropdowns": {
+		"variants": {
+			"presentation": "dropdowns"
+		}
 	}
 }

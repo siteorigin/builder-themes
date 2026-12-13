@@ -303,5 +303,62 @@
 			"points": [],
 			"linkLabel": "Call"
 		}
+	},
+	"narrow-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber working on the trap under a kitchen sink"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			},
+			"linkLabel": "See our work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"wide-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber working on the trap under a kitchen sink"
+			},
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/service"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"more-room-for-copy": {
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
 	}
 }

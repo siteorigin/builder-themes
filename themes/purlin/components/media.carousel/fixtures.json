@@ -1071,5 +1071,86 @@
 			"tone": "inverse",
 			"layout": "one-column"
 		}
+	},
+	"roomy-slides": {
+		"props": {
+			"slides": [
+				{
+					"id": "photo-0",
+					"image": {
+						"assetId": "@media:oakline-team-1",
+						"alt": "Carpenter at the timber frame"
+					},
+					"caption": "Framing",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-1",
+					"image": {
+						"assetId": "@media:oakline-plan-kitchen",
+						"alt": "Kitchen highlighted on the section drawing"
+					},
+					"caption": "Kitchen plan",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-2",
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A fitted bathroom"
+					},
+					"caption": "Bathroom refit",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-3",
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					},
+					"caption": "New water heater",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "photo-4",
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A kitchen sink and mixer tap"
+					},
+					"caption": "Kitchen mixer tap",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "In the workshop",
+			"numbered": true,
+			"showWhole": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "two-columns",
+			"shape": "square"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:slideGapScale": 150
+				}
+			}
+		}
 	}
 }

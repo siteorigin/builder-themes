@@ -1971,5 +1971,18 @@
 			"layout": "union",
 			"tone": "sign"
 		}
+	},
+	"one-inclusion": {
+		"props": {
+			"heading": "Replacing the tap",
+			"included": [
+				{
+					"id": "fit",
+					"text": "Remove the old tap, fit the new one and check for leaks"
+				}
+			],
+			"excluded": [],
+			"note": "Keep the new tap in its box until we arrive."
+		}
 	}
 }

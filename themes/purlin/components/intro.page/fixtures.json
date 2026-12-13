@@ -2870,5 +2870,45 @@
 			"layout": "painted",
 			"tone": "inverse"
 		}
+	},
+	"lifted-plate": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:plateLift": 4
+				}
+			}
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber adjusts the trap under a kitchen sink above a red bucket"
+			},
+			"lead": "From the first drip to a dry cupboard, see what we check."
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"worktop-first": {
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		},
+		"props": {
+			"heading": "Taps and basins",
+			"image": {
+				"assetId": "@media:harbour-kitchen",
+				"alt": "Mixer tap and sink set into a timber worktop"
+			},
+			"lead": "Bring the mixer you’ve chosen or ask us to measure the space and help you choose a fitting."
+		},
+		"variants": {
+			"layout": "photo-first",
+			"tone": "muted"
+		}
 	}
 }

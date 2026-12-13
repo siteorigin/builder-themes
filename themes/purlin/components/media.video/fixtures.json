@@ -176,5 +176,31 @@
 			"tone": "inverse",
 			"layout": "stacked"
 		}
+	},
+	"even-split": {
+		"props": {
+			"title": "Tour of the workshop",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			},
+			"poster": {
+				"assetId": "@media:oakline-site",
+				"alt": "The building site"
+			},
+			"eyebrow": "Before the visit",
+			"heading": "Plan your visit",
+			"lead": "We’re just behind the timber yard. Look for the green door next to the loading bay."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

@@ -2289,5 +2289,99 @@
 			"layout": "months",
 			"tone": "brand"
 		}
+	},
+	"more-room-for-signs": {
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		},
+		"props": {
+			"eyebrow": "Get started",
+			"heading": "Which job is yours?",
+			"lead": "Something broken and something planned start differently.",
+			"routes": [
+				{
+					"id": "route-1",
+					"tag": "Can't wait",
+					"icon": "phone",
+					"title": "Something has stopped working",
+					"summary": "A leak, a blockage or no hot water.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Water where it should not be"
+									}
+								],
+								[
+									{
+										"text": "A drain or toilet that will not clear"
+									}
+								],
+								[
+									{
+										"text": "No hot water today"
+									}
+								]
+							]
+						}
+					],
+					"start": "You call and tell us what you can see and where.",
+					"linkLabel": "Call (555) 010-0142",
+					"link": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"note": "Mon to Fri, 7:30 to 17:00"
+				},
+				{
+					"id": "route-2",
+					"tag": "Planned",
+					"icon": "clipboard-list",
+					"title": "Work you want done",
+					"summary": "A new tap, a moved basin, a cylinder that is near its end.",
+					"signs": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "You can pick the day"
+									}
+								],
+								[
+									{
+										"text": "You want it priced first"
+									}
+								]
+							]
+						}
+					],
+					"start": "You send the job and the suburb; we look, then quote it.",
+					"linkLabel": "Request a quote",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"note": ""
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:summaryShare": 4
+				}
+			}
+		}
+	},
+	"no-routes": {
+		"props": {
+			"routes": [],
+			"heading": "Choose a visit",
+			"lead": ""
+		}
 	}
 }

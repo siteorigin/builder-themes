@@ -1222,5 +1222,203 @@
 			"layout": "unit",
 			"tone": "inverse"
 		}
+	},
+	"room-for-services": {
+		"props": {
+			"items": [
+				{
+					"id": "service-1",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Blocked drains",
+					"description": "Sinks, toilets and outside drains cleared, with the cause explained.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-2",
+					"icon": "wrench",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Leak repair",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/1"
+					}
+				},
+				{
+					"id": "service-3",
+					"icon": "flame",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hot water",
+					"description": "Repairs and replacements for gas and electric systems.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-4",
+					"icon": "bath",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Bathrooms",
+					"description": "Fixtures, tapware and waterproofing, from strip-out to finish.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/3"
+					}
+				},
+				{
+					"id": "service-5",
+					"icon": "thermometer",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Heating",
+					"description": "Radiators, boilers and servicing before the cold sets in.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-6",
+					"icon": "settings",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Pipework",
+					"description": "Replace a worn run of pipe or move a supply for a new fitting.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/5"
+					}
+				},
+				{
+					"id": "service-7",
+					"icon": "droplet",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Blocked drains",
+					"description": "Sinks, toilets and outside drains cleared, with the cause explained.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-8",
+					"icon": "wrench",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Leak repair",
+					"description": "Trace a drip to a tap, a pipe or a joint and put it right.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/7"
+					}
+				},
+				{
+					"id": "service-9",
+					"icon": "flame",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hot water",
+					"description": "Repairs and replacements for gas and electric systems.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-10",
+					"icon": "bath",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Bathrooms",
+					"description": "Fixtures, tapware and waterproofing, from strip-out to finish.",
+					"linkLabel": "See this service",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/9"
+					}
+				},
+				{
+					"id": "service-11",
+					"icon": "thermometer",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Heating",
+					"description": "Radiators, boilers and servicing before the cold sets in.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "service-12",
+					"icon": "settings",
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Copper pipes fixed to a wall"
+					},
+					"title": "Pipework",
+					"description": "Replace a worn run of pipe or move a supply for a new fitting.",
+					"linkLabel": "Ask us about hot-water cylinder replacement and new pipework for an upstairs bathroom",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/jobs/11"
+					}
+				}
+			],
+			"icons": false
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"tone": "brand"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
 	}
 }

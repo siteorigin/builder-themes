@@ -367,5 +367,15 @@
 				}
 			}
 		}
+	},
+	"job-photos-left": {
+		"props": {
+			"heading": "Recent jobs",
+			"imageShape": "3/2",
+			"count": 5
+		},
+		"variants": {
+			"layout": "image-left"
+		}
 	}
 }

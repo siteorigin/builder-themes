@@ -779,5 +779,12 @@
 			"layout": "band",
 			"tone": "inverse"
 		}
+	},
+	"no-fields": {
+		"props": {
+			"fields": [],
+			"heading": "Ask about your visit",
+			"lead": "Please phone the office while we update the form."
+		}
 	}
 }
