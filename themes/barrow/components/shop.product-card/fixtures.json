@@ -99,5 +99,27 @@
 			"layout": "row",
 			"tone": "default"
 		}
+	},
+	"column": {
+		"props": {
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to bag"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "row",
+			"spacing": "compact"
+		}
+	},
+	"shelf": {
+		"props": {
+			"wholePicture": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "row",
+			"spacing": "none"
+		}
 	}
 }

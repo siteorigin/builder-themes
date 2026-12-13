@@ -19,6 +19,7 @@
 		retryLabel = '',
 		variant_tone = 'default',
 		variant_layout = 'card',
+		variant_spacing = 'default',
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -34,7 +35,7 @@
 <!-- With no store connected and no samples to show (a published site before its store is connected), the section
      draws nothing: no heading, control or note over an empty space. -->
 {#if shopOn}
-<section class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, `product-feature--spacing-${variant_spacing}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-feature__inner', so_o?.container]}>
 		<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 		{#if card.value}
@@ -74,6 +75,13 @@
 		color: var(--so-color-text);
 		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
+	}
+	/* In a story or beside a film this is one ticket, with the surrounding section providing the space. */
+	.product-feature:where(.product-feature--spacing-compact) {
+		padding: var(--so-space-md);
+	}
+	.product-feature:where(.product-feature--spacing-none) {
+		padding: 0;
 	}
 	.product-feature:where(.product-feature--tone-muted) {
 		background: var(--so-color-surface-alt);

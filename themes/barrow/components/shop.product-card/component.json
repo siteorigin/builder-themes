@@ -2,7 +2,7 @@
 	"componentId": "shop.product-card",
 	"contractVersion": 1,
 	"name": "Product card",
-	"description": "One Shopify product with its live price and a link to its page. Set it on a narrow shelf, beside a short entry or across the page as a feature.",
+	"description": "One Shopify product with its live price and a link to its page. Set it on a narrow shelf, beside a short entry or across the page as a feature. Use compact spacing when it sits inside another section.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -152,6 +152,7 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
+				"paddingInline",
 				"background",
 				"minHeight"
 			]
@@ -294,6 +295,22 @@
 				},
 				"row": {
 					"label": "Compact row"
+				}
+			}
+		},
+		"spacing": {
+			"label": "Spacing",
+			"prop": "variant_spacing",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				},
+				"none": {
+					"label": "None"
 				}
 			}
 		}
