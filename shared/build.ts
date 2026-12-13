@@ -48,13 +48,7 @@ export async function buildThemes(themes: AuthoredPack[], options: BuildOptions)
 }
 
 /** A failure as a GitHub Actions error annotation, so a red check names the theme on the pull request itself. */
-export function annotation({ theme, failure }: BuildFailure): string {
-  const escape = (s: string, extra = false) => {
-    const out = s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
-    return extra ? out.replace(/:/g, '%3A').replace(/,/g, '%2C') : out;
-  };
-  return `::error title=${escape(`${theme} release`, true)}::${escape(failure)}`;
-}
+export { annotation } from './annotation';
 
 /** A theme's release written to `dir` (a folder named after the theme), with what it was made from. */
 export interface StagedRelease {
