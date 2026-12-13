@@ -532,5 +532,17 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
 	}
 }

@@ -917,5 +917,126 @@
 		"variants": {
 			"shape": "phone"
 		}
+	},
+	"phone-pair": {
+		"variants": {
+			"shape": "phone",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "From a pin to the whole walk",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"title": "Find the same spot again",
+					"eyebrow": "On the map",
+					"text": "Open the first note to see the wild garlic by the stile.",
+					"image": {
+						"assetId": "@media:trailnote-map",
+						"alt": "The Heron Hill loop with three numbered notes, a list of stops and an Add note button"
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"phoneCrop": "start",
+					"linkLabel": "See how to add a note",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/notes"
+					},
+					"code": "",
+					"side": "end"
+				},
+				{
+					"id": "b",
+					"title": "Read the note",
+					"eyebrow": "On the path",
+					"text": "The photo and two tags stay beside the map.",
+					"image": {
+						"assetId": "@media:trailnote-note",
+						"alt": "A note pinned at the stile with a picture of wild garlic and two tags"
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"phoneCrop": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"code": "",
+					"side": "start"
+				}
+			]
+		}
+	},
+	"phone-only": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"title": "Find the same spot again",
+					"eyebrow": "On the map",
+					"text": "Open the first note to see the wild garlic by the stile.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": "@media:trailnote-note",
+						"alt": "A note pinned at the stile with a picture of wild garlic and two tags"
+					},
+					"phoneCrop": "start",
+					"linkLabel": "See how to add a note",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/notes"
+					},
+					"code": "",
+					"side": "end"
+				}
+			],
+			"heading": "A closer look at a trail note",
+			"lead": "",
+			"eyebrow": "Trailnote"
+		}
+	},
+	"phone-wide": {
+		"variants": {
+			"shape": "phone",
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"title": "Track the review",
+					"eyebrow": "In review",
+					"text": "The new homepage is next on the list.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "A task moving from This week to In review on the project board"
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
+					},
+					"phoneCrop": "start",
+					"linkLabel": "See how to add a note",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"code": "",
+					"side": "end"
+				}
+			],
+			"heading": "The board on a small screen",
+			"lead": ""
+		}
 	}
 }

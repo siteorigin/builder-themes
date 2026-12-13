@@ -108,7 +108,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the picture above on phones. Not used with the Phone screen shape."
+					"description": "A picture for narrow screens. If the main picture is empty, this one appears in a phone frame at all widths."
 				},
 				"code": {
 					"type": "string",
@@ -594,5 +594,12 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	}
 }
