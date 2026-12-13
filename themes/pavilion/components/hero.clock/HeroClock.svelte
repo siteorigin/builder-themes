@@ -173,7 +173,7 @@
 		aspect-ratio: 1;
 		max-width: 32rem;
 		margin-inline: auto;
-		border-radius: 50%;
+		border-radius: var(--so-radius-pill);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
@@ -182,7 +182,7 @@
 		width: 100%;
 		height: auto;
 		border: clamp(0.75rem, 1.4vw, 1.125rem) solid var(--so-color-inverse);
-		border-radius: 50%;
+		border-radius: var(--so-radius-pill);
 		fill: none;
 		stroke: currentColor;
 		stroke-linecap: round;

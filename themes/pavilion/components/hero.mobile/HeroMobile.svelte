@@ -208,7 +208,7 @@
 		inset-inline-start: calc(50% - 0.4rem);
 		width: 0.8rem;
 		height: 0.8rem;
-		border-radius: 50%;
+		border-radius: var(--so-radius-pill);
 		background: var(--mobile-cord);
 	}
 	.mobile__rod {
@@ -216,7 +216,7 @@
 		inset-block-end: -0.4rem;
 		inset-inline: 0;
 		height: 0.8rem;
-		border-radius: 1em;
+		border-radius: var(--so-radius-pill);
 		background: color-mix(in srgb, var(--mobile-brick) 45%, var(--mobile-cord));
 	}
 

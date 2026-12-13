@@ -1379,7 +1379,7 @@
 		inset-inline-start: calc(50% - 3rem);
 		width: 6rem;
 		height: 1rem;
-		border-radius: 1em;
+		border-radius: var(--so-radius-pill);
 		background: var(--so-color-inverse);
 	}
 	.so-form__control:where(.so-form--layout-pass *, .so-form--layout-letterbox *) {
@@ -1406,7 +1406,7 @@
 			inset-inline-start: calc(50% - 7rem);
 			width: 14rem;
 			height: 0.5rem;
-			border-radius: 1em;
+			border-radius: var(--so-radius-pill);
 			background: var(--form-rail);
 		}
 		.so-form__lanyard:where(.so-form__inner--split *) {
@@ -1523,7 +1523,7 @@
 			inset-inline-start: var(--so-space-2xs);
 			width: 1.75rem;
 			height: 6rem;
-			border-radius: 1em;
+			border-radius: var(--so-radius-pill);
 			background: radial-gradient(circle at 50% 1.6rem, color-mix(in srgb, var(--so-color-surface) 88%, var(--form-door-ink)) 0.62rem, transparent 0.66rem), var(--form-door-ink);
 		}
 		.so-form__hinge {

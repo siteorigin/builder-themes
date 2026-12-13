@@ -427,7 +427,7 @@
 	}
 	/* Inline, so the link's underline reaches it and a wrapped title's ring follows its lines. */
 	.schedule__link-text {
-		border-radius: 2px;
+		border-radius: var(--so-radius-sm);
 	}
 	.schedule__link-text:where(:global(a.schedule__link:focus-visible) > *) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));

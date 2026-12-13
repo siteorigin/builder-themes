@@ -783,7 +783,7 @@
 		width: 62%;
 		aspect-ratio: 4 / 5;
 		border: var(--so-space-xs) solid var(--so-color-surface);
-		border-radius: 50vw 50vw 0 0;
+		border-radius: var(--so-radius-pill) var(--so-radius-pill) 0 0;
 		background-color: var(--so-color-surface);
 	}
 	:where(.team--layout-shelf .team__member:nth-child(3n + 2) .team__figure) :global(.team__portrait),
@@ -791,7 +791,7 @@
 		width: 60%;
 		aspect-ratio: 1;
 		border-color: var(--team-shelf);
-		border-radius: 50%;
+		border-radius: var(--so-radius-pill);
 	}
 	:where(.team--layout-shelf .team__member:nth-child(3n) .team__figure) :global(.team__portrait),
 	.team__monogram:where(.team--layout-shelf .team__member:nth-child(3n) *) {

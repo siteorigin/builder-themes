@@ -563,8 +563,8 @@
 		max-width: 46rem;
 		margin-inline: auto;
 		padding: calc(var(--cta-spring) * 0.8) var(--so-space-sm) var(--so-space-2xl);
-		border-start-start-radius: 50% var(--cta-spring);
-		border-start-end-radius: 50% var(--cta-spring);
+		border-start-start-radius: min(50%, var(--so-radius-pill)) var(--cta-spring);
+		border-start-end-radius: min(50%, var(--so-radius-pill)) var(--cta-spring);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 		text-align: center;

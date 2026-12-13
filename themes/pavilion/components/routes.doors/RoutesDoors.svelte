@@ -166,8 +166,7 @@
 	}
 	/* The doorway: as tall as it is wide on a phone, taller than that beside another. */
 	.doors__arch {
-		/* design-lint-allow literal-radius: a round arch is half as high as the door is wide, whatever its width */
-		border-radius: 50vw 50vw 0 0;
+		border-radius: var(--so-radius-pill) var(--so-radius-pill) 0 0;
 		position: relative;
 		aspect-ratio: 1;
 		margin-inline: var(--so-space-md);

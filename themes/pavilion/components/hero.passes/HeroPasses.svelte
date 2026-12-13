@@ -224,7 +224,7 @@
 		inset-block-start: var(--so-space-sm);
 		inset-inline: calc(50% - min(2.25rem, 25%));
 		height: 0.75rem;
-		border-radius: 1em;
+		border-radius: var(--so-radius-pill);
 		background: var(--so-color-inverse);
 	}
 	.passes__day,

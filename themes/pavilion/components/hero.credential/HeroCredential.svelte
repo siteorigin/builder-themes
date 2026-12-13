@@ -172,7 +172,7 @@
 		width: 5.5rem;
 		height: 0.875rem;
 		margin-block-start: var(--so-space-md);
-		border-radius: 999px;
+		border-radius: var(--so-radius-pill);
 		background: var(--so-color-inverse);
 	}
 	.credential__person {

@@ -215,7 +215,7 @@
 		flex: none;
 		width: clamp(5.5rem, 11vw, 9rem);
 		aspect-ratio: 1;
-		border-radius: 50%;
+		border-radius: var(--so-radius-pill);
 		object-fit: cover;
 	}
 	.slide__who {
