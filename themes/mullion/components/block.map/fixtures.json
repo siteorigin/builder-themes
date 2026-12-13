@@ -53,5 +53,17 @@
 			"title": "スタジオ",
 			"caption": "スタジオ(予約制)。"
 		}
+	},
+	"directions": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"address": "12 Mill Lane, Example Town",
+			"latitude": "51.5072",
+			"longitude": "-0.1276",
+			"title": "The studio",
+			"caption": "Step-free access through the yard on Mill Lane."
+		}
 	}
 }

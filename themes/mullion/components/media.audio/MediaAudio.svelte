@@ -1,13 +1,5 @@
 <script>
-	/**
-	 * Audio player, plain: an eyebrow, a heading and supporting copy, then one recording in the browser's own player,
-	 * with its title, an artist or subtitle, a transcript to open and a download link. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
-	 *
-	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"). A library
-	 * recording is a file of the site, under its base path; an https:// address plays from where it is; with nothing to
-	 * play, no player shows. The transcript is a native disclosure, and only a library recording can be downloaded.
-	 */
+	/** A recording on a hairline, its title above the player and a transcript the reader can open without playing it. */
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -23,6 +15,7 @@
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
+		transcriptOpen = false,
 		showDownload = false,
 		downloadLabel = 'Download',
 		variant_tone = 'default',
@@ -70,7 +63,7 @@
 							<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 						{/if}
 						{#if has(transcript)}
-							<details class="audio__transcript">
+							<details class="audio__transcript" open={transcriptOpen}>
 								<summary data-so-text={so_text?.('transcriptLabel')} class={['audio__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
 								<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
 							</details>
@@ -134,10 +127,12 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-muted);
 	}
 	.audio__heading {
 		max-width: 22ch;
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -197,6 +192,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--so-color-muted);
 	}
@@ -211,6 +207,7 @@
 		max-width: 100%;
 	}
 	.audio__transcript {
+		min-width: 0;
 		border-block-start: 1px solid var(--so-color-border);
 	}
 	:where(.audio--tone-inverse) .audio__transcript {
@@ -219,25 +216,46 @@
 	.audio__summary {
 		display: flex;
 		align-items: center;
-		min-height: 2.75rem;
+		gap: var(--so-space-xs);
+		min-height: 44px;
 		cursor: pointer;
+		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		list-style: none;
 	}
-	/* A plus that turns to a minus when the transcript is open, at the end of the row. */
+	.audio__summary::-webkit-details-marker {
+		display: none;
+	}
 	.audio__summary::after {
 		content: '+';
+		content: '+' / '';
 		margin-inline-start: auto;
 	}
 	:where(.audio__transcript[open]) .audio__summary::after {
-		content: '\2212';
+		content: '−';
+		content: '−' / '';
+	}
+	@media (hover: hover) {
+		.audio__summary:where(:hover) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
 	}
 	:where(.audio__transcript) :global(.audio__transcript-text) {
-		padding-block: var(--so-space-sm);
+		padding-block: var(--so-space-xs);
 		max-width: 62ch;
 	}
 	:where(.audio__playback) :global(.audio__download) {
+		display: inline-flex;
 		align-self: start;
+		justify-self: start;
+		align-items: center;
+		min-width: min(44px, 100%);
+		min-height: 44px;
+		max-width: 100%;
 		font-size: var(--so-text-small-size);
 	}
 
@@ -291,5 +309,12 @@
 		:where(.audio__recording:has(.audio__caption)) .audio__playback {
 			grid-template-rows: repeat(3, auto);
 		}
+	}
+	.audio__playback:where(:only-child),
+	.audio__caption:where(:only-child) {
+		grid-column: 1 / -1;
+	}
+	:global(:where(html:not([data-so-editing]))) .audio:where(:not(:has(> .audio__inner > :global(*)))) {
+		display: none;
 	}
 </style>

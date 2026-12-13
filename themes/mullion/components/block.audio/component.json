@@ -72,13 +72,41 @@
 			"type": "string",
 			"label": "Download link",
 			"default": "Download",
-			"maxLength": 60
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showDownload",
+						"equals": true
+					}
+				}
+			]
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Open transcript on arrival",
+			"default": false,
+			"description": "Start with the transcript expanded. Readers can still close it."
 		}
 	},
 	"copyFields": [
 		"artist",
 		"transcript"
 	],
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			],
+			"parts": [
+				[
+					"root",
+					"transcriptLabel"
+				]
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -151,10 +179,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Plain"
+					"label": "Page background"
 				},
 				"card": {
-					"label": "Card"
+					"label": "Hairline frame"
 				},
 				"inverse": {
 					"label": "Dark"

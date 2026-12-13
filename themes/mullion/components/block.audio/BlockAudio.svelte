@@ -1,14 +1,5 @@
 <script>
-	/**
-	 * Audio, plain: a figure with the recording's title and artist as its caption, the browser's own audio player, then
-	 * an optional transcript in a disclosure and an optional download link, with nothing around it for the column, slot
-	 * or design it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries
-	 * no design: redesign it in the theme's own language.
-	 *
-	 * The player fetches only the recording's length until a visitor presses Play (preload="metadata"). A recording from
-	 * the library is a file of the site, found under its base path, and only it can be downloaded under its own file
-	 * name; an https:// address plays from where it is. With nothing to play, no player shows.
-	 */
+	/** A recording on a hairline, its title above the player and a transcript the reader can open without playing it. */
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -20,6 +11,7 @@
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',
+		transcriptOpen = false,
 		showDownload = false,
 		downloadLabel = 'Download',
 		variant_tone = 'default',
@@ -48,7 +40,7 @@
 		<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 	{/if}
 	{#if has(transcript)}
-		<details class="audio-block__transcript">
+		<details class="audio-block__transcript" open={transcriptOpen}>
 			<summary data-so-text={so_text?.('transcriptLabel')} class={['audio-block__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
 			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio-block__transcript-text', so_o?.transcript]} />
 		</details>
@@ -59,14 +51,14 @@
 </figure>
 
 <style>
-	/* Each tone paints its own ground from the core tokens, at no specificity. Card is a hairline frame, not a filled card. */
+	/* A frame can sit inside a dark section. Keep its paper and ink together. */
 	:where(.audio-block--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.audio-block--tone-card) {
 		border: 1px solid var(--so-color-border);
-		background-color: transparent;
+		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.audio-block--tone-inverse) {
@@ -102,6 +94,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--so-color-muted);
 	}
@@ -116,6 +109,7 @@
 		max-width: 100%;
 	}
 	.audio-block__transcript {
+		min-width: 0;
 		border-block-start: 1px solid var(--so-color-border);
 	}
 	:where(.audio-block--tone-inverse) .audio-block__transcript {
@@ -124,24 +118,49 @@
 	.audio-block__summary {
 		display: flex;
 		align-items: center;
-		min-height: 2.75rem;
+		gap: var(--so-space-xs);
+		min-height: 44px;
 		cursor: pointer;
+		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		list-style: none;
 	}
-	/* A plus that turns to a minus when the transcript is open, at the end of the row. */
+	.audio-block__summary::-webkit-details-marker {
+		display: none;
+	}
 	.audio-block__summary::after {
 		content: '+';
+		content: '+' / '';
 		margin-inline-start: auto;
 	}
 	:where(.audio-block__transcript[open]) .audio-block__summary::after {
-		content: '\2212';
+		content: '−';
+		content: '−' / '';
+	}
+	@media (hover: hover) {
+		.audio-block__summary:where(:hover) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
 	}
 	:where(.audio-block__transcript) :global(.audio-block__transcript-text) {
 		padding-block: var(--so-space-xs);
+		max-width: 62ch;
 	}
 	:where(.audio-block) :global(.audio-block__download) {
+		display: inline-flex;
 		align-self: start;
+		justify-self: start;
+		align-items: center;
+		min-width: min(44px, 100%);
+		min-height: 44px;
+		max-width: 100%;
 		font-size: var(--so-text-small-size);
+	}
+	:global(:where(html:not([data-so-editing]))) .audio-block:where(:not(:has(> :global(*)))) {
+		display: none;
 	}
 </style>
