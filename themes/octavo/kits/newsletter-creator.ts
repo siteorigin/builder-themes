@@ -128,6 +128,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           heading: 'Before you subscribe',
           lead: '',
           // The letters kept, standing across the seam between the promise and the answers.
+          overlapImage: true,
           image: sampleImage('letters', 'A bundle of letters tied with red string, with a folding ruler and a torch'),
           items: [
             { id: 'q1', question: 'How often does it arrive?', answer: ['Once a week.', 'On Friday morning.'] },

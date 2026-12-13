@@ -24,9 +24,15 @@
 		lead = 'Short answers about how the quarterly works. If yours is missing, write to the editor.',
 		items,
 		image = { assetId: null, alt: '' },
+		openFirst = false,
+		oneAtATime = false,
+		showNumbers = false,
+		overlapImage = false,
 		structuredData = true,
+		so_eager = false,
 		variant_tone = 'default',
 		variant_layout = 'rows',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -36,57 +42,77 @@
 		class: className = ''
 	} = $props();
 
-	// With the answers shown, each question is a heading one level under the section's.
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const uid = $props.id();
+	const questions = $derived((Array.isArray(items) ? items : []).filter((item) =>
+		has(item?.question) && (has(item?.answer) || so_editing)
+	));
+	// A question sits one level below the introduction, or at its level if the heading was cleared.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 
 	// Both layouts that keep every answer in view, with nothing to open.
 	const shown = $derived(variant_layout === 'open' || variant_layout === 'answers');
 	// Only questions with their answers shown leave room for an illustration.
 	const pictured = $derived(shown && has(image));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+
+	// A short opening sentence is the headline in Answers large. Prose keeps a reading measure.
+	function shortOpening(answer) {
+		const first = answer?.[0];
+		return first?.type === 'p' && first.spans?.map((span) => span.text).join('').trim().length <= (answer.length === 1 ? 80 : 48);
+	}
 </script>
 
-<section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${shown ? 'open' : variant_layout}`, variant_layout === 'answers' && 'faq--answers', pictured && 'faq--pictured', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['faq__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['faq__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(items)}
-			<div class={['faq__list', so_o?.list]}>
-				{#each items as item (item.id)}
-					{#if shown}
-						<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
-							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-							</div>
-						</div>
-					{:else}
-					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-							<SoIcon name="plus" class="faq__toggle-icon" />
-						</summary>
-						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-						</div>
-					</details>
+{#if hasIntro || questions.length || pictured || so_editing}
+	<section
+		class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${shown ? 'open' : variant_layout}`, variant_layout === 'answers' && 'faq--answers', pictured && 'faq--pictured',
+			pictured && overlapImage && 'faq--overlap', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['faq__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['faq__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['faq__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-				{/each}
-			</div>
-		{/if}
-		{#if pictured}<SoImage {image} sizes="(min-width: 44rem) 46vw, 70vw" class={['faq__image', so_o?.image]} />{/if}
-	</div>
-</section>
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if questions.length}
+				<div class={['faq__list', so_o?.list]}>
+					{#each questions as item, index (item.id)}
+						{#if shown}
+							<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+								<svelte:element this={itemHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
+								<div class={['faq__answer', variant_layout === 'answers' && shortOpening(item.answer) && 'faq__answer--short', so_o?.answer, so_oi?.[item.id]?.answer]}>
+									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+								</div>
+							</div>
+						{:else}
+							<details
+								name={oneAtATime ? uid : undefined}
+								open={openFirst && index === 0}
+								class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}
+							>
+								<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+									{#if showNumbers}<span aria-hidden="true" class="faq__number">{String(index + 1).padStart(2, '0')}</span>{/if}
+									<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+									<SoIcon name="plus" class="faq__toggle-icon" />
+								</summary>
+								<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+								</div>
+							</details>
+						{/if}
+					{/each}
+				</div>
+			{/if}
+			{#if pictured}<SoImage {image} eager={so_eager} sizes="(min-width: 44rem) 46vw, 70vw" class={['faq__image', so_o?.image]} />{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens; the base stylesheet gives links and buttons that ground's colours. */
@@ -106,6 +132,7 @@
 	/* The section is the container its split answers to, measured inside the page's gutters, as every headed band's is. */
 	.faq {
 		align-content: center;
+		overflow-wrap: anywhere;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -175,6 +202,9 @@
 		.faq__list:where(:not(.faq--layout-open .faq__list)) {
 			grid-column: calc(var(--faq-rail) + 1) / -1;
 		}
+		:where(.faq--layout-rows) :is(.faq__list, .faq__intro):where(:only-child) {
+			grid-column: 1 / -1;
+		}
 	}
 
 	.faq__list {
@@ -193,10 +223,25 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-md);
-		min-block-size: 2.75rem;
+		min-block-size: max(44px, 2.75rem);
+		/* The plus turns 45 degrees. Its corners still fit inside the focus ring. */
+		padding-inline-end: max(var(--so-space-xs), 0.3em);
 		padding-block: var(--so-space-md);
 	}
+	.faq__number {
+		flex: 0 0 var(--so-space-lg);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.faq__item:has(.faq__number)) .faq__answer {
+		padding-inline-start: calc(var(--so-space-lg) + var(--so-space-md));
+	}
 	.faq__question {
+		min-inline-size: 0;
+		flex: 1;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -239,8 +284,8 @@
 	}
 	.faq__list:where(.faq--layout-open .faq__list) {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 22rem), calc((100% - var(--so-space-2xl)) / 2)), 1fr));
-		gap: var(--so-space-xl) var(--so-space-2xl);
+		grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 22rem), calc((100% - var(--so-space-xl)) / 2)), 1fr));
+		gap: var(--so-space-xl);
 	}
 	.faq__item:where(.faq--layout-open .faq__item) {
 		display: grid;
@@ -260,23 +305,35 @@
 	}
 
 	/*
-	 * An illustration stands at the end of the questions and reaches up over the band above, so the two read as one
-	 * page. On a phone it comes first, across the seam; from a tablet up the questions take one column beside it.
+	 * An illustration stands beside the questions. On a phone it comes first. Optionally lift it over the
+	 * seam between this section and the one above.
 	 */
 	:where(.faq--pictured) :global(.faq__image) {
 		order: -1;
 		position: relative;
 		inline-size: min(78%, 22rem);
 		block-size: auto;
+		max-block-size: min(75svh, 34rem);
+		object-fit: contain;
+		object-position: center top;
+		margin-inline: auto;
+	}
+	:where(.faq--overlap) :global(.faq__image) {
 		margin-block-start: calc(-1 * var(--so-space-section) - var(--so-space-lg));
-		margin-inline-start: auto;
 	}
 	@container (min-width: 40rem) {
 		.faq__inner:where(.faq--pictured .faq__inner) {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-xl)) * var(--faq-picture-split) / 11);
 			grid-template-rows: auto 1fr;
+			align-items: start;
 			column-gap: var(--so-space-xl);
+		}
+		.faq__inner:where(.faq--pictured .faq__inner:not(:has(.faq__intro + .faq__list))) {
+			grid-template-rows: auto;
+		}
+		.faq__inner:where(.faq--pictured .faq__inner:not(:has(.faq__intro, .faq__list))) {
+			display: flex;
 		}
 		.faq__list:where(.faq--pictured .faq__list) {
 			grid-template-columns: minmax(0, 1fr);
@@ -286,9 +343,13 @@
 			grid-column: 2;
 			grid-row: 1 / -1;
 			align-self: start;
-			inline-size: calc(100% + var(--so-space-lg));
+			inline-size: calc(100% + min(var(--so-space-lg), var(--so-container-gutter)));
 			max-inline-size: none;
-			margin-inline: 0 calc(-1 * var(--so-space-lg));
+			margin-inline: 0 calc(-1 * min(var(--so-space-lg), var(--so-container-gutter)));
+		}
+		:where(.faq--pictured) :global(.faq__image:where(:only-child)) {
+			inline-size: 100%;
+			margin-inline: auto;
 		}
 	}
 
@@ -304,7 +365,7 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.faq__item:where(.faq--answers .faq__item) {
-		row-gap: var(--so-space-2xs);
+		row-gap: var(--so-space-xs);
 	}
 	:where(.faq--answers) .faq__question {
 		font-family: var(--so-text-small-family);
@@ -313,9 +374,9 @@
 		letter-spacing: normal;
 	}
 	:where(.faq--answers) .faq__answer {
-		max-inline-size: none;
+		max-inline-size: var(--so-container-reading);
 	}
-	:where(.faq--answers .faq__answer) :global(:where(.so-rich) > p:where(:first-child)) {
+	:where(.faq--answers .faq__answer--short) :global(:where(.so-rich) > p:where(:first-child)) {
 		color: var(--so-surface-ink, var(--so-color-brand));
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-h2-size);
@@ -324,15 +385,22 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-wrap: balance;
 	}
-	:where(.faq--answers .faq__answer) :global(:where(.so-rich) > p:where(:first-child:not(:last-child))) {
+	:where(.faq--answers .faq__answer--short) :global(:where(.so-rich) > p:where(:first-child:not(:last-child))) {
 		font-size: min(calc(var(--so-text-display-size) * 1.45), 14.5cqi);
-		/* What follows sits close under it, not a paragraph's space away. */
-		margin-block-end: calc(var(--so-space-2xs) - 1.05 * var(--so-text-body-size));
+	}
+	:where(.faq--answers .faq__answer--short) :global(:where(.so-rich) > p:where(:first-child) + p) {
+		margin-block-start: var(--so-space-xs);
 	}
 	/* Beside an illustration the answers have a little over half the width, so a few words still make one line. */
 	@container (min-width: 40rem) {
-		:where(.faq--answers.faq--pictured .faq__answer) :global(:where(.so-rich) > p:where(:first-child:not(:last-child))) {
+		:where(.faq--answers.faq--pictured .faq__answer--short) :global(:where(.so-rich) > p:where(:first-child:not(:last-child))) {
 			font-size: min(calc(var(--so-text-display-size) * 1.45), 7.6cqi);
 		}
+	}
+
+	:where(.faq--tone-inverse) :is(.faq__eyebrow, .faq__number),
+	:where(.faq--tone-inverse) :global(.faq__toggle-icon),
+	:where(.faq--tone-inverse.faq--answers .faq__answer--short) :global(:where(.so-rich) > p:where(:first-child)) {
+		color: var(--so-color-on-inverse);
 	}
 </style>
