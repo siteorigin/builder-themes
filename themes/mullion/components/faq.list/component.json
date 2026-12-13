@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Questions and answers, or any list of headed text, in four arrangements: rows that open beside a heading, the same rows beside an upright picture, open answers in columns, or open answers on cards like wall labels. Also a syllabus, an itinerary or specifications.",
+	"description": "Questions and answers in opening rows, with or without a picture, or all visible in columns or on staggered labels. Also suits a course outline or a list of specifications.",
 	"category": "conversion",
 	"tags": [
 		"faq",
@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "If your question is not here, write and I will reply within two working days.",
+			"default": "For questions about your own project, write to the studio.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -76,7 +76,7 @@
 				"question": {
 					"type": "string",
 					"label": "Heading",
-					"default": "Question?",
+					"default": "May I bring someone with me?",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -88,7 +88,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Answer."
+									"text": "Yes. Let me know who will be joining you so I can make room."
 								}
 							]
 						}
@@ -121,7 +121,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "In the studio, at your home or workplace, or on location within 40 km of the studio. Further away is quoted with travel."
+									"text": "At the studio, at home or at your workplace. For a location more than 40 km from the studio I’ll include travel in the quote."
 								}
 							]
 						}
@@ -174,6 +174,49 @@
 			"titleField": "question",
 			"sampleDefault": true
 		},
+		"openFirst": {
+			"type": "boolean",
+			"label": "Open the first answer on arrival",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				}
+			]
+		},
+		"singleOpen": {
+			"type": "boolean",
+			"label": "Open one answer at a time",
+			"default": false,
+			"description": "Close the previous answer when a visitor opens another.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				}
+			]
+		},
 		"structuredData": {
 			"type": "boolean",
 			"label": "Include in FAQ structured data",
@@ -187,13 +230,59 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Shown in the Beside a picture layout: an upright picture that stands next to the questions."
+			"description": "Shown alongside the list on a desktop and above it on smaller screens.",
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				}
+			]
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Whole picture"
+				}
+			],
+			"description": "Keep drawings and prints whole, or fill a portrait frame that turns to landscape on phones.",
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
 			"label": "Picture caption",
 			"default": "",
-			"description": "Shown under the picture."
+			"description": "Shown under the picture.",
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "picture"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -205,6 +294,26 @@
 		"image",
 		"caption"
 	],
+	"shownWhen": {
+		"caption": {
+			"variant": {
+				"layout": [
+					"picture"
+				]
+			},
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"picture",
+					"caption"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -227,9 +336,15 @@
 									"tag": "figcaption",
 									"text": {
 										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "caption"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							}
 						},
 						{
 							"kind": "element",
@@ -390,6 +505,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -496,7 +620,11 @@
 				"aspectRatio",
 				"objectFit",
 				"objectPosition",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"caption": {
@@ -540,7 +668,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -565,7 +693,7 @@
 					"label": "Open answers in columns"
 				},
 				"labels": {
-					"label": "Open answers on cards"
+					"label": "Open answers on wall labels"
 				}
 			}
 		}
@@ -607,5 +735,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"image"
 	]
 }
