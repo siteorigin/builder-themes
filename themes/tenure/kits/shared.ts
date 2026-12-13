@@ -10,7 +10,7 @@ import type { KitCollection, PackNode } from '@catalogue/content';
 
 type CollectionSettings = KitCollection['settings'];
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { collectionLink, pageLink } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink } from '@catalogue/content-dsl';
 
 export const NO_LINK = { type: 'none', target: '' };
 
@@ -69,17 +69,54 @@ export const adviserQuestion = (names: string[]) => ({
   options: [...names, 'Whoever is free first']
 });
 
-/** The line under the contact form: what becomes of the details, and the page that says what the privacy notice covers. */
+/** Keep the route to the notice with the form, including when the form has no service yet. */
 export const PRIVACY_LINE = [
-  {
-    type: 'p',
-    spans: [
-      { text: 'We use your details only to reply to you. Ask us for our privacy notice, or see what it covers under ' },
-      { text: 'Disclosures', link: pageLink('disclosures') },
-      { text: '.' }
-    ]
-  }
+  { type: 'p', spans: [{ text: 'We use your details to answer your enquiry.' }] },
+  { type: 'p', spans: [{ text: 'Read our privacy notice', link: pageLink('privacy') }] }
 ];
+
+/** The notice for a first enquiry, distinct from the full client documents a firm supplies on appointment. */
+export function privacyPage(o: {
+  opening: { variant: Record<string, string> };
+  email: string;
+  phone: string;
+  office: string;
+  question: string;
+  leaveOut: string;
+}) {
+  const paragraph = (text: string) => ({ type: 'p', spans: [{ text }] });
+  return kitPage({
+    key: 'privacy', title: 'Privacy notice', route: '/privacy/',
+    description: 'What to include when you first write to {siteName}, how the office replies and who to ask about your details.'
+  }, (b) => [
+    b.place('intro.page', {
+      eyebrow: 'A first enquiry',
+      heading: 'Your privacy',
+      lead: 'A name, a way to reach you and a few words about your question are enough to begin.'
+    }, o.opening),
+    b.place('content.text', {
+      eyebrow: '',
+      heading: 'What to send',
+      body: [paragraph(o.question), paragraph(o.leaveOut)]
+    }),
+    b.place('content.text', {
+      eyebrow: '',
+      heading: 'Who reads your message?',
+      body: [
+        paragraph('The office at {siteName} uses the details you give us to put you in touch with the right person. If you name someone on the form, we pass your question to them.'),
+        paragraph('If you would prefer a call, give us your number and a good time to ring. If you share a phone, tell us whether we can leave a message.'),
+        paragraph(`${EXAMPLE_NOTICE} A live notice would also name the services that handle the form, explain how long the firm keeps messages and set out your choices.`)
+      ]
+    }, { variant: { tone: 'muted' } }),
+    b.place('contact.details', {
+      eyebrow: 'The office',
+      heading: 'A question about your details?',
+      lead: 'To ask what we hold, correct a mistake or change how we reach you, contact the office. There is no need to repeat your original enquiry.',
+      items: contactItems(o),
+      actionLabel: '', actionLink: null
+    }, { variant: { layout: 'columns' } })
+  ]);
+}
 
 /** Contact details as contact.details reads them. */
 export function contactItems(o: { email: string; phone: string; office?: string; hours?: string }) {
@@ -268,7 +305,7 @@ export function footer(
       ],
       copyright: '© {year} {siteName}.',
       registration: '',
-      legal: o.legal
+      legal: [...o.legal, { label: 'Privacy notice', link: pageLink('privacy') }]
     }, { variant: { layout: o.layout } })
   ];
 }

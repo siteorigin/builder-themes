@@ -16,6 +16,7 @@
  *   /broker-or-insurer/        Broker or insurer?           static page: the difference, side by side, how we are paid
  *   /people/                   People directory             collection `people` (structured), archive layout
  *   /people/<slug>/            Profile (3 entries)          collection `people`, entry layout
+ *   /privacy/                  Privacy notice               static page, from the form and footer
  *   /disclosures/              Disclosures                  static page, footer only (layout `tenure-disclosures`)
  *   /contact/                  Contact                      static page: the ledger, the form, its notice
  *
@@ -32,7 +33,7 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import { clientDocument } from '../layouts/index';
-import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, PRIVACY_LINE } from './shared';
+import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, PRIVACY_LINE } from './shared';
 
 const PHONE = '+44 20 7946 0587';
 const EMAIL = 'cover@fairwater.example';
@@ -445,6 +446,12 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           ),
           b.place('cta.banner', review('See what your cover really does', 'Bring the policies you have. We will read them with you before suggesting anything.'), closing)
         ];
+      }),
+
+      privacyPage({
+        opening, phone: PHONE, email: EMAIL, office: OFFICE,
+        question: 'Choose the kinds of cover you recognise and tell us what has changed, such as a move or the start of a business. It is fine to leave a box unticked.',
+        leaveOut: 'Please leave out policy numbers, medical details and copies of your documents. Your broker will explain how to pass on anything else we need.'
       }),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [

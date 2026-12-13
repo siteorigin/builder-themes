@@ -20,6 +20,7 @@
  *   /fees/                     How we are paid              static page: the fee schedule, worked examples, questions
  *   /insights/                 Insights index               collection `insights` (editorial), archive layout
  *   /insights/<slug>/          Insight (3 entries)          collection `insights`, entry layout
+ *   /privacy/                  Privacy notice               static page, from the form and footer
  *   /disclosures/              Disclosures                  static page, footer only: registration, complaints,
  *                                                           the investment notice, documents
  *   /contact/                  Contact                      static page: the ledger, the form, its notice
@@ -56,6 +57,7 @@ import { personId, personLink, EXAMPLE_NOTICE,
   adviserQuestion,
   DEMO_PROFILE,
   registrationBlock,
+  privacyPage,
   PRIVACY_LINE
 } from './shared';
 
@@ -521,6 +523,12 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         }, answered),
         b.place('cta.banner', introduction('Ask for a proposal', 'After the introductory meetings we set out in writing what we would do and what it would cost, within two weeks. Nothing is charged until you agree it.'), closing)
       ]),
+
+      privacyPage({
+        opening, phone: PHONE, email: EMAIL, office: OFFICE,
+        question: 'One or two lines about the decision facing your family will do. If you would like to speak to a particular principal, include their name.',
+        leaveOut: 'Please keep family papers, bank details and the names of other family members out of the form. We can agree how to exchange documents when we speak.'
+      }),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'For the record', lead: 'Who regulates the office, the risk in what we do, and what to do if we fall short.' }, { variant: { layout: 'statement' } }),

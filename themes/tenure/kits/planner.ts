@@ -15,6 +15,7 @@
  *   /fees/                     Fees                         static page: how we are paid, worked examples
  *   /insights/                 Insights index               collection `insights` (editorial), archive layout
  *   /insights/<slug>/          Insight (3 entries)          collection `insights`, entry layout
+ *   /privacy/                  Privacy notice               static page, from the form and footer
  *   /disclosures/              Disclosures                  static page, footer only: registration, complaints,
  *                                                           documents
  *   /contact/                  Contact                      static page: the ledger, the form, its notice
@@ -54,6 +55,7 @@ import { personId,
   adviserQuestion,
   DEMO_PROFILE,
   registrationBlock,
+  privacyPage,
   PRIVACY_LINE
 } from './shared';
 
@@ -365,6 +367,12 @@ export const PLANNER_KIT: SiteKit = siteKit(
         }),
         b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within a week. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
       ]),
+
+      privacyPage({
+        opening, phone: PHONE, email: EMAIL, office: OFFICE,
+        question: 'Tell us what has brought you here. A retirement date you have in mind or a change at work can give the planner a good place to start.',
+        leaveOut: 'Please leave out account numbers, balances and pension statements. If we need paperwork later, we will explain how to share it.'
+      }),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }, (b) => {
         // One sheet of the questions a client may ask any planner, each answered where it is asked: the document that
