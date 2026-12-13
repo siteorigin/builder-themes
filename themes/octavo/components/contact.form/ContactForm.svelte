@@ -42,7 +42,7 @@
 		accessKey = '',
 		turnstileSiteKey = '',
 		formName = 'contact',
-		fields = [],
+		fields,
 		submitLabel = '',
 		successMessage = '',
 		errorMessage = '',

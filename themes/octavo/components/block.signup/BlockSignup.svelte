@@ -38,7 +38,7 @@
 		accessKey = '',
 		turnstileSiteKey = '',
 		formName = 'newsletter',
-		fields = [],
+		fields,
 		submitLabel = 'Subscribe',
 		successMessage = '',
 		errorMessage = '',

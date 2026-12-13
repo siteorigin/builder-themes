@@ -43,9 +43,8 @@
 	} = $props();
 
 	const uid = $props.id();
-	const questions = $derived((Array.isArray(items) ? items : []).filter((item) =>
-		has(item?.question) && (has(item?.answer) || so_editing)
-	));
+	const include = (item) => has(item?.question) && (has(item?.answer) || so_editing);
+	const questions = $derived(Array.isArray(items) ? items.filter(include) : []);
 	// A question sits one level below the introduction, or at its level if the heading was cleared.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 
@@ -80,29 +79,32 @@
 			{/if}
 			{#if questions.length}
 				<div class={['faq__list', so_o?.list]}>
-					{#each questions as item, index (item.id)}
-						{#if shown}
-							<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-								<svelte:element this={itemHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
-								<div class={['faq__answer', variant_layout === 'answers' && shortOpening(item.answer) && 'faq__answer--short', so_o?.answer, so_oi?.[item.id]?.answer]}>
-									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+					{#each items as item (item.id)}
+						{#if include(item)}
+							{@const index = questions.indexOf(item)}
+							{#if shown}
+								<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+									<svelte:element this={itemHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
+									<div class={['faq__answer', variant_layout === 'answers' && shortOpening(item.answer) && 'faq__answer--short', so_o?.answer, so_oi?.[item.id]?.answer]}>
+										<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+									</div>
 								</div>
-							</div>
-						{:else}
-							<details
-								name={oneAtATime ? uid : undefined}
-								open={openFirst && index === 0}
-								class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}
-							>
-								<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-									{#if showNumbers}<span aria-hidden="true" class="faq__number">{String(index + 1).padStart(2, '0')}</span>{/if}
-									<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-									<SoIcon name="plus" class="faq__toggle-icon" />
-								</summary>
-								<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-									<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-								</div>
-							</details>
+							{:else}
+								<details
+									name={oneAtATime ? uid : undefined}
+									open={openFirst && index === 0}
+									class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}
+								>
+									<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+										{#if showNumbers}<span aria-hidden="true" class="faq__number">{String(index + 1).padStart(2, '0')}</span>{/if}
+										<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+										<SoIcon name="plus" class="faq__toggle-icon" />
+									</summary>
+									<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+										<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+									</div>
+								</details>
+							{/if}
 						{/if}
 					{/each}
 				</div>

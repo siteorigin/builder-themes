@@ -62,34 +62,36 @@
 		return absolute(path) === here && (!query || query === search);
 	}
 
-	const items = $derived(Array.isArray(links) ? links.filter((item) => has(item?.label)) : []);
+	const hasTopics = $derived(Array.isArray(links) && links.some((item) => has(item?.label)));
 	const allShown = $derived(has(allLabel) && !!allLink?.href);
 	/** The row of the strip that is selected, by its place (the all link last): the first that leads here, preferring one naming the query. */
 	const currentAt = $derived.by(() => {
-		const rows = [...items.map((item) => item.link), allShown ? allLink : null].map((link, at) => ({ link, at })).filter(({ link }) => link && leadsHere(link));
+		const rows = [...(links ?? []).map((item) => has(item?.label) ? item.link : null), allShown ? allLink : null].map((link, at) => ({ link, at })).filter(({ link }) => link && leadsHere(link));
 		return (rows.find(({ link }) => link.href.includes('?')) ?? rows[0])?.at ?? -1;
 	});
 </script>
 
 <section class={['topics', 'so-section', `topics--tone-${variant_tone}`, variant_rule === 'none' && 'topics--unruled', so_o?.root, className]} id={so_id}>
-	{#if items.length || allShown}
+	{#if hasTopics || allShown}
 		<nav class={['topics__inner', so_o?.container]} aria-labelledby={has(label) ? labelId : undefined} aria-label={has(label) ? undefined : 'Topics'}>
 			{#if has(label)}<p id={labelId} data-so-text={so_text?.('label')} class={['topics__label', !showMobileLabel && 'topics__label--desktop', so_o?.label]}>{label}</p>{/if}
 			<ul class={['topics__list', so_o?.list]}>
-				{#each items as item, at (item.id)}
-					{@const current = at === currentAt}
-					<li class="topics__item">
-						<SoLink
-							data-so-text={so_text?.('links.label', item.id)}
-							link={item.link}
-							appearance="plain"
-							aria-current={current ? 'page' : undefined}
-							lang={item.lang}
-							dir={item.dir}
-							data-siteorigin-event={item.link?.event}
-							class={['topics__link', so_o?.link, so_oi?.[item.id]?.link, current && 'topics__link--current']}>{item.label}</SoLink
-						>
-					</li>
+				{#each links as item, at (item.id)}
+					{#if has(item?.label)}
+						{@const current = at === currentAt}
+						<li class="topics__item">
+							<SoLink
+								data-so-text={so_text?.('links.label', item.id)}
+								link={item.link}
+								appearance="plain"
+								aria-current={current ? 'page' : undefined}
+								lang={item.lang}
+								dir={item.dir}
+								data-siteorigin-event={item.link?.event}
+								class={['topics__link', so_o?.link, so_oi?.[item.id]?.link, current && 'topics__link--current']}>{item.label}</SoLink
+							>
+						</li>
+					{/if}
 				{/each}
 				{#if allShown}
 					<li class="topics__item topics__item--all">
@@ -97,9 +99,9 @@
 							data-so-text={so_text?.('allLabel')}
 							link={allLink}
 							appearance="plain"
-							aria-current={currentAt === items.length ? 'page' : undefined}
+							aria-current={currentAt === links.length ? 'page' : undefined}
 							data-siteorigin-event={allLink.event}
-							class={['topics__link', 'topics__link--all', so_o?.link, currentAt === items.length && 'topics__link--current']}>{allLabel}</SoLink
+							class={['topics__link', 'topics__link--all', so_o?.link, currentAt === links.length && 'topics__link--current']}>{allLabel}</SoLink
 						>
 					</li>
 				{/if}
