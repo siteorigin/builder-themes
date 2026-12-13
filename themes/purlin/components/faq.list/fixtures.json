@@ -304,5 +304,653 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"stacked-with-action": {
+		"props": {
+			"actionLabel": "Ask about a repair",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"stacked-closed": {
+		"props": {
+			"openFirst": false,
+			"eyebrow": "Visit checklist",
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"phone-and-answer": {
+		"props": {
+			"actionLabel": "Call (555) 010-0142",
+			"actionLink": {
+				"type": "tel",
+				"target": "+15550100142"
+			},
+			"openFirst": true
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"long-question": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"actionLabel": "Ask about a repair",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Ask us",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"openFirst": true
+		}
+	},
+	"unfinished": {
+		"props": {
+			"items": [
+				{
+					"id": "blank-question",
+					"question": " ",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An answer without a question"
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "no-words",
+					"question": "What if this has no answer?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": " "
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "What if I have a question after the visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Call the office with your street and the date of the visit so we can look up the job."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"eyebrow": "After the work"
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "How do I request a visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tell us what’s wrong and where the job is. We’ll get in touch to agree a time."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Which areas do you cover?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We work in Harbour Bay, Millbrook, Eastside and North Quay. If you’re just outside, tell us your street and we’ll check."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What should I have ready?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Clear a path to the fitting and tell us where to find the stopcock. A photo of the problem helps too."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "When will I know the cost?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We’ll explain the work and agree a price with you before we begin. If the job changes, we’ll ask before going ahead."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "What if I have a question after the visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Call the office with your street and the date of the visit so we can look up the job."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Can I send a photo first?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. A close view of the fitting and a wider view of the room help us see what needs attention."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "What if I don’t know the make?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A photo of the nameplate can help. Leave the cover in place."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "How do I change a visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Call with the day we agreed and let us know which other days suit you."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"question": "Can you look at two repairs on one visit?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "List both jobs in the request so we can allow time for them."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"question": "Can someone else let you in?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tell us who will meet us and who can approve changes to the work."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"question": "Do I need to be at home?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Arrange for an adult to let us in and tell us how to reach you if we have a question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-12",
+					"question": "Can I ask on behalf of a tenant?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Let us know who manages access and who needs to see the quote."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-13",
+					"question": "What should I tell you about parking?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mention any permits, delivery bays or limits on how long a van can stay."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-14",
+					"question": "What if the front gate is locked?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Arrange access before the visit. Please keep gate codes out of the form."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-15",
+					"question": "What if the building has a caretaker?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Let the caretaker know which flat we’re visiting and when to expect us."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-16",
+					"question": "What if the repair affects shared pipework?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tell us which parts of the building share a supply and who manages it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-17",
+					"question": "Can I ask for a particular day?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Include it with your request. Wait for us to confirm the day before making arrangements."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-18",
+					"question": "When can I call the office?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We take calls Monday to Friday, 7:30 to 17:00."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-19",
+					"question": "What if my street has two entrances?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say which entrance is closest to the work and how to find it."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-20",
+					"question": "Should I move anything?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Leave space beside the fitting and a clear route from the door."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-21",
+					"question": "Where should my pets be?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Keep them in a separate room while we work."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-22",
+					"question": "When do you need the appliance model?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Include it in the first message if you have it to hand."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-23",
+					"question": "What if I already have a replacement tap?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send the make and model so we can check whether it will fit."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-24",
+					"question": "Can I ask about a planned move?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send the room dimensions and a note about where the fittings need to go."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-25",
+					"question": "What should I send for a new bathroom?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A simple sketch and a list of the fittings you’d like to keep will help us plan the visit."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-26",
+					"question": "How much detail do you need about a leak?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tell us where you noticed it, when it started and whether it comes and goes."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-27",
+					"question": "How do I identify the job in an email?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Include the street and the date we visited."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-28",
+					"question": "What happens if the work changes?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We’ll explain the options and get your agreement before proceeding."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-29",
+					"question": "Can I ask about several properties?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "List the streets and the work at each address."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-30",
+					"question": "How can I follow up on a quote?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Call with the street name and the date of the quote."
+								}
+							]
+						}
+					]
+				}
+			],
+			"actionLabel": "Ask about a repair",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			}
+		}
+	},
+	"right-to-left": {
+		"props": {
+			"eyebrow": "الزيارات المنزلية",
+			"heading": "قبل الزيارة",
+			"lead": "إجابات عن الأسئلة التي تهمك قبل تحديد الموعد.",
+			"actionLabel": "اطلب زيارة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/request-a-quote"
+			},
+			"items": [
+				{
+					"id": "visit",
+					"question": "كيف أطلب زيارة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "أخبرنا عن المشكلة وأرسل عنوان المنزل. سنتصل بك لتحديد الموعد."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "photo",
+					"question": "هل يمكنني إرسال صورة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نعم، تساعدنا الصورة في معرفة ما نحتاج إليه."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true
+		},
+		"lang": "ar"
 	}
 }
