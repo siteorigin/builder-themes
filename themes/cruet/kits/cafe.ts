@@ -9,7 +9,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { choices, dark, faqs, field, hours, intro, muted } from './shared';
+import { choices, dark, faqs, field, footerLinks, hours, intro, muted, privacyNotice, visitorPages, visitorTools } from './shared';
 
 const NOTES = '@collection:notes';
 const PHONE = { phone: '+1 555 0177', phoneLink: { type: 'tel', target: '+15550177' } };
@@ -65,11 +65,12 @@ export const CAFE_KIT: SiteKit = siteKit(
         // 1. The name and what is baked, centred over the counter.
         b.place('hero.screenshot', {
           eyebrow: '',
-          heading: 'Bread, buns and coffee, baked here every morning',
+          heading: 'Sourdough, warm buns and coffee',
           lead: '',
           primaryLabel: 'See the menu',
           primaryLink: pageLink('menu'),
-          secondaryLabel: '',
+          secondaryLabel: 'Order ahead',
+          secondaryLink: pageLink('orders'),
           note: '',
           facts: [
             { label: 'Open', text: 'Tue to Fri 7 am, weekends 8 am', link: { ...pageLink('home'), anchor: 'hours' } },
@@ -84,7 +85,7 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('pricing.menu', {
           eyebrow: 'The short menu',
           heading: 'Coffee, bakes and a little lunch',
-          lead: 'A few things from the menu, with their prices.',
+          lead: 'Ask what’s still warm. The last tray of croissants comes out at ten.',
           linkLabel: 'See the whole menu',
           link: pageLink('menu'),
           items: CAFE_SHORT_MENU,
@@ -185,7 +186,7 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Order enquiry',
-          lead: '',
+          lead: 'We’ll reply with what we can bake and the price. We agree the order with you before we start.',
           fields: [
             field('Day you need it', 'date', 'date', { required: true, minDate: 'today' }),
             field('What you need', 'order', 'textarea', { required: true, placeholder: 'For example: one carrot cake for 10, and four sourdough loaves' }),
@@ -199,10 +200,18 @@ export const CAFE_KIT: SiteKit = siteKit(
           ],
           endpoint: '',
           accessKey: '',
-          privacyNotice: [{ type: 'p', spans: [{ text: 'We reply with what we can bake and the price; nothing is ordered until then. In a hurry? Ring ' }, { text: PHONE.phone, link: PHONE.phoneLink }, { text: '.' }] }],
+          formName: 'bakery-order',
+          privacyNotice: privacyNotice('We use these details to price your order and arrange collection or delivery.'),
+          successMessage: 'Your enquiry is in. We’ll reply with what we can bake and the price.',
           submitLabel: 'Send enquiry'
         }, { variant: { tone: 'inverse', layout: 'order' }, anchor: 'order' })
-      ])
+      ]),
+      ...visitorPages({
+        search: 'Find a bake, check when we open or look up the notice we need for an order.',
+        links: [['Menu and prices', pageLink('menu')], ['Order ahead', pageLink('orders')], ['Location and hours', pageLink('visit')], ['Seasonal notes', collectionLink('notes')]],
+        purpose: 'We use the date, quantities and collection or delivery details you send to check what we can bake, price it and arrange a handover.',
+        email: 'hello@example.com'
+      })
     ],
     collections: [
       {
@@ -241,17 +250,18 @@ export const CAFE_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Order ahead', ctaLink: pageLink('orders'), ctaStyle: 'secondary', arrangement: 'centered' })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ...visitorTools(PHONE), ctaLabel: 'Order ahead', ctaLink: pageLink('orders'), ctaStyle: 'secondary', arrangement: 'centered' })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Bread, buns and coffee, baked here every morning.',
+        tagline: 'Bread from our oven, coffee at the counter.',
         contactHeading: 'Find us',
         contact: [
           { label: '9 Cooper Street, Old Market', link: { type: 'page', target: '@page:visit' } },
-          { label: '+1 555 0177', link: { type: 'tel', target: '+15550177' } },
+          { label: PHONE.phone, link: PHONE.phoneLink },
           { label: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
         ],
+        legal: footerLinks(),
         copyright: '© {year} {siteName}.'
       }, { variant: { layout: 'centered' } })
     ]

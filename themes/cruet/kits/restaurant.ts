@@ -9,7 +9,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { choices, dark, faqs, field, hours, inSection, intro, muted } from './shared';
+import { choices, dark, faqs, field, footerLinks, hours, inSection, intro, muted, privacyNotice, visitorPages, visitorTools } from './shared';
 
 const PHONE = { phone: '+1 555 0142', phoneLink: { type: 'tel', target: '+15550142' } };
 const ADDRESS = '14 Juniper Lane\nHarbour Quarter';
@@ -194,6 +194,9 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           ],
           endpoint: '',
           accessKey: '',
+          formName: 'private-dining',
+          privacyNotice: privacyNotice('We use your details to plan the meal and send a price.'),
+          successMessage: 'Thanks for asking about the private room. We’ll reply within two working days.',
           submitLabel: 'Send enquiry'
         }, { anchor: 'ask', variant: { tone: 'muted', layout: 'table' } })
       ]),
@@ -245,6 +248,9 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           ],
           endpoint: '',
           accessKey: '',
+          formName: 'table-request',
+          privacyNotice: privacyNotice('We use your details to check the time and reply about your table.'),
+          successMessage: 'We’ve received your request. Please wait for our reply before making plans.',
           submitLabel: 'Send request'
         }, { variant: { layout: 'reservation' }, anchor: 'request' }),
         b.place('contact.details', {
@@ -252,18 +258,24 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           heading: 'Prefer to call?',
           lead: 'We answer the phone during opening hours.',
           items: [
-            { icon: 'phone', label: 'Phone', value: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
+            { icon: 'phone', label: 'Phone', value: PHONE.phone, link: PHONE.phoneLink },
             { icon: 'mail', label: 'Email', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
             { icon: 'map-pin', label: 'Address', value: '14 Juniper Lane, Harbour Quarter', link: { type: 'page', target: '@page:visit' } },
             { icon: 'users', label: 'Parties above six', value: 'The private room, for up to twelve', link: { type: 'page', target: '@page:private-dining' } }
           ],
           actionLabel: ''
         }, muted)
-      ])
+      ]),
+      ...visitorPages({
+        search: 'Find a dish, check our hours or plan a dinner in the private room.',
+        links: [['Dinner and lunch', pageLink('menus')], ['Ask for a table', pageLink('reservations')], ['Private dining', pageLink('private-dining')], ['Location and hours', pageLink('visit')]],
+        purpose: 'When you ask for a table, we use the date, time and party size to check the dining room. For private meals we also use your menu requests to work out a price.',
+        email: 'hello@example.com'
+      })
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Request a table', ctaLink: pageLink('reservations'), ctaStyle: 'secondary' })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ...visitorTools(PHONE), ctaLabel: 'Request a table', ctaLink: pageLink('reservations'), ctaStyle: 'secondary' })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
@@ -272,9 +284,10 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
         contact: [
           { label: '14 Juniper Lane, Harbour Quarter', link: { type: 'page', target: '@page:visit' } },
           { label: 'Dinner Tuesday to Sunday, from 5 pm', link: { type: 'none', target: '' } },
-          { label: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
+          { label: PHONE.phone, link: PHONE.phoneLink },
           { label: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
         ],
+        legal: footerLinks(),
         copyright: '© {year} {siteName}.'
       })
     ]

@@ -13,7 +13,9 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { PIECE_FIELD } from '../collections/serving-piece';
 import { SHELF_FIELD } from '../collections/event-type';
-import { choices, dark, faqs, field, inSection, intro, muted } from './shared';
+import { choices, dark, faqs, field, footerLinks, inSection, intro, muted, privacyNotice, visitorPages, visitorTools } from './shared';
+
+const PHONE = { phone: '+1 555 0163', phoneLink: { type: 'tel', target: '+15550163' } };
 
 /** The sample menus are set as printed set menus: one centred column, no prices. */
 
@@ -280,7 +282,7 @@ export const CATERER_KIT: SiteKit = siteKit(
         intro(b, {
           lead: 'Start with the event, then how to reach you. This is an enquiry; nothing is booked until we have agreed it with you.',
           facts: [
-            { label: 'Phone', text: '+1 555 0163', link: { type: 'tel', target: '+15550163' } },
+            { label: 'Phone', text: PHONE.phone, link: PHONE.phoneLink },
             { label: 'Email', text: 'events@example.com', link: { type: 'email', target: 'events@example.com' } },
             { label: 'A reply', text: 'Within two working days', link: { type: 'none', target: '' } }
           ]
@@ -303,9 +305,18 @@ export const CATERER_KIT: SiteKit = siteKit(
           ],
           endpoint: '',
           accessKey: '',
+          formName: 'event-quote',
+          privacyNotice: privacyNotice('We use this brief to check dates and prepare your quote.'),
+          successMessage: 'We’ve received your brief. We’ll be in touch within two working days.',
           submitLabel: 'Send the brief'
         }, { variant: { layout: 'brief' } })
-      ])
+      ]),
+      ...visitorPages({
+        search: 'Look up a menu, a way to serve it or the next step in planning your event.',
+        links: [['Event types', collectionLink('event-types')], ['Sample menus', pageLink('menus')], ['How it works', pageLink('process')], ['Request a quote', pageLink('quote')]],
+        purpose: 'We use your event date, location, guest count and menu ideas to check the kitchen diary, prepare a quote and plan the service with you.',
+        email: 'events@example.com'
+      })
     ],
     collections: [
       {
@@ -337,7 +348,7 @@ export const CATERER_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Request a quote', ctaLink: pageLink('quote'), ctaStyle: 'secondary' })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ...visitorTools(PHONE), ctaLabel: 'Request a quote', ctaLink: pageLink('quote'), ctaStyle: 'secondary' })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
@@ -345,9 +356,10 @@ export const CATERER_KIT: SiteKit = siteKit(
         contactHeading: 'Get in touch',
         contact: [
           { label: 'events@example.com', link: { type: 'email', target: 'events@example.com' } },
-          { label: '+1 555 0163', link: { type: 'tel', target: '+15550163' } },
+          { label: PHONE.phone, link: PHONE.phoneLink },
           { label: 'The Foundry kitchen, Harbour Quarter', link: { type: 'none', target: '' } }
         ],
+        legal: footerLinks(),
         copyright: '© {year} {siteName}.'
       }, { variant: { tone: 'light', layout: 'letter' } })
     ]

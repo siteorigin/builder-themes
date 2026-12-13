@@ -11,7 +11,9 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { choices, dark, faqs, field, inSection, intro, muted } from './shared';
+import { choices, dark, faqs, field, footerLinks, inSection, intro, muted, privacyNotice, visitorPages, visitorTools } from './shared';
+
+const PHONE = { phone: '+1 555 0188', phoneLink: { type: 'tel', target: '+15550188' } };
 
 /** Saturday's last orders, earlier than the usual 15 minutes before closing: said on Home, on Find us and in its facts. */
 const SATURDAY_LAST_ORDERS = '2:30 pm';
@@ -173,6 +175,9 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           ],
           endpoint: '',
           accessKey: '',
+          formName: 'truck-hire',
+          privacyNotice: privacyNotice('We use these details to check the route and quote for your event.'),
+          successMessage: 'Your enquiry has reached the truck. We’ll get back to you about the date.',
           submitLabel: 'Send enquiry'
         }, { variant: { tone: 'muted', layout: 'poster' } })
       ]),
@@ -197,7 +202,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           heading: 'We reply when we’re parked',
           lead: 'The truck moves, so there is no address to visit. Ring or write, and we answer at the next stop.',
           facts: [
-            { label: 'Phone', text: '+1 555 0188', link: { type: 'tel', target: '+15550188' } },
+            { label: 'Phone', text: PHONE.phone, link: PHONE.phoneLink },
             { label: 'Email', text: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
           ],
           links: [
@@ -212,22 +217,32 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           fields: [field('Your name', 'name', 'text', { required: true }), field('Email', 'email', 'email', { required: true }), field('Message', 'message', 'textarea', { required: true })],
           endpoint: '',
           accessKey: '',
+          formName: 'truck-contact',
+          privacyNotice: privacyNotice('We use your contact details to reply to this message.'),
+          successMessage: 'We’ve got your message. We’ll reply when we’re parked.',
           submitLabel: 'Send message'
         }, { variant: { tone: 'muted', layout: 'poster' } })
-      ])
+      ]),
+      ...visitorPages({
+        search: 'Look for a stop on our route, a flatbread on the board or details of hiring the truck.',
+        links: [['This week’s stops', pageLink('find-us')], ['Menu and prices', pageLink('menu')], ['Hire the truck', pageLink('event-catering')], ['Contact', pageLink('contact')]],
+        purpose: 'We use the details in your message to answer your question. For truck hire, we use the event date, location and guest count to check the route and work out a price.',
+        email: 'hello@example.com'
+      })
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Find us', ctaLink: pageLink('find-us'), ctaStyle: 'secondary' })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ...visitorTools(PHONE), ctaLabel: 'Find us', ctaLink: pageLink('find-us'), ctaStyle: 'secondary' })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Charred flatbreads from a truck with a hatch.',
+        tagline: 'Flatbreads off the grill, Tuesday to Saturday.',
         contactHeading: 'Get in touch',
         contact: [
           { label: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
-          { label: '+1 555 0188', link: { type: 'tel', target: '+15550188' } }
+          { label: PHONE.phone, link: PHONE.phoneLink }
         ],
+        legal: footerLinks(),
         copyright: '© {year} {siteName}.'
       }, { variant: { tone: 'brand', layout: 'poster' } })
     ]
