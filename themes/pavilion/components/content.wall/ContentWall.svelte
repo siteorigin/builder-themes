@@ -19,11 +19,13 @@
 			{ id: 'item-3', time: '', title: 'They stay for lunch and a sleep', description: 'Their own routine, down to the blanket.', drawing: 'blanket' },
 			{ id: 'item-4', time: '', title: 'A whole day', description: 'You hear how it went at the door.', drawing: 'bag' }
 		],
+		drawingColor,
 		actionLabel = '',
 		actionLink = null,
 		variant_arrangement = 'pegs',
 		variant_tone = 'page',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_oi = undefined,
 		so_id = undefined,
@@ -33,6 +35,7 @@
 	} = $props();
 
 	const LEAF = 'M0 -34C8 -30 8 -24 6 -20 16 -22 20 -14 14 -8 24 -8 26 2 16 6 24 10 20 20 8 18 8 22 4 26 2 28V44H-2V28C-4 26 -8 22 -8 18 -20 20 -24 10 -16 6 -26 2 -24 -8 -14 -8 -20 -14 -16 -22 -6 -20 -8 -24 -8 -30 0 -34Z';
+	const clockRange = /^\s*\p{Nd}{1,2}:\p{Nd}{2}\s*[–—-]\s*\p{Nd}{1,2}:\p{Nd}{2}\s*$/u;
 	const rows = $derived((items ?? []).filter((item) => has(item.title) || has(item.description) || has(item.time)));
 	const action = $derived(has(actionLabel) && has(actionLink));
 	const aside = $derived(has(lead) || action);
@@ -97,9 +100,10 @@
 	{/if}
 {/snippet}
 
-{#if hasHead || rows.length}
+{#if hasHead || rows.length || so_editing}
 <section
 	class={['wall', 'so-section', `wall--${variant_arrangement}`, `wall--tone-${variant_tone}`, so_o?.root, className]}
+	style:--wall-accent={drawingColor}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['wall__inner', so_o?.container]}>
@@ -126,7 +130,11 @@
 						<li class={['wall__item', so_o?.item, so_oi?.[item.id]?.item]}>
 							<div class="wall__place" aria-hidden="true"><svg class="wall__thing" viewBox="0 0 240 280">{@render drawing(item.drawing)}</svg></div>
 							<div class={['wall__text', so_o?.text, so_oi?.[item.id]?.text]}>
-								{#if has(item.time)}<p data-so-text={so_text?.('items.time', item.id)} class={['wall__time', so_o?.time, so_oi?.[item.id]?.time]}>{item.time}</p>{/if}
+								{#if has(item.time)}
+									<p data-so-text={so_text?.('items.time', item.id)} class={['wall__time', so_o?.time, so_oi?.[item.id]?.time]}>
+										{#if clockRange.test(item.time)}<bdo dir="ltr">{item.time}</bdo>{:else}<bdi>{item.time}</bdi>{/if}
+									</p>
+								{/if}
 								{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['wall__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</svelte:element>{/if}
 								{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['wall__description', so_o?.description, so_oi?.[item.id]?.description]}>{item.description}</p>{/if}
 							</div>
@@ -141,17 +149,22 @@
 
 <style>
 	.wall {
-		--wall-brick: color-mix(in srgb, var(--so-color-error) 78%, var(--so-color-accent));
+		--wall-brick: color-mix(in srgb, var(--so-color-error) 78%, var(--wall-accent, var(--so-color-accent)));
 		--wall-board: color-mix(in srgb, var(--so-color-brand) 30%, var(--so-color-background));
 		--wall-cloth: var(--so-color-surface);
 		--wall-dark: var(--so-color-brand);
 		--wall-edge: color-mix(in srgb, var(--so-color-text) 26%, transparent);
 		align-content: center;
+		overflow-wrap: anywhere;
 		overflow: clip;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	.wall:where(.wall--tone-muted) {
+		--wall-board: color-mix(in srgb, var(--so-color-brand) 30%, var(--so-color-surface-alt));
+		background: var(--so-color-surface-alt);
 	}
 	.wall:where(.wall--tone-inverse) {
 		--wall-board: color-mix(in srgb, var(--so-color-on-inverse) 22%, var(--so-color-inverse));
@@ -201,7 +214,7 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.wall__lead {
 		max-width: 30em;
@@ -213,6 +226,7 @@
 
 	/* Isolated, so every board lies behind everything that hangs in the row. */
 	.wall__list {
+		--wall-size: 100;
 		isolation: isolate;
 		display: flex;
 		flex-direction: column;
@@ -224,7 +238,7 @@
 	.wall__item {
 		position: relative;
 		display: grid;
-		grid-template-columns: minmax(7.5rem, 42%) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-items: center;
 		min-width: 0;
@@ -247,7 +261,7 @@
 		background: var(--wall-board);
 	}
 	.wall__text:where(.wall--pegs *) {
-		padding-block-start: 2rem;
+		padding-block-start: max(2rem, var(--so-space-xl));
 	}
 	.wall__thing {
 		position: relative;
@@ -273,7 +287,7 @@
 		margin-inline: auto;
 	}
 	.wall__a {
-		fill: var(--so-color-accent);
+		fill: var(--wall-accent, var(--so-color-accent));
 		stroke: var(--wall-edge);
 		stroke-width: 2;
 	}
@@ -300,7 +314,7 @@
 		stroke-width: 3;
 	}
 	.wall__peg:where(.wall--tone-inverse *) {
-		fill: var(--so-color-accent);
+		fill: var(--wall-accent, var(--so-color-accent));
 	}
 	.wall__line,
 	.wall__strap {
@@ -316,7 +330,7 @@
 		stroke-width: 3;
 	}
 	.wall__stripe {
-		stroke: var(--so-color-accent);
+		stroke: var(--wall-accent, var(--so-color-accent));
 		stroke-width: 9;
 		stroke-linecap: butt;
 	}
@@ -357,7 +371,7 @@
 		stroke-width: 4;
 	}
 	.wall__tape {
-		fill: color-mix(in srgb, var(--so-color-accent) 88%, transparent);
+		fill: color-mix(in srgb, var(--wall-accent, var(--so-color-accent)) 88%, transparent);
 	}
 	.wall__kraft {
 		fill: color-mix(in srgb, var(--wall-brick) 34%, var(--so-color-surface-alt));
@@ -366,7 +380,7 @@
 		fill: var(--wall-brick);
 	}
 	.wall__sky {
-		fill: color-mix(in srgb, var(--so-color-accent) 30%, var(--so-color-surface));
+		fill: color-mix(in srgb, var(--wall-accent, var(--so-color-accent)) 30%, var(--so-color-surface));
 	}
 
 	.wall__text {
@@ -376,7 +390,7 @@
 		min-width: 0;
 	}
 	.wall__time {
-		font-weight: 700;
+		font-weight: var(--so-text-h3-weight);
 		font-variant-numeric: tabular-nums;
 	}
 	.wall__title {
@@ -386,7 +400,7 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.wall__description {
 		max-width: 30em;
@@ -425,21 +439,24 @@
 		.wall__text:where(.wall--pegs *) {
 			padding-block-start: 0;
 		}
+		.wall__place {
+			width: calc(var(--wall-size) * 1%);
+		}
 		.wall__thing:where(.wall--pegs *) {
-			width: min(21rem, 100%);
+			width: min(calc(21rem * var(--wall-size) / 100), 100%);
 		}
 		.wall__place:where(.wall--pegs *)::before {
 			height: 2.25rem;
 		}
 		/* Pinned papers stand with their words on one line, however tall each paper is. */
-		.wall__item:where(.wall--pinned *) {
+		.wall__item:where(.wall--pinned *, .wall--level *) {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: subgrid;
 			grid-row: span 2;
 			align-items: end;
 		}
-		.wall__text:where(.wall--pinned *) {
+		.wall__text:where(.wall--pinned *, .wall--level *) {
 			align-self: start;
 		}
 	}
