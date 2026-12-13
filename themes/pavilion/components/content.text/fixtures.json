@@ -1,4 +1,42 @@
 {
+	"lunch-story": {
+		"props": {
+			"eyebrow": "Open Hands",
+			"heading": "A table for the neighbourhood",
+			"body": {
+				"type": "richtext",
+				"label": "Text",
+				"default": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Open Hands started with a borrowed pot and a few folding tables. Now we set a place for anyone who comes to Millbrook Community Hall on a Wednesday."
+							}
+						]
+					},
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Come in through the doors on Cedar Lane between noon and two. You can sit with us for lunch or take a seat by the window with a cup of tea."
+							}
+						]
+					},
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "If you have time to lend a hand, ask the person at the door. We always have tables to set or chairs to put away."
+							}
+						]
+					}
+				],
+				"codeForm": "blocks",
+				"sampleDefault": true
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -196,6 +234,166 @@
 		},
 		"variants": {
 			"layout": "stacked"
+		}
+	},
+	"reading-column": {
+		"variants": {
+			"layout": "reading",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Your first visit",
+			"heading": "Finding the hall",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The entrance faces Cedar Lane. Look for the blue sign by the garden gate."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "When you arrive"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Someone at the door will show you the coat hooks, a quiet spot and a place at the table."
+						}
+					]
+				}
+			]
+		}
+	},
+	"equal-columns": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		},
+		"props": {
+			"heading": "What can I bring to the repair workshop?",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A torn seam or a wobbly chair is a good place to start. Tell us what needs attention before you carry anything heavy to the hall."
+						}
+					]
+				}
+			]
+		}
+	},
+	"arabic-story": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "من نحن",
+			"heading": "مائدة في قلب الحي",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نلتقي يوم الأربعاء في قاعة الحي. تفتح الأبواب عند الظهر، ويمكنك أن تجلس معنا لتناول الغداء أو شرب الشاي."
+						}
+					]
+				}
+			]
+		}
+	},
+	"japanese-reading": {
+		"lang": "ja",
+		"variants": {
+			"layout": "reading"
+		},
+		"props": {
+			"eyebrow": "初めての方へ",
+			"heading": "みんなの食卓",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "毎週水曜日の正午から午後二時まで、公民館で一緒に昼ごはんを食べます。予約はいりません。"
+						}
+					]
+				}
+			]
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Doors open at noon on Wednesday",
+			"body": []
+		}
+	},
+	"body-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "No booking is needed for lunch. If you want to help set up, come half an hour early."
+						}
+					]
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": []
+		}
+	},
+	"check-list": {
+		"variants": {
+			"layout": "reading",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Before you come",
+			"eyebrow": "",
+			"body": [
+				{
+					"type": "check",
+					"items": [
+						[
+							{
+								"text": "Wear closed shoes and clothes you can move in."
+							}
+						],
+						[
+							{
+								"text": "Bring a water bottle."
+							}
+						],
+						[
+							{
+								"text": "Leave extra time for the walk from the bus stop."
+							}
+						]
+					]
+				}
+			]
 		}
 	}
 }

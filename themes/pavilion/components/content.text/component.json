@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "A heading beside the words, above them, or together in a centred reading column. Use paragraphs, subheadings, lists, quotes and links for longer stories and visitor information.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -25,7 +25,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Who we are and what we do",
+			"default": "A table for the neighbourhood",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,7 +68,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "We are a small, volunteer-run group that meets in the village hall. We started as a few neighbours who wanted somewhere to talk, and we still keep things simple."
+							"text": "Open Hands started with a borrowed pot and a few folding tables. Now we set a place for anyone who comes to Millbrook Community Hall on a Wednesday."
 						}
 					]
 				},
@@ -76,7 +76,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Anyone is welcome. You do not need to book, bring anything or explain why you came. If you would like to help, say hello to whoever is on the door."
+							"text": "Come in through the doors on Cedar Lane between noon and two. You can sit with us for lunch or take a seat by the window with a cup of tea."
 						}
 					]
 				},
@@ -84,7 +84,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "The hall has step-free access, an accessible toilet and a quiet room. Tell us in advance if there is anything else we can do to make a visit easier."
+							"text": "If you have time to lend a hand, ask the person at the door. We always have tables to set or chairs to put away."
 						}
 					]
 				}
@@ -135,6 +135,122 @@
 			]
 		}
 	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"text",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"text__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"text__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"text__eyebrow"
+								],
+								"part": "eyebrow",
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"text__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							}
+						],
+						"rules": {
+							"layout-default@desktop": {
+								"position": "sticky",
+								"top": "calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg))"
+							}
+						}
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"text__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"text__body"
+								],
+								"part": "body",
+								"text": {
+									"prop": "body",
+									"rich": true
+								}
+							}
+						]
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -174,6 +290,10 @@
 						{
 							"value": 5,
 							"label": "Text a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
 						}
 					]
 				}
@@ -184,6 +304,17 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"letterSpacing"
 			]
 		},
 		"heading": {
@@ -254,6 +385,9 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"reading": {
+					"label": "Centred reading column"
 				}
 			}
 		}
