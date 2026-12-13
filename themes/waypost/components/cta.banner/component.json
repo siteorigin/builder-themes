@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A full-width closing band, start-aligned: a short label, a heading and a line on what happens next, with one button and an optional text link. For requesting availability, arranging a viewing, asking about a tour or enquiring about a plot.",
+	"description": "Invite a specific next step with a full or inset band. Pair each button label with a destination. An unfinished button stays in the editor.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -26,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Plan a stay at Alder House",
+			"default": "Have dates in mind?",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us your dates and we will check the rooms. A request is not a booking: we reply to confirm what is available.",
+			"default": "Tell us when you would like to stay and how many people are coming. We will write back with the rooms and rates for those dates.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -75,7 +75,9 @@
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 90,
+			"description": "For example, “Request availability”. Choose the destination below to show the button on the site."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -88,19 +90,34 @@
 		},
 		"secondaryLabel": {
 			"type": "string",
-			"label": "Text link label",
+			"label": "Second action label",
 			"default": "",
-			"description": "A quieter second action, shown as a text link with an arrow.",
-			"group": "Actions"
+			"description": "If this is the only action, it becomes the main button.",
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"secondaryLink": {
 			"type": "link",
-			"label": "Text link destination",
+			"label": "Second destination",
 			"default": {
 				"type": "none",
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"secondButton": {
+			"type": "boolean",
+			"label": "Outline the second button",
+			"default": false,
+			"group": "Actions",
+			"description": "With two actions, replace the arrow link with an outlined button."
+		},
+		"inset": {
+			"type": "boolean",
+			"label": "Inset band",
+			"default": false,
+			"description": "Use the page content width with a clear margin on every side.",
+			"group": "Band"
 		}
 	},
 	"copyFields": [
@@ -159,7 +176,7 @@
 							"label": {
 								"$prop": "primaryLabel"
 							},
-							"appearance": "light",
+							"appearance": "primary",
 							"when": {
 								"$prop": "primaryLabel"
 							}
@@ -268,7 +285,7 @@
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Text link",
+			"label": "Second action",
 			"styleControls": [
 				"textStyle",
 				"fontSize",
@@ -278,7 +295,18 @@
 				"color",
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -286,16 +314,19 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "brand",
 			"options": {
+				"brand": {
+					"label": "Brand colour"
+				},
 				"default": {
-					"label": "Brand band"
+					"label": "Page background"
 				},
 				"muted": {
-					"label": "Soft band"
+					"label": "Soft background"
 				},
 				"inverse": {
-					"label": "Dark band"
+					"label": "Dark"
 				}
 			}
 		},
@@ -333,5 +364,169 @@
 				"primaryLabel": "Ask about this tour"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"cta",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"cta__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"cta__panel"
+						],
+						"part": "panel",
+						"rules": {
+							"base": {
+								"background": {
+									"token": "color.background"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							},
+							"tone-brand": {
+								"background": {
+									"token": "color.brand"
+								},
+								"color": {
+									"token": "color.on-brand"
+								}
+							},
+							"tone-muted": {
+								"background": {
+									"token": "color.surface-alt"
+								}
+							},
+							"tone-inverse": {
+								"background": {
+									"token": "color.inverse"
+								},
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"cta__copy"
+								],
+								"part": "content",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"cta__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.brand"
+												},
+												"textStyle": "text.eyebrow"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											},
+											"tone-brand": {
+												"color": {
+													"token": "color.on-brand"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"cta__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"cta__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												},
+												"textStyle": "text.lead"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse",
+													"alpha": 0.86
+												}
+											},
+											"tone-brand": {
+												"color": {
+													"token": "color.on-brand",
+													"alpha": 0.88
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }
