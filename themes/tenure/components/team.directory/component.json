@@ -63,29 +63,93 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every client works with a named planner from the first meeting onwards. Choose an area to see who advises on it.",
+			"default": "Get to know the people at the practice and the questions they work on. You can ask for someone by name when you contact the office.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"areaFilter": {
+			"type": "enum",
+			"label": "Filter by area",
+			"default": "auto",
+			"group": "Filter",
+			"description": "Available in a directory with at least two areas. The table and the list grouped by area show everyone.",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Buttons on wide screens, menu on phones"
+				},
+				{
+					"value": "menu",
+					"label": "Menu on all screens"
+				},
+				{
+					"value": "none",
+					"label": "No filter"
+				}
+			]
 		},
 		"filterLabel": {
 			"type": "string",
 			"label": "Filter label",
 			"default": "Area of focus",
-			"group": "Filter"
+			"group": "Filter",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "areaFilter",
+						"equals": "none"
+					}
+				}
+			]
 		},
 		"allLabel": {
 			"type": "string",
 			"label": "Show everyone label",
 			"default": "Everyone",
-			"group": "Filter"
+			"group": "Filter",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "areaFilter",
+						"equals": "none"
+					}
+				}
+			]
 		},
 		"countLabel": {
 			"type": "string",
 			"label": "Count",
 			"default": "Showing {count} of {total}",
 			"description": "{count} is how many are shown, {total} how many there are. Leave empty to hide it.",
-			"group": "Filter"
+			"group": "Filter",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "areaFilter",
+						"equals": "none"
+					}
+				}
+			]
+		},
+		"showAreas": {
+			"type": "boolean",
+			"label": "List areas under each name",
+			"group": "Filter",
+			"default": true,
+			"description": "In the directory and group photograph, show each person’s areas below their role and focus.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "together"
+					},
+					"value": false
+				}
+			]
 		},
 		"people": {
 			"type": "list",
@@ -113,7 +177,7 @@
 					"type": "string",
 					"label": "Areas of focus",
 					"default": "",
-					"description": "Separated by commas, such as Retirement, Pensions. Each area becomes a filter."
+					"description": "Separate areas with commas. Each distinct area becomes a choice in the filter or a heading in the grouped list."
 				},
 				"portrait": {
 					"type": "image",
@@ -371,10 +435,10 @@
 					"label": "Everyone in one picture"
 				},
 				"areas": {
-					"label": "By area: what, then who"
+					"label": "Grouped by area"
 				},
 				"table": {
-					"label": "Round a table, up to eight"
+					"label": "Around a table, up to eight people"
 				}
 			}
 		}

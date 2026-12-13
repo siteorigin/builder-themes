@@ -23,10 +23,11 @@
 
 	let {
 		eyebrow = 'Who you will work with',
-		heading = 'Three partners, and the team behind every plan',
+		heading = 'The people behind your plan',
 		headingLevel = 'h2',
-		lead = 'Every household works with one partner from the first conversation onwards. Our planners and paraplanners prepare the detail, and you will meet them too.',
+		lead = 'You work with one partner throughout. Meet the planners and colleagues who prepare for each conversation and follow up afterwards.',
 		people,
+		showBios = true,
 		rosterLabel = 'Also on the team',
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -40,7 +41,6 @@
 		class: className = ''
 	} = $props();
 
-	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	/** One level below the section's heading, or its level when the section shows none, so the outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	const list = $derived(Array.isArray(people) ? people : []);
@@ -128,9 +128,9 @@
 								</svelte:element>
 								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
 							</div>
-							{#if has(person.bio) || has(person.motto)}
+							{#if (showBios && has(person.bio)) || has(person.motto)}
 								<div class="team__more">
-									{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+									{#if showBios && has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
 									{#if has(person.motto)}<p data-so-text={so_text?.('people.motto', person.id)} class="team__motto">{person.motto}</p>{/if}
 								</div>
 							{/if}
@@ -162,7 +162,7 @@
 										{@render personName(person, 'team__link')}
 									</svelte:element>
 									{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__row-role">{person.role}</p>{/if}
-									{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__row-bio">{person.bio}</p>{/if}
+									{#if showBios && has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__row-bio">{person.bio}</p>{/if}
 									{#if has(person.motto)}<p data-so-text={so_text?.('people.motto', person.id)} class="team__row-motto">{person.motto}</p>{/if}
 								</div>
 							</li>
@@ -253,6 +253,10 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 
+	.team__lead:where(:first-child) {
+		margin-block-start: 0;
+	}
+
 	/* The principals. Every principal is a ruled entry by default: an ink rule over the list, a hairline under each,
 	   and in each a small 4:5 plate beside the name and role, with what they work on and their own line beneath. */
 	.team__grid {
@@ -300,7 +304,7 @@
 		color: var(--team-mat-ink);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		line-height: 1;
 		letter-spacing: var(--so-text-h3-tracking);
 	}
@@ -318,7 +322,7 @@
 	.team__name {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: balance;
@@ -399,7 +403,7 @@
 		color: var(--team-mat-ink);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-lead-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		line-height: 1;
 		letter-spacing: var(--so-text-h3-tracking);
 	}
@@ -414,7 +418,7 @@
 	.team__row-name {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-lead-size);
-		font-weight: var(--so-text-h3-weight);
+		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
@@ -448,7 +452,11 @@
 		text-decoration: none;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.18em;
-		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.team__name, .team__row-name) :global(.team__link) {
+			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
 	}
 	:where(.team__name, .team__row-name) :global(.team__link::before) {
 		content: '';
@@ -457,6 +465,7 @@
 	}
 	:where(.team__name, .team__row-name) :global(.team__link::after) {
 		content: '\00a0\2192';
+		content: '\00a0\2192' / '';
 		display: inline-block;
 		color: var(--team-mark);
 		font-family: var(--so-text-small-family);
@@ -466,6 +475,7 @@
 	}
 	:where(.team__name:dir(rtl), .team__row-name:dir(rtl)) :global(.team__link::after) {
 		content: '\00a0\2190';
+		content: '\00a0\2190' / '';
 	}
 	:where(.team__name, .team__row-name) :global(.team__link:where(:focus-visible)) {
 		outline: none;

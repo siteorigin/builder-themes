@@ -31,7 +31,9 @@
 		eyebrow = 'Our people',
 		heading = 'Find the right adviser',
 		headingLevel = 'h2',
-		lead = 'Every client works with a named planner from the first meeting onwards. Choose an area to see who advises on it.',
+		lead = 'Get to know the people at the practice and the questions they work on. You can ask for someone by name when you contact the office.',
+		areaFilter = 'auto',
+		showAreas,
 		filterLabel = 'Area of focus',
 		allLabel = 'Everyone',
 		countLabel = 'Showing {count} of {total}',
@@ -55,7 +57,8 @@
 	const PARAM = 'focus';
 	const uid = $props.id();
 
-	const list = $derived(Array.isArray(people) ? people : []);
+	// Keep a partly written entry in Edit, and never publish an empty profile link.
+	const list = $derived(Array.isArray(people) ? people.filter((person) => person && (so_editing || has(person.name))) : []);
 	/** Names sit one level below the section's heading, or take its level when the section shows none, so the outline skips none. */
 	const itemHeading = $derived.by(() => {
 		const level = Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2);
@@ -70,11 +73,14 @@
 	   own spacing. */
 	const unseen = $derived(!list.length && !so_editing);
 	const keyOf = (label) => label.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
-	const areasOf = (person) =>
-		(typeof person?.areas === 'string' ? person.areas : '')
-			.split(',')
-			.map((a) => a.trim())
-			.filter(Boolean);
+	function areasOf(person) {
+		const labels = new Map();
+		for (const word of String(person?.areas ?? '').split(/[,،，、]/)) {
+			const key = keyOf(word);
+			if (key && !labels.has(key)) labels.set(key, word.trim());
+		}
+		return [...labels.values()];
+	}
 	/** Each area once, in the order people first name it. */
 	const areas = $derived.by(() => {
 		const found = new Map();
@@ -93,9 +99,13 @@
 
 	let live = $state(false);
 	let chosen = $state('');
-	const active = $derived(live && areas.some((a) => a.key === chosen) ? chosen : '');
+	const canFilter = $derived(areaFilter !== 'none' && !byArea && !atTable && areas.length > 1 && areas.some((area) => peopleIn(area.key).length < list.length));
+	const listAreas = $derived(showAreas ?? !together);
+	const everyone = $derived(has(allLabel) ? allLabel : 'Everyone');
+	const filterName = $derived(has(filterLabel) ? filterLabel : has(heading) ? heading : 'Area of focus');
+	const active = $derived(live && canFilter && areas.some((a) => a.key === chosen) ? chosen : '');
 	const shown = $derived(active ? list.filter((p) => areasOf(p).some((a) => keyOf(a) === active)) : list);
-	const activeLabel = $derived(areas.find((area) => area.key === active)?.label ?? allLabel);
+	const activeLabel = $derived(areas.find((area) => area.key === active)?.label ?? everyone);
 	const count = $derived(
 		(typeof countLabel === 'string' ? countLabel : '').replaceAll('{count}', String(shown.length)).replaceAll('{total}', String(list.length))
 	);
@@ -118,14 +128,13 @@
 		}
 	}
 
-	const initials = (name) =>
-		(typeof name === 'string' ? name : '')
-			.split(/\s+/)
-			.filter(Boolean)
-			.map((w) => w[0])
-			.slice(0, 2)
-			.join('')
-			.toUpperCase();
+	/** Match the first and last initials used on the team grid, including names outside the Latin alphabet. */
+	function initials(name) {
+		const words = String(name ?? '').trim().split(/\s+/);
+		const first = Array.from(words[0])[0] ?? '';
+		const last = words.length > 1 ? (Array.from(words.at(-1))[0] ?? '') : '';
+		return (first + last).toUpperCase();
+	}
 </script>
 
 {#snippet faces(group)}
@@ -140,7 +149,7 @@
 					{/if}
 				</div>
 				<p class={['dir__name', so_o?.name]}>
-					{#if person.link?.href}<SoLink link={person.link} appearance="plain" card="span" class="dir__link">{person.name}</SoLink>{:else}{person.name}{/if}
+					{#if person.link?.href}<SoLink link={person.link} appearance="plain" card="span" class="dir__link" data-so-text={so_text?.('people.name', person.id)}>{person.name}</SoLink>{:else}<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>{/if}
 				</p>
 			</li>
 		{/each}
@@ -174,7 +183,7 @@
 	data-appear-stagger={so_stagger}
 	hidden={unseen}
 >
-	<div class={['dir__inner', so_o?.container]}>
+	<div class={['dir__inner', list.length === 1 && 'dir__inner--one', so_o?.container]}>
 		{#if !atTable && (has(eyebrow) || has(heading) || has(lead))}
 			<div class={['dir__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['dir__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -185,21 +194,21 @@
 			</div>
 		{/if}
 
-		{#if areas.length > 1 && !byArea && !atTable}
-			<div class={['dir__filter', so_o?.filter]}>
-				<p id={`${uid}-label`} class="dir__filter-label" data-so-text={so_text?.('filterLabel')}>{filterLabel}</p>
+		{#if canFilter}
+			<div class={['dir__filter', areaFilter === 'menu' && 'dir__filter--menu', so_o?.filter]}>
+				<p id={`${uid}-label`} class={['dir__filter-label', !has(filterLabel) && 'so-visually-hidden']} data-so-text={so_text?.('filterLabel')}>{filterName}</p>
 				<div class="dir__segments" role="group" aria-labelledby={`${uid}-label`}>
 					<button type="button" class="dir__segment" aria-pressed={active === ''} disabled={!live} onclick={() => choose('')}>
-						<span data-so-text={so_text?.('allLabel')}>{allLabel}</span>
+						<span data-so-text={so_text?.('allLabel')}>{everyone}</span>
 					</button>
 					{#each areas as area (area.key)}
 						<button type="button" class="dir__segment" aria-pressed={active === area.key} disabled={!live} onclick={() => choose(area.key)}>{area.label}</button>
 					{/each}
 				</div>
 				<label class="dir__select-wrap">
-					<span class="so-visually-hidden">{filterLabel}</span>
+					<span class="so-visually-hidden">{filterName}</span>
 					<select class="dir__select" disabled={!live} value={active} onchange={(e) => choose(e.currentTarget.value)}>
-						<option value="">{allLabel}</option>
+						<option value="">{everyone}</option>
 						{#each areas as area (area.key)}<option value={area.key}>{area.label}</option>{/each}
 					</select>
 				</label>
@@ -236,7 +245,7 @@
 					<li class={['dir__person', together && !shown.includes(person) && 'dir__person--quiet', so_o?.person]} hidden={!together && !shown.includes(person)}>
 						<div class={['dir__portrait', so_o?.portrait]}>
 							{#if has(person.portrait)}
-								<SoImage image={person.portrait} sizes={plates ? '(min-width: 768px) 88px, 80px' : together ? '(min-width: 1024px) 34vw, (min-width: 560px) 50vw, 60vw' : '(min-width: 1024px) 280px, (min-width: 560px) 45vw, 96px'} class="dir__image" fallbackAlt={person.name} />
+								<SoImage image={{ ...person.portrait, alt: '' }} sizes={plates ? '(min-width: 768px) 88px, 80px' : together ? '(min-width: 1024px) 34vw, (min-width: 560px) 50vw, 60vw' : '(min-width: 1024px) 280px, (min-width: 560px) 45vw, 96px'} class="dir__image" />
 							{:else}
 								<span class="dir__initials" aria-hidden="true">{initials(person.name)}</span>
 							{/if}
@@ -251,7 +260,7 @@
 							{/if}
 							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['dir__role', so_o?.role]}>{person.role}</p>{/if}
 							{#if has(person.focus)}<p data-so-text={so_text?.('people.focus', person.id)} class={['dir__focus', so_o?.focus]}>{person.focus}</p>{/if}
-							{#if areasOf(person).length}
+							{#if listAreas && areasOf(person).length}
 								<p class="dir__areas" data-so-text={so_text?.('people.areas', person.id)}>{areasOf(person).join(', ')}</p>
 							{/if}
 						</div>
@@ -323,6 +332,10 @@
 		color: var(--dir-quiet);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
+	}
+
+	.dir__lead:where(:first-child) {
+		margin-block-start: 0;
 	}
 
 	/* The filter: a ruled row of areas, the chosen one underlined in the brand colour; a select on phones. */
@@ -403,7 +416,6 @@
 		background-repeat: no-repeat;
 	}
 	.dir__select:where(:dir(rtl)) {
-		padding-inline: calc(var(--so-space-sm) * 2 + 0.75rem) var(--so-space-sm);
 		background-position:
 			var(--so-space-sm) 50%,
 			calc(var(--so-space-sm) + 0.375rem) 50%;
@@ -411,6 +423,7 @@
 	@media (forced-colors: active) {
 		.dir__select {
 			appearance: auto;
+			background-image: none;
 			padding-inline-end: var(--so-space-sm);
 		}
 	}
@@ -421,11 +434,16 @@
 		font-variant-numeric: tabular-nums;
 	}
 	@media (min-width: 768px) {
-		.dir__segments {
+		.dir__segments:where(:not(.dir__filter--menu *)) {
 			display: flex;
 		}
-		.dir__select-wrap {
+		.dir__select-wrap:where(:not(.dir__filter--menu *)) {
 			display: none;
+		}
+		:where(.dir__filter--menu) .dir__select-wrap {
+			flex: 0 1 22rem;
+			order: 0;
+			min-width: 0;
 		}
 	}
 
@@ -450,6 +468,8 @@
 	}
 	.dir__portrait {
 		position: relative;
+		container-type: inline-size;
+		width: 100%;
 		display: grid;
 		place-items: center;
 		aspect-ratio: 4 / 5;
@@ -466,7 +486,7 @@
 	.dir__initials {
 		color: var(--dir-quiet);
 		font-family: var(--so-font-display);
-		font-size: var(--so-text-stat-size);
+		font-size: min(var(--so-text-stat-size), 38cqi);
 		line-height: 1;
 	}
 	.dir__name {
@@ -485,6 +505,7 @@
 	}
 	:where(.dir__name) :global(.dir__link::after) {
 		content: '\00a0\2192';
+		content: '\00a0\2192' / '';
 		display: inline-block;
 		color: var(--dir-mark);
 		font-family: var(--so-text-small-family);
@@ -493,6 +514,7 @@
 	}
 	:where(.dir__name:dir(rtl)) :global(.dir__link::after) {
 		content: '\00a0\2190';
+		content: '\00a0\2190' / '';
 	}
 	:where(.dir__name) :global(.dir__link:where(:focus-visible)) {
 		outline: none;
@@ -667,9 +689,6 @@
 		outline-offset: -3px;
 		box-shadow: inset 0 0 0 5px var(--so-color-background);
 	}
-	.dir__areas:where(.dir--together .dir__areas) {
-		display: none;
-	}
 	@media (prefers-reduced-motion: reduce) {
 		:where(.dir--together .dir__person) :global(.dir__image) {
 			transition: none;
@@ -731,6 +750,27 @@
 		}
 	}
 
+	/* A practice of one. With no one else to filter for, set the portrait next to the introduction. */
+	@media (min-width: 768px) {
+		.dir__inner--one:where(:has(.dir__intro)) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.dir__inner--one) .dir__people {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.dir__inner--one .dir__people:not(.dir__people--plates)) .dir__person {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+			grid-template-rows: auto;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.dir__inner--one .dir__people:not(.dir__people--plates)) .dir__words {
+			display: block;
+		}
+	}
+
 	/* At a table: its edge is drawn, and each portrait sits across that edge as a person does, names on the outside. */
 	.dir--table {
 		padding-block: var(--so-space-lg) var(--so-space-section);
@@ -770,6 +810,7 @@
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-sm);
 		width: var(--dir-seat);
+		max-width: 100%;
 		text-align: center;
 	}
 	.dir__portrait:where(.dir__seat .dir__portrait) {
@@ -807,7 +848,7 @@
 		padding-block: calc(var(--dir-lap) + var(--so-space-xl));
 		padding-inline: var(--so-space-lg);
 		border: 1px solid var(--dir-mark);
-		border-radius: 10rem;
+		border-radius: var(--so-radius-pill);
 		text-align: center;
 	}
 	.dir__heading:where(.dir__top .dir__heading) {
@@ -820,15 +861,18 @@
 		text-wrap: balance;
 	}
 	@media (min-width: 768px) {
+		:where(.dir--table) .dir__inner {
+			container-type: inline-size;
+		}
 		.dir__table {
-			--dir-seat: 13rem;
+			--dir-seat: min(13rem, calc((92cqi - 2 * var(--so-space-sm)) / 3));
 			--dir-clear: var(--so-space-xs);
+		}
+		.dir__table:where(:has(.dir__seat:nth-child(4))) {
+			--dir-seat: min(13rem, calc((92cqi - 3 * var(--so-space-sm)) / 4));
 		}
 		.dir__seats {
 			padding-inline: 4%;
-		}
-		.dir__top {
-			border-radius: 18rem;
 		}
 		.dir__heading:where(.dir__top .dir__heading) {
 			font-size: var(--so-text-h1-size);

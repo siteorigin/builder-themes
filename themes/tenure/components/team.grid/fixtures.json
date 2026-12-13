@@ -1247,5 +1247,797 @@
 				}
 			}
 		}
+	},
+	"whole-practice": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"heading": "The whole practice",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Planner",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					},
+					"principal": true,
+					"motto": "I always ask what brought you here today.",
+					"bio": "Planning a retirement date."
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Client support",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					},
+					"principal": true,
+					"motto": "A short answer helps you ask the next question.",
+					"bio": "Helping clients keep in touch."
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Partner",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					},
+					"principal": true,
+					"motto": "Bring the papers you already have.",
+					"bio": "Work and the family business."
+				},
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-5",
+					"name": "Grace Adeyemi",
+					"role": "Planner",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-6",
+					"name": "Tomasz Nowak",
+					"role": "Client support",
+					"portrait": {
+						"assetId": "@media:p-tomasz-nowak",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/tomasz-nowak"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-7",
+					"name": "Fiona Calder",
+					"role": "Partner",
+					"portrait": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/fiona-calder"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-8",
+					"name": "Hugo Ferreira",
+					"role": "Financial planner",
+					"portrait": {
+						"assetId": "@media:p-hugo-ferreira",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/hugo-ferreira"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-9",
+					"name": "Ines Moreau",
+					"role": "Planner",
+					"portrait": {
+						"assetId": "@media:p-ines-moreau",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/ines-moreau"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-10",
+					"name": "Kwame Mensah",
+					"role": "Client support",
+					"portrait": {
+						"assetId": "@media:p-kwame-mensah",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/kwame-mensah"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-11",
+					"name": "Joanna Wright",
+					"role": "Partner",
+					"portrait": {
+						"assetId": "@media:p-joanna-wright",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/joanna-wright"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-12",
+					"name": "Luis Ortega",
+					"role": "Financial planner",
+					"portrait": {
+						"assetId": "@media:p-luis-ortega",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/luis-ortega"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-13",
+					"name": "Catherine Ashby",
+					"role": "Planner",
+					"portrait": {
+						"assetId": "@media:p-catherine-ashby",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/catherine-ashby"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-14",
+					"name": "Benedict Oyelaran",
+					"role": "Client support",
+					"portrait": {
+						"assetId": "@media:p-benedict-oyelaran",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/benedict-oyelaran"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-15",
+					"name": "Hannah Lowe",
+					"role": "Partner",
+					"portrait": {
+						"assetId": "@media:p-hannah-lowe",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/hannah-lowe"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-16",
+					"name": "David Chen",
+					"role": "Financial planner",
+					"portrait": {
+						"assetId": "@media:p-david-chen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/david-chen"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				}
+			]
+		}
+	},
+	"colleagues-only": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "roster"
+		},
+		"props": {
+			"heading": "In the office",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-5",
+					"name": "Grace Adeyemi",
+					"role": "Planner",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				}
+			],
+			"rosterLabel": ""
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"props": {
+			"eyebrow": "مكتبنا",
+			"heading": "تعرّف على فريق العمل",
+			"lead": "",
+			"rosterLabel": "فريق المكتب",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "سلمى عبد الرحمن",
+					"role": "شريكة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					},
+					"principal": true,
+					"motto": "نبدأ دائماً بما هو مهم لك.",
+					"bio": "التخطيط بعد التقاعد"
+				},
+				{
+					"id": "item-2",
+					"name": "عمر مصطفى",
+					"role": "مستشار",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": "العمل مع العائلات"
+				},
+				{
+					"id": "item-3",
+					"name": "مريم عادل",
+					"role": "شريكة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": "تسليم العمل للجيل التالي"
+				}
+			]
+		}
+	},
+	"arabic-voices": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "voices"
+		},
+		"props": {
+			"eyebrow": "مكتبنا",
+			"heading": "تعرّف على فريق العمل",
+			"lead": "",
+			"rosterLabel": "فريق المكتب",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "سلمى عبد الرحمن",
+					"role": "شريكة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					},
+					"principal": true,
+					"motto": "نبدأ دائماً بما هو مهم لك.",
+					"bio": "التخطيط بعد التقاعد"
+				},
+				{
+					"id": "item-2",
+					"name": "عمر مصطفى",
+					"role": "مستشار",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": "العمل مع العائلات"
+				},
+				{
+					"id": "item-3",
+					"name": "مريم عادل",
+					"role": "شريكة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": "تسليم العمل للجيل التالي"
+				}
+			]
+		}
+	},
+	"one-voice": {
+		"variants": {
+			"tone": "default",
+			"layout": "voices"
+		},
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Planner",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					},
+					"principal": true,
+					"motto": "I always ask what brought you here today.",
+					"bio": "Planning a retirement date."
+				}
+			]
+		}
+	},
+	"no-quotes": {
+		"variants": {
+			"tone": "default",
+			"layout": "voices"
+		},
+		"props": {
+			"heading": "The people at the office",
+			"eyebrow": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-5",
+					"name": "Grace Adeyemi",
+					"role": "Planner",
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-6",
+					"name": "Tomasz Nowak",
+					"role": "Client support",
+					"portrait": {
+						"assetId": "@media:p-tomasz-nowak",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/tomasz-nowak"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-7",
+					"name": "Fiona Calder",
+					"role": "Partner",
+					"portrait": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/fiona-calder"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				}
+			]
+		}
+	},
+	"names-without-pictures": {
+		"variants": {
+			"tone": "muted",
+			"layout": "names"
+		},
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Planner",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					},
+					"principal": true,
+					"motto": "I always ask what brought you here today.",
+					"bio": "Planning a retirement date."
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Client support",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					},
+					"principal": true,
+					"motto": "A short answer helps you ask the next question.",
+					"bio": "Helping clients keep in touch."
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Partner",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					},
+					"principal": true,
+					"motto": "Bring the papers you already have.",
+					"bio": "Work and the family business."
+				},
+				{
+					"id": "item-4",
+					"name": "Owen Price",
+					"role": "Financial planner",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-5",
+					"name": "Grace Adeyemi",
+					"role": "Planner",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				},
+				{
+					"id": "item-6",
+					"name": "Tomasz Nowak",
+					"role": "Client support",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/tomasz-nowak"
+					},
+					"principal": false,
+					"motto": "",
+					"bio": ""
+				}
+			]
+		}
+	},
+	"short-biographies": {
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "The partners",
+			"people": [
+				{
+					"id": "p-1",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"name": "Eleanor Harrow",
+					"role": "Founding partner, financial planner",
+					"principal": true,
+					"motto": "I would rather you understood your plan than admired it.",
+					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				},
+				{
+					"id": "p-2",
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": ""
+					},
+					"name": "Samuel Lane",
+					"role": "Partner, pensions and retirement income",
+					"principal": true,
+					"motto": "The best plan is the one you can still follow in twenty years.",
+					"bio": "Samuel helps business owners and employees turn pension savings into an income that lasts.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/2"
+					}
+				},
+				{
+					"id": "p-3",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"name": "Mira Desai",
+					"role": "Partner, estates and family planning",
+					"principal": true,
+					"motto": "Most of my work is helping families talk to each other.",
+					"bio": "Mira plans with clients for what they will pass on, alongside their solicitors and accountants.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/3"
+					}
+				}
+			],
+			"showBios": false,
+			"lead": ""
+		}
+	},
+	"one-wide-portrait": {
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Meet Eleanor",
+			"lead": "",
+			"people": [
+				{
+					"id": "p-1",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"name": "Eleanor Harrow",
+					"role": "Founding partner, financial planner",
+					"principal": true,
+					"motto": "I would rather you understood your plan than admired it.",
+					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				}
+			],
+			"showBios": true
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:principalPictureShare": 7
+				}
+			},
+			"portrait": {
+				"base": {
+					"objectPosition": "50% 15%"
+				}
+			}
+		}
+	},
+	"one-narrow-portrait": {
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "p-1",
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"name": "Eleanor Harrow",
+					"role": "Founding partner, financial planner",
+					"principal": true,
+					"motto": "I would rather you understood your plan than admired it.",
+					"bio": "Eleanor works with families planning retirement and the years after it, and has led the firm since its first day.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people/1"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:principalPictureShare": 4
+				}
+			}
+		}
 	}
 }
