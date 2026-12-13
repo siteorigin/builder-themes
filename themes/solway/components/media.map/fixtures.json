@@ -73,7 +73,8 @@
 			"longitude": "-2.5898"
 		},
 		"variants": {
-			"tone": "card"
+			"tone": "muted",
+			"layout": "wide"
 		}
 	},
 	"missing-longitude": {
