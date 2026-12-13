@@ -51,7 +51,7 @@
 	const storeTitle = $derived(source === 'collection' && useCollectionTitle && has(grid.title));
 	const index = $derived(variant_layout === 'index');
 	const covers = $derived(imageShape !== 'none' && grid.products.some(item => item.featuredImage));
-	let list;
+	let list = $state();
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
 	const cardLevel = $derived(storeTitle || has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 
