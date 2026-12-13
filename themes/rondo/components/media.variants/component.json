@@ -2,7 +2,7 @@
 	"componentId": "media.variants",
 	"contractVersion": 1,
 	"name": "Variants",
-	"description": "Show a series in one fixed frame. Choose a name to change the picture, with a sentence each for what changes and what stays. Use matching front views for book covers, packaging or screens.",
+	"description": "Switch between editions of the same design in a fixed frame, or line up the set. Give the work a name, then say what changes and what stays the same.",
 	"category": "media",
 	"tags": [
 		"variants",
@@ -64,7 +64,8 @@
 					"type": "string",
 					"label": "Name",
 					"default": "New variant",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 96
 				},
 				"image": {
 					"type": "image",
@@ -116,6 +117,59 @@
 			"default": "Keep the cobalt, the lime and the trim size.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"initialItem": {
+			"type": "number",
+			"label": "Open on artwork",
+			"default": 1,
+			"min": 1,
+			"max": 6,
+			"step": 1,
+			"description": "The first picture is 1. Empty pictures are skipped and a shorter series opens on its final artwork.",
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "lineup"
+					}
+				}
+			]
+		},
+		"tabLabel": {
+			"type": "string",
+			"label": "Selector name",
+			"description": "Names the choices for screen readers when the heading is empty.",
+			"default": "Variants",
+			"maxLength": 80,
+			"group": "Labels",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "lineup"
+					}
+				}
+			]
+		},
+		"fallbackLabel": {
+			"type": "string",
+			"label": "Unnamed artwork",
+			"description": "Used with a number if a choice has no name.",
+			"default": "Variant",
+			"maxLength": 32,
+			"group": "Labels",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "lineup"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -288,7 +342,11 @@
 			"list": "items",
 			"styleControls": [
 				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"rules": {
@@ -334,6 +392,38 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Presentation",
+			"prop": "variant_layout",
+			"default": "names",
+			"options": {
+				"names": {
+					"label": "Switch by name"
+				},
+				"thumbnails": {
+					"label": "Switch by thumbnail"
+				},
+				"lineup": {
+					"label": "Side by side"
+				}
+			}
+		},
+		"format": {
+			"label": "Frame",
+			"prop": "variant_format",
+			"default": "book",
+			"options": {
+				"book": {
+					"label": "Book cover"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"wide": {
+					"label": "Widescreen"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -371,5 +461,8 @@
 				"stays": "Keep the bird, the name and the slant."
 			}
 		}
+	],
+	"clippedPictures": [
+		"image"
 	]
 }
