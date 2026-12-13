@@ -13,6 +13,9 @@ import { CATALOGUE_PICTURE_LIMITS, type CatalogueIndex } from '@catalogue/catalo
 import { captureFile, coverFile, coverPixels, type KitCapture, type KitCover } from '@catalogue/content';
 import { CAPTURES_INDEX, COVERS_INDEX, writeCaptures, writeCovers } from '@builder-scripts/packs/previews';
 import { verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
+import { designKey, type Design } from '@builder/renderer/src/lib/design-gallery';
+import { designDiscovery, sortDesigns } from '@builder/renderer/src/lib/design-order';
+import { catalogueEntries } from '@catalogue/theme-catalogue';
 import { trustPackKeyForTests } from '@builder/main/packs/signing';
 import { extractEntries, readZipEntries } from '@builder/main/unzip';
 import { zipEntries } from '@builder/main/zip';
@@ -22,7 +25,7 @@ import { packRelease, signingKey, testKey, type SigningKey } from '../shared/sop
 import { themeAttestations } from '../shared/static-html';
 import {
   CATALOGUE_TEST_KEY_ID,
-  type Debuts,
+  type Editorial,
   type IndexDetails,
   IMMUTABLE_CACHE,
   INDEX_CACHE,
@@ -482,31 +485,27 @@ describe('the index', () => {
     expect(listed.offers.renders).toEqual(rebuilt.release.offers.renders);
   });
 
-  it('dates each theme and kit once: kept across releases, from the reviewed debuts when the index has none, and from a new kit\'s release', async () => {
-    const s = await stage((await releaseRun()).dir);
-    const debuts: Debuts = { foundation: { firstPublishedAt: '2026-11-01T00:00:00Z', kits: { business: '2026-11-02T00:00:00Z' } } };
-    const first = publish(null, [s], [], NOW, { debuts });
-    // A date the index has wins over a reviewed one.
-    const reseeded = publish(first.read, [], [], LATER, { debuts: { foundation: { firstPublishedAt: '2026-10-01T00:00:00Z', kits: { business: '2026-10-02T00:00:00Z' } } } });
-    expect(reseeded.read.index.themes[0].firstPublishedAt).toBe('2026-11-01T00:00:00Z');
-    expect(reseeded.read.index.themes[0].kitDebuts![0]).toEqual({ kit: 'business', firstPublishedAt: '2026-11-02T00:00:00Z' });
-    const t = first.read.index.themes[0];
-    expect(t.firstPublishedAt).toBe('2026-11-01T00:00:00Z');
-    expect(t.kitDebuts).toEqual([
-      { kit: 'business', firstPublishedAt: '2026-11-02T00:00:00Z' },
-      { kit: 'studio', firstPublishedAt: s.release.publishedAt },
-      { kit: 'journal', firstPublishedAt: s.release.publishedAt }
-    ]);
-    // A later release, with a kit of its own and without journal: the dates the index has stay, the new kit takes the
-    // release's, and journal, no longer offered, loses its date.
+  /** `s`'s next release: a kit of its own (`shop`), and without journal. */
+  const withShop = (s: StagedRelease): StagedRelease => {
     const newer = later(s, NEWER, 'e');
     const kits = [...newer.release.offers.siteKits.filter((k) => k.id !== 'journal'), { ...newer.release.offers.siteKits[0], id: 'shop' }];
     const offers = { ...newer.release.offers, siteKits: kits, covers: newer.release.offers.covers.filter((c) => c.kit !== 'journal'), renders: newer.release.offers.renders!.filter((r) => r.kit !== 'journal') };
-    const second = publish(first.read, [{ ...newer, release: { ...newer.release, offers } }], [], LATER, { debuts: {} });
-    const u = second.read.index.themes[0];
-    expect(u.firstPublishedAt).toBe('2026-11-01T00:00:00Z');
+    return { ...newer, release: { ...newer.release, offers } };
+  };
+
+  it('dates each theme and kit once: kept across releases, and a new kit from its release', async () => {
+    const s = await stage((await releaseRun()).dir);
+    const first = publish(null, [s]);
+    const t = first.read.index.themes[0];
+    expect(t.firstPublishedAt).toBe(s.release.publishedAt);
+    expect(t.rating).toBeUndefined();
+    expect(t.kitDebuts).toEqual(['business', 'studio', 'journal'].map((kit) => ({ kit, firstPublishedAt: s.release.publishedAt })));
+    // A later release, with a kit of its own and without journal: the dates the index has stay, the new kit takes the
+    // release's, and journal, no longer offered, loses its date.
+    const u = publish(first.read, [withShop(s)], [], LATER).read.index.themes[0];
+    expect(u.firstPublishedAt).toBe(s.release.publishedAt);
     expect(u.kitDebuts).toEqual([
-      { kit: 'business', firstPublishedAt: '2026-11-02T00:00:00Z' },
+      { kit: 'business', firstPublishedAt: s.release.publishedAt },
       { kit: 'studio', firstPublishedAt: s.release.publishedAt },
       { kit: 'shop', firstPublishedAt: '2026-12-16T06:00:00Z' }
     ]);
@@ -528,10 +527,68 @@ describe('the index', () => {
     fine.themes[0].releases[0].publishedAt = '2026-12-09T06:00:00.250Z';
     const kept = nextIndex(fine, [newer], [], LATER);
     expect(kept.index.themes[0].kitDebuts!.map((d) => d.firstPublishedAt)).toEqual(['2026-12-09T06:00:00.250Z', '2026-12-09T06:00:00.250Z', '2026-12-09T06:00:00.250Z']);
-    // A reviewed date that is not one stands for nothing.
-    const bad = nextIndex(undated, [], [], LATER, undefined, { debuts: { foundation: { firstPublishedAt: '2026-02-30T00:00:00Z', kits: { business: '2026-11-02T00:00:00.1Z' } } } });
-    expect(bad.index.themes[0].firstPublishedAt).toBe(s.release.publishedAt);
-    expect(bad.index.themes[0].kitDebuts![0].firstPublishedAt).toBe(s.release.publishedAt);
+  });
+
+  it('puts each theme\'s rating and launch date in the index, with the kits it launched with, and moves them at a renewal', async () => {
+    const s = await stage((await releaseRun()).dir);
+    const launch = '2026-11-01T00:00:00Z';
+    const editorial: Editorial = { foundation: { rating: 8.91, launchedAt: launch } };
+    const first = publish(null, [s], [], NOW, { editorial });
+    const t = first.read.index.themes[0];
+    expect(t.rating).toBe(8.91);
+    expect(t.firstPublishedAt).toBe(launch);
+    expect(t.kitDebuts).toEqual(['business', 'studio', 'journal'].map((kit) => ({ kit, firstPublishedAt: launch })));
+    // A later release adds shop: the kits the theme launched with keep its date, and shop takes its release's.
+    const second = publish(first.read, [withShop(s)], [], LATER, { editorial });
+    const shop = { kit: 'shop', firstPublishedAt: '2026-12-16T06:00:00Z' };
+    expect(second.read.index.themes[0].kitDebuts).toEqual([{ kit: 'business', firstPublishedAt: launch }, { kit: 'studio', firstPublishedAt: launch }, shop]);
+    // Only the values change, and a renewal publishes them: the theme and the kits it launched with take the new date,
+    // shop keeps its own, the releases are as they were, and the index is all there is to upload.
+    const moved = '2026-11-20T00:00:00.500Z';
+    const RENEWED = new Date('2026-12-20T06:00:00Z');
+    const renewed = publish(second.read, [], [], RENEWED, { editorial: { foundation: { rating: 7.5, launchedAt: moved } } });
+    const r = renewed.read.index.themes[0];
+    expect(renewed.read.index.sequence).toBe(second.read.index.sequence + 1);
+    expect(r.releases).toEqual(second.read.index.themes[0].releases);
+    expect(r.rating).toBe(7.5);
+    expect(r.firstPublishedAt).toBe(moved);
+    expect(r.kitDebuts).toEqual([{ kit: 'business', firstPublishedAt: moved }, { kit: 'studio', firstPublishedAt: moved }, shop]);
+    expect([...renewed.next.added, ...renewed.next.enriched]).toEqual([]);
+    expect(writeOutput(temp('so-cat-out-'), renewed.file, []).plan.map((u) => u.key)).toEqual(['index.json']);
+    // A theme with no entry, or a renewal given none, keeps what the index has.
+    expect(publish(renewed.read, [], [], RENEWED, { editorial: {} }).read.index.themes).toEqual(renewed.read.index.themes);
+    expect(publish(renewed.read, [], [], RENEWED).read.index.themes).toEqual(renewed.read.index.themes);
+    // A launch date at the instant a later release added a kit is refused: every index after would take that kit for
+    // one the theme launched with.
+    expect(() => nextIndex(renewed.read.index, [], [], RENEWED, undefined, { editorial: { foundation: { rating: 7.5, launchedAt: '2026-12-16T06:00:00.000Z' } } })).toThrow(
+      /launches foundation at 2026-12-16T06:00:00.000Z, the date a later release added its kit "shop"/
+    );
+  });
+
+  it('sets two themes released in one run apart under the Builder\'s Newest order by their launch dates', async () => {
+    const s = await stage((await releaseRun()).dir);
+    const sha = 'f'.repeat(64);
+    const other: StagedRelease = {
+      ...s,
+      theme: { ...s.theme, id: 'other', name: 'Other' },
+      release: { ...s.release, digest: sha, archive: { ...s.release.archive, url: `${BASE}releases/other/${s.release.version}/${sha}.sopack`, sha256: sha } }
+    };
+    const app = { version: '99.0.0', format: s.release.compatibility.format, schemaVersion: s.release.compatibility.schemaVersion };
+    /** The themes of the index `editorial` makes, in the Builder's Newest order of their designs, each theme once. */
+    const newest = (editorial?: Editorial) => {
+      const { index } = publish(null, [s, other], [], NOW, { editorial }).read;
+      const entries = catalogueEntries(index, app, NOW, { packs: [], committed: new Set() });
+      const discovery = designDiscovery({ themes: entries, featured: index.featured ?? [], revoked: index.revoked });
+      const designs = entries.flatMap((t) =>
+        t.releases[0].offers.siteKits.map((k) => ({ key: designKey(t.id, k.id), theme: { id: t.id, name: t.name, choice: { kind: 'catalogue' } }, kit: { id: k.id, name: k.name } }) as unknown as Design)
+      );
+      return [...new Set(sortDesigns(designs, 'newest', discovery).map((d) => d.theme.id))];
+    };
+    // Released together, undated by hand: the same date, so index order.
+    expect(newest()).toEqual(['foundation', 'other']);
+    // The later launch leads, against index order; swapped, the other way.
+    expect(newest({ foundation: { rating: 9, launchedAt: '2026-12-01T00:00:00Z' }, other: { rating: 9, launchedAt: '2026-12-02T00:00:00Z' } })).toEqual(['other', 'foundation']);
+    expect(newest({ foundation: { rating: 9, launchedAt: '2026-12-02T00:00:00Z' }, other: { rating: 9, launchedAt: '2026-12-01T00:00:00Z' } })).toEqual(['foundation', 'other']);
   });
 
   it('leads with the featured designs in their order, left as published when none are given, and leaves out one no release offers', async () => {
