@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "A strip of pictures of one ratio that scrolls sideways and stops at each one, with a caption under every picture, a count and Previous and Next buttons. Show three, two or one at a time; a picture can link to a page.",
+	"description": "A row of photographs, drawings or prints. Scroll one, two or three at a time with a caption under each picture. Choose a shared crop or keep every edge of the work.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -23,11 +23,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": ""
 		},
 		"headingLevel": {
@@ -65,6 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -79,11 +82,13 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "Describe the view. If the slide links to a project, name it in the alternative text or caption."
 				},
 				"caption": {
 					"type": "string",
 					"label": "Caption",
+					"maxLength": 300,
 					"default": ""
 				},
 				"link": {
@@ -102,7 +107,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Project title, place, year",
+					"caption": "The walk out at low tide",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -114,7 +119,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Project title, place, year",
+					"caption": "Wind off the channel",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -126,7 +131,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Project title, place, year",
+					"caption": "The harbour wall",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -138,7 +143,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Project title, place, year",
+					"caption": "A break in the clouds",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -150,7 +155,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Project title, place, year",
+					"caption": "Last light on the steps",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -159,7 +164,8 @@
 			],
 			"max": 24,
 			"titleField": "caption",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "A slide awaiting a picture stays in the editor. A caption with a link, or a set of captions with no pictures, can stand alone."
 		}
 	},
 	"copyFields": [
@@ -269,6 +275,15 @@
 				"rowGap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -313,6 +328,15 @@
 			],
 			"list": "slides"
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Image frame",
+			"styleControls": [
+				"background",
+				"radius"
+			],
+			"list": "slides"
+		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
@@ -333,7 +357,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "slides"
 		}
 	},
 	"variantAxes": {
@@ -343,7 +368,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -368,6 +393,22 @@
 					"label": "One at a time"
 				}
 			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
+				}
+			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

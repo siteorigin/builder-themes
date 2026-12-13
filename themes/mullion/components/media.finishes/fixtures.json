@@ -286,14 +286,6 @@
 			"tone": "inverse"
 		}
 	},
-	"empty": {
-		"props": {
-			"heading": "Red Galley",
-			"lead": "One colour carries the wall, so one lamp can carry the room.",
-			"note": "Concept interior, 2026. Interior design: Stillform",
-			"finishes": []
-		}
-	},
 	"long-copy": {
 		"props": {
 			"heading": "A one-wall kitchen seen from the sofa in a top-floor flat",
@@ -454,6 +446,359 @@
 					"maxWidth": "14em"
 				}
 			}
+		}
+	},
+	"no-samples": {
+		"props": {
+			"heading": "Red Galley",
+			"lead": "One colour carries the wall, so one lamp can carry the room.",
+			"note": "Concept interior, 2026. Interior design: Stillform",
+			"finishes": []
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"finishes": [],
+			"note": ""
+		}
+	},
+	"samples": {
+		"variants": {
+			"layout": "samples",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Red Galley",
+			"lead": "One colour carries the wall, so one lamp can carry the room.",
+			"note": "Concept interior, 2026. Interior design: Stillform",
+			"finishes": [
+				{
+					"id": "f1",
+					"image": {
+						"assetId": "@media:in-finish-lacquer",
+						"alt": "Oxblood lacquer"
+					},
+					"name": "Oxblood lacquer, the doors",
+					"share": 62
+				},
+				{
+					"id": "f2",
+					"image": {
+						"assetId": "@media:in-finish-terrazzo",
+						"alt": "White terrazzo"
+					},
+					"name": "Terrazzo, the worktop",
+					"share": 8
+				},
+				{
+					"id": "f3",
+					"image": {
+						"assetId": "@media:in-finish-oak",
+						"alt": "Oak"
+					},
+					"name": "Oak, the floor",
+					"share": 28
+				},
+				{
+					"id": "f4",
+					"image": {
+						"assetId": "@media:in-finish-cobalt",
+						"alt": "Cobalt"
+					},
+					"name": "Cobalt, one lamp",
+					"share": 2
+				},
+				{
+					"id": "f5",
+					"name": "Brass, handle",
+					"image": {
+						"assetId": "@media:in-finish-brass",
+						"alt": "Brushed brass"
+					},
+					"share": 0.5
+				},
+				{
+					"id": "f6",
+					"name": "Linen, blind",
+					"image": {
+						"assetId": "@media:in-finish-linen",
+						"alt": "A fold of linen"
+					},
+					"share": 3
+				}
+			]
+		}
+	},
+	"six-shares": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Red Galley",
+			"lead": "One colour carries the wall, so one lamp can carry the room.",
+			"note": "Concept interior, 2026. Interior design: Stillform",
+			"finishes": [
+				{
+					"id": "f1",
+					"image": {
+						"assetId": "@media:in-finish-lacquer",
+						"alt": "Oxblood lacquer"
+					},
+					"name": "Oxblood lacquer, the doors",
+					"share": 62
+				},
+				{
+					"id": "f2",
+					"image": {
+						"assetId": "@media:in-finish-terrazzo",
+						"alt": "White terrazzo"
+					},
+					"name": "Terrazzo, the worktop",
+					"share": 8
+				},
+				{
+					"id": "f3",
+					"image": {
+						"assetId": "@media:in-finish-oak",
+						"alt": "Oak"
+					},
+					"name": "Oak, the floor",
+					"share": 28
+				},
+				{
+					"id": "f4",
+					"image": {
+						"assetId": "@media:in-finish-cobalt",
+						"alt": "Cobalt"
+					},
+					"name": "Cobalt, one lamp",
+					"share": 2
+				},
+				{
+					"id": "f5",
+					"name": "Brass, handle",
+					"image": {
+						"assetId": "@media:in-finish-brass",
+						"alt": "Brushed brass"
+					},
+					"share": 0.5
+				},
+				{
+					"id": "f6",
+					"name": "Linen, blind",
+					"image": {
+						"assetId": "@media:in-finish-linen",
+						"alt": "A fold of linen"
+					},
+					"share": 3
+				}
+			],
+			"showSwatches": true
+		}
+	},
+	"no-key": {
+		"props": {
+			"heading": "",
+			"note": "",
+			"lead": "",
+			"finishes": [
+				{
+					"id": "f1",
+					"image": {
+						"assetId": "@media:in-finish-lacquer",
+						"alt": "Oxblood lacquer"
+					},
+					"name": "",
+					"share": 62
+				},
+				{
+					"id": "f2",
+					"image": {
+						"assetId": "@media:in-finish-terrazzo",
+						"alt": "White terrazzo"
+					},
+					"name": "",
+					"share": 8
+				},
+				{
+					"id": "f3",
+					"image": {
+						"assetId": "@media:in-finish-oak",
+						"alt": "Oak"
+					},
+					"name": "",
+					"share": 28
+				}
+			]
+		}
+	},
+	"one-small-accent": {
+		"props": {
+			"heading": "A strip of brass",
+			"finishes": [
+				{
+					"id": "f1",
+					"image": {
+						"assetId": "@media:in-finish-lacquer",
+						"alt": "Oxblood lacquer"
+					},
+					"name": "Oxblood lacquer, the doors",
+					"share": 62
+				},
+				{
+					"id": "f5",
+					"name": "Brass, handle",
+					"image": {
+						"assetId": "@media:in-finish-brass",
+						"alt": "Brushed brass"
+					},
+					"share": 0.5
+				}
+			]
+		}
+	},
+	"one-missing": {
+		"props": {
+			"heading": "Kitchen door",
+			"showSwatches": true,
+			"finishes": [
+				{
+					"id": "f1",
+					"image": {
+						"assetId": "@media:in-finish-lacquer",
+						"alt": "Oxblood lacquer"
+					},
+					"name": "Oxblood lacquer, the doors",
+					"share": 62
+				},
+				{
+					"id": "unpictured",
+					"name": "Bronze hinge",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"share": 1
+				},
+				{
+					"id": "f3",
+					"image": {
+						"assetId": "@media:in-finish-oak",
+						"alt": "Oak"
+					},
+					"name": "Oak, the floor",
+					"share": 28
+				}
+			]
+		}
+	},
+	"words-only": {
+		"variants": {
+			"tone": "muted",
+			"layout": "samples"
+		},
+		"props": {
+			"heading": "",
+			"note": "",
+			"lead": "",
+			"finishes": [
+				{
+					"id": "f1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Oxblood lacquer, the doors",
+					"share": 62
+				},
+				{
+					"id": "f2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Terrazzo, the worktop",
+					"share": 8
+				},
+				{
+					"id": "f3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Oak, the floor",
+					"share": 28
+				}
+			]
+		}
+	},
+	"explicitly-plain-key": {
+		"variants": {
+			"layout": "samples"
+		},
+		"props": {
+			"heading": "Red Galley",
+			"lead": "One colour carries the wall, so one lamp can carry the room.",
+			"note": "Concept interior, 2026. Interior design: Stillform",
+			"finishes": [
+				{
+					"id": "f1",
+					"image": {
+						"assetId": "@media:in-finish-lacquer",
+						"alt": "Oxblood lacquer"
+					},
+					"name": "Oxblood lacquer, the doors",
+					"share": 62
+				},
+				{
+					"id": "f2",
+					"image": {
+						"assetId": "@media:in-finish-terrazzo",
+						"alt": "White terrazzo"
+					},
+					"name": "Terrazzo, the worktop",
+					"share": 8
+				},
+				{
+					"id": "f3",
+					"image": {
+						"assetId": "@media:in-finish-oak",
+						"alt": "Oak"
+					},
+					"name": "Oak, the floor",
+					"share": 28
+				},
+				{
+					"id": "f4",
+					"image": {
+						"assetId": "@media:in-finish-cobalt",
+						"alt": "Cobalt"
+					},
+					"name": "Cobalt, one lamp",
+					"share": 2
+				},
+				{
+					"id": "f5",
+					"name": "Brass, handle",
+					"image": {
+						"assetId": "@media:in-finish-brass",
+						"alt": "Brushed brass"
+					},
+					"share": 0.5
+				},
+				{
+					"id": "f6",
+					"name": "Linen, blind",
+					"image": {
+						"assetId": "@media:in-finish-linen",
+						"alt": "A fold of linen"
+					},
+					"share": 3
+				}
+			],
+			"showSwatches": false
 		}
 	}
 }

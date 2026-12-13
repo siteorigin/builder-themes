@@ -16,7 +16,7 @@
 	 * entry, where the list leads on rather than showing the work again).
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order
+	 * an optional note while the collection is empty. The Read more cue follows the title's link too, but is left out of the Tab order
 	 * and hidden from screen readers, which hear the title's link once. The text link after the entries (All projects,
 	 * say) leads on to the whole collection.
 	 */
@@ -33,8 +33,10 @@
 		category = '',
 		tag = '',
 		count = 6,
+		emptyNote = '',
 		columns = '3',
 		imageShape = 'auto',
+		imageFit = 'cover',
 		showExcerpt = false,
 		showDate = true,
 		showAuthor = false,
@@ -47,6 +49,8 @@
 		variant_tone = 'default',
 		variant_layout = 'grid',
 		variant_phone = 'stacked',
+		so_editing,
+		so_eager = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -64,12 +68,15 @@
 		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
 	};
 
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const entries = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
+	const opening = $derived(so_eager && entries.find((item) => has(item.image)));
+	// Without any pictures, put every label on the same ruled index. Standard keeps its reading measure.
+	const layout = $derived(variant_layout === 'standard' || entries.some((item) => has(item.image)) ? variant_layout : 'text');
 	// A picture's width over its height, for a masonry row that sets its pictures to one height.
 	const ratio = (image) => (Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
-	const pictured = $derived(variant_layout !== 'text');
+	const pictured = $derived(layout !== 'text');
 	// The layouts whose rows stand apart from one another, by a gap the owner sets: the rest share or solve their rows.
-	const spaced = $derived(!['text', 'sequence', 'masonry'].includes(variant_layout));
+	const spaced = $derived(!['text', 'sequence', 'masonry'].includes(layout));
 	// Masonry sets each row of entries to one height, as wide as the row: an entry's width is its picture's width over
 	// its height (its share) times the row's height, so a row of shares adding up to S at H high fills the measure when
 	// H = (measure - gutters) / S. A share is held between 1:2 and 3:1, so a panorama fills its place at the row's
@@ -106,6 +113,7 @@
 	const hang = (list) => {
 		const out = new Map();
 		const shape = (item) => {
+			if (!has(item.image)) return 'note';
 			const r = SHAPES[imageShape] ?? ratio(item.image) ?? 1.5;
 			return r >= 2 ? 'wide' : r < 1 ? 'tall' : 'land';
 		};
@@ -114,15 +122,19 @@
 		for (let i = 0; i < list.length; i++) {
 			const kind = shape(list[i]);
 			const next = list[i + 1];
-			if (kind === 'wide') {
+			if (kind === 'note') {
+				// A text-only entry stands on its own rule. It must never take the place of a missing print in a pair.
+				out.set(list[i].id, ['note', 1, 13]);
+				plate = true;
+			} else if (kind === 'wide') {
 				out.set(list[i].id, ['wide', 1, 13]);
 				plate = false;
-			} else if (!next || shape(next) === 'wide' || (plate && kind === 'land')) {
+			} else if (!next || shape(next) === 'wide' || shape(next) === 'note' || (plate && kind === 'land')) {
 				out.set(list[i].id, kind === 'tall' ? (side ? ['plate', 8, 13] : ['plate', 1, 6]) : side ? ['plate', 4, 13] : ['plate', 1, 10]);
 				side = 1 - side;
 				plate = false;
 			} else {
-				const pair = kind === 'tall' ? (shape(next) === 'tall' ? [1, 6, 8, 13] : [1, 6, 7, 13]) : shape(next) === 'tall' ? [1, 8, 9, 13] : [1, 8, 9, 13];
+				const pair = kind === 'tall' ? (shape(next) === 'tall' ? [1, 6, 8, 13] : [1, 6, 7, 13]) : [1, 8, 9, 13];
 				out.set(list[i].id, ['first', pair[0], pair[1]]);
 				out.set(next.id, ['second', pair[2], pair[3]]);
 				i++;
@@ -131,8 +143,8 @@
 		}
 		return out;
 	};
-	const hung = $derived(variant_layout === 'sequence' ? hang(entries) : new Map());
-	const masonry = $derived(variant_layout === 'masonry');
+	const hung = $derived(layout === 'sequence' ? hang(entries) : new Map());
+	const masonry = $derived(layout === 'masonry');
 	const wide = $derived(masonry ? rowsOf(entries, Math.max(1, Number(columns) || 3)) : new Map());
 	// A list of no more entries than columns is one row, a contact sheet: a preview, so its height is held lower; a
 	// sheet of one or two is a pair of works shown together, so it may stand taller.
@@ -151,37 +163,46 @@
 	const pair = $derived(sheet && entries.length <= 2);
 	// Featured first with fewer entries after the opener than its columns sets them on that many columns, and a single
 	// one answers the opener from the other side, so two or three entries never leave a row two thirds empty.
-	const rest = $derived(variant_layout === 'featured' && entries.length > 1 && entries.length <= 4 ? entries.length - 1 : 0);
+	const rest = $derived(layout === 'featured' && entries.length > 1 && entries.length <= 4 ? entries.length - 1 : 0);
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 	const sorted = (item) => showCategories && has(item.category);
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// Keep a page title or a path back to the index when a filter finds nothing. Elsewhere a heading
+	// such as “Recent work” disappears with its last entry unless the owner supplies a note.
+	const note = $derived(!entries.length && has(emptyNote));
+	const indexLink = $derived(has(linkLabel) && has(link));
+	const showIntro = $derived(so_editing || entries.length || note || indexLink || (headingLevel === 'h1' && has(heading)));
+	const hasIntro = $derived(showIntro && (has(eyebrow) || has(heading) || note || has(lead)));
 	// Each entry's title is a heading a level under the section's (Heading 6 at most, in the Builder's own form), so a
 	// visitor can move from work to work by heading.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
-	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
+	const split = $derived((has(eyebrow) || has(heading)) && (note || has(lead)));
 	// The slot's shape (width over height) where a layout cuts its pictures to one; none where each keeps its own.
 	const slot = $derived(
 		imageShape === 'auto'
-			? masonry || variant_layout === 'sequence'
+			? masonry || layout === 'sequence'
 				? undefined
-				: variant_layout === 'standard'
+				: layout === 'standard'
 					? 16 / 9
 					: 3 / 2
 			: String(imageShape).split('/').reduce((wide, high) => Number(wide) / Number(high))
 	);
 	const sizes = $derived(
-		variant_layout === 'standard'
+		layout === 'standard'
 			? '(min-width: 768px) 704px, 100vw'
-			: variant_layout === 'sequence'
+			: layout === 'sequence'
 				? '(min-width: 1320px) 1010px, (min-width: 1024px) 80vw, 100vw'
-			: variant_layout === 'masonry'
+			: layout === 'masonry'
 				? // A contact sheet's entry can be as wide as 2:1 at 20rem high; a row of columns is narrower.
 					'(min-width: 768px) 40rem, 100vw'
-			: variant_layout === 'grid' || variant_layout === 'featured'
+			: layout === 'grid' || layout === 'featured'
 				? `(min-width: 1024px) ${Math.round(100 / (rest || Number(columns)))}vw, (min-width: 768px) 50vw, 100vw`
 				: '(min-width: 1024px) 58vw, 100vw'
 	);
+	const pictureSizes = (item, i) => {
+		const width = layout === 'featured' && i === 0 ? '100vw' : masonry && share(item) > 2 ? '(min-width: 768px) 60rem, 100vw' : sizes;
+		return slot && imageFit !== 'contain' ? cropped(item.image, slot, width) : width;
+	};
 </script>
 
 <section
@@ -189,10 +210,14 @@
 		'posts',
 		'so-section',
 		`posts--tone-${variant_tone}`,
-		`posts--layout-${variant_layout}`,
+		`posts--layout-${layout}`,
+		layout !== variant_layout && ['sequence', 'masonry', 'featured'].includes(variant_layout) && 'posts--index',
 		`posts--columns-${columns}`,
 		`posts--shape-${String(imageShape).replace('/', '-')}`,
 		`posts--phone-${variant_phone}`,
+		imageFit === 'contain' && 'posts--whole',
+		so_editing && 'posts--editing',
+		showReadMore && has(readMoreLabel) && 'posts--invitation',
 		so_o?.root,
 		className
 	]}
@@ -201,51 +226,63 @@
 	<div class={['posts__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['posts__intro', split && 'posts__intro--split', has(eyebrow) && 'posts__intro--eyebrow']}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['posts__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if note}
+					<p data-so-text={so_text?.('emptyNote')} class={['posts__lead', so_o?.emptyNote]}>{emptyNote}</p>
+				{:else if has(lead)}
+					<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>
+				{/if}
 			</div>
 		{/if}
 		{#if entries.length > 0}
-			<ul class={['posts__list', sheet && 'posts__list--sheet', pair && 'posts__list--pair', rest > 0 && `posts__list--rest-${rest}`, so_o?.list, spaced && so_o?.rowGrid]}>
-				{#each entries as item, i (item.id)}
-					<li
-						class={['posts__item', variant_layout === 'sequence' && 'posts__place', hung.has(item.id) && `posts__item--${hung.get(item.id)[0]}`, hung.get(item.id)?.[0] === 'plate' && hung.get(item.id)[2] === 13 && 'posts__item--plate-end']}
-						style:--posts-from={hung.get(item.id)?.[1]}
-						style:--posts-to={hung.get(item.id)?.[2]}
-						style:--posts-share={masonry ? share(item).toFixed(3) : undefined}
-						style:--posts-n={masonry ? wide.get(item.id).n : undefined}
-						style:--posts-sum={masonry ? wide.get(item.id).sum.toFixed(3) : undefined}
-						style:--posts-pic={masonry ? Number(wide.get(item.id).pictured) : undefined}
-						style:--posts-end={masonry ? Number(wide.get(item.id).end) : undefined}
-						style:--posts-lone={masonry ? Number(wide.get(item.id).lone) : undefined}
-						style:--posts-n2={masonry ? narrow.get(item.id).n : undefined}
-						style:--posts-sum2={masonry ? narrow.get(item.id).sum.toFixed(3) : undefined}
-						style:--posts-pic2={masonry ? Number(narrow.get(item.id).pictured) : undefined}
-						style:--posts-end2={masonry ? Number(narrow.get(item.id).end) : undefined}
-						style:--posts-lone2={masonry ? Number(narrow.get(item.id).lone) : undefined}
-					>
-						<article class={['posts__card', so_o?.card]}>
-							{#if pictured && has(item.image)}<SoImage image={item.image} sizes={variant_layout === 'featured' && i === 0 ? cropped(item.image, slot ?? 3 / 2, '100vw') : masonry && share(item) > 2 ? '(min-width: 768px) 60rem, 100vw' : slot ? cropped(item.image, slot, sizes) : sizes} class={['posts__image', so_o?.cardImage]} />{/if}
-							<div class={['posts__body', so_o?.cardBody]}>
-								<svelte:element this={itemHeading} class="posts__name"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
-								{#if sorted(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								{#if dated(item) || authored(item)}
-									<p class={['posts__meta', so_o?.cardMeta]}>{#if dated(item)}{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}{/if}{#if dated(item) && authored(item)},&nbsp;{/if}{#if authored(item)}<span>{item.byline}</span>{/if}</p>
+			<div class={['posts__track', so_o?.list]}>
+				<ul role="list" class={['posts__list', sheet && 'posts__list--sheet', pair && 'posts__list--pair', rest > 0 && `posts__list--rest-${rest}`, spaced && so_o?.rowGrid]}>
+					{#each entries as item, i (item.id)}
+						<li
+							class={['posts__item', layout === 'sequence' && 'posts__place', hung.has(item.id) && `posts__item--${hung.get(item.id)[0]}`, hung.get(item.id)?.[0] === 'plate' && hung.get(item.id)[2] === 13 && 'posts__item--plate-end']}
+							style:--posts-from={hung.get(item.id)?.[1]}
+							style:--posts-to={hung.get(item.id)?.[2]}
+							style:--posts-share={masonry ? share(item).toFixed(3) : undefined}
+							style:--posts-n={masonry ? wide.get(item.id).n : undefined}
+							style:--posts-sum={masonry ? wide.get(item.id).sum.toFixed(3) : undefined}
+							style:--posts-pic={masonry ? Number(wide.get(item.id).pictured) : undefined}
+							style:--posts-end={masonry ? Number(wide.get(item.id).end) : undefined}
+							style:--posts-lone={masonry ? Number(wide.get(item.id).lone) : undefined}
+							style:--posts-n2={masonry ? narrow.get(item.id).n : undefined}
+							style:--posts-sum2={masonry ? narrow.get(item.id).sum.toFixed(3) : undefined}
+							style:--posts-pic2={masonry ? Number(narrow.get(item.id).pictured) : undefined}
+							style:--posts-end2={masonry ? Number(narrow.get(item.id).end) : undefined}
+							style:--posts-lone2={masonry ? Number(narrow.get(item.id).lone) : undefined}
+						>
+							<article class={['posts__card', so_o?.card]}>
+								{#if pictured && has(item.image)}
+									<div class="posts__frame">
+										<SoImage image={item.image} eager={item === opening} sizes={pictureSizes(item, i)} class={['posts__image', so_o?.cardImage]} />
+									</div>
 								{/if}
-								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-								{#if showReadMore && has(readMoreLabel)}
-									<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
-								{/if}
-							</div>
-						</article>
-					</li>
-				{/each}
-			</ul>
+								<div class={['posts__body', so_o?.cardBody]}>
+									<svelte:element this={itemHeading} class="posts__name"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
+									{#if sorted(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+									{#if dated(item) || authored(item)}
+										<p class={['posts__meta', so_o?.cardMeta]}>{#if dated(item)}{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}{/if}{#if dated(item) && authored(item)},&nbsp;{/if}{#if authored(item)}<span>{item.byline}</span>{/if}</p>
+									{/if}
+									{#if showExcerpt && has(item.excerpt)}
+										<div class="posts__excerpt"><p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p></div>
+									{/if}
+									{#if showReadMore && has(readMoreLabel)}
+										<span aria-hidden="true" class={['posts__more', 'so-btn', 'so-btn--text', so_o?.cardReadMore]}>{readMoreLabel}</span>
+									{/if}
+								</div>
+							</article>
+						</li>
+					{/each}
+				</ul>
+			</div>
 		{/if}
-		{#if has(linkLabel)}
+		{#if indexLink}
 			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['posts__all', so_o?.link]}>{linkLabel}</SoLink>
 		{/if}
 	</div>
@@ -311,7 +348,11 @@
 		/* A placement's min height leaves room above and below: the content sits in the middle of it. */
 		align-content: center;
 	}
+	.posts:where(:not(.posts--editing):not(:has(.posts__intro, .posts__list, :global(.posts__all)))) {
+		display: none;
+	}
 	.posts__inner {
+		container: posts / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -336,6 +377,7 @@
 		color: var(--posts-quiet, var(--so-color-muted));
 	}
 	.posts__heading {
+		text-wrap: balance;
 		max-width: 22ch;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -354,9 +396,13 @@
 	}
 
 	/* The entries: one column on a phone. */
-	.posts__list {
+	.posts__track {
 		--posts-picture-split: 7;
 		--posts-row-height: 0;
+		container: entries / inline-size;
+		min-width: 0;
+	}
+	.posts__list {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-grid-gutter);
@@ -376,7 +422,12 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
+	.posts__frame {
+		min-width: 0;
+		overflow: clip;
+	}
 	:where(.posts__card) :global(.posts__image) {
+		width: 100%;
 		aspect-ratio: var(--posts-ratio);
 		object-fit: cover;
 		object-position: 50% 30%;
@@ -401,6 +452,7 @@
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
+		min-height: 44px;
 		/* A touch target of 44px or more that takes no more room than the line. */
 		padding-block: var(--so-space-sm);
 		margin-block: calc(-1 * var(--so-space-sm));
@@ -410,8 +462,14 @@
 		position: absolute;
 		inset: 0;
 	}
+	/* In Edit the image and caption remain separate targets on the canvas. */
+	:where(.posts--editing .posts__body) :global(.posts__title)::before {
+		pointer-events: none;
+	}
 	.posts__category,
 	.posts__meta {
+		min-width: 0;
+		max-width: 100%;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -424,16 +482,23 @@
 		content: ',\00a0';
 	}
 	/* An excerpt keeps a readable measure in its own small size, however wide the entry. */
-	.posts__text {
+	.posts__excerpt {
 		flex: 0 0 100%;
-		max-width: 34em;
+		min-width: 0;
 		margin-block-start: var(--so-space-xs);
+	}
+	.posts__text {
+		max-width: 34em;
 		text-wrap: pretty;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-body-line-height);
 		color: var(--posts-quiet, var(--so-color-muted));
 	}
-	:where(.posts__body) :global(.posts__more) {
+	.posts__more {
+		pointer-events: none;
+		flex-basis: 100%;
+		text-align: start;
+		justify-content: start;
 		padding-block: var(--so-space-sm);
 		margin-block: calc(var(--so-space-xs) - var(--so-space-sm)) calc(-1 * var(--so-space-sm));
 		font-size: var(--so-text-small-size);
@@ -443,6 +508,8 @@
 	/* The text link after the entries starts on the list's edge. */
 	:where(.posts__inner) :global(.posts__all) {
 		align-self: start;
+		min-width: min(44px, 100%);
+		max-width: 100%;
 		min-height: 44px;
 		display: inline-flex;
 		align-items: center;
@@ -457,33 +524,34 @@
 	:where(.posts--layout-sequence) .posts__card {
 		gap: var(--so-space-sm);
 	}
-	:where(.posts--layout-sequence) .posts__card:where(:not(:has(:global(.posts__image)))) {
+	:where(.posts--layout-sequence) .posts__card:where(:not(:has(.posts__frame))) {
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
 	}
 	:where(.posts--layout-sequence .posts__card) :global(.posts__image) {
 		object-position: 50% 50%;
 	}
-	/* A Text only entry has no picture to say it leads somewhere, so its title carries the same arrow, as does every
-	   entry of a Masonry or Grid list with no pictures at all (drawn as a ruled list). */
-	:where(.posts--layout-sequence .posts__body, .posts--layout-text .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-masonry .posts__card:not(:has(:global(.posts__image))) .posts__body, .posts--layout-grid .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title)::after {
+	/* Add a direction mark to a sequence or a title standing in for a picture. */
+	:where(.posts--layout-sequence .posts__body, .posts__card:not(:has(.posts__frame)) .posts__body) :global(.posts__title)::after {
 		content: '→';
 		content: '→' / '';
 		margin-inline-start: var(--so-space-xs);
 	}
-	:where(.posts--layout-sequence .posts__body, .posts--layout-text .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-masonry .posts__card:not(:has(:global(.posts__image))) .posts__body, .posts--layout-grid .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title:where(:dir(rtl)))::after {
+	:where(.posts--layout-sequence .posts__body, .posts__card:not(:has(.posts__frame)) .posts__body) :global(.posts__title:where(:dir(rtl)))::after {
 		content: '←';
 		content: '←' / '';
 	}
-	/* The whole plate is the link, so the focus ring is drawn round the whole plate, on the paper outside it, rather
-	   than round the title (whose outline would cut into the picture) and the picture separately. */
+	:where(.posts--invitation .posts__body) :global(.posts__title)::after {
+		content: none;
+	}
+	/* Draw one ring outside the plate. An outline around the title would cut into the picture. */
 	:where(.posts--layout-sequence .posts__body) :global(.posts__title:where(:focus-visible)) {
 		outline: none;
 	}
 	:where(.posts--layout-sequence .posts__card:has(:global(.posts__title:focus-visible))) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: var(--so-space-xs);
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 
 	/* Under a pointer the picture's tone lowers and the title underlines; nothing moves. */
@@ -504,13 +572,13 @@
 	}
 	/* The link's focus ring is round the title; the picture it stands for takes one too, in the same ink, which on a
 	   dark ground is the ground's own text colour (Sequence rings the whole plate instead, above). */
-	:where(.posts:not(.posts--layout-sequence) .posts__card:has(:global(.posts__title):focus-visible)) :global(.posts__image) {
+	:where(.posts:not(.posts--layout-sequence) .posts__card:has(:global(.posts__title:focus-visible))) .posts__frame {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 3px;
 	}
 
 	/* Standard: a single journal column, entries one under another. */
-	:where(.posts--layout-standard) .posts__list {
+	:where(.posts--layout-standard) .posts__track {
 		max-width: var(--so-container-reading);
 	}
 
@@ -520,7 +588,7 @@
 	   together under them. A row is 24rem high at most (a contact sheet's 20rem, a pair's 28rem), so a few upright
 	   pictures stop short of the end rather than towering. An entry with no picture keeps its caption on the captions'
 	   line; a row with no pictures at all is a row of captions. Two to a row on a tablet. */
-	@media (min-width: 768px) {
+	@container entries (width >= 38rem) {
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -538,7 +606,6 @@
 			flex-wrap: wrap;
 			align-items: start;
 			gap: var(--so-space-2xl) var(--so-grid-gutter);
-			container-type: inline-size;
 		}
 		:where(.posts--layout-masonry) .posts__list--sheet {
 			--posts-cap: calc(20rem + var(--posts-row-height) * 1rem);
@@ -546,6 +613,7 @@
 		:where(.posts--layout-masonry) .posts__list--pair {
 			--posts-cap: calc(28rem + var(--posts-row-height) * 1rem);
 		}
+
 		/* The row's height: the height that fills the measure, held to the cap; a row that would come within a sixth of
 		   filling the measure at the cap fills it instead, so a row ends at the measure or clearly short of it, never
 		   nearly. */
@@ -576,20 +644,17 @@
 			grid-template-rows: calc(var(--posts-h) * var(--posts-row-pic)) auto;
 			row-gap: var(--so-space-xs);
 		}
-		:where(.posts--layout-masonry .posts__card) :global(.posts__image) {
+		:where(.posts--layout-masonry) .posts__frame {
 			grid-row: 1;
-			align-self: end;
-			justify-self: start;
-			/* The width is the row's share, never the size of the file the browser chose, so a row fills its measure. */
-			width: 100%;
-			height: auto;
-			max-width: 100%;
-			max-height: 100%;
-		}
-		/* A chosen shape fills its share of the row, cropped to that shape. */
-		:where(.posts--layout-masonry:not(.posts--shape-auto) .posts__card) :global(.posts__image) {
-			width: 100%;
 			height: 100%;
+			min-height: 0;
+		}
+		:where(.posts--layout-masonry .posts__card) :global(.posts__image) {
+			height: 100%;
+		}
+		:where(.posts--layout-masonry.posts--shape-auto .posts__card) :global(.posts__image) {
+			object-fit: contain;
+			object-position: center bottom;
 		}
 		:where(.posts--layout-masonry) .posts__body {
 			grid-row: 2;
@@ -612,7 +677,7 @@
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__text {
 			font-size: var(--so-text-body-size);
 		}
-		:where(.posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card) :global(.posts__image) {
+		:where(.posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card) .posts__frame {
 			grid-column: 1 / span var(--posts-picture-split);
 			grid-row: 1;
 		}
@@ -622,7 +687,7 @@
 			padding-block-start: var(--so-space-xs);
 			border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
 		}
-		:where(.posts--layout-image-right .posts__card, .posts--layout-alternating .posts__item:nth-child(even) .posts__card) :global(.posts__image) {
+		:where(.posts--layout-image-right .posts__card, .posts--layout-alternating .posts__item:nth-child(even) .posts__card) .posts__frame {
 			grid-column: calc(13 - var(--posts-picture-split)) / -1;
 		}
 		:where(.posts--layout-image-right) .posts__body,
@@ -653,16 +718,8 @@
 			grid-template-rows: subgrid;
 			gap: var(--so-space-sm) var(--so-grid-gutter);
 		}
-		/* Placed as a box of its own, with the picture filling it: Firefox sizes shared rows wrongly from a picture whose
-		   wrapper has no box, and opens a gap as tall as the picture. */
-		:where(.posts--layout-sequence) .posts__card > :global(picture) {
-			display: block;
-			min-width: 0;
-			grid-column: 1 / -1;
-			grid-row: 1;
-			align-self: end;
-		}
-		:where(.posts--layout-sequence .posts__card) :global(.posts__image) {
+		/* Give the picture its own box. A display:contents picture can mis-size the shared row. */
+		:where(.posts--layout-sequence) .posts__frame {
 			grid-column: 1 / -1;
 			grid-row: 1;
 			align-self: end;
@@ -698,28 +755,31 @@
 		:where(.posts--layout-text .posts__body) > .posts__meta:where(:first-of-type) {
 			grid-column: 8 / -1;
 		}
-		:where(.posts--layout-text) .posts__text {
+		:where(.posts--layout-text) .posts__excerpt {
 			grid-column: 1 / span 5;
 			grid-row: 2;
 		}
-		:where(.posts--layout-text .posts__body) :global(.posts__more) {
+		:where(.posts--layout-text .posts__body) .posts__more {
 			grid-column: 1 / span 7;
 			justify-self: start;
 		}
 		/* With no category, date or author to show, the one line takes their place on the title's row. */
-		:where(.posts--layout-text .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__text {
+		:where(.posts--layout-text .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__excerpt {
 			grid-column: 6 / span 6;
 			grid-row: 1;
 			align-self: start;
-			margin-block-start: 0.15em;
+			margin-block-start: var(--so-space-2xs);
 		}
 		:where(.posts--layout-text .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__name {
 			grid-column: 1 / span 4;
 			align-self: start;
 		}
+		:where(.posts--layout-text .posts__body:not(:has(.posts__category, .posts__meta, .posts__excerpt))) > .posts__name {
+			grid-column: 1 / -1;
+		}
 	}
 	/* Text only on a tablet: a column more for the date, so a long one stays on one line. */
-	@media (min-width: 768px) and (max-width: 1023.98px) {
+	@container entries (38rem <= width < 54rem) {
 		:where(.posts--layout-text .posts__body:has(.posts__category, .posts__meta)) > .posts__name {
 			grid-column: 1 / span 6;
 		}
@@ -745,7 +805,7 @@
 		border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
 	}
 
-	@media (min-width: 1024px) {
+	@container posts (width >= 54rem) {
 		.posts__intro {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -768,7 +828,8 @@
 		:where(.posts__intro--eyebrow) .posts__lead {
 			grid-row: 1 / span 2;
 		}
-
+	}
+	@container entries (width >= 54rem) {
 		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
 			grid-template-columns: repeat(var(--posts-cols), minmax(0, 1fr));
 		}
@@ -794,11 +855,7 @@
 		}
 
 		/* Sequence from desktop: a plate is nine columns, its label in the three beside it, standing on the picture's foot. */
-		:where(.posts--layout-sequence .posts__item--plate) .posts__card > :global(picture) {
-			grid-column: var(--posts-from) / var(--posts-to);
-			grid-row: 1 / -1;
-		}
-		:where(.posts--layout-sequence .posts__item--plate .posts__card) :global(.posts__image) {
+		:where(.posts--layout-sequence .posts__item--plate) .posts__frame {
 			grid-column: var(--posts-from) / var(--posts-to);
 			grid-row: 1 / -1;
 		}
@@ -811,8 +868,8 @@
 		:where(.posts--layout-sequence .posts__item--plate-end) .posts__body {
 			grid-column: calc(var(--posts-from) - 3) / span 3;
 		}
-		:where(.posts--layout-sequence .posts__item--plate) .posts__body:where(:only-child) {
-			grid-column: 1 / -1;
+		:where(.posts--layout-sequence .posts__item--note) .posts__body {
+			grid-row: 1 / -1;
 		}
 		:where(.posts--layout-sequence .posts__item--plate .posts__body) :global(.posts__title) {
 			font-family: var(--so-text-h3-family);
@@ -832,11 +889,11 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.posts--layout-featured .posts__item:first-child .posts__card) :global(.posts__image) {
+		:where(.posts--layout-featured .posts__item:first-child .posts__card) .posts__frame {
 			grid-column: 1 / span 8;
 			grid-row: 1;
 		}
-		:where(.posts--layout-featured .posts__list--rest-1 > :last-child .posts__card) :global(.posts__image) {
+		:where(.posts--layout-featured .posts__list--rest-1 > :last-child .posts__card) .posts__frame {
 			grid-column: 6 / -1;
 			grid-row: 1;
 		}
@@ -859,8 +916,8 @@
 
 	/* An entry with no picture in a layout that sets the picture beside its words (rows, or the featured opener)
 	   gives its words the whole row rather than leaving the picture's columns empty. Last, so it wins at every width. */
-	@media (min-width: 768px) {
-		:where(.posts--layout-image-left .posts__card:not(:has(:global(.posts__image))), .posts--layout-image-right .posts__card:not(:has(:global(.posts__image))), .posts--layout-alternating .posts__card:not(:has(:global(.posts__image))), .posts--layout-featured .posts__item:first-child .posts__card:not(:has(:global(.posts__image)))) .posts__body {
+	@container entries (width >= 38rem) {
+		:where(.posts--layout-image-left .posts__card:not(:has(.posts__frame)), .posts--layout-image-right .posts__card:not(:has(.posts__frame)), .posts--layout-alternating .posts__card:not(:has(.posts__frame)), .posts--layout-featured .posts__card:not(:has(.posts__frame))) .posts__body {
 			grid-column: 1 / -1;
 		}
 	}
@@ -869,19 +926,21 @@
 	   rows (the phone option) make the list a list of links rather than a second
 	   gallery, as more of the work under an entry: each entry a row, its picture whole within an 8.5rem square beside
 	   its title. */
-	@media (max-width: 767.98px) {
+	@container entries (width < 38rem) {
+		:where(.posts--phone-rows:not(.posts--layout-text)) .posts__list {
+			row-gap: var(--so-space-lg);
+		}
 		:where(.posts--layout-masonry .posts__card) :global(.posts__image) {
 			align-self: start;
 			width: auto;
 			max-width: 100%;
 			max-height: 36rem;
+			object-fit: contain;
 		}
-		:where(.posts--phone-rows) .posts__list {
-			row-gap: var(--so-space-lg);
-		}
-		:where(.posts--phone-rows) .posts__card:where(:has(:global(.posts__image))) {
+
+		:where(.posts--phone-rows) .posts__card:where(:has(.posts__frame)) {
 			display: grid;
-			grid-template-columns: 8.5rem minmax(0, 1fr);
+			grid-template-columns: min(38%, 8.5rem) minmax(0, 1fr);
 			column-gap: var(--so-space-md);
 			align-items: start;
 		}
@@ -890,86 +949,16 @@
 			width: auto;
 			max-width: 100%;
 			max-height: 8.5rem;
+			object-position: center;
 		}
 		/* Whole, unless the owner chose a shape. */
 		:where(.posts--phone-rows.posts--shape-auto .posts__card) :global(.posts__image) {
 			aspect-ratio: auto;
 		}
 	}
-	/* A layout of pictures with no pictures at all has no plates to set out: its entries become one ruled list
-	   across the measure, each title and caption on its own hairline, as Text only is, rather than captions scattered
-	   in the places pictures would have taken. */
-	:where(.posts:not(.posts--layout-text, .posts--layout-standard)) .posts__list:where(:not(:has(:global(.posts__image)))) {
-		display: flex;
-		flex-direction: column;
-		flex-wrap: nowrap;
-		align-items: stretch;
-		gap: 0;
-		border-block-end: 1px solid var(--posts-rule, var(--so-color-border));
-	}
-	:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__item {
-		width: auto;
-		margin: 0;
-	}
-	:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__card {
-		display: flex;
-		flex-direction: column;
-		align-items: stretch;
-		gap: var(--so-space-2xs);
-		padding-block: var(--so-space-md);
-		border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
-	}
-	/* From a tablet up, those ruled entries read across as Text only's do: the title, then its caption at the far side,
-	   so a list without pictures uses the measure rather than stacking every line in its first third. */
-	@media (min-width: 768px) {
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__body {
-			display: grid;
-			align-self: stretch;
-			margin-block-end: 0;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
-			align-items: baseline;
-			max-width: none;
-		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__name {
-			grid-column: 1 / span 7;
-		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) :is(.posts__category, .posts__meta) {
-			grid-row: 1;
-			grid-column: 8 / -1;
-		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta)) {
-			grid-column: 8 / span 3;
-		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__category:where(:has(+ .posts__meta))::after {
-			content: none;
-		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__meta:where(.posts__category + .posts__meta) {
-			grid-column: 11 / -1;
-		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard) .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__more) {
-			grid-column: 1 / span 5;
-			grid-row: 3;
-			justify-self: start;
-		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) :where(.posts__list:not(:has(:global(.posts__image)))) .posts__text {
-			grid-column: 1 / span 6;
-			grid-row: 2;
-		}
-		/* With no category, date or author to show, the words take their place on the title's row. */
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard) .posts__list:not(:has(:global(.posts__image))) .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__text {
-			grid-column: 7 / -1;
-			grid-row: 1 / span 3;
-		}
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard) .posts__list:not(:has(:global(.posts__image))) .posts__body:not(:has(.posts__category, .posts__meta))) > .posts__name {
-			grid-column: 1 / span 5;
-		}
-		/* With no pictures there is no opener to set apart, and the row's own rule is the only one. */
-		:where(.posts:not(.posts--layout-text, .posts--layout-standard)) .posts__body:where(.posts__list:not(:has(:global(.posts__image))) *) {
-			padding-block-start: 0;
-			border-block-start: 0;
-		}
-		:where(.posts--layout-featured .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-sequence .posts__list:not(:has(:global(.posts__image))) .posts__body, .posts--layout-masonry .posts__list:not(:has(:global(.posts__image))) .posts__body) :global(.posts__title) {
+	@container entries (width >= 38rem) {
+		/* In a portfolio with no pictures the names of the works take the lead. */
+		:where(.posts--index .posts__body) :global(.posts__title) {
 			font-family: var(--so-text-h2-family);
 			font-size: var(--so-text-h2-size);
 			line-height: var(--so-text-h2-line-height);
@@ -977,9 +966,17 @@
 		}
 		/* An entry with no picture in a Masonry row of pictures keeps its caption on the captions' line, hung from a
 		   hairline with the title's arrow, so it reads as an entry to open rather than a gap where a picture failed. */
-		:where(.posts--layout-masonry .posts__list:has(:global(.posts__image)) .posts__card:not(:has(:global(.posts__image)))) .posts__body {
+		:where(.posts--layout-masonry .posts__card:not(:has(.posts__frame))) .posts__body {
 			padding-block-start: var(--so-space-sm);
 			border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
 		}
+	}
+
+	/* In a fixed frame an owner can trade the crop for a mount. Natural sequences keep
+	   their native ratios, including panoramas and tall vertical work. */
+	:where(.posts--whole .posts__frame) :global(.posts__image) {
+		object-fit: contain;
+		object-position: center;
+		background-color: var(--so-color-mat, var(--so-color-surface-alt));
 	}
 </style>

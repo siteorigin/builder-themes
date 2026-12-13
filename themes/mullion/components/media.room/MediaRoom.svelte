@@ -14,13 +14,14 @@
 		mainFinish = undefined,
 		secondFinish = undefined,
 		accentFinish = undefined,
-		heading = 'The name of the room',
+		heading = 'Red Galley',
 		headingLevel = 'h2',
 		note = '',
 		link = { type: 'none', target: '' },
+		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
-		so_oi,
 		so_id = undefined,
 		so_eager,
 		so_editing,
@@ -37,40 +38,60 @@
 		].filter((finish) => has(finish.image))
 	);
 	const pictured = $derived(has(image) || so_editing === true);
-	const leads = $derived(has(link) && link?.type !== 'none');
 </script>
 
-<article class={['room', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<article class={['room', `room--tone-${variant_tone}`, `room--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if pictured || has(shown)}
 		<div class={['room__band', !(pictured && has(shown)) && 'room__band--one', so_o?.band]}>
 			{#if pictured}
-				<div class={['room__picture', so_o?.picture]}><SoImage {image} eager={so_eager} sizes="(min-width: 768px) 60vw, 130vw" class="room__image" /></div>
+				<div class={['room__picture', so_o?.picture]}><SoImage {image} eager={so_eager} sizes={has(shown) ? '(min-width: 768px) 75vw, 100vw' : '100vw'} class="room__image" /></div>
 			{/if}
 			{#if has(shown)}
 				<div class={['room__finishes', so_o?.finishes]}>
 					{#each shown as finish (finish.id)}
-						<div class={['room__finish', `room__finish--${finish.id}`, so_o?.finish]}><SoImage image={{ ...finish.image, alt: '' }} eager={so_eager} sizes="(min-width: 768px) 40vw, 80vw" class="room__image" /></div>
+						<div class={['room__finish', `room__finish--${finish.id}`, so_o?.finish]}><SoImage image={finish.image} eager={so_eager && !pictured && finish === shown[0]} sizes={pictured ? '(min-width: 768px) 60vw, 100vw' : '100vw'} class="room__image" /></div>
 					{/each}
 				</div>
 			{/if}
 		</div>
 	{/if}
-	<div class={['room__label', so_o?.label]}>
-		{#if has(heading)}
-			<svelte:element this={headingLevel} class={['room__heading', so_o?.heading]}>
-				{#if leads}<SoLink {link} class="so-plain-link room__name"><span data-so-text={so_text?.('heading')}>{heading}</span></SoLink>{:else}<span data-so-text={so_text?.('heading')}>{heading}</span>{/if}
-			</svelte:element>
-		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class={['room__note', so_o?.note]}>{note}</p>{/if}
-	</div>
+	{#if has(heading) || has(note)}
+		<div class={['room__label', so_o?.label]}>
+			{#if has(heading)}
+				<svelte:element this={headingLevel} class={['room__heading', so_o?.heading]}>
+					<SoLink {link} appearance="plain" class="room__name" data-so-text={so_text?.('heading')}>{heading}</SoLink>
+				</svelte:element>
+			{/if}
+			{#if has(note)}<p data-so-text={so_text?.('note')} class={['room__note', so_o?.note]}>{note}</p>{/if}
+		</div>
+	{/if}
 </article>
 
 <style>
 	.room {
+		--room-muted: color-mix(in srgb, currentColor 78%, transparent);
+		container: room / inline-size;
 		position: relative;
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-sm);
+	}
+	.room:where(:not(:has(> :global(*)))) {
+		display: none;
+	}
+	.room:where(.room--tone-muted, .room--tone-inverse) {
+		padding-block-end: var(--so-space-md);
+	}
+	.room:where(.room--tone-muted) {
+		--room-muted: var(--so-color-muted);
+		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	.room:where(.room--tone-inverse) {
+		--room-muted: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
 	}
 	.room__band {
 		--room-picture-split: 6;
@@ -79,6 +100,7 @@
 		--room-accent-part: 1;
 		--so-space-mount: 0px;
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		grid-template-rows: auto 5rem;
 	}
 	.room__band:where(.room__band--one) {
@@ -118,6 +140,7 @@
 		border-radius: 0;
 	}
 	.room__label {
+		min-width: 0;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -128,6 +151,8 @@
 		padding-inline: var(--so-container-gutter);
 	}
 	.room__heading {
+		min-width: 0;
+		max-width: 100%;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
@@ -140,30 +165,55 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--so-color-muted);
+		color: var(--room-muted);
 	}
 	/* The name is the one link, and it reaches over the band. */
 	:where(.room__heading) :global(.room__name) {
 		color: inherit;
+	}
+	:where(.room__heading) :global(.room__name:where(a)) {
+		display: block;
+		width: fit-content;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		min-height: 44px;
+		align-content: center;
+	}
+	.room:where(:has(:global(a.room__name))) {
+		row-gap: var(--so-space-2xs);
 	}
 	:where(.room) :global(.room__name)::after {
 		content: '';
 		position: absolute;
 		inset: 0;
 	}
+	:where(.room) :global(.room__name:where(a:focus-visible)) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
+	:where(.room--tone-inverse) :global(.room__name:where(a:focus-visible)) {
+		outline-color: currentColor;
+	}
 	@media (hover: hover) {
-		:where(.room:hover) :global(.room__name) {
+		:where(.room) :global(.room__name:where(a:hover)) {
 			text-decoration-line: underline;
+			text-underline-offset: 0.18em;
 		}
 	}
-	@media (min-width: 768px) {
+	@container room (min-width: 42rem) {
 		.room__band {
 			grid-template-columns: calc(100% * var(--room-picture-split) / 12) minmax(0, 1fr);
-			grid-template-rows: clamp(15rem, 29vw, 30rem);
+			grid-template-rows: clamp(15rem, 29cqi, 30rem);
+		}
+		.room__band:where(.room--layout-finishes *):where(:not(.room__band--one)) {
+			grid-template-columns: minmax(0, 1fr) calc(100% * var(--room-picture-split) / 12);
+		}
+		.room__finishes:where(.room--layout-finishes *) {
+			order: -1;
 		}
 		.room__band:where(.room__band--one) {
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: clamp(15rem, 29vw, 30rem);
+			grid-template-rows: clamp(15rem, 29cqi, 30rem);
 		}
 		.room__picture {
 			aspect-ratio: auto;

@@ -1,12 +1,12 @@
 /**
  * The Interior designer kit: Stillform Interiors, a fictional studio. Home leads with a room; Projects is the archive,
- * with a page for each; Services lists three ways of working, each with a page of its own; Approach, About and
+ * with a page for each. Services and Approach lead to questions and a study of the materials in one room. About and
  * Contact finish it. Every project is a concept interior, and nothing claims a before-and-after, a client or an award.
  */
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { FINISHES, finishes, NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
+import { FINISHES, finishes, NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFields, shots, statusValue } from './common';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio making calm, practical rooms. The projects shown are concept interiors.';
 
@@ -22,17 +22,17 @@ const band = (main: string, second: string, accent: string) => ({
   accentFinish: sampleImage(`in-finish-${accent}`)
 });
 
-const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Services', pageLink('services')], ['Approach', pageLink('approach')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
+const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Services', pageLink('services')], ['Questions', pageLink('questions'), 'sub'], ['Approach', pageLink('approach')], ['Materials', pageLink('materials'), 'sub'], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
 const SHELL = shellFor({ nav: NAV, action: 'Arrange a consultation', actionLink: pageLink('contact'), tagline: 'Interior design for homes and workrooms. Projects shown are concept interiors.', prompt: 'A room that needs rethinking? Tell us about it.', email: 'hello@stillform.example' });
 
 export const INTERIORS_KIT: SiteKit = siteKit(
   {
     id: 'mullion-interiors',
     name: 'Interior designer',
-    description: 'For an interior designer or decorator: opens on two rooms and the chair in each on a deep umber ground, then selected interiors with a page for each, the materials up close, services with a page each, the approach in four steps, an about page and an enquiry form.',
+    description: 'Two rooms on a deep umber ground open this interior design portfolio. Each room has its own board of finishes. Explore three materials up close, follow a wall through four stages, compare services and plan a consultation.',
     variation: 'clay',
     siteTypes: ['portfolio', 'business'],
-    tags: ['interior designer', 'interior design', 'interiors', 'decorator', 'home renovation', 'kitchen design', 'residential', 'portfolio'],
+    tags: ['interior designer', 'interior design', 'interiors', 'decorator', 'home renovation', 'kitchen design', 'residential', 'portfolio', 'materials', 'consultation', 'FAQ'],
     sampleSiteName: 'Stillform Interiors',
     siteDescription: DESCRIPTION,
     pages: [
@@ -136,8 +136,40 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           showDate: false,
           showAuthor: false,
           showReadMore: true,
-          readMoreLabel: 'What it includes'
+          readMoreLabel: 'What it includes',
+          linkLabel: 'Questions about a consultation',
+          link: pageLink('questions')
         }, { variant: { layout: 'image-left' } })
+      ]),
+      kitPage({ key: 'questions', title: 'Questions', route: '/questions/', description: 'What to have ready for a Stillform consultation, how fees and orders work and what happens after the visit.' }, (b) => [
+        b.place('faq.list', {
+          eyebrow: 'Questions',
+          heading: 'Before we come over',
+          headingLevel: 'h1',
+          lead: 'There’s no need to tidy the room. The pile of books by the bed is a good place to start.',
+          image: sampleImage('in-table'),
+          caption: 'Cobalt paint, oxblood linen and the table they’ll sit on',
+          openFirst: true,
+          structuredData: false,
+          items: [
+            { id: 'visit', question: 'What happens at a consultation?', answer: paragraph('We spend a morning at your home. First we walk through the room together. Then we lay out samples, try out positions for furniture and agree on one change to make first. We leave you a short written note.') },
+            { id: 'prepare', question: 'What should I have ready?', answer: paragraph('Show us something you love and something that gets in the way. If you have a plan, bring it out. We can measure the awkward corner together.') },
+            { id: 'keep', question: 'Can we work around an old chair?', answer: paragraph('Yes. We can take a colour from its cover, use its height to set a shelf or ask an upholsterer what it would take to mend the seat.') },
+            { id: 'small', question: 'Can I ask about just one colour?', answer: paragraph('Yes. A consultation can be about the hall, a single wall or the colour of the front door. Tell us which colours you’ve tried and when they felt wrong.') },
+            { id: 'fees', question: 'How do you charge?', answer: paragraph('We quote a fixed fee for a consultation or a single room. For a whole home, we agree a fee for each stage before it begins. Furniture, materials and the makers’ work are priced separately.') },
+            { id: 'order', question: 'Who orders the furniture?', answer: paragraph('You can buy from the schedule we prepare for a room. If you’d like us to place orders, we’ll agree the cost, delivery and who will be there to receive each piece first.') }
+          ]
+        }, { variant: { layout: 'picture' }, overrides: { root: { base: { paddingBlockStart: tok('space.opening') } }, heading: { base: { textStyle: tok('text.h1') } } } }),
+        b.place('content.media', {
+          eyebrow: 'After the visit',
+          heading: 'Give it a day',
+          image: sampleImage('in-left-behind'),
+          caption: 'One sample to live with',
+          body: paragraph('Stand the sample up at breakfast, move it across the room at lunch and look again under the lamp. If you only like it in one of those places, tell us which one.'),
+          points: [],
+          linkLabel: 'See how we choose materials',
+          link: pageLink('materials')
+        }, { variant: { tone: 'muted', layout: 'media-end', fit: 'contain' } })
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a Stillform project runs, step by step.' }, (b) => [
         // Why everything is chosen in the room: one paint, one morning, two walls.
@@ -153,7 +185,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           captionLink: NO_LINK,
           caption: ''
         }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '50% 60%' }, phone: { objectPosition: '24% 50%' } } } }),
-        b.place('intro.page', { eyebrow: '', heading: 'This is one blue', lead: 'The same paint on two walls of one room. So nothing is chosen from a screen: there are four steps, and each ends with something to look at and decide.' }, { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } }),
+        b.place('intro.page', { eyebrow: '', heading: 'This is one blue', lead: 'The same paint on two walls of one room. We try each colour where it will live. At every step there’s something to look at and decide.' }, { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } }),
         // One wall at four moments, edge to edge: the chair is the thing that stays.
         b.place('features.grid', {
           eyebrow: '',
@@ -163,7 +195,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           lead: '',
           items: [
             { id: 'st-1', icon: 'compass', image: sampleImage('in-wall-1', 'A living room wall in tired patterned paper, with a sagging armchair, a crooked lamp and one bentwood chair'), title: 'First we listen', description: 'A visit and a long conversation about how the room is used, and what you would happily leave behind.', linkLabel: '', link: NO_LINK },
-            { id: 'st-2', icon: 'palette', image: sampleImage('in-wall-2', 'The same wall stripped to bare plaster, the bentwood chair alone beside boards in blue, red, oak and green'), title: 'Then we choose materials', description: 'A table of samples and a short palette, so decisions are made with the real thing in your hand.', linkLabel: '', link: NO_LINK },
+            { id: 'st-2', icon: 'palette', image: sampleImage('in-wall-2', 'The same wall stripped to bare plaster, the bentwood chair alone beside boards in blue, red, oak and green'), title: 'Then we choose materials', description: 'A table of samples and a short palette, so you can decide with the material in your hand.', linkLabel: 'Three samples for one room', link: pageLink('materials') },
             { id: 'st-3', icon: 'ruler', image: sampleImage('in-wall-3', 'The same wall with a shelf, a seat and a lamp drawn on it full size in chalk and tape, the chair in its taped place'), title: 'Then we design the room', description: 'Plans, elevations and a schedule of finishes, with lighting and storage settled on paper.', linkLabel: '', link: NO_LINK },
             { id: 'st-4', icon: 'hammer', image: sampleImage('in-wall-4', 'The same wall finished in deep cobalt, one red shelf, one lamp, and the bentwood chair in the sun'), title: 'And then it is made', description: 'We brief the trades, source the pieces and visit during the work, until the room is handed over.', linkLabel: '', link: NO_LINK }
           ]
@@ -178,6 +210,38 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             { id: 'g-2', image: sampleImage('in-limewash', 'A hand brushing cobalt limewash across bare plaster'), caption: 'The first coat.', action: 'image' }
           ]
         }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } })
+      ]),
+      kitPage({ key: 'materials', title: 'Materials', route: '/materials/', description: 'From a brass pull to a room lined with oak. Compare three materials on the sample table and find them in a kitchen.' }, (b) => [
+        // Give the smallest sample as much room as the timber. In the project itself, each has its share of the room.
+        b.place('media.finishes', {
+          heading: 'Oak, limestone, brass',
+          lead: 'Three samples for one kitchen. The smallest piece was the first to go on the table.',
+          finishes: finishes([
+            ['oak', 'Pale oak for the walls and doors', 88],
+            ['stone', 'Honed limestone for the worktop', 10],
+            ['brass', 'Brass for the tap and pulls', 2]
+          ]),
+          note: 'The Oak Kitchen, concept interior'
+        }, { variant: { layout: 'samples' }, overrides: { board: { base: { aspectRatio: '3/1' }, phone: { aspectRatio: '6/5' } } } }),
+        b.place('media.detail', {
+          heading: 'Three things to touch',
+          lead: 'Most of the room is oak. Every time you come in you reach for a piece of brass.',
+          image: sampleImage('in-kitchen-1'),
+          caption: 'The Oak Kitchen in morning light',
+          selector: 'titles',
+          details: [
+            { id: 'table', title: 'Table', x: 13, y: 75, zoom: 2.6, note: 'The morning sun lands here. We tried the oil on an offcut in that patch of light before settling on it for the whole room.' },
+            { id: 'sink', title: 'Sink', x: 52, y: 52, zoom: 3, note: 'A thin band of cool stone runs the length of the window. The brass tap is warm against it.' },
+            { id: 'pull', title: 'Pull', image: sampleImage('in-kitchen-2'), note: 'This was the first sample. We chose it by closing a hand round it. Once the grain ran across the door, the little brass pull was enough to show where it opened.' }
+          ]
+        }, { variant: { tone: 'muted', shape: 'wide' } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Bring a sample',
+          body: [
+            { type: 'p', spans: [{ text: 'It could be a floorboard from the old kitchen, a tile or the cloth on a favourite chair. We’ll bring a few things to try beside it at ' }, { text: 'the first visit', link: pageLink('questions') }, { text: '.' }] }
+          ]
+        })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The designer behind Stillform Interiors.' }, (b) => [
         // The designer arriving, behind this season's colour.
@@ -196,8 +260,8 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         b.place('intro.page', { eyebrow: '', heading: 'One designer, one strong colour at a time', lead: 'Stillform is one designer, a circle of makers and a table of samples.' }, { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } }),
         b.place('content.text', {
           eyebrow: '',
-          heading: 'Few things, chosen hard',
-          body: ['Stillform works with a few trusted joiners, plasterers and upholsterers, and takes on a handful of projects each year.', 'Every room begins with one colour and the light it will be seen in. The rest is natural material and restraint, so the room is simple to live in and easy to remember.'].join('\n\n')
+          heading: 'A place for the things you keep',
+          body: ['Stillform works with a few trusted joiners, plasterers and upholsterers, and takes on a handful of projects each year.', 'First we find a place for the things that will stay. The height of a chair can set the line of a shelf. Its faded green cover might give us the colour for a whole room.'].join('\n\n')
         }),
         b.place('media.gallery', {
           eyebrow: '',
@@ -210,7 +274,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } }),
         b.place('media.gallery', {
           eyebrow: '',
-          heading: 'Two rooms, close to',
+          heading: 'Two rooms, up close',
           lead: '',
           images: [
             { id: 'g-1', image: sampleImage('in-bedroom-1', 'A bed built into a deep alcove painted orange inside, in a bare white room'), caption: 'Guest Bedroom. The colour stops where the bed does.', action: 'image' },
@@ -240,13 +304,14 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           directNote: 'Or write directly',
           directLabel: 'hello@stillform.example',
           directLink: { type: 'email', target: 'hello@stillform.example' },
+          privacyNotice: paragraph('Stillform uses your details to reply, arrange a visit and prepare a fee proposal. We’ll ask before showing a photograph or plan of your home to anyone else.'),
           endpoint: '',
           accessKey: '',
           // The page's question is the form's first.
           fields: [
             { id: 'f-stay', label: 'What has to stay?', name: 'stays', type: 'textarea', required: true, placeholder: '', hint: 'A chair, a floor, a colour, the piano.' },
-            { id: 'f-go', label: 'What can go?', name: 'goes', type: 'textarea', required: false, placeholder: '', hint: 'And a rough budget, if you have one.' },
-            { id: 'f-room', label: 'Which room, and in which town?', name: 'room', type: 'text', required: true, placeholder: '' },
+            { id: 'f-go', label: 'What can go?', name: 'goes', type: 'textarea', required: false, placeholder: '', hint: 'Tell us what gets in the way and what you’d like to put there instead.' },
+            { id: 'f-room', label: 'Which room, and in which town?', name: 'room', type: 'text', required: true, placeholder: '', hint: 'Keep your street address for the visit.' },
             { id: 'f-service', label: 'Which service interests you?', name: 'service', type: 'select', required: true, options: choices('Full interior design\nSingle-room design\nConsultation and sourcing\nNot sure yet'), placeholder: '' },
             { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
             { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -359,7 +424,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
                 ['in-kitchen-2', 'A door in the wall. Only the gap and the pull give it away.']
               ])
             },
-            body: 'Oak was the only colour the family could agree on, so we used nothing else. The grain runs the same way through the floor, the walls and the doors, and the one long window does the rest.'
+            body: 'We ran oak across the floor, up the walls and over the ceiling. The grain continues across the cupboard doors. A line of limestone catches the light under the long window.'
           },
           {
             title: 'Reading Room',

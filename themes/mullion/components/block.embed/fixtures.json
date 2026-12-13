@@ -55,5 +55,37 @@
 			"title": "予約カレンダー",
 			"caption": "撮影のご予約。"
 		}
+	},
+	"after-size-switch": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"title": "Studio calendar",
+			"url": "https://example.com/calendar",
+			"size": "4:3",
+			"height": 690,
+			"clickToLoad": true
+		}
+	},
+	"calendar": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"title": "Book a visit",
+			"url": "https://example.com/calendar",
+			"size": "fixed",
+			"height": 660,
+			"clickToLoad": true
+		}
+	},
+	"square": {
+		"props": {
+			"title": "Panorama of the front room",
+			"url": "https://example.org/room",
+			"size": "1:1",
+			"clickToLoad": false
+		}
 	}
 }

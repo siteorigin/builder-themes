@@ -82,7 +82,48 @@
 	"empty": {
 		"props": {
 			"label": "",
+			"footnote": "",
+			"value": "",
+			"unit": ""
+		}
+	},
+	"compact": {
+		"variants": {
+			"size": "compact",
+			"tone": "muted"
+		},
+		"props": {
+			"label": "Floor area",
+			"value": "1,245",
+			"unit": "m²",
+			"footnote": "Including 215 m² of covered walkways."
+		}
+	},
+	"zero": {
+		"props": {
+			"label": "New openings to the street",
+			"value": "0",
+			"unit": "",
+			"footnote": "All daylight comes from the courtyard."
+		}
+	},
+	"cleared": {
+		"props": {
+			"label": "Measured on site",
+			"value": "",
+			"unit": "m²",
 			"footnote": ""
+		}
+	},
+	"large-number": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"label": "Bricks reused on site",
+			"value": "123,620",
+			"unit": "",
+			"footnote": "From the old factory boundary wall."
 		}
 	}
 }

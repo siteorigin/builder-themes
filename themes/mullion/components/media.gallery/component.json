@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "The pictures of one body of work, each with its caption beneath or beside it. Hang them as a grid, a sequence (one picture on its own row at its own proportions, then pairs), staggered large and small, or as a story (the first picture across the window, then each caption set large before its picture), cropped to a fixed ratio or shown whole on a quiet ground. Each picture can do nothing when clicked, open full size in a lightbox, or link to a page such as a case study.",
+	"description": "A grid, staggered pictures, an uncropped sequence of plates and pairs, a picture story or a contact sheet. Each picture can open at full size, lead to its project or stand alone.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -19,11 +19,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": ""
 		},
 		"headingLevel": {
@@ -61,6 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -75,11 +78,13 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
-					}
+					},
+					"description": "Describe what is visible. For a linked picture without a caption, name the work it leads to."
 				},
 				"caption": {
 					"type": "string",
 					"label": "Caption",
+					"maxLength": 300,
 					"default": ""
 				},
 				"action": {
@@ -107,7 +112,8 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Used when the picture follows a link."
 				}
 			},
 			"default": [
@@ -117,7 +123,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Project title, place, year",
+					"caption": "The approach, looking north.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -130,7 +136,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Project title, place, year",
+					"caption": "The court from the kitchen.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -143,7 +149,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Project title, place, year",
+					"caption": "New oak against the original brick.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -156,7 +162,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"caption": "Project title, place, year",
+					"caption": "The garden door at dusk.",
 					"action": "image",
 					"link": {
 						"type": "none",
@@ -191,7 +197,41 @@
 			"min": 0,
 			"max": 24,
 			"step": 1,
-			"description": "On a contact sheet, which picture is set three times the size of the rest, counted from the first. 0 keeps them all alike."
+			"description": "Count from the first frame. The chosen picture takes up to three columns, or two on a sheet with captions. Set 0 for even frames.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "contact"
+					}
+				}
+			]
+		},
+		"sheetCaptions": {
+			"type": "enum",
+			"label": "Contact sheet captions",
+			"default": "below",
+			"options": [
+				{
+					"value": "below",
+					"label": "Below the frames"
+				},
+				{
+					"value": "viewer",
+					"label": "In the image viewer"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "contact"
+					}
+				}
+			],
+			"description": "Pictures that open full size can keep their captions in the viewer. Captions on other pictures stay on the sheet."
 		}
 	},
 	"copyFields": [
@@ -270,7 +310,10 @@
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "image"
+									}
 								}
 							]
 						}
@@ -303,6 +346,15 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -362,7 +414,7 @@
 					"css": "--gallery-sheet-across",
 					"kind": "number",
 					"label": "Pictures across",
-					"description": "How many pictures stand in a row of a contact sheet from tablet up.",
+					"description": "Frames per row from tablet up. A sheet with captions keeps at most four across.",
 					"min": 3,
 					"max": 8,
 					"step": 1,
@@ -386,7 +438,7 @@
 					"css": "--gallery-sheet-across-phone",
 					"kind": "number",
 					"label": "Pictures across on a phone",
-					"description": "How many pictures stand in a row of a contact sheet on a phone.",
+					"description": "Frames per row on a phone. A sheet with captions keeps at most two across.",
 					"min": 2,
 					"max": 5,
 					"step": 1,
@@ -457,7 +509,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "images"
 		}
 	},
 	"variantAxes": {
@@ -467,7 +520,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

@@ -8,12 +8,14 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		heading = 'The name of the room',
+		heading = 'Red Galley',
 		headingLevel = 'h1',
 		lead = '',
 		note = '',
 		finishes = [],
+		showSwatches = false,
 		variant_tone = 'default',
+		variant_layout = 'board',
 		so_text,
 		so_o = undefined,
 		so_oi,
@@ -27,53 +29,74 @@
 
 	// A finish with no share yet counts as one part, so a new one is seen as soon as it has its picture.
 	const part = (finish) => Math.max(0.5, Number(finish?.share) || 1);
-	const shown = $derived((Array.isArray(finishes) ? finishes : []).filter((finish) => has(finish?.image) || so_editing === true));
-	const named = $derived(shown.filter((finish) => has(finish?.name)));
+	const materials = $derived(Array.isArray(finishes) ? finishes : []);
+	const shown = $derived(materials.filter((finish) => has(finish?.image) || so_editing === true));
+	const named = $derived(materials.some((finish) => has(finish?.name)));
 	const first = $derived(shown.length ? part(shown[0]) : 1);
 	const rest = $derived(shown.slice(1).reduce((sum, finish) => sum + part(finish), 0));
+	// At least 1fr per track. A lone half-part would otherwise leave half the row unpainted.
+	const rows = $derived(shown.slice(1).map((finish) => `minmax(0, ${2 * part(finish)}fr)`).join(' '));
 </script>
 
-<section class={['finishes', 'so-section', `finishes--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['finishes', 'so-section', `finishes--tone-${variant_tone}`, `finishes--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(shown)}
-		<div class={['finishes__board', shown.length === 1 && 'finishes__board--one', so_o?.board]} style:--finishes-first="{first}fr" style:--finishes-rest="{rest || 1}fr" style:--finishes-rows={shown.slice(1).map((finish) => `minmax(0, ${part(finish)}fr)`).join(' ') || 'minmax(0, 1fr)'}>
+		<div
+			class={['finishes__board', shown.length === 1 && 'finishes__board--one', so_o?.board]}
+			style:--finishes-first="{first}fr"
+			style:--finishes-rest="{rest || 1}fr"
+			style:--finishes-rows={rows || 'minmax(0, 1fr)'}
+		>
 			{#each finishes as finish (finish.id)}
 				{#if shown.includes(finish)}
 					<div class={['finishes__piece', so_o?.piece, so_oi?.[finish.id]?.piece]}>
-						<SoImage image={finish.image} eager={so_eager} sizes={finish === shown[0] ? '(min-width: 768px) 75vw, 100vw' : '(min-width: 768px) 40vw, 100vw'} class="finishes__image" />
+						<SoImage image={finish.image} eager={so_eager && finish === shown[0]} sizes={finish === shown[0] ? '(min-width: 768px) 75vw, 100vw' : '(min-width: 768px) 40vw, 100vw'} class="finishes__image" />
 					</div>
 				{/if}
 			{/each}
 		</div>
 	{/if}
-	<div class={['finishes__title', so_o?.container]}>
-		{#if has(heading) || has(lead)}
-			<div class={['finishes__name', so_o?.titleColumn]}>
-				{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['finishes__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['finishes__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(named) || has(note)}
-			<div class={['finishes__key', so_o?.key]}>
-				{#if has(named)}
-					<ul class={['finishes__names', so_o?.names]}>
-						{#each finishes as finish (finish.id)}
-							{#if named.includes(finish)}<li data-so-text={so_text?.('finishes.name', finish.id)} class={['finishes__finish', so_o?.finish, so_oi?.[finish.id]?.finish]}>{finish.name}</li>{/if}
-						{/each}
-					</ul>
-				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['finishes__note', so_o?.note]}>{note}</p>{/if}
-			</div>
-		{/if}
-	</div>
+	{#if has(heading) || has(lead) || named || has(note)}
+		<div class={['finishes__title', so_o?.container]}>
+			{#if has(heading) || has(lead)}
+				<div class={['finishes__name', so_o?.titleColumn]}>
+					{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['finishes__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['finishes__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if named || has(note)}
+				<div class={['finishes__key', so_o?.key]}>
+					{#if named}
+						<ul class={['finishes__names', so_o?.names]} role="list">
+							{#each finishes as finish (finish.id)}
+								{#if has(finish.name)}
+									<li class={['finishes__finish', so_o?.finish, so_oi?.[finish.id]?.finish]}>
+										{#if showSwatches && has(finish.image)}
+											<SoImage image={{ ...finish.image, alt: '' }} sizes="32px" class="finishes__swatch" />
+										{/if}
+										<span data-so-text={so_text?.('finishes.name', finish.id)}>{finish.name}</span>
+									</li>
+								{/if}
+							{/each}
+						</ul>
+					{/if}
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['finishes__note', so_o?.note]}>{note}</p>{/if}
+				</div>
+			{/if}
+		</div>
+	{/if}
 </section>
 
 <style>
 	.finishes {
+		container: finishes / inline-size;
 		--finishes-quiet: var(--so-color-muted);
 		padding-block: 0 var(--so-space-2xl);
 		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	.finishes:where(:not(:has(> :global(*)))) {
+		display: none;
 	}
 	.finishes:where(.finishes--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -116,6 +139,14 @@
 		border-radius: 0;
 	}
 
+	/* Equal samples keep the small accents large enough to compare textures. */
+	.finishes__board:where(.finishes--layout-samples *) {
+		display: flex;
+	}
+	.finishes__piece:where(.finishes--layout-samples *) {
+		flex: 1 1 0;
+	}
+
 	.finishes__title {
 		--finishes-split: 7;
 		display: flex;
@@ -126,8 +157,12 @@
 		padding-block-start: var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 	}
+	.finishes__title:where(:first-child) {
+		padding-block-start: var(--so-space-2xl);
+	}
 	.finishes__name,
 	.finishes__key {
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-sm);
@@ -156,11 +191,23 @@
 		list-style: none;
 	}
 	.finishes__finish {
-		font-family: var(--so-text-body-family);
+		display: flex;
+		align-items: baseline;
+		gap: var(--so-space-xs);		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
+	}
+	:where(.finishes__finish) :global(.finishes__swatch) {
+		--so-space-mount: 0px;
+		align-self: start;
+		flex: none;
+		width: 1em;
+		height: 1em;
+		margin-block-start: calc((1lh - 1em) / 2);
+		object-fit: cover;
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	.finishes__note {
 		max-width: 40em;
@@ -171,7 +218,7 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--finishes-quiet);
 	}
-	@media (min-width: 768px) {
+	@container finishes (min-width: 42rem) {
 		.finishes__board {
 			grid-template-rows: var(--finishes-rows, minmax(0, 1fr));
 			grid-template-columns: minmax(0, var(--finishes-first, 1fr)) minmax(0, var(--finishes-rest, 1fr));
@@ -190,6 +237,10 @@
 			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--finishes-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
+		}
+		.finishes__name:where(:only-child),
+		.finishes__key:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

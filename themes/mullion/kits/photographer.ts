@@ -1,20 +1,17 @@
 /**
  * The Photographer kit: Mira Field Photography, a fictional portrait and commercial photographer. Home leads with a
- * picture and the work; Work is the project archive, with a page for each project; Services holds the rates and the
- * questions people ask; About and Contact finish it. Every name, place and project is invented, and no client, award
- * or review is claimed.
+ * picture and the work. Each session has its own story. Services leads on to a sitter’s guide and a page of prints
+ * from Low Water. Every name, place and project is invented. No client, award or review is claimed.
  */
 import { tok } from '@catalogue/dsl';
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, choices, paragraph, facts, projectFields, shots, statusValue } from './common';
 
-const DESCRIPTION = '{siteName} is an independent portrait and commercial photographer working in natural light, for people and the places they work.';
+const DESCRIPTION = '{siteName} photographs people and the places where they work, in natural light on the north coast.';
 
-const answer = (text: string) => [{ type: 'p', spans: [{ text }] }];
-
-const NAV: NavLink[] = [['Work', collectionLink('work')], ['Services', pageLink('services')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
-const SHELL = shellFor({ nav: NAV, action: 'Enquire about a session', actionLink: pageLink('contact'), tagline: 'Portrait and commercial photography, north coast', prompt: 'Tell Mira who or what to photograph, and when.', email: 'hello@mirafield.example' });
+const NAV: NavLink[] = [['Work', collectionLink('work')], ['Services', pageLink('services')], ['Before a session', pageLink('before'), 'sub'], ['Prints', pageLink('prints'), 'sub'], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
+const SHELL = shellFor({ nav: NAV, action: 'Write to Mira', actionLink: pageLink('contact'), tagline: 'Portrait and commercial photography, north coast', prompt: 'Planning a session or choosing a print?', email: 'hello@mirafield.example' });
 
 /** One portrait session in the order it was taken, twenty pictures, as the Services page lays them out. */
 const SHEET = [
@@ -47,9 +44,9 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
   {
     id: 'mullion-photographer',
     name: 'Photographer',
-    description: 'For a portrait and commercial photographer: opens on one photograph filling the window, its title cut into the corner, then recent work hung by the shape of each picture, with a page for each project, priced services with an FAQ, an about page and an enquiry form.',
+    description: 'A portrait and commercial photography portfolio with a full-window photograph and a story for each session. Includes rates, a printable portrait checklist, a print size guide and an enquiry form.',
     siteTypes: ['portfolio', 'business'],
-    tags: ['photographer', 'photography', 'portrait photography', 'family photos', 'commercial photography', 'landscape photography', 'portfolio', 'pricing'],
+    tags: ['photographer', 'photography', 'portrait photography', 'family photos', 'commercial photography', 'landscape photography', 'portfolio', 'pricing', 'fine art prints', 'portrait sessions'],
     sampleSiteName: 'Mira Field',
     siteDescription: DESCRIPTION,
     pages: [
@@ -112,7 +109,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Twenty pictures, two hours',
           headingLevel: 'h1',
-          lead: 'A portrait session, as you would receive it. There are three ways of working: two with a starting price, and longer projects quoted after a first conversation.',
+          lead: 'A portrait session makes a set of twenty photographs. Mira also works by the day for businesses and by commission for longer projects.',
           // The one that gets printed, third in the first row: seven frames across leave exactly its room.
           pick: 3,
           images: SHEET_ORDER.map((i) => [SHEET[i], i] as const).map(([alt, i]) => ({ id: `s-${i + 1}`, image: sampleImage(`ph-sheet-${String(i + 1).padStart(2, '0')}`, alt), caption: '', action: 'image' }))
@@ -161,7 +158,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               price: 'By commission',
               period: '',
               priceNote: '',
-              description: 'Long-form projects about a place: a stretch of coast, a street, a building that is about to change.',
+              description: 'A stretch of coast, a street or a building that is about to change, photographed over several visits.',
               badge: '',
               features: [{ type: 'ul', items: [[{ text: 'A written proposal and quote' }], [{ text: 'Prints and a bound book are possible' }]] }],
               actionLabel: 'Enquire about a project',
@@ -174,17 +171,100 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           heading: 'Questions',
           lead: '',
           items: [
-            { id: 'q-1', question: 'How far ahead should I book?', answer: answer('Usually four to six weeks for portraits and a little longer in summer. If you have a date in mind, ask and Mira will say honestly whether it is possible.') },
-            { id: 'q-2', question: 'Where do sessions take place?', answer: answer('Wherever the light and the story are: your home, your workplace, a street you love. A studio is available for sessions that need a plain background.') },
-            { id: 'q-3', question: 'How many pictures will I receive?', answer: answer('Portrait sessions include twenty edited pictures. Commercial days are agreed against a shot list, so you know the count before the day.') },
-            { id: 'q-4', question: 'Can I use the pictures for my business?', answer: answer('Commercial pictures come licensed for your own website, print and social use. Portrait sessions are for personal use unless agreed otherwise.') },
-            { id: 'q-5', question: 'Do you retouch?', answer: answer('Colour and tone are refined to match across the set, and distractions such as stray cables are removed. People are never reshaped.') },
-            { id: 'q-6', question: 'What if the weather is poor?', answer: answer('Most sessions work in any light. If a particular day matters, a backup date is agreed at booking at no cost.') }
+            { id: 'q-1', question: 'How far ahead should I book?', answer: paragraph('Allow four to six weeks for portraits and a little longer in summer. If the date matters, mention it in your first message.') },
+            { id: 'q-2', question: 'Where do sessions take place?', answer: paragraph('At home, at work or on a street you love. A studio is available for sessions that need a plain background.') },
+            { id: 'q-3', question: 'How many pictures will I receive?', answer: paragraph('Portrait sessions include twenty edited pictures. Commercial days are agreed against a shot list, so you know the count before the day.') },
+            { id: 'q-4', question: 'Can I use the pictures for my business?', answer: paragraph('Commercial pictures come licensed for your own website, print and social use. Portrait sessions are for personal use unless agreed otherwise.') },
+            { id: 'q-5', question: 'Do you retouch?', answer: paragraph('Colour and tone are refined to match across the set, and distractions such as stray cables are removed. People are never reshaped.') },
+            { id: 'q-6', question: 'What if the weather is poor?', answer: paragraph('Most sessions work in any light. If a particular day matters, a backup date is agreed at booking at no cost.') }
           ],
           structuredData: true,
           image: sampleImage('ph-umbrella', 'Mira standing soaked on a rainy beach, holding the umbrella over the camera on its tripod'),
           caption: 'The weather was poor.'
-        }, { variant: { tone: 'muted', layout: 'picture' }, overrides: { image: { phone: { aspectRatio: '4/5' } } } })
+        }, { variant: { tone: 'muted', layout: 'picture' }, overrides: { image: { phone: { aspectRatio: '4/5' } } } }),
+        b.place('content.pages', {
+          heading: 'Before and after a session',
+          showPictures: false,
+          showFilters: false,
+          items: [
+            { id: 'before', pageLink: pageLink('before'), title: 'Getting ready', description: 'A list to print and keep for the day.' },
+            { id: 'prints', pageLink: pageLink('prints'), title: 'Choosing prints', description: 'Three sizes of paper, with room for a mount.' }
+          ]
+        }, { variant: { layout: 'rows' } })
+      ]),
+      kitPage({ key: 'before', title: 'Before a session', route: '/before-a-session/', description: 'How to choose a spot, what to wear and what to bring to a portrait session with Mira.' }, (b) => {
+        const access = b.place('block.callout', {
+          showIcon: false,
+          eyebrow: '',
+          heading: 'If you need a different pace',
+          text: 'Tell Mira about seating, step-free access, breaks or a quieter place when you book. You can bring someone along.',
+          actionLabel: 'hello@mirafield.example',
+          actionLink: { type: 'email', target: 'hello@mirafield.example' }
+        });
+        const pair = b.place('media.sequel', {
+          heading: 'Two portraits, a few frames apart',
+          image: sampleImage('ph-sheet-15'),
+          firstNote: 'A moment for the camera.',
+          nextImage: sampleImage('ph-sheet-04'),
+          nextNote: 'A moment for each other.',
+          note: 'Off Season, harbour wall'
+        });
+        return [
+          // The chair is still empty. A sitter can decide where it goes.
+          b.place('hero.split', {
+            eyebrow: 'Before a session',
+            heading: 'Where would you put the chair?',
+            lead: 'You can sit in it, stand behind it or move it out of the way. Mira starts a portrait session by finding a place where you feel at home.',
+            image: sampleImage('ph-window'),
+            captionTitle: 'The studio',
+            caption: 'A jacket keeping your place',
+            primaryLabel: 'What a session includes',
+            primaryLink: pageLink('services')
+          }, { variant: { layout: 'media-start', width: 'full' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
+          b.place('content.checklist', {
+            eyebrow: 'Before your portrait session',
+            heading: 'A few things to think about',
+            printLabel: 'Print the checklist',
+            lead: 'An hour in front of a camera can feel a long time. Bring something you like doing and Mira can start with that.',
+            items: [
+              { id: 'where', group: 'Before you meet', title: 'Choose a familiar place', detail: 'A kitchen table, the end of the pier, the bench where you work. Tell Mira what happens there on an ordinary day.' },
+              { id: 'who', title: 'Say who is coming', detail: 'For a family portrait, make a short list of the people you want in the same picture.' },
+              { id: 'use', title: 'Think about where the picture will go', detail: 'A tall frame over the fireplace and a wide page in a book need different amounts of room around you.' },
+              { id: 'wear', group: 'On the day', title: 'Wear something you reach for often', detail: 'Bring a second layer. A change of collar can make as much difference as a change of clothes.' },
+              { id: 'hands', title: 'Give your hands a job', detail: 'Knead the dough, hold a cup or button a coat. There’s no need to practise a pose.' }
+            ],
+            note: 'Tick these off here or print a fresh copy. Your answers stay on this page.'
+          }, { variant: { tone: 'muted' }, slots: { resources: [access] } }),
+          b.place('layout.section', {}, { slots: { content: [pair] } })
+        ];
+      }),
+      kitPage({ key: 'prints', title: 'Prints', route: '/prints/', description: 'Matte cotton prints from your portrait session or Low Water, Mira’s study of the estuary. Compare paper sizes and request a quote.' }, (b) => [
+        b.place('intro.page', {
+          heading: 'Prints on cotton paper',
+          lead: 'Choose a picture from your private gallery or a view from Low Water. Mira makes each print to order, with a margin of bare paper all the way round.',
+          image: sampleImage('ph-estuary-pano'),
+          caption: 'Last light, from Low Water',
+          showRule: false
+        }, { variant: { layout: 'picture' }, overrides: { root: { base: { paddingBlockStart: tok('space.opening') } } } }),
+        b.place('pricing.editions', {
+          eyebrow: 'Low Water',
+          heading: 'Three sizes of paper',
+          lead: 'The measurements include the white border. Each photograph keeps its full width and height, so a panoramic view leaves more paper above and below.',
+          editions: [
+            { id: 'small', title: 'For a shelf', width: 21, height: 14.8, image: sampleImage('ph-estuary-1'), detail: 'First light, A5' },
+            { id: 'medium', title: 'For a pair', width: 29.7, height: 21, image: sampleImage('ph-estuary-2'), detail: 'The boat at low tide, A4' },
+            { id: 'large', title: 'For a wall', width: 42, height: 29.7, image: sampleImage('ph-boat-high'), detail: 'The boat at high tide, A3' }
+          ],
+          note: 'Any of these views can be printed on any of the three sheets. For a portrait, turn the measurements round.'
+        }, { variant: { tone: 'muted' } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Ordering a print',
+          body: [
+            { type: 'p', spans: [{ text: 'Send the title of the photograph, the size and number of copies, and the town they’re going to. For a portrait, use the picture number in your gallery and the date of your session.' }] },
+            { type: 'p', spans: [{ text: 'Mira will confirm the cost of printing and postage before making anything. Prints come unframed, flat between boards. If you have a frame already, measure the opening in the mount and ' }, { text: 'include it in your enquiry', link: pageLink('contact') }, { text: '.' }] }
+          ]
+        })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Mira Field and how a session works.' }, (b) => [
         // She was a printmaker first, so her own portrait is a test strip: one picture in seven exposures, one of them right.
@@ -222,11 +302,11 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
             { id: 'step-2', title: 'The session', description: 'Unhurried, in natural light, with time to repeat anything that did not feel right.' },
             { id: 'step-3', title: 'The gallery', description: 'A private gallery within two weeks, then prints or files as agreed.' }
           ],
-          actionLabel: '',
-          actionLink: NO_LINK
+          actionLabel: 'Before a session',
+          actionLink: pageLink('before')
         }, { variant: { tone: 'muted' } })
       ]),
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Enquire about a session with Mira Field Photography.' }, (b) => [
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask Mira Field about a session, a project or a print.' }, (b) => [
         // Seen from the sitter's chair, before anything has been photographed: the camera is still in its case.
         b.place('hero.screenshot', {
           eyebrow: '',
@@ -244,16 +324,17 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Tea first, then the camera',
           headingLevel: 'h1',
-          lead: 'Tell Mira who or what needs photographing, and anything you are dreading. She replies within two working days.',
+          lead: 'Write to Mira about a session or a print. She replies within two working days.',
           directNote: 'Or write to her directly',
           directLabel: 'hello@mirafield.example',
           directLink: { type: 'email', target: 'hello@mirafield.example' },
+          privacyNotice: paragraph('Mira uses your name, email and message to reply, plan your session or quote for prints. She’ll ask before sharing a portrait.'),
           endpoint: '',
           accessKey: '',
           fields: [
-            { id: 'f-message', label: 'Who or what needs photographing?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'A few lines are enough. If a project from the Work page is close to what you want, name it.' },
+            { id: 'f-message', label: 'What do you have in mind?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'For a session, tell Mira who or what to photograph. For prints, give the title or picture number, size and quantity.' },
             { id: 'f-avoid', label: 'What would you rather avoid?', name: 'avoid', type: 'textarea', required: false, placeholder: '', hint: 'Your left side, a fixed smile, the good chairs.' },
-            { id: 'f-service', label: 'Which session?', name: 'service', type: 'select', required: true, options: choices('Portrait session, from £320\nCommercial day, from £780\nPlaces and landscape, by commission\nNot sure yet'), placeholder: '' },
+            { id: 'f-service', label: 'What is this about?', name: 'service', type: 'select', required: true, options: choices('Portrait session, from £320\nCommercial day, from £780\nPlaces and landscape, by commission\nPrints from a session\nA print from Low Water\nNot sure yet'), placeholder: '' },
             { id: 'f-when', label: 'Roughly where and when?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'A town and a month, or a season.' },
             { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
             { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' }

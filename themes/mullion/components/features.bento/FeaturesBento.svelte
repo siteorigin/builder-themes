@@ -3,7 +3,7 @@
 	 * Picture mosaic: the lead picture takes two thirds of the width and two rows, the next two sit beside it, the rest
 	 * run on three to a row. Every picture has a fixed ratio (4:3 for the lead, 3:2 for the others) with its title and a
 	 * quiet line underneath as a caption; there are no cards, and a card with no picture hangs from a hairline. The
-	 * lead goes to the end side with the Featured card on the end side layout.
+	 * lead goes to the end side with the Lead project last layout.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -13,16 +13,18 @@
 		eyebrow = 'Selected work',
 		heading = 'Recent projects',
 		headingLevel = 'h2',
-		lead = 'A few recent pieces, each with the place, the year and what we did.',
+		lead = 'Houses, workrooms and a pavilion, each drawn around the way the light falls on the site.',
 		featured = {
-			title: 'The featured item',
-			description: 'A few sentences about the item that leads the grid.',
+			title: 'The long house, Suffolk',
+			description: 'A timber-clad house low in a meadow, with deep eaves and a single long room that opens to the south. Built 2025.',
 			image: { src: null, alt: '' },
 			linkLabel: '',
 			link: null
 		},
-		items,
+		items = [],
+		so_editing,
 		variant_tone = 'default',
+		variant_fit = 'cover',
 		variant_layout = 'default',
 		so_text,
 		so_oi,
@@ -39,12 +41,18 @@
 	 * width asked for is the whole picture's as it is drawn, from its own shape and the slot's (width over height).
 	 */
 	const cropped = (image, slot, sizes) => {
+		if (variant_fit === 'contain') return sizes;
 		const over = Number(image?.width) / Number(image?.height) / slot;
 		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
 	};
 
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const opening = $derived(so_eager && !has(featured?.image) && items.find((item) => has(item.image)));
+	const cardSizes = '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw';
+	const hasFeature = $derived(
+		so_editing === true || has(featured?.image) || has(featured?.title) || has(featured?.description) || (has(featured?.linkLabel) && has(featured?.link))
+	);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// One level below the section, as the Builder writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -54,43 +62,51 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
+	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--fit-${variant_fit}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['bento__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['bento__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['bento__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<ul class={['bento__grid', so_o?.grid]}>
-			<li class={['bento__featured', so_o?.featured]}>
-				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
-					<div class={['bento__body', so_o?.featuredBody]}>
-						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
-						{#if has(featured?.description)}<p class={['bento__text', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
-						{#if has(featured?.linkLabel)}
-							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-				<SoImage image={featured?.image} eager={so_eager} sizes={cropped(featured?.image, 4 / 3, '(min-width: 1024px) 66vw, 100vw')} class={['bento__featured-image', so_o?.featuredImage]} />
-			</li>
+		<ul role="list" class={['bento__grid', so_o?.grid]}>
+			{#if hasFeature}
+				<li class={['bento__featured', so_o?.featured]}>
+					{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
+						<div class={['bento__body', so_o?.featuredBody]}>
+							{#if has(featured?.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('featured.title')} class={['bento__title', so_o?.featuredTitle]}>{featured.title}</svelte:element>{/if}
+							{#if has(featured?.description)}<p data-so-text={so_text?.('featured.description')} class={['bento__text', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
+							{#if has(featured?.linkLabel)}
+								<SoLink link={featured.link} appearance="text" class={['bento__link', so_o?.featuredLink]}>{featured.linkLabel}</SoLink>
+							{/if}
+						</div>
+					{/if}
+					{#if has(featured?.image) || so_editing === true}
+						<div class="bento__frame">
+							<SoImage image={featured?.image} eager={so_eager} sizes={cropped(featured?.image, 4 / 3, '(min-width: 1024px) 66vw, 100vw')} class={['bento__featured-image', so_o?.featuredImage]} />
+						</div>
+					{/if}
+				</li>
+			{/if}
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+						{#if has(item.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>{/if}
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['bento__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
 						{/if}
 					</div>
 					{#if has(item.image)}
-						<SoImage image={item.image} sizes={cropped(item.image, 3 / 2, 'auto, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw')} class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						<div class="bento__frame">
+							<SoImage image={item.image} eager={item === opening} sizes={cropped(item.image, 3 / 2, item === opening ? cardSizes : 'auto, ' + cardSizes)} class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						</div>
 					{/if}
 				</li>
 			{/each}
@@ -100,6 +116,7 @@
 
 <style>
 	.bento {
+		container-type: inline-size;
 		padding-block: var(--nested-band, var(--so-space-section));
 		padding-inline: var(--nested-band, var(--so-container-gutter));
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
@@ -145,6 +162,7 @@
 		color: var(--bento-quiet);
 	}
 	.bento__heading {
+		text-wrap: balance;
 		max-width: 16em;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -180,11 +198,14 @@
 		min-width: 0;
 	}
 	/* The picture comes first on the page, the caption after it, whichever order they are written in. */
-	:where(.bento__featured, .bento__card) :global(.bento__featured-image),
-	:where(.bento__featured, .bento__card) :global(.bento__card-image) {
+	.bento__frame {
 		order: -1;
+		overflow: clip;
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	:where(.bento__frame) :global(.bento__featured-image),
+	:where(.bento__frame) :global(.bento__card-image) {
 		width: 100%;
-		border-radius: var(--so-radius-sm);
 		object-fit: cover;
 		object-position: 50% 30%;
 	}
@@ -193,6 +214,12 @@
 	}
 	:where(.bento__card) :global(.bento__card-image) {
 		aspect-ratio: 3 / 2;
+	}
+	:where(.bento--fit-contain .bento__frame) :global(.bento__featured-image),
+	:where(.bento--fit-contain .bento__frame) :global(.bento__card-image) {
+		object-fit: contain;
+		object-position: center;
+		background: var(--so-color-mat, var(--so-color-surface-alt));
 	}
 	.bento__body {
 		display: flex;
@@ -204,9 +231,8 @@
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
 		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-body-tracking);
 	}
 	:where(.bento__featured) .bento__title {
 		font-family: var(--so-text-h3-family);
@@ -237,15 +263,18 @@
 		display: inline-flex;
 		align-items: center;
 		min-height: 44px;
+		min-width: min(100%, 44px);
+		max-width: 100%;
 		margin-block: 0 calc(-1 * var(--so-space-xs));
 	}
 	/* A card with no picture hangs from a hairline instead, so it still has an edge to start from. */
-	.bento__card:where(:not(:has(.bento__card-image))) {
+	.bento__featured:where(:not(:has(.bento__frame))),
+	.bento__card:where(:not(:has(.bento__frame))) {
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid var(--bento-rule);
 	}
 
-	@media (min-width: 768px) {
+	@container (min-width: 42rem) {
 		.bento__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
@@ -253,7 +282,7 @@
 			grid-column: 1 / -1;
 		}
 	}
-	@media (min-width: 1024px) {
+	@container (min-width: 58rem) {
 		.bento__grid {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			/* A featured card given another row span still starts on the first row, and the cards fill in around it. */
@@ -276,5 +305,24 @@
 		:where(.bento--layout-featured-end) .bento__card:where(:nth-child(2), :nth-child(3)) {
 			grid-column: 1 / span 4;
 		}
+	}
+	/* Removing the lead gives the remaining projects an even line, whatever their number. */
+	.bento__grid:where(:not(:has(.bento__featured))) {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	}
+	:where(.bento__grid:not(:has(.bento__featured))) .bento__card {
+		grid-column: auto;
+	}
+	.bento__featured:where(:only-child),
+	.bento__card:where(:only-child) {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		max-width: min(100%, 100svh);
+	}
+	.bento__body:where(:not(:has(.bento__title, .bento__text, :global(.bento__link)))),
+	.bento__card:where(:not(:has(.bento__frame, .bento__title, .bento__text, :global(.bento__link)))),
+	.bento__grid:where(:not(:has(.bento__frame, .bento__title, .bento__text, :global(.bento__link)))),
+	.bento:where(:not(:has(.bento__intro, .bento__frame, .bento__title, .bento__text, :global(.bento__link)))) {
+		display: none;
 	}
 </style>

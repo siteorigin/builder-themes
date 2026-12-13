@@ -31,12 +31,12 @@
 	"place": {
 		"props": {
 			"eyebrow": "Visit",
-			"heading": "The studio",
-			"lead": "By appointment, in the old mill.",
+			"heading": "The print room",
+			"lead": "Take the covered passage beside the mill. The studio is the last door on the left.",
 			"address": "12 Mill Lane, Example Town",
 			"latitude": "51.5072",
 			"longitude": "-0.1276",
-			"title": "The studio"
+			"title": "The studio entrance"
 		}
 	},
 	"rtl": {
@@ -61,6 +61,69 @@
 			"latitude": "51.5072",
 			"longitude": "-0.1276",
 			"title": "スタジオ"
+		}
+	},
+	"centred": {
+		"variants": {
+			"align": "center",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "The print room",
+			"lead": "Take the covered passage beside the mill. The studio is the last door on the left.",
+			"address": "12 Mill Lane, Example Town",
+			"latitude": "51.5072",
+			"longitude": "-0.1276",
+			"title": "The studio entrance"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:frameWidth": 6
+				}
+			}
+		}
+	},
+	"end": {
+		"variants": {
+			"align": "end",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Visit",
+			"heading": "The print room",
+			"lead": "Take the covered passage beside the mill. The studio is the last door on the left.",
+			"address": "12 Mill Lane, Example Town",
+			"latitude": "51.5072",
+			"longitude": "-0.1276",
+			"title": "The studio entrance"
+		}
+	},
+	"full": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"address": "12 Mill Lane, Example Town",
+			"latitude": "51.5072",
+			"longitude": "-0.1276",
+			"title": "The studio entrance"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:frameWidth": 12
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"title": ""
 		}
 	}
 }

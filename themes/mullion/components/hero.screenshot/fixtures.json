@@ -24,7 +24,8 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/work"
-			}
+			},
+			"headingEntrance": "words"
 		}
 	},
 	"stacked": {
@@ -239,6 +240,150 @@
 					"maxWidth": "16em"
 				}
 			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"heading": "A room to work in",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "See the room",
+			"primaryLink": {
+				"type": "none"
+			},
+			"secondaryLabel": "Visit the studio",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"caption": ""
+		}
+	},
+	"unlinked-alone": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "See the room",
+			"primaryLink": {
+				"type": "none"
+			},
+			"secondaryLabel": "Visit the studio",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"caption": ""
+		}
+	},
+	"second-alone": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "A room to work in",
+			"eyebrow": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "Other rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"muted-picture": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-terrace-1",
+				"alt": "A house stepping down a hillside in terraces of concrete and timber"
+			},
+			"caption": "Terrace House (concept). Seen from the valley, 2024."
+		}
+	},
+	"linked-caption": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-terrace-1",
+				"alt": "A house stepping down a hillside in terraces of concrete and timber"
+			},
+			"caption": "Softwood, glass, zinc and reclaimed brick.",
+			"captionTitle": "Offcuts from the north wall of the old printing works at Newcastle upon Tyne",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.org/work"
+			}
+		}
+	},
+	"whole-drawing": {
+		"variants": {
+			"fit": "contain",
+			"frame": "window"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-section",
+				"alt": "A drawn section through a timber shelter in the rain"
+			},
+			"caption": "A section through the pavilion during a shower.",
+			"heading": "An orchard roof",
+			"lead": "The roof keeps the long table dry. Rain reaches the grass on either side.",
+			"frameTitle": "Orchard Pavilion"
+		}
+	},
+	"frame-after-switch": {
+		"variants": {
+			"frame": "plain"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-terrace-1",
+				"alt": "A house stepping down a hillside in terraces of concrete and timber"
+			},
+			"caption": "Terrace House (concept). Seen from the valley, 2024.",
+			"frameTitle": "Hidden on the plain frame"
+		}
+	},
+	"long-at-the-edge": {
+		"variants": {
+			"width": "full",
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-2",
+				"alt": "A courtyard room with a lime-plastered wall and a tree"
+			},
+			"eyebrow": "A much longer label that runs to a second line on a narrow screen",
+			"heading": "A house for three generations",
+			"lead": "A longer statement that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a place and a year, and a second clause all wrap as they should.",
+			"caption": "A longer caption that says what the picture shows, where it was made and when, and who it was made for, running to two lines on a phone.",
+			"frameTitle": "A longer picture title",
+			"primaryLabel": "View the whole project and its drawings",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"secondaryLabel": "Ask about a similar commission",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"cleared": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": ""
 		}
 	}
 }

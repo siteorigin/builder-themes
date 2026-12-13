@@ -8,6 +8,9 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 
 export const NO_LINK = { type: 'none', target: '' };
 
+/** A short answer or form notice, as a single paragraph in the text editor. */
+export const paragraph = (text: string) => [{ type: 'p', spans: [{ text }] }];
+
 /**
  * One of a project's pictures: a sample picture and the caption shown under it. A row whose picture is not wanted (a
  * site made without sample pictures) keeps its caption and shows no picture, which the gallery leaves out.
@@ -73,14 +76,8 @@ export function projectFields(statusLabel: string, statuses: string[]) {
 /** The option value `projectFields` makes of a status label. */
 export const statusValue = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
-/**
- * A page title placed straight over a ruled list (services, steps): the list's first rule closes the title, so the
- * title's own rule goes, rather than two parallel lines framing an empty band.
- */
-export const OVER_RULED_LIST = { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } };
-
-/** A link in a kit's navigation: its label and where it goes. */
-export type NavLink = [label: string, link: { type: string; target: string }];
+/** A guide can sit under the previous page in the header. The footer lists each page directly. */
+export type NavLink = [label: string, link: { type: string; target: string }, placement?: 'sub'];
 
 /**
  * A kit's header and footer: the same few links in the same order, one text action in the header that names the
@@ -91,12 +88,12 @@ export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type
   header: (b: ContentBuilder) => string[];
   footer: (b: ContentBuilder) => string[];
 } {
-  const links = o.nav.map(([label, link], i) => ({ id: `nav-${i + 1}`, label, link }));
+  const links = o.nav.map(([label, link, placement], i) => ({ id: `nav-${i + 1}`, label, link, sub: placement === 'sub' }));
   // The header's enquiry already leads to Contact, so the header does not name that page twice; the footer does.
   // A kit whose opening has its action right under the header keeps the plain link there instead.
   const top = o.plainHeader ? links : links.filter((l) => l.link.target !== o.actionLink.target);
   return {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: o.plainHeader ? '' : o.action, ctaLink: o.plainHeader ? NO_LINK : o.actionLink, links: top.map((l) => ({ ...l, sub: false })) })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: o.plainHeader ? '' : o.action, ctaLink: o.plainHeader ? NO_LINK : o.actionLink, links: top })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
@@ -104,36 +101,10 @@ export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type
         prompt: o.prompt,
         promptLabel: o.action,
         promptLink: o.actionLink,
-        links: links.map((l) => ({ ...l, column: '1' })),
+        links: links.map(({ id, label, link }) => ({ id, label, link, column: '1' })),
         contact: [{ id: 'footer-mail', label: o.email, link: { type: 'email', target: o.email } }],
         copyright: '© {year} {siteName}.'
       }, { variant: { layout: 'minimal' } })
     ]
   };
 }
-
-/**
- * A Contact page's one piece: the ways to write directly in a narrow column beside the enquiry form, which has a
- * heading of its own (five and seven of twelve columns from tablet up; on a phone the email first, then the form).
- */
-export function enquiry(b: ContentBuilder, details: Record<string, unknown>, form: Record<string, unknown>): string {
-  const ways = b.place('contact.details', { eyebrow: '', lead: '', actionLabel: '', actionLink: NO_LINK, ...details });
-  const sheet = b.place('contact.form', { eyebrow: '', lead: '', endpoint: '', accessKey: '', ...form });
-  return b.place('layout.split', {}, { name: 'Enquiry', slots: { primary: [ways], secondary: [sheet] }, variant: { side: 'start', divider: 'none' }, overrides: { container: { base: { 'var:primaryShare': 5 } } } });
-}
-
-/** The work a page layout or pattern opens on: a picture of the theme's own, its label and the line beside it. */
-export const OPENING = {
-  eyebrow: 'Recent project',
-  heading: 'Courtyard Extension',
-  lead: 'A glazed room at the back of a brick terrace, opened to its garden.',
-  image: sampleImage('ar-court-1'),
-  captionTitle: 'Courtyard Extension',
-  caption: 'Concept study, 2026'
-};
-
-/** The people of a studio, for a layout that shows them. */
-export const PEOPLE = [
-  { id: 'p-1', portrait: sampleImage('ar-person-1'), name: 'Ines Calder', role: 'Founder', bio: 'Leads the design, from the first visit to the last.', link: NO_LINK },
-  { id: 'p-2', portrait: sampleImage('ar-person-2'), name: 'Tomas Wren', role: 'Partner', bio: 'Draws the details and follows the work on site.', link: NO_LINK }
-];

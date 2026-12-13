@@ -13,6 +13,13 @@
 			"portrait": {
 				"assetId": "@media:ph-mira",
 				"alt": ""
+			},
+			"name": "Sample client",
+			"role": "Family portraits",
+			"sourceLabel": "Read the interview",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.org/review"
 			}
 		}
 	},
@@ -49,7 +56,12 @@
 	},
 	"no-initials": {
 		"props": {
-			"initials": ""
+			"initials": "",
+			"sourceLabel": "Project notes",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.org/notes"
+			}
 		}
 	},
 	"quote-only": {
@@ -83,7 +95,38 @@
 	"empty": {
 		"props": {
 			"role": "",
-			"disclosure": ""
+			"disclosure": "",
+			"quote": "",
+			"name": "",
+			"initials": ""
+		}
+	},
+	"long-initials": {
+		"variants": {
+			"size": "featured",
+			"tone": "muted"
+		},
+		"props": {
+			"initials": "WMWM",
+			"name": "",
+			"role": ""
+		}
+	},
+	"unlinked": {
+		"props": {
+			"initials": "",
+			"name": "",
+			"role": "",
+			"disclosure": "",
+			"sourceLabel": "Read the interview",
+			"sourceLink": {
+				"type": "none"
+			}
+		}
+	},
+	"cleared-quote": {
+		"props": {
+			"quote": ""
 		}
 	}
 }

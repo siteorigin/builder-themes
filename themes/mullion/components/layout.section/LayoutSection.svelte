@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Section: a plain band with one column for the owner's own headings, text, pictures and components. Tone, spacing,
-	 * width (the page's content width, a reading column on the start edge, or edge to edge), height and where the content
+	 * width (content, reading column, or edge to edge), height and where the content
 	 * sits in a taller band are options; nothing is drawn but the ground.
 	 */
 	let {
@@ -43,8 +43,8 @@
 
 <style>
 	.section {
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--nested-band, var(--so-space-section));
+		padding-inline: var(--nested-band, var(--so-container-gutter));
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -103,11 +103,11 @@
 		justify-content: end;
 	}
 
-	/* What the owner places goes in one column with space between: it starts on the same edge as the sections around
-	   it. A reading width is a column on that edge, not a centred one. */
+	/* A narrow column aligns with either edge of the page grid or sits between them. */
 	.section__container {
 		display: flex;
 		flex-direction: column;
+		min-width: 0;
 		gap: var(--so-space-lg);
 		width: 100%;
 		max-width: var(--so-container-content);
@@ -116,6 +116,13 @@
 	:where(.section--width-reading) > .section__container {
 		max-width: var(--so-container-reading);
 		margin-inline: max(0px, calc((100% - var(--so-container-content)) / 2)) auto;
+	}
+	:where(.section--width-reading-center) > .section__container {
+		max-width: var(--so-container-reading);
+	}
+	:where(.section--width-reading-end) > .section__container {
+		max-width: var(--so-container-reading);
+		margin-inline: auto max(0px, calc((100% - var(--so-container-content)) / 2));
 	}
 	:where(.section--width-full) > .section__container {
 		max-width: 100%;

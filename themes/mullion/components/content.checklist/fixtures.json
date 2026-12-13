@@ -1,0 +1,655 @@
+{
+	"visit": {
+		"props": {
+			"eyebrow": "First meeting",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": "A week before"
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": "On the day"
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			],
+			"note": "We can take the measurements together."
+		}
+	},
+	"read-only": {
+		"variants": {
+			"layout": "wide",
+			"mode": "read",
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": "A week before"
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": "On the day"
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			],
+			"heading": "Set the room out on paper",
+			"printLabel": "Print the guide"
+		}
+	},
+	"with-marks": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			],
+			"printMarks": true,
+			"progressLabel": "Prepared",
+			"resetLabel": "Start again"
+		}
+	},
+	"no-tools": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			],
+			"progressLabel": "",
+			"printLabel": "",
+			"resetLabel": ""
+		}
+	},
+	"no-count": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			],
+			"progressLabel": "",
+			"resetLabel": "Clear all"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			],
+			"progressLabel": "",
+			"resetLabel": "",
+			"printLabel": ""
+		}
+	},
+	"one-task": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A photo of the front door",
+					"detail": "It helps us recognise the house when we arrive.",
+					"group": ""
+				}
+			],
+			"heading": "Finding you",
+			"lead": "",
+			"printLabel": "",
+			"resetLabel": ""
+		}
+	},
+	"without-titles": {
+		"variants": {
+			"layout": "wide"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"detail": "Pick out one change that would make mornings easier.",
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "",
+					"detail": "",
+					"group": "Empty"
+				},
+				{
+					"id": "item-3",
+					"title": "Make a note of the room you use most.",
+					"detail": "",
+					"group": ""
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "What you can bring to our first conversation about rearranging the rooms on the ground floor",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "The pieces that nobody wants to leave behind",
+					"detail": "Make a note of their dimensions on the plan. Include the legs, arms, handles and any parts that need space to move, such as leaves that fold down from a dining table.",
+					"group": "The things you already have"
+				},
+				{
+					"id": "item-2",
+					"title": "WoodAndPaperSamplesForTheNorthFacingBedroomOverlookingTheGarden",
+					"detail": "",
+					"group": ""
+				}
+			],
+			"progressLabel": "Items collected before the studio visit",
+			"resetLabel": "Remove all the marks from this checklist",
+			"printLabel": "Print this page to take with you to the meeting",
+			"printOnly": false
+		}
+	},
+	"full-list": {
+		"variants": {
+			"layout": "wide"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "The room",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": "The room"
+				},
+				{
+					"id": "item-2",
+					"title": "Plans",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "Doorways",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Light",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-5",
+					"title": "Heat",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-6",
+					"title": "Wiring",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-7",
+					"title": "Water",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": "Water"
+				},
+				{
+					"id": "item-8",
+					"title": "Floors",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-9",
+					"title": "Walls",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-10",
+					"title": "Cabinets",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-11",
+					"title": "Surfaces",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-12",
+					"title": "Paint",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-13",
+					"title": "Furniture",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": "Furniture"
+				},
+				{
+					"id": "item-14",
+					"title": "Lamps",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-15",
+					"title": "Fabrics",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-16",
+					"title": "Artwork",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-17",
+					"title": "Rugs",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-18",
+					"title": "Books",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-19",
+					"title": "Access",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": "Access"
+				},
+				{
+					"id": "item-20",
+					"title": "Parking",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-21",
+					"title": "Work hours",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-22",
+					"title": "Timing",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-23",
+					"title": "Budget",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				},
+				{
+					"id": "item-24",
+					"title": "Questions",
+					"detail": "Bring the notes you made during the first visit.",
+					"group": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"just-note": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": "The studio is a short walk from the station."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "قبل الزيارة",
+			"lead": "بعض الأشياء التي يمكن تجهيزها قبل جولة في المنزل.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "مخطط الغرف",
+					"detail": "رسم بسيط يوضح الأبواب والنوافذ يكفي.",
+					"group": "في المنزل"
+				},
+				{
+					"id": "item-2",
+					"title": "صور الأثاث",
+					"detail": "سجّل الأبعاد على الورق.",
+					"group": ""
+				}
+			],
+			"progressLabel": "جاهز",
+			"resetLabel": "مسح العلامات",
+			"printLabel": "اطبع هذه الصفحة",
+			"printOnly": false
+		}
+	},
+	"narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "23rem"
+				}
+			}
+		}
+	},
+	"wide-list": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": "A week before"
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": "On the day"
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"equal": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": "A week before"
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": "On the day"
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"resources": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A plan of the rooms",
+					"detail": "A sketch is fine. Mark doors, windows and the way the light comes in.",
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"title": "The pieces that stay",
+					"detail": "Measure any furniture you want to keep, including the height of the arms.",
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"title": "An ordinary day",
+					"detail": "Notice one part of the day when the room works against you.",
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"title": "Colours and materials",
+					"detail": "Set aside a fabric, a postcard or a piece of wood you keep coming back to.",
+					"group": ""
+				}
+			]
+		},
+		"slots": {
+			"resources": [
+				{
+					"component": "block.callout",
+					"props": {
+						"heading": "On arrival",
+						"text": "Ring the bell beside the green door."
+					}
+				}
+			]
+		}
+	},
+	"whole-page": {
+		"props": {
+			"printLabel": "Print the page",
+			"printOnly": false
+		}
+	},
+	"two-lists": {
+		"props": {
+			"printLabel": "Print the checklist"
+		},
+		"after": [
+			{
+				"component": "content.checklist",
+				"props": {
+					"heading": "At the end of the visit",
+					"lead": "Decide when we’ll meet again.",
+					"items": [
+						{
+							"id": "time",
+							"title": "Write down a date",
+							"detail": "Check when the rest of the team can join us."
+						}
+					]
+				}
+			}
+		]
+	}
+}

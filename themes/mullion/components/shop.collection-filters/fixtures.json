@@ -8,5 +8,37 @@
 		"props": {
 			"showSort": false
 		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "stacked"
+		},
+		"props": {
+			"showSort": true,
+			"showFilters": true
+		}
+	},
+	"narrow": {
+		"props": {},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"showSort": true,
+			"showFilters": true
+		}
+	},
+	"empty": {
+		"props": {
+			"showSort": false,
+			"showFilters": false
+		}
 	}
 }

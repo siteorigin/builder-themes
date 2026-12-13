@@ -6,11 +6,11 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:ph-mira",
-						"alt": "Founder’s name"
+						"alt": "Mira Field"
 					},
-					"name": "Founder’s name",
-					"role": "Founder and principal",
-					"bio": "Leads every project from the first visit to handover.",
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -20,11 +20,11 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:in-person",
-						"alt": "Designer’s name"
+						"alt": "Ida Vale"
 					},
-					"name": "Designer’s name",
-					"role": "Senior designer",
-					"bio": "Draws and details the work, and visits site through the build.",
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -34,11 +34,11 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:ac-portrait",
-						"alt": "Studio manager’s name"
+						"alt": "Rowan Vale"
 					},
-					"name": "Studio manager’s name",
-					"role": "Studio manager",
-					"bio": "Looks after enquiries, schedules and the paperwork.",
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -48,11 +48,11 @@
 					"id": "item-4",
 					"portrait": {
 						"assetId": "@media:ar-person-1",
-						"alt": "Fourth person’s name"
+						"alt": "Ines Calder"
 					},
-					"name": "Fourth person’s name",
-					"role": "Role",
-					"bio": "A line about them.",
+					"name": "Ines Calder",
+					"role": "Architect",
+					"bio": "Takes the first site notes and makes the working models.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -70,9 +70,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Founder’s name",
-					"role": "Founder and principal",
-					"bio": "Leads every project from the first visit to handover.",
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -84,9 +84,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Designer’s name",
-					"role": "Senior designer",
-					"bio": "Draws and details the work, and visits site through the build.",
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -98,9 +98,9 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "Studio manager’s name",
-					"role": "Studio manager",
-					"bio": "Looks after enquiries, schedules and the paperwork.",
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -119,11 +119,11 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:ph-mira",
-						"alt": "Founder’s name"
+						"alt": "Mira Field"
 					},
-					"name": "Founder’s name",
-					"role": "Founder and principal",
-					"bio": "Leads every project from the first visit to handover.",
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/profile"
@@ -133,11 +133,11 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:in-person",
-						"alt": "Designer’s name"
+						"alt": "Ida Vale"
 					},
-					"name": "Designer’s name",
-					"role": "Senior designer",
-					"bio": "Draws and details the work, and visits site through the build.",
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/profile"
@@ -147,11 +147,11 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:ac-portrait",
-						"alt": "Studio manager’s name"
+						"alt": "Rowan Vale"
 					},
-					"name": "Studio manager’s name",
-					"role": "Studio manager",
-					"bio": "Looks after enquiries, schedules and the paperwork.",
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/profile"
@@ -170,11 +170,11 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:ph-mira",
-						"alt": "Founder’s name"
+						"alt": "Mira Field"
 					},
-					"name": "Founder’s name",
-					"role": "Founder and principal",
-					"bio": "Leads every project from the first visit to handover.",
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -184,11 +184,11 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:in-person",
-						"alt": "Designer’s name"
+						"alt": "Ida Vale"
 					},
-					"name": "Designer’s name",
-					"role": "Senior designer",
-					"bio": "Draws and details the work, and visits site through the build.",
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -204,17 +204,19 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:ph-mira",
-						"alt": "Founder’s name"
+						"alt": "Mira Field"
 					},
-					"name": "Founder’s name",
-					"role": "Founder and principal",
-					"bio": "Leads every project from the first visit to handover.",
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
 					"link": {
 						"type": "none",
 						"target": ""
 					}
 				}
-			]
+			],
+			"heading": "Behind the camera",
+			"lead": "Mira makes the photographs and prints them herself."
 		}
 	},
 	"eight": {
@@ -225,11 +227,11 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:ph-mira",
-						"alt": "Person 1"
+						"alt": "Mira Field"
 					},
-					"name": "Person 1",
-					"role": "Role",
-					"bio": "",
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -239,11 +241,11 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:in-person",
-						"alt": "Person 2"
+						"alt": "Ida Vale"
 					},
-					"name": "Person 2",
-					"role": "Role",
-					"bio": "A line about them.",
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -253,11 +255,11 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:ac-portrait",
-						"alt": "Person 3"
+						"alt": "Rowan Vale"
 					},
-					"name": "Person 3",
-					"role": "Role",
-					"bio": "",
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -267,11 +269,11 @@
 					"id": "item-4",
 					"portrait": {
 						"assetId": "@media:ar-person-1",
-						"alt": "Person 4"
+						"alt": "Ines Calder"
 					},
-					"name": "Person 4",
-					"role": "Role",
-					"bio": "A line about them.",
+					"name": "Ines Calder",
+					"role": "Architect",
+					"bio": "Takes the first site notes and makes the working models.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -281,11 +283,11 @@
 					"id": "item-5",
 					"portrait": {
 						"assetId": "@media:ar-person-2",
-						"alt": "Person 5"
+						"alt": "Tomas Wren"
 					},
-					"name": "Person 5",
-					"role": "Role",
-					"bio": "",
+					"name": "Tomas Wren",
+					"role": "Architect",
+					"bio": "Draws the construction details and visits each site.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -294,12 +296,12 @@
 				{
 					"id": "item-6",
 					"portrait": {
-						"assetId": "@media:ph-mira",
-						"alt": "Person 6"
+						"assetId": null,
+						"alt": ""
 					},
-					"name": "Person 6",
-					"role": "Role",
-					"bio": "A line about them.",
+					"name": "Lena Park",
+					"role": "Producer",
+					"bio": "Finds locations and looks after the schedule on set.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -308,12 +310,12 @@
 				{
 					"id": "item-7",
 					"portrait": {
-						"assetId": "@media:in-person",
-						"alt": "Person 7"
+						"assetId": null,
+						"alt": ""
 					},
-					"name": "Person 7",
-					"role": "Role",
-					"bio": "",
+					"name": "Mona Shah",
+					"role": "Editor",
+					"bio": "Pairs the photographs and edits the text for each book.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -322,12 +324,12 @@
 				{
 					"id": "item-8",
 					"portrait": {
-						"assetId": "@media:ac-portrait",
-						"alt": "Person 8"
+						"assetId": null,
+						"alt": ""
 					},
-					"name": "Person 8",
-					"role": "Role",
-					"bio": "A line about them.",
+					"name": "Ari Bell",
+					"role": "Bookbinder",
+					"bio": "Sews the sections, then fits each cover by hand.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -521,11 +523,11 @@
 					"id": "item-1",
 					"portrait": {
 						"assetId": "@media:ph-mira",
-						"alt": "Founder’s name"
+						"alt": "Mira Field"
 					},
-					"name": "Founder’s name",
-					"role": "Founder and principal",
-					"bio": "Leads every project from the first visit to handover.",
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -535,11 +537,11 @@
 					"id": "item-2",
 					"portrait": {
 						"assetId": "@media:in-person",
-						"alt": "Designer’s name"
+						"alt": "Ida Vale"
 					},
-					"name": "Designer’s name",
-					"role": "Senior designer",
-					"bio": "Draws and details the work, and visits site through the build.",
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -549,11 +551,11 @@
 					"id": "item-3",
 					"portrait": {
 						"assetId": "@media:ac-portrait",
-						"alt": "Studio manager’s name"
+						"alt": "Rowan Vale"
 					},
-					"name": "Studio manager’s name",
-					"role": "Studio manager",
-					"bio": "Looks after enquiries, schedules and the paperwork.",
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -563,11 +565,11 @@
 					"id": "item-4",
 					"portrait": {
 						"assetId": "@media:ar-person-1",
-						"alt": "Fourth person’s name"
+						"alt": "Ines Calder"
 					},
-					"name": "Fourth person’s name",
-					"role": "Role",
-					"bio": "A line about them.",
+					"name": "Ines Calder",
+					"role": "Architect",
+					"bio": "Takes the first site notes and makes the working models.",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -581,6 +583,1017 @@
 					"maxWidth": "12em"
 				}
 			}
+		}
+	},
+	"studio-list": {
+		"variants": {
+			"layout": "list",
+			"tone": "muted"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Mira Field"
+					},
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Ida Vale"
+					},
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Rowan Vale"
+					},
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:ar-person-1",
+						"alt": "Ines Calder"
+					},
+					"name": "Ines Calder",
+					"role": "Architect",
+					"bio": "Takes the first site notes and makes the working models.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"square-grid": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Mira Field"
+					},
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Ida Vale"
+					},
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Rowan Vale"
+					},
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:ar-person-1",
+						"alt": "Ines Calder"
+					},
+					"name": "Ines Calder",
+					"role": "Architect",
+					"bio": "Takes the first site notes and makes the working models.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureShape": "square"
+		}
+	},
+	"mixed-portraits": {
+		"variants": {
+			"layout": "list"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Mira Field"
+					},
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mona Shah",
+					"role": "Editor",
+					"bio": "Pairs the photographs and edits the text for each book.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Rowan Vale"
+					},
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureShape": "whole"
+		}
+	},
+	"names-only": {
+		"variants": {
+			"layout": "list",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Contributors",
+			"lead": "",
+			"showPortraits": false,
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Mira Field"
+					},
+					"name": "Mira Field",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Ida Vale"
+					},
+					"name": "Ida Vale",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Rowan Vale"
+					},
+					"name": "Rowan Vale",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:ar-person-1",
+						"alt": "Ines Calder"
+					},
+					"name": "Ines Calder",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"full-list": {
+		"variants": {
+			"layout": "list"
+		},
+		"props": {
+			"heading": "People and collaborators",
+			"lead": "",
+			"people": [
+				{
+					"id": "person-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Architect",
+					"bio": "Takes the first site notes and makes the working models.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Wren",
+					"role": "Architect",
+					"bio": "Draws the construction details and visits each site.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lena Park",
+					"role": "Producer",
+					"bio": "Finds locations and looks after the schedule on set.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mona Shah",
+					"role": "Editor",
+					"bio": "Pairs the photographs and edits the text for each book.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ari Bell",
+					"role": "Bookbinder",
+					"bio": "Sews the sections, then fits each cover by hand.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-9",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Leila Marsh",
+					"role": "Textile designer",
+					"bio": "Tests yarns in daylight and sets up the studio loom.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-10",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Max Zhou",
+					"role": "Retoucher",
+					"bio": "Prepares colour proofs and the final files for print.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-11",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ivo Reed",
+					"role": "Studio manager",
+					"bio": "Looks after enquiries, visits and the print archive.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-12",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lou Miller",
+					"role": "Printer",
+					"bio": "Mixes the inks and makes the edition on the flatbed press.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Elise North",
+					"role": "Frame maker",
+					"bio": "Joins the frames and cuts the window mounts.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tom Ash",
+					"role": "Technician",
+					"bio": "Keeps the cameras, lights and enlarger in working order.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-15",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sofia Lima",
+					"role": "Ceramicist",
+					"bio": "Throws the vessels and tests each glaze in small batches.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-16",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Hana Mori",
+					"role": "Archivist",
+					"bio": "Numbers the negatives and records where each print goes.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"full-grid": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "People and collaborators",
+			"lead": "",
+			"people": [
+				{
+					"id": "person-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ines Calder",
+					"role": "Architect",
+					"bio": "Takes the first site notes and makes the working models.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Wren",
+					"role": "Architect",
+					"bio": "Draws the construction details and visits each site.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lena Park",
+					"role": "Producer",
+					"bio": "Finds locations and looks after the schedule on set.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mona Shah",
+					"role": "Editor",
+					"bio": "Pairs the photographs and edits the text for each book.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-8",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ari Bell",
+					"role": "Bookbinder",
+					"bio": "Sews the sections, then fits each cover by hand.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-9",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Leila Marsh",
+					"role": "Textile designer",
+					"bio": "Tests yarns in daylight and sets up the studio loom.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-10",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Max Zhou",
+					"role": "Retoucher",
+					"bio": "Prepares colour proofs and the final files for print.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-11",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ivo Reed",
+					"role": "Studio manager",
+					"bio": "Looks after enquiries, visits and the print archive.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-12",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lou Miller",
+					"role": "Printer",
+					"bio": "Mixes the inks and makes the edition on the flatbed press.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Elise North",
+					"role": "Frame maker",
+					"bio": "Joins the frames and cuts the window mounts.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tom Ash",
+					"role": "Technician",
+					"bio": "Keeps the cameras, lights and enlarger in working order.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-15",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Sofia Lima",
+					"role": "Ceramicist",
+					"bio": "Throws the vessels and tests each glaze in small batches.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "person-16",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Hana Mori",
+					"role": "Archivist",
+					"bio": "Numbers the negatives and records where each print goes.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"portrait-free": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Mira Field"
+					},
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Ida Vale"
+					},
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Rowan Vale"
+					},
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:ar-person-1",
+						"alt": "Ines Calder"
+					},
+					"name": "Ines Calder",
+					"role": "Architect",
+					"bio": "Takes the first site notes and makes the working models.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showPortraits": false,
+			"pictureShape": "whole"
+		}
+	},
+	"large-in-list": {
+		"variants": {
+			"layout": "list",
+			"tone": "inverse"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Mira Field"
+					},
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Ida Vale"
+					},
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Rowan Vale"
+					},
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:ar-person-1",
+						"alt": "Ines Calder"
+					},
+					"name": "Ines Calder",
+					"role": "Architect",
+					"bio": "Takes the first site notes and makes the working models.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pictureShape": "portrait"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:listPortrait": 152
+				}
+			}
+		}
+	},
+	"small-in-list": {
+		"variants": {
+			"layout": "list"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Mira Field"
+					},
+					"name": "Mira Field",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Ida Vale"
+					},
+					"name": "Ida Vale",
+					"role": "Interior designer",
+					"bio": "Draws rooms and works with the joiners who build them.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Rowan Vale"
+					},
+					"name": "Rowan Vale",
+					"role": "Illustrator",
+					"bio": "Cuts lino blocks and prints the first proofs by hand.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					}
+				}
+			],
+			"pictureShape": "whole"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:listPortrait": 56
+				}
+			}
+		}
+	},
+	"one-with-link": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Mira Field"
+					},
+					"name": "Li",
+					"role": "Photographer",
+					"bio": "Makes the portraits and spends printing days in the darkroom.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/li"
+					}
+				}
+			]
+		}
+	},
+	"arabic-list": {
+		"lang": "ar",
+		"variants": {
+			"layout": "list",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "الاستوديو",
+			"heading": "الأشخاص وراء العمل",
+			"lead": "استوديو صغير: من تلتقي به في الزيارة الأولى هو من ينفذ العمل.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "اسم المؤسس"
+					},
+					"name": "اسم المؤسس",
+					"role": "المؤسس والمدير",
+					"bio": "يقود كل مشروع من الزيارة الأولى حتى التسليم.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "اسم المصمم"
+					},
+					"name": "اسم المصمم",
+					"role": "مصمم أول",
+					"bio": "يرسم العمل ويضع تفاصيله ويزور الموقع أثناء البناء.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "اسم مديرة الاستوديو"
+					},
+					"name": "اسم مديرة الاستوديو",
+					"role": "مديرة الاستوديو",
+					"bio": "تتولى الاستفسارات والجداول والأوراق.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"people": []
 		}
 	}
 }

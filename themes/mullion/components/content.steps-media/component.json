@@ -2,7 +2,7 @@
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
 	"name": "Steps with pictures",
-	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"description": "Walk visitors through a process one step at a time, or show all the steps with their pictures. A complete set of pictures can share one frame beside the list.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -20,6 +20,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Process",
 			"group": "Text",
 			"sampleDefault": true
@@ -27,6 +28,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "From the first visit to the finished work",
 			"group": "Text",
 			"sampleDefault": true
@@ -67,6 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Each stage ends with something to look at, so you always know where the project stands.",
 			"multiline": true,
 			"group": "Text",
@@ -80,12 +83,14 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
+					"maxLength": 144,
 					"default": "Step",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "Say what happens at this step and what the client sees from it.",
 					"multiline": true,
 					"sampleDefault": true
@@ -95,7 +100,7 @@
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
 				}
 			},
@@ -130,7 +135,8 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"description": "Add a picture to every step to switch pictures beside the list. With gaps, each picture stays with its own step."
 		}
 	},
 	"copyFields": [
@@ -244,6 +250,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -322,7 +337,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -345,7 +361,8 @@
 			"styleControls": [
 				"aspectRatio",
 				"radius",
-				"shadow"
+				"shadow",
+				"objectPosition"
 			]
 		}
 	},
@@ -370,7 +387,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -390,6 +407,22 @@
 				},
 				"media-first": {
 					"label": "Picture first"
+				},
+				"all": {
+					"label": "All steps open"
+				}
+			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
 				}
 			}
 		}

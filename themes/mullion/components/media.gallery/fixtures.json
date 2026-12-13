@@ -9,7 +9,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Salt, a bakery at six, Margate, 2024"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "Salt, a bakery at six, Margate, 2024",
 					"action": "image",
@@ -22,7 +22,7 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+						"alt": "A man in a knitted cardigan holding a mug by the window"
 					},
 					"caption": "Chapter, an afternoon at home, Leeds, 2023",
 					"action": "image",
@@ -35,7 +35,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "Ceramics, the glaze room, Stoke, 2024"
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
 					},
 					"caption": "Ceramics, the glaze room, Stoke, 2024",
 					"action": "image",
@@ -48,7 +48,7 @@
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:ph-estuary-1",
-						"alt": "Estuary, low tide, Essex, 2022"
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
 					},
 					"caption": "Estuary, low tide, Essex, 2022",
 					"action": "image",
@@ -61,7 +61,7 @@
 					"id": "item-5",
 					"image": {
 						"assetId": "@media:ph-roofs-1",
-						"alt": "Roofs, October, Porto, 2023"
+						"alt": "Terracotta roofs fading into the morning haze"
 					},
 					"caption": "Roofs, October, Porto, 2023",
 					"action": "image",
@@ -74,7 +74,7 @@
 					"id": "item-6",
 					"image": {
 						"assetId": "@media:ph-coffee-1",
-						"alt": "Coffee, early shift, Bristol, 2024"
+						"alt": "Early light over the counter and hanging lamps of an empty café"
 					},
 					"caption": "Coffee, early shift, Bristol, 2024",
 					"action": "image",
@@ -87,7 +87,7 @@
 					"id": "item-7",
 					"image": {
 						"assetId": "@media:ar-long-1",
-						"alt": "The long house, concept, 2025"
+						"alt": "A low timber house lit from within at dusk"
 					},
 					"caption": "The long house, concept, 2025",
 					"action": "image",
@@ -100,7 +100,7 @@
 					"id": "item-8",
 					"image": {
 						"assetId": "@media:ar-court-1",
-						"alt": "Courtyard extension, concept, 2025"
+						"alt": "A low glazed extension opening onto a brick terrace’s back garden"
 					},
 					"caption": "Courtyard extension, concept, 2025",
 					"action": "image",
@@ -123,7 +123,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Salt, a bakery at six, Margate, 2024"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "Salt, a bakery at six, Margate, 2024",
 					"action": "image",
@@ -136,7 +136,7 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+						"alt": "A man in a knitted cardigan holding a mug by the window"
 					},
 					"caption": "Chapter, an afternoon at home, Leeds, 2023",
 					"action": "image",
@@ -149,7 +149,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "Ceramics, the glaze room, Stoke, 2024"
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
 					},
 					"caption": "Ceramics, the glaze room, Stoke, 2024",
 					"action": "image",
@@ -162,7 +162,7 @@
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:ph-estuary-1",
-						"alt": "Estuary, low tide, Essex, 2022"
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
 					},
 					"caption": "Estuary, low tide, Essex, 2022",
 					"action": "image",
@@ -175,7 +175,7 @@
 					"id": "item-5",
 					"image": {
 						"assetId": "@media:ph-roofs-1",
-						"alt": "Roofs, October, Porto, 2023"
+						"alt": "Terracotta roofs fading into the morning haze"
 					},
 					"caption": "Roofs, October, Porto, 2023",
 					"action": "image",
@@ -198,7 +198,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Salt, a bakery at six, Margate, 2024"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "Salt, a bakery at six, Margate, 2024",
 					"action": "image",
@@ -211,7 +211,7 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+						"alt": "A man in a knitted cardigan holding a mug by the window"
 					},
 					"caption": "Chapter, an afternoon at home, Leeds, 2023",
 					"action": "image",
@@ -224,7 +224,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "Ceramics, the glaze room, Stoke, 2024"
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
 					},
 					"caption": "Ceramics, the glaze room, Stoke, 2024",
 					"action": "image",
@@ -237,7 +237,7 @@
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:ph-estuary-1",
-						"alt": "Estuary, low tide, Essex, 2022"
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
 					},
 					"caption": "Estuary, low tide, Essex, 2022",
 					"action": "image",
@@ -250,7 +250,7 @@
 					"id": "item-5",
 					"image": {
 						"assetId": "@media:ph-roofs-1",
-						"alt": "Roofs, October, Porto, 2023"
+						"alt": "Terracotta roofs fading into the morning haze"
 					},
 					"caption": "Roofs, October, Porto, 2023",
 					"action": "image",
@@ -263,7 +263,7 @@
 					"id": "item-6",
 					"image": {
 						"assetId": "@media:ph-coffee-1",
-						"alt": "Coffee, early shift, Bristol, 2024"
+						"alt": "Early light over the counter and hanging lamps of an empty café"
 					},
 					"caption": "Coffee, early shift, Bristol, 2024",
 					"action": "image",
@@ -276,7 +276,7 @@
 					"id": "item-7",
 					"image": {
 						"assetId": "@media:ar-long-1",
-						"alt": "The long house, concept, 2025"
+						"alt": "A low timber house lit from within at dusk"
 					},
 					"caption": "The long house, concept, 2025",
 					"action": "image",
@@ -289,7 +289,7 @@
 					"id": "item-8",
 					"image": {
 						"assetId": "@media:ar-court-1",
-						"alt": "Courtyard extension, concept, 2025"
+						"alt": "A low glazed extension opening onto a brick terrace’s back garden"
 					},
 					"caption": "Courtyard extension, concept, 2025",
 					"action": "image",
@@ -314,7 +314,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ac-garden-1",
-						"alt": "Night garden, gouache, 2024"
+						"alt": "A pale moon over broad leaves in a blue-green garden"
 					},
 					"caption": "Night garden, gouache, 2024",
 					"action": "image",
@@ -340,7 +340,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ac-tide-3",
-						"alt": "Tide line, linocut, 2023"
+						"alt": "Waves breaking parallel to a long, sloping shore"
 					},
 					"caption": "Tide line, linocut, 2023",
 					"action": "image",
@@ -353,7 +353,7 @@
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:ac-weather-1",
-						"alt": "Acacia, gouache, 2024"
+						"alt": "A single acacia tree beneath a low cloud"
 					},
 					"caption": "Acacia, gouache, 2024",
 					"action": "image",
@@ -366,7 +366,7 @@
 					"id": "item-5",
 					"image": {
 						"assetId": "@media:ac-detail",
-						"alt": "Study of leaves, oil, 2023"
+						"alt": "Layered green and ochre brushstrokes on textured paper"
 					},
 					"caption": "Study of leaves, oil, 2023",
 					"action": "image",
@@ -379,7 +379,7 @@
 					"id": "item-6",
 					"image": {
 						"assetId": "@media:ac-tide-2",
-						"alt": "Cliff and gulls, linocut, 2022"
+						"alt": "White gulls wheeling above a sheer chalk cliff"
 					},
 					"caption": "Cliff and gulls, linocut, 2022",
 					"action": "image",
@@ -402,7 +402,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ac-garden-1",
-						"alt": "Night garden, gouache, 2024"
+						"alt": "A pale moon over broad leaves in a blue-green garden"
 					},
 					"caption": "Night garden, gouache, 2024",
 					"action": "image",
@@ -428,7 +428,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ac-tide-3",
-						"alt": "Tide line, linocut, 2023"
+						"alt": "Waves breaking parallel to a long, sloping shore"
 					},
 					"caption": "Tide line, linocut, 2023",
 					"action": "image",
@@ -441,7 +441,7 @@
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:ac-weather-1",
-						"alt": "Acacia, gouache, 2024"
+						"alt": "A single acacia tree beneath a low cloud"
 					},
 					"caption": "Acacia, gouache, 2024",
 					"action": "image",
@@ -454,7 +454,7 @@
 					"id": "item-5",
 					"image": {
 						"assetId": "@media:ac-detail",
-						"alt": "Study of leaves, oil, 2023"
+						"alt": "Layered green and ochre brushstrokes on textured paper"
 					},
 					"caption": "Study of leaves, oil, 2023",
 					"action": "image",
@@ -476,7 +476,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "A caption that runs on for a long while, naming the project, the place, the year, the materials, the commission and the people who helped, so the label under the picture has to hold several lines without pushing the next picture out of place."
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "A caption that runs on for a long while, naming the project, the place, the year, the materials, the commission and the people who helped, so the label under the picture has to hold several lines without pushing the next picture out of place.",
 					"action": "image",
@@ -489,7 +489,7 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "A caption for the second picture, which follows a link"
+						"alt": "A man in a knitted cardigan holding a mug by the window"
 					},
 					"caption": "A caption for the second picture, which follows a link",
 					"action": "link",
@@ -502,7 +502,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "A caption for the third picture, with no action"
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
 					},
 					"caption": "A caption for the third picture, with no action",
 					"action": "none",
@@ -515,7 +515,7 @@
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:ph-estuary-1",
-						"alt": "A picture"
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
 					},
 					"caption": "",
 					"action": "image",
@@ -528,7 +528,7 @@
 					"id": "item-5",
 					"image": {
 						"assetId": "@media:ph-roofs-1",
-						"alt": "Fifth, with Supercalifragilisticexpialidocious_unbroken_word_for_wrapping"
+						"alt": "Terracotta roofs fading into the morning haze"
 					},
 					"caption": "Fifth, with Supercalifragilisticexpialidocious_unbroken_word_for_wrapping",
 					"action": "image",
@@ -541,7 +541,7 @@
 					"id": "item-6",
 					"image": {
 						"assetId": "@media:ph-coffee-1",
-						"alt": "Sixth"
+						"alt": "Early light over the counter and hanging lamps of an empty café"
 					},
 					"caption": "Sixth",
 					"action": "image",
@@ -562,7 +562,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Salt, a bakery at six, Margate, 2024"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "Salt, a bakery at six, Margate, 2024",
 					"action": "image",
@@ -575,7 +575,7 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+						"alt": "A man in a knitted cardigan holding a mug by the window"
 					},
 					"caption": "Chapter, an afternoon at home, Leeds, 2023",
 					"action": "image",
@@ -588,7 +588,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "Ceramics, the glaze room, Stoke, 2024"
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
 					},
 					"caption": "Ceramics, the glaze room, Stoke, 2024",
 					"action": "image",
@@ -601,7 +601,7 @@
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:ph-estuary-1",
-						"alt": "Estuary, low tide, Essex, 2022"
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
 					},
 					"caption": "Estuary, low tide, Essex, 2022",
 					"action": "image",
@@ -621,7 +621,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Salt, a bakery at six, Margate, 2024"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "Salt, a bakery at six, Margate, 2024",
 					"action": "image",
@@ -644,7 +644,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Salt, a bakery at six, Margate, 2024"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "Salt, a bakery at six, Margate, 2024",
 					"action": "image",
@@ -657,7 +657,7 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+						"alt": "A man in a knitted cardigan holding a mug by the window"
 					},
 					"caption": "Chapter, an afternoon at home, Leeds, 2023",
 					"action": "image",
@@ -677,7 +677,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Salt, a bakery at six, Margate, 2024"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "Salt, a bakery at six, Margate, 2024",
 					"action": "image",
@@ -690,7 +690,7 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+						"alt": "A man in a knitted cardigan holding a mug by the window"
 					},
 					"caption": "Chapter, an afternoon at home, Leeds, 2023",
 					"action": "image",
@@ -703,7 +703,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "Ceramics, the glaze room, Stoke, 2024"
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
 					},
 					"caption": "Ceramics, the glaze room, Stoke, 2024",
 					"action": "image",
@@ -716,7 +716,7 @@
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:ph-estuary-1",
-						"alt": "Estuary, low tide, Essex, 2022"
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
 					},
 					"caption": "Estuary, low tide, Essex, 2022",
 					"action": "image",
@@ -729,7 +729,7 @@
 					"id": "item-5",
 					"image": {
 						"assetId": "@media:ph-roofs-1",
-						"alt": "Roofs, October, Porto, 2023"
+						"alt": "Terracotta roofs fading into the morning haze"
 					},
 					"caption": "Roofs, October, Porto, 2023",
 					"action": "image",
@@ -742,7 +742,7 @@
 					"id": "item-6",
 					"image": {
 						"assetId": "@media:ph-coffee-1",
-						"alt": "Coffee, early shift, Bristol, 2024"
+						"alt": "Early light over the counter and hanging lamps of an empty café"
 					},
 					"caption": "Coffee, early shift, Bristol, 2024",
 					"action": "image",
@@ -755,7 +755,7 @@
 					"id": "item-7",
 					"image": {
 						"assetId": "@media:ar-long-1",
-						"alt": "The long house, concept, 2025"
+						"alt": "A low timber house lit from within at dusk"
 					},
 					"caption": "The long house, concept, 2025",
 					"action": "image",
@@ -768,7 +768,7 @@
 					"id": "item-8",
 					"image": {
 						"assetId": "@media:ar-court-1",
-						"alt": "Courtyard extension, concept, 2025"
+						"alt": "A low glazed extension opening onto a brick terrace’s back garden"
 					},
 					"caption": "Courtyard extension, concept, 2025",
 					"action": "image",
@@ -781,7 +781,7 @@
 					"id": "item-9",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Salt, a bakery at six, Margate, 2024"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "Salt, a bakery at six, Margate, 2024",
 					"action": "image",
@@ -794,7 +794,7 @@
 					"id": "item-10",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+						"alt": "A man in a knitted cardigan holding a mug by the window"
 					},
 					"caption": "Chapter, an afternoon at home, Leeds, 2023",
 					"action": "image",
@@ -807,7 +807,7 @@
 					"id": "item-11",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "Ceramics, the glaze room, Stoke, 2024"
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
 					},
 					"caption": "Ceramics, the glaze room, Stoke, 2024",
 					"action": "image",
@@ -820,7 +820,7 @@
 					"id": "item-12",
 					"image": {
 						"assetId": "@media:ph-estuary-1",
-						"alt": "Estuary, low tide, Essex, 2022"
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
 					},
 					"caption": "Estuary, low tide, Essex, 2022",
 					"action": "image",
@@ -833,7 +833,7 @@
 					"id": "item-13",
 					"image": {
 						"assetId": "@media:ph-roofs-1",
-						"alt": "Roofs, October, Porto, 2023"
+						"alt": "Terracotta roofs fading into the morning haze"
 					},
 					"caption": "Roofs, October, Porto, 2023",
 					"action": "image",
@@ -846,7 +846,7 @@
 					"id": "item-14",
 					"image": {
 						"assetId": "@media:ph-coffee-1",
-						"alt": "Coffee, early shift, Bristol, 2024"
+						"alt": "Early light over the counter and hanging lamps of an empty café"
 					},
 					"caption": "Coffee, early shift, Bristol, 2024",
 					"action": "image",
@@ -859,7 +859,7 @@
 					"id": "item-15",
 					"image": {
 						"assetId": "@media:ar-long-1",
-						"alt": "The long house, concept, 2025"
+						"alt": "A low timber house lit from within at dusk"
 					},
 					"caption": "The long house, concept, 2025",
 					"action": "image",
@@ -872,7 +872,7 @@
 					"id": "item-16",
 					"image": {
 						"assetId": "@media:ar-court-1",
-						"alt": "Courtyard extension, concept, 2025"
+						"alt": "A low glazed extension opening onto a brick terrace’s back garden"
 					},
 					"caption": "Courtyard extension, concept, 2025",
 					"action": "image",
@@ -885,7 +885,7 @@
 					"id": "item-17",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Salt, a bakery at six, Margate, 2024"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "Salt, a bakery at six, Margate, 2024",
 					"action": "image",
@@ -898,7 +898,7 @@
 					"id": "item-18",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+						"alt": "A man in a knitted cardigan holding a mug by the window"
 					},
 					"caption": "Chapter, an afternoon at home, Leeds, 2023",
 					"action": "image",
@@ -911,7 +911,7 @@
 					"id": "item-19",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "Ceramics, the glaze room, Stoke, 2024"
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
 					},
 					"caption": "Ceramics, the glaze room, Stoke, 2024",
 					"action": "image",
@@ -924,7 +924,7 @@
 					"id": "item-20",
 					"image": {
 						"assetId": "@media:ph-estuary-1",
-						"alt": "Estuary, low tide, Essex, 2022"
+						"alt": "Pink dawn reflected in the wet mud of the estuary"
 					},
 					"caption": "Estuary, low tide, Essex, 2022",
 					"action": "image",
@@ -937,7 +937,7 @@
 					"id": "item-21",
 					"image": {
 						"assetId": "@media:ph-roofs-1",
-						"alt": "Roofs, October, Porto, 2023"
+						"alt": "Terracotta roofs fading into the morning haze"
 					},
 					"caption": "Roofs, October, Porto, 2023",
 					"action": "image",
@@ -950,7 +950,7 @@
 					"id": "item-22",
 					"image": {
 						"assetId": "@media:ph-coffee-1",
-						"alt": "Coffee, early shift, Bristol, 2024"
+						"alt": "Early light over the counter and hanging lamps of an empty café"
 					},
 					"caption": "Coffee, early shift, Bristol, 2024",
 					"action": "image",
@@ -963,7 +963,7 @@
 					"id": "item-23",
 					"image": {
 						"assetId": "@media:ar-long-1",
-						"alt": "The long house, concept, 2025"
+						"alt": "A low timber house lit from within at dusk"
 					},
 					"caption": "The long house, concept, 2025",
 					"action": "image",
@@ -976,7 +976,7 @@
 					"id": "item-24",
 					"image": {
 						"assetId": "@media:ar-court-1",
-						"alt": "Courtyard extension, concept, 2025"
+						"alt": "A low glazed extension opening onto a brick terrace’s back garden"
 					},
 					"caption": "Courtyard extension, concept, 2025",
 					"action": "image",
@@ -996,7 +996,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Salt, a bakery at six, Margate, 2024"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "Salt, a bakery at six, Margate, 2024",
 					"action": "image",
@@ -1022,7 +1022,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "Ceramics, the glaze room, Stoke, 2024"
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
 					},
 					"caption": "Ceramics, the glaze room, Stoke, 2024",
 					"action": "image",
@@ -1065,7 +1065,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "مخبز عند السادسة، 2024"
+						"alt": "يدا خباز تعجنان العجين على طاولة خشبية بجانب النافذة"
 					},
 					"caption": "مخبز عند السادسة، 2024",
 					"action": "image",
@@ -1078,7 +1078,7 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "بيت في الصباح، 2023"
+						"alt": "رجل يرتدي سترة صوفية ويحمل كوبًا بجانب النافذة"
 					},
 					"caption": "بيت في الصباح، 2023",
 					"action": "image",
@@ -1091,7 +1091,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "غرفة الطلاء، 2024"
+						"alt": "أوعية خزفية داكنة وفاتحة على سطح من الجص"
 					},
 					"caption": "غرفة الطلاء، 2024",
 					"action": "image",
@@ -1104,7 +1104,7 @@
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:ph-estuary-1",
-						"alt": "مد وجزر، 2022"
+						"alt": "ضوء الفجر الوردي ينعكس على طين المصب"
 					},
 					"caption": "مد وجزر، 2022",
 					"action": "image",
@@ -1128,7 +1128,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "مخبز عند السادسة، 2024"
+						"alt": "يدا خباز تعجنان العجين على طاولة خشبية بجانب النافذة"
 					},
 					"caption": "مخبز عند السادسة، 2024",
 					"action": "image",
@@ -1141,7 +1141,7 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "بيت في الصباح، 2023"
+						"alt": "رجل يرتدي سترة صوفية ويحمل كوبًا بجانب النافذة"
 					},
 					"caption": "بيت في الصباح، 2023",
 					"action": "image",
@@ -1154,7 +1154,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "غرفة الطلاء، 2024"
+						"alt": "أوعية خزفية داكنة وفاتحة على سطح من الجص"
 					},
 					"caption": "غرفة الطلاء، 2024",
 					"action": "image",
@@ -1177,7 +1177,7 @@
 					"id": "item-1",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "朝六時のパン屋、2024"
+						"alt": "窓辺の木の台でパン生地をこねる手"
 					},
 					"caption": "朝六時のパン屋、2024",
 					"action": "image",
@@ -1190,7 +1190,7 @@
 					"id": "item-2",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
-						"alt": "自宅の午後、2023"
+						"alt": "窓辺でマグカップを手にしたカーディガン姿の男性"
 					},
 					"caption": "自宅の午後、2023",
 					"action": "image",
@@ -1203,7 +1203,7 @@
 					"id": "item-3",
 					"image": {
 						"assetId": "@media:ph-ceramics-1",
-						"alt": "釉薬の部屋、2024"
+						"alt": "白い漆喰の上に並ぶ炭色と薄茶色の鉢"
 					},
 					"caption": "釉薬の部屋、2024",
 					"action": "image",
@@ -1216,7 +1216,7 @@
 					"id": "item-4",
 					"image": {
 						"assetId": "@media:ph-estuary-1",
-						"alt": "干潮の河口、2022"
+						"alt": "潮の引いた河口の泥に映る薄紅色の朝焼け"
 					},
 					"caption": "干潮の河口、2022",
 					"action": "image",
@@ -1229,7 +1229,7 @@
 					"id": "item-5",
 					"image": {
 						"assetId": "@media:ph-roofs-1",
-						"alt": "十月の屋根、2023"
+						"alt": "朝もやにかすむ赤い瓦屋根"
 					},
 					"caption": "十月の屋根、2023",
 					"action": "image",
@@ -1280,7 +1280,7 @@
 					"id": "s-ph-swim-3",
 					"image": {
 						"assetId": "@media:ph-swim-3",
-						"alt": "A woman in a towel with a mug"
+						"alt": "A swimmer wrapped in a striped towel holding a mug of tea"
 					},
 					"caption": "And then, at last, tea.",
 					"action": "image",
@@ -1330,7 +1330,7 @@
 					"id": "s-ph-salt-2",
 					"image": {
 						"assetId": "@media:ph-salt-2",
-						"alt": "Hands on dough"
+						"alt": "A baker kneads dough on a floury bench beside a window"
 					},
 					"caption": "",
 					"action": "image",
@@ -1406,7 +1406,7 @@
 					"id": "s-ph-swim-3",
 					"image": {
 						"assetId": "@media:ph-swim-3",
-						"alt": "A woman in a towel with a mug"
+						"alt": "A swimmer wrapped in a striped towel holding a mug of tea"
 					},
 					"caption": "And then, at last, tea.",
 					"action": "image",
@@ -1477,7 +1477,7 @@
 					"id": "s-ph-swim-3",
 					"image": {
 						"assetId": "@media:ph-swim-3",
-						"alt": "A woman in a towel with a mug"
+						"alt": "A swimmer wrapped in a striped towel holding a mug of tea"
 					},
 					"caption": "And then, at last, tea.",
 					"action": "image",
@@ -1548,7 +1548,7 @@
 					"id": "s-ph-swim-3",
 					"image": {
 						"assetId": "@media:ph-swim-3",
-						"alt": "A woman in a towel with a mug"
+						"alt": "A swimmer wrapped in a striped towel holding a mug of tea"
 					},
 					"caption": "And then, at last, tea.",
 					"action": "image",
@@ -2132,7 +2132,7 @@
 	"contact-sheet-seven": {
 		"props": {
 			"eyebrow": "",
-			"heading": "Twenty pictures from one session",
+			"heading": "Seven frames from one sitting",
 			"lead": "Two hours on a harbour wall, as it is handed over.",
 			"images": [
 				{
@@ -2511,6 +2511,1098 @@
 					"rowGap": "0px"
 				}
 			}
+		}
+	},
+	"contact-sheet-picked": {
+		"variants": {
+			"layout": "contact",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Twenty pictures from one session",
+			"lead": "Two hours on a harbour wall, as it is handed over.",
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "A woman in an indigo jacket holding wind-blown hair out of her face"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"image": {
+						"assetId": "@media:ph-sheet-03",
+						"alt": "One of the friends from behind, hood up, looking out to sea"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Both friends laughing, one of them bent double"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-5",
+					"image": {
+						"assetId": "@media:ph-sheet-05",
+						"alt": "Two pairs of worn boots on wet stone"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-6",
+					"image": {
+						"assetId": "@media:ph-sheet-06",
+						"alt": "A man in a knitted hat looking straight at the camera"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-7",
+					"image": {
+						"assetId": "@media:ph-sheet-07",
+						"alt": "The two friends sitting on the wall with a wide gap between them"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-8",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Hands around a steel flask, its steam blown sideways"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-9",
+					"image": {
+						"assetId": "@media:ph-sheet-09",
+						"alt": "The woman with her eyes shut against the wind"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-10",
+					"image": {
+						"assetId": "@media:ph-sheet-10",
+						"alt": "A scarf left on the empty harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-11",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-12",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Both leaning into the wind with their arms out"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-13",
+					"image": {
+						"assetId": "@media:ph-sheet-13",
+						"alt": "The back of an indigo jacket, the sea beyond it"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-14",
+					"image": {
+						"assetId": "@media:ph-sheet-14",
+						"alt": "The man pointing at something out of the picture"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-15",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two faces side by side, close, looking at the camera"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-16",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "A gull passing, one friend ducking out of its way"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-17",
+					"image": {
+						"assetId": "@media:ph-sheet-17",
+						"alt": "Hands deep in the pockets of an indigo jacket"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-18",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "The two friends from behind, arm in arm, facing the sea"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-19",
+					"image": {
+						"assetId": "@media:ph-sheet-19",
+						"alt": "The woman laughing with her head thrown back"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-20",
+					"image": {
+						"assetId": "@media:ph-sheet-20",
+						"alt": "The two friends on the beach, seen from high on the wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pick": 3
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:sheetColumns": 7
+				}
+			}
+		}
+	},
+	"contact-sheet-labelled": {
+		"variants": {
+			"layout": "contact",
+			"tone": "inverse"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "The end of the harbour wall, an hour before the tide turns.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "A woman in an indigo jacket holding wind-blown hair out of her face"
+					},
+					"caption": "A break in the clouds.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"image": {
+						"assetId": "@media:ph-sheet-03",
+						"alt": "One of the friends from behind, hood up, looking out to sea"
+					},
+					"caption": "The wind picks up.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Both friends laughing, one of them bent double"
+					},
+					"caption": "Old names cut into the stone, just legible under the lichen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-5",
+					"image": {
+						"assetId": "@media:ph-sheet-05",
+						"alt": "Two pairs of worn boots on wet stone"
+					},
+					"caption": "Boots, after the walk.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-6",
+					"image": {
+						"assetId": "@media:ph-sheet-06",
+						"alt": "A man in a knitted hat looking straight at the camera"
+					},
+					"caption": "Fraser.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-7",
+					"image": {
+						"assetId": "@media:ph-sheet-07",
+						"alt": "The two friends sitting on the wall with a wide gap between them"
+					},
+					"caption": "A quiet minute, watching the boats leave the harbour.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-8",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Hands around a steel flask, its steam blown sideways"
+					},
+					"caption": "The last cup of tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pick": 3,
+			"heading": "On the harbour wall",
+			"lead": "Notes from the first afternoon."
+		}
+	},
+	"contact-single": {
+		"variants": {
+			"layout": "contact",
+			"tone": "muted"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "The end of the harbour wall, an hour before the tide turns.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pick": 7,
+			"heading": "The harbour wall"
+		}
+	},
+	"contact-editions": {
+		"variants": {
+			"layout": "contact",
+			"fit": "contain"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ac-garden-1",
+						"alt": "A pale moon over broad leaves in a blue-green garden"
+					},
+					"caption": "Night garden, gouache, 2024",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ar-plan",
+						"alt": "Plan of a small house, ground floor"
+					},
+					"caption": "Plan of a small house, ground floor",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ac-tide-3",
+						"alt": "Waves breaking parallel to a long, sloping shore"
+					},
+					"caption": "Tide line, linocut, 2023",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A single acacia tree beneath a low cloud"
+					},
+					"caption": "Acacia, gouache, 2024",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ac-detail",
+						"alt": "Layered green and ochre brushstrokes on textured paper"
+					},
+					"caption": "Study of leaves, oil, 2023",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "White gulls wheeling above a sheer chalk cliff"
+					},
+					"caption": "Cliff and gulls, linocut, 2022",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pick": 1,
+			"heading": "Small editions"
+		}
+	},
+	"two-across": {
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Two pictures",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "A baker kneads dough on a floury bench beside a window"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "A man in a knitted cardigan holding a mug by the window"
+					},
+					"caption": "Chapter, an afternoon at home, Leeds, 2023",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"sheet-after-switch": {
+		"variants": {
+			"layout": "sequence",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "A picture still to come",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "A baker kneads dough on a floury bench beside a window"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "No file yet",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Stoneware bowls in charcoal and oatmeal glazes on pale plaster"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "No file yet either",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pick": 3
+		}
+	},
+	"unlinked": {
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "The end of the harbour wall, an hour before the tide turns.",
+					"action": "link",
+					"link": {
+						"type": "none"
+					}
+				}
+			],
+			"heading": "The walk out"
+		}
+	},
+	"page-without-samples": {
+		"variants": {
+			"layout": "contact"
+		},
+		"props": {
+			"heading": "Twenty pictures, two hours",
+			"headingLevel": "h1",
+			"lead": "Portrait sessions, commercial days and longer commissions.",
+			"images": []
+		}
+	},
+	"no-files": {
+		"props": {
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "The end of the harbour wall, an hour before the tide turns.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Harbour wall",
+			"lead": "A winter on the coast."
+		}
+	},
+	"no-captions": {
+		"variants": {
+			"layout": "story",
+			"tone": "muted"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "s-ph-swim-2",
+					"image": {
+						"assetId": "@media:ph-swim-2",
+						"alt": "Three women going down harbour steps"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim",
+					"image": {
+						"assetId": "@media:ph-swim",
+						"alt": "Three women laughing in the water"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-swim-3",
+					"image": {
+						"assetId": "@media:ph-swim-3",
+						"alt": "A swimmer wrapped in a striped towel holding a mug of tea"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-ph-shore-2",
+					"image": {
+						"assetId": "@media:ph-shore-2",
+						"alt": "A woman against a harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Swim"
+		}
+	},
+	"viewer-captions": {
+		"variants": {
+			"layout": "contact",
+			"tone": "inverse"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "The end of the harbour wall, an hour before the tide turns.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "A woman in an indigo jacket holding wind-blown hair out of her face"
+					},
+					"caption": "A break in the clouds.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"image": {
+						"assetId": "@media:ph-sheet-03",
+						"alt": "One of the friends from behind, hood up, looking out to sea"
+					},
+					"caption": "The wind picks up.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Both friends laughing, one of them bent double"
+					},
+					"caption": "Old names cut into the stone, just legible under the lichen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-5",
+					"image": {
+						"assetId": "@media:ph-sheet-05",
+						"alt": "Two pairs of worn boots on wet stone"
+					},
+					"caption": "Boots, after the walk.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-6",
+					"image": {
+						"assetId": "@media:ph-sheet-06",
+						"alt": "A man in a knitted hat looking straight at the camera"
+					},
+					"caption": "Fraser.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-7",
+					"image": {
+						"assetId": "@media:ph-sheet-07",
+						"alt": "The two friends sitting on the wall with a wide gap between them"
+					},
+					"caption": "A quiet minute, watching the boats leave the harbour.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-8",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Hands around a steel flask, its steam blown sideways"
+					},
+					"caption": "The last cup of tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pick": 3,
+			"heading": "On the harbour wall",
+			"lead": "Notes from the first afternoon.",
+			"sheetCaptions": "viewer"
+		}
+	},
+	"viewer-after-switch": {
+		"variants": {
+			"layout": "sequence",
+			"tone": "muted"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "The end of the harbour wall, an hour before the tide turns.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "A woman in an indigo jacket holding wind-blown hair out of her face"
+					},
+					"caption": "A break in the clouds.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-3",
+					"image": {
+						"assetId": "@media:ph-sheet-03",
+						"alt": "One of the friends from behind, hood up, looking out to sea"
+					},
+					"caption": "The wind picks up.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-4",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Both friends laughing, one of them bent double"
+					},
+					"caption": "Old names cut into the stone, just legible under the lichen.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-5",
+					"image": {
+						"assetId": "@media:ph-sheet-05",
+						"alt": "Two pairs of worn boots on wet stone"
+					},
+					"caption": "Boots, after the walk.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-6",
+					"image": {
+						"assetId": "@media:ph-sheet-06",
+						"alt": "A man in a knitted hat looking straight at the camera"
+					},
+					"caption": "Fraser.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-7",
+					"image": {
+						"assetId": "@media:ph-sheet-07",
+						"alt": "The two friends sitting on the wall with a wide gap between them"
+					},
+					"caption": "A quiet minute, watching the boats leave the harbour.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-8",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Hands around a steel flask, its steam blown sideways"
+					},
+					"caption": "The last cup of tea.",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pick": 3,
+			"heading": "On the harbour wall",
+			"lead": "Notes from the first afternoon.",
+			"sheetCaptions": "viewer"
+		}
+	},
+	"link-without-caption": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "print",
+					"image": {
+						"assetId": "@media:ac-garden-1",
+						"alt": ""
+					},
+					"caption": "",
+					"action": "link",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/night-garden"
+					}
+				}
+			]
+		}
+	},
+	"contact-two": {
+		"variants": {
+			"layout": "contact",
+			"tone": "inverse"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "s-1",
+					"image": {
+						"assetId": "@media:ph-sheet-01",
+						"alt": "Two friends, small and far off, walking away along a harbour wall"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s-2",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "A woman in an indigo jacket holding wind-blown hair out of her face"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"heading": "Before and after the rain"
+		}
+	},
+	"rtl-contact": {
+		"lang": "ar",
+		"variants": {
+			"layout": "contact",
+			"tone": "muted"
+		},
+		"props": {
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "يدا خباز تعجنان العجين على طاولة خشبية بجانب النافذة"
+					},
+					"caption": "مخبز عند السادسة، 2024",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "رجل يرتدي سترة صوفية ويحمل كوبًا بجانب النافذة"
+					},
+					"caption": "بيت في الصباح، 2023",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "أوعية خزفية داكنة وفاتحة على سطح من الجص"
+					},
+					"caption": "غرفة الطلاء، 2024",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "ضوء الفجر الوردي ينعكس على طين المصب"
+					},
+					"caption": "مد وجزر، 2022",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pick": 2,
+			"heading": "على الساحل"
 		}
 	}
 }

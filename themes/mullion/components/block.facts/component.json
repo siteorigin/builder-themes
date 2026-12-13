@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "A project's facts as a description list in ruled rows: the label in muted type at the start, its value beside it. For project pages (location, year, status, role), specifications and details.",
+	"description": "Facts, credits or opening hours in ruled rows or columns. Add a link to a value for directions, a collaborator’s site or a phone number.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -21,6 +21,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Project facts"
 		},
 		"headingLevel": {
@@ -65,14 +66,17 @@
 					"label": "Label",
 					"default": "Label",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 100
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
+					"maxLength": 420,
 					"default": "Value",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Leave the value empty to omit this row from the published list."
 				},
 				"link": {
 					"type": "link",
@@ -133,7 +137,6 @@
 			],
 			"max": 16,
 			"titleField": "label",
-			"min": 1,
 			"sampleDefault": true
 		}
 	},
@@ -197,52 +200,36 @@
 											"tag": "dd",
 											"children": [
 												{
-													"kind": "text",
-													"id": "md-none",
-													"tag": "span",
-													"text": "—",
-													"unless": {
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
 														"$item": "value"
+													},
+													"appearance": "link",
+													"when": {
+														"$item": "link"
 													}
 												},
 												{
-													"kind": "element",
-													"id": "md-shown",
+													"kind": "text",
+													"id": "value",
 													"tag": "span",
-													"when": {
+													"text": {
 														"$item": "value"
 													},
-													"children": [
-														{
-															"kind": "link",
-															"id": "md-link",
-															"link": {
-																"$item": "link"
-															},
-															"label": {
-																"$item": "value"
-															},
-															"appearance": "plain",
-															"when": {
-																"$item": "link"
-															}
-														},
-														{
-															"kind": "text",
-															"id": "value",
-															"tag": "span",
-															"text": {
-																"$item": "value"
-															},
-															"unless": {
-																"$item": "link"
-															}
-														}
-													]
+													"unless": {
+														"$item": "link"
+													}
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "value"
+									}
 								}
 							]
 						}
@@ -254,7 +241,7 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Card",
+			"label": "Facts",
 			"styleControls": [
 				"background",
 				"color",
@@ -339,7 +326,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Card"
+					"label": "Match the section"
 				},
 				"muted": {
 					"label": "Soft background"

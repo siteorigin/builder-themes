@@ -1378,5 +1378,122 @@
 			]
 		}
 	},
-	"plain": {}
+	"plain": {},
+	"centred": {
+		"variants": {
+			"width": "reading-center",
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A note from the studio",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "The prints hang in the order I made them. Beginning at the door, you can follow the changing coastline over the course of a year.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Take a catalogue from the shelf on the right. It gives the location, date and tide for each photograph.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.small"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"end": {
+		"variants": {
+			"width": "reading-end",
+			"spacing": "compact",
+			"tone": "inverse"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "On view",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "The last room catches the afternoon light.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"end-rtl": {
+		"lang": "ar",
+		"variants": {
+			"width": "reading-end",
+			"spacing": "compact",
+			"tone": "inverse"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "في المعرض",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "تدخل شمس العصر إلى الغرفة الأخيرة.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			]
+		}
+	}
 }

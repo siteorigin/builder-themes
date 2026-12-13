@@ -260,5 +260,333 @@
 			}
 		}
 	},
-	"plain": {}
+	"plain": {},
+	"dark": {
+		"props": {
+			"caption": "Opening hours",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_day",
+						"label": "Day"
+					},
+					{
+						"id": "col_open",
+						"label": "Opens",
+						"align": "end"
+					},
+					{
+						"id": "col_close",
+						"label": "Closes",
+						"align": "end"
+					},
+					{
+						"id": "col_note",
+						"label": "Note"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_weekdays",
+						"cells": {
+							"col_day": [
+								{
+									"text": "Monday to Thursday"
+								}
+							],
+							"col_open": [
+								{
+									"text": "8am"
+								}
+							],
+							"col_close": [
+								{
+									"text": "8pm"
+								}
+							],
+							"col_note": [
+								{
+									"text": "Late appointments by booking"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_friday",
+						"cells": {
+							"col_day": [
+								{
+									"text": "Friday"
+								}
+							],
+							"col_open": [
+								{
+									"text": "8am"
+								}
+							],
+							"col_close": [
+								{
+									"text": "5pm"
+								}
+							],
+							"col_note": [
+								{
+									"text": "Call "
+								},
+								{
+									"text": "+1 555 0177",
+									"link": {
+										"type": "tel",
+										"target": "+15550177"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_saturday",
+						"cells": {
+							"col_day": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"col_open": [
+								{
+									"text": "9am"
+								}
+							],
+							"col_close": [
+								{
+									"text": "1pm"
+								}
+							],
+							"col_note": [
+								{
+									"text": "Emergencies only",
+									"strong": true
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"density": "compact",
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"rowHeaders": false,
+			"caption": "Studio visits",
+			"table": {
+				"columns": [
+					{
+						"id": "col_size",
+						"label": "Sheet"
+					},
+					{
+						"id": "col_single",
+						"label": "Single print",
+						"align": "end"
+					}
+				],
+				"rows": []
+			}
+		}
+	},
+	"price-groups": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_size",
+						"label": "Sheet"
+					},
+					{
+						"id": "col_single",
+						"label": "Single print",
+						"align": "end"
+					},
+					{
+						"id": "col_pair",
+						"label": "Pair",
+						"align": "end"
+					},
+					{
+						"id": "col_edge",
+						"label": "Border"
+					},
+					{
+						"id": "col_link",
+						"label": "Availability"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"groupColumnId": "col_size",
+						"cells": {
+							"col_size": [
+								{
+									"text": "On cotton rag"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_size": [
+								{
+									"text": "A3"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£95"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£170"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "15 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_size": [
+								{
+									"text": "A2"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£160"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£280"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "30 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"groupColumnId": "col_size",
+						"cells": {
+							"col_size": [
+								{
+									"text": "On handmade paper, with four deckle edges"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_size": [
+								{
+									"text": "20 × 20 cm"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£75"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£125"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "10 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Sold out"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_size": [
+								{
+									"text": "30 × 30 cm"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£110"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£195"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "15 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Print prices on our two papers, including the unprinted border around each picture",
+			"rowHeaders": true
+		}
+	}
 }

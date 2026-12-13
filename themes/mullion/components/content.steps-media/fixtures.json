@@ -9,8 +9,8 @@
 					"title": "Plan together",
 					"description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Drawings and material samples spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -42,8 +42,8 @@
 					"title": "Plan together",
 					"description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Drawings and material samples spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -87,8 +87,8 @@
 					"title": "The living room",
 					"description": "New flooring and lighting, the furniture moved in last.",
 					"image": {
-						"assetId": "@media:ar-long-1",
-						"alt": "A bright living room with oak furniture and linen curtains"
+						"assetId": "@media:ar-long-2",
+						"alt": "A low sofa and table under a timber ceiling beside a meadow window"
 					}
 				},
 				{
@@ -120,8 +120,8 @@
 					"title": "Choose the timber, the size and the shape of the legs with a maker in the showroom",
 					"description": "Bring the measurements of the room and a photograph if you can. We draw the table to scale while you are there and agree a price before you leave, with nothing to pay until you approve the drawing.",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Drawings and material samples spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -146,8 +146,8 @@
 					"title": "نخطط معًا",
 					"description": "نتجول في الغرف معك، ونتفق على الأولويات والميزانية، ونضع جدولًا زمنيًا يفهمه الجميع.",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "رسومات وعينات مواد على طاولة الاستوديو"
+						"assetId": "@media:in-materials",
+						"alt": "عينات من خشب البلوط والطلاء الأزرق والقماش الأحمر والحجر والنحاس"
 					}
 				},
 				{
@@ -180,8 +180,8 @@
 					"title": "一緒に計画する",
 					"description": "お部屋を一緒に見て回り、優先順位とご予算を決め、誰にでもわかる工程表をつくります。",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "スタジオの机に広げた図面と素材サンプル"
+						"assetId": "@media:in-materials",
+						"alt": "漆喰の上に並ぶオーク材、青い塗料、赤い布、石、真鍮のサンプル"
 					}
 				},
 				{
@@ -213,8 +213,8 @@
 					"title": "Plan together",
 					"description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Drawings and material samples spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -253,8 +253,8 @@
 					"title": "Plan together",
 					"description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Drawings and material samples spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -296,8 +296,8 @@
 					"title": "Plan together",
 					"description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Drawings and material samples spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -336,8 +336,8 @@
 					"title": "Plan together",
 					"description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Drawings and material samples spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -400,8 +400,8 @@
 					"title": "Plan together",
 					"description": "We walk the rooms with you, agree priorities and a budget, and set a schedule everyone understands.",
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Drawings and material samples spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -442,6 +442,223 @@
 					"maxWidth": "14rem"
 				}
 			}
+		}
+	},
+	"all-eight": {
+		"variants": {
+			"layout": "all",
+			"fit": "contain",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Starting a house",
+			"lead": "A record of a year on site.",
+			"steps": [
+				{
+					"id": "visit",
+					"title": "Meet on site",
+					"description": "Bring any old plans of the house. We will look at the midday sun and walk the boundary.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "brief",
+					"title": "Write the brief",
+					"description": "We agree the rooms you need and the places where you want to sit.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "plans",
+					"title": "Test the plan",
+					"description": "We draw the outline of the new room on the grass.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "design",
+					"title": "Make a model",
+					"description": "Take the roof off the model to see how the rooms connect.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "materials",
+					"title": "Choose materials",
+					"description": "We lay the samples by the window and again in the shadow of the wall.",
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "Samples of timber, blue paint, cloth, stone and brass"
+					}
+				},
+				{
+					"id": "draw",
+					"title": "Draw the details",
+					"description": "See where the new work meets the old brick.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "site",
+					"title": "Follow the build",
+					"description": "We meet the builder at the house to review the first finished window.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "handover",
+					"title": "Walk the rooms",
+					"description": "We check each door and window with you and leave a set of care notes.",
+					"image": {
+						"assetId": "@media:ar-long-2",
+						"alt": "A table and a sofa in the timber living room above a meadow"
+					}
+				}
+			]
+		}
+	},
+	"partial": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "From the first plan to the last visit",
+			"lead": "",
+			"steps": [
+				{
+					"id": "t",
+					"title": "The brief",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "plans",
+					"title": "Test the plan",
+					"description": "We draw the outline of the new room on the grass.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "materials",
+					"title": "Choose materials",
+					"description": "We lay the samples by the window and again in the shadow of the wall.",
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "Samples of timber, blue paint, cloth, stone and brass"
+					}
+				},
+				{
+					"id": "blank",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "handover",
+					"title": "Walk the rooms",
+					"description": "We check each door and window with you and leave a set of care notes.",
+					"image": {
+						"assetId": "@media:ar-long-2",
+						"alt": "A table and a sofa in the timber living room above a meadow"
+					}
+				}
+			]
+		}
+	},
+	"no-title": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "note",
+					"title": "",
+					"description": "A first note from a visit to the house.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "handover",
+					"title": "Walk the rooms",
+					"description": "We check each door and window with you and leave a set of care notes.",
+					"image": {
+						"assetId": "@media:ar-long-2",
+						"alt": "A table and a sofa in the timber living room above a meadow"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "blank",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"whole-works": {
+		"variants": {
+			"fit": "contain",
+			"layout": "media-first"
+		},
+		"props": {
+			"heading": "Two passes through the press",
+			"eyebrow": "Printing",
+			"lead": "",
+			"steps": [
+				{
+					"id": "one",
+					"title": "The first colour",
+					"description": "Start with the cliffs.",
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls wheel over a chalk cliff."
+					}
+				},
+				{
+					"id": "two",
+					"title": "The next layer",
+					"description": "Add the blue of the water.",
+					"image": {
+						"assetId": "@media:ac-tide-3",
+						"alt": "Waves forming white lines along the shore."
+					}
+				}
+			]
 		}
 	}
 }

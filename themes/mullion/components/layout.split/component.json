@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"description": "Arrange pictures, text or whole sections in two columns. Drag the divider to set the primary width. Pin the other column or add a hairline between them. In narrow spaces the primary content comes first.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -26,11 +26,17 @@
 				"minHeight"
 			]
 		},
+		"measure": {
+			"nodeId": "measure",
+			"label": "Overall width",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"container": {
 			"nodeId": "container",
 			"label": "Columns",
 			"styleControls": [
-				"maxWidth",
 				"rowGap",
 				"align"
 			],
@@ -39,7 +45,7 @@
 					"css": "--split-share",
 					"kind": "number",
 					"label": "Primary width",
-					"description": "How many of twelve columns Primary takes beside Secondary, from tablet up; Secondary takes the rest.",
+					"description": "The primary share of twelve columns. Both sides keep room for their contents on smaller screens.",
 					"min": 3,
 					"max": 9,
 					"step": 1,
@@ -113,11 +119,11 @@
 	"slots": {
 		"primary": {
 			"label": "Primary",
-			"description": "The first column, or the second when Primary column says so, and on top on phones."
+			"description": "Comes first on phones. Place on either side on wide screens."
 		},
 		"secondary": {
 			"label": "Secondary",
-			"description": "The other column, and underneath on phones."
+			"description": "Follows the primary content on phones. Pin alongside a longer story on wide screens."
 		}
 	},
 	"variantAxes": {
@@ -127,7 +133,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

@@ -1,21 +1,17 @@
 <script>
 	/**
-	 * Product grid: a heading and supporting copy, then the products of a collection or the ones chosen, a page
-	 * at a time, each as the runtime's card, and a button to show more. The runtime reads the store and keeps a
-	 * visitor's sort, filters and place in the page's address; the Filters slot, shown only while the grid shows a
-	 * collection, holds the Collection filters block. While the store is read, or when nothing is found or it cannot be
-	 * reached, it says so, with a button to try again. Its options (tone, and two, three or four columns) are modifier
-	 * classes for the theme to design. It keeps the contract and carries no design: redesign it in the theme's own
-	 * language.
+	 * One linked picture and caption per product. The runtime keeps filters and
+	 * sorting in the address, and Quick add is a separate button above the link.
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
+	import SoRichText from '../runtime/RichText.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { productGrid } from '../runtime/shop.svelte.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 
 	let {
-		heading = 'Shop our products',
+		heading = 'Studio shop',
 		headingLevel = 'h2',
 		lead = '',
 		source = 'collection',
@@ -28,11 +24,15 @@
 		showBadge = true,
 		quickAdd = false,
 		quickAddLabel = '',
+		storeNotice = [],
 		emptyMessage = '',
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
 		variant_tone = 'default',
+		phoneColumns = 'pair',
+		variant_fit = 'cover',
+		pictureShape = 'upright',
 		variant_layout = 'default',
 		slot_filters = undefined,
 		so_text,
@@ -46,59 +46,66 @@
 	const text = visitorText();
 	// The section's anchor names its view in the page's address, so two grids of one collection keep their own.
 	const grid = productGrid(() => ({ source, collection, products, pageSize, sort, address: so_id }));
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
-	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	// A cleared heading leaves its level to the items. Only the page title can be Heading 1.
+	const sectionLevel = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const cardLevel = $derived(`h${has(heading) ? Math.min(sectionLevel + 1, 6) : Math.max(sectionLevel, 2)}`);
 </script>
 
-<section
-	class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['product-grid__inner', so_o?.container]}>
-		{#if has(heading) || has(lead)}
-			<div class="product-grid__intro">
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+{#if grid.status !== 'idle' || has(storeNotice)}
+	<section
+		class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--phone-${phoneColumns}`, `product-grid--fit-${variant_fit}`, `product-grid--shape-${pictureShape}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['product-grid__inner', so_o?.container]}>
+			{#if grid.status !== 'idle'}
+				{#if has(heading) || has(lead)}
+					<div class="product-grid__intro">
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if slot_filters && grid.canSort}{@render slot_filters()}{/if}
-		<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if grid.products.length}
-			<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
-				{#each grid.products as product (product.id)}
-					<li>
-						<ShopCard
-							{product}
-							heading={cardLevel}
-							sample={grid.sampled}
-							{showVendor}
-							{showBadge}
-							quickAddOn={quickAdd}
-							{quickAddLabel}
-							cardClass={so_o?.card}
-							imageClass={so_o?.cardImage}
-							titleClass={so_o?.cardTitle}
-							vendorClass={so_o?.cardVendor}
-							priceClass={so_o?.cardPrice}
-							badgeClass={so_o?.cardBadge}
-							actionClass={so_o?.cardAction}
-						/>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-		{#if grid.hasMore}
-			<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>
-				{moreLabel || text().browseMore}
-			</button>
-			<p class="product-grid__status" role="status">
-				{grid.more === 'loading' ? loadingMessage || text().browseLoading : grid.more === 'error' ? errorMessage || text().browseFailed : ''}
-			</p>
-		{/if}
-	</div>
-</section>
+				{#if slot_filters && grid.canSort}{@render slot_filters()}{/if}
+				<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+				{#if grid.products.length}
+					<ul role="list" class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+						{#each grid.products as product (product.id)}
+							<li>
+								<ShopCard
+									{product}
+									heading={cardLevel}
+									sample={grid.sampled}
+									{showVendor}
+									{showBadge}
+									quickAddOn={quickAdd}
+									{quickAddLabel}
+									cardClass={so_o?.card}
+									imageClass={so_o?.cardImage}
+									titleClass={so_o?.cardTitle}
+									vendorClass={so_o?.cardVendor}
+									priceClass={so_o?.cardPrice}
+									badgeClass={so_o?.cardBadge}
+									actionClass={so_o?.cardAction}
+								/>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+				{#if grid.hasMore}
+					<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>
+						{moreLabel || text().browseMore}
+					</button>
+					<p class="product-grid__status" role="status">
+						{grid.more === 'loading' ? loadingMessage || text().browseLoading : grid.more === 'error' ? errorMessage || text().browseFailed : ''}
+					</p>
+				{/if}
+			{:else}
+				<SoRichText data-so-text={so_text?.('storeNotice')} value={storeNotice} class={['product-grid__notice', so_o?.notice]} />
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.product-grid {
@@ -123,6 +130,8 @@
 	}
 
 	.product-grid__inner {
+		container: catalogue / inline-size;
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -137,16 +146,8 @@
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xs);
 	}
-	.product-grid__eyebrow {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--product-grid-muted);
-	}
 	.product-grid__heading {
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -156,7 +157,6 @@
 	}
 	.product-grid__lead {
 		max-width: 34em;
-		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -164,20 +164,18 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--product-grid-muted);
 	}
-	@media (min-width: 768px) {
-		.product-grid__intro {
+	@container catalogue (min-width: 40rem) {
+		.product-grid__intro:where(:has(.product-grid__heading)) {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		.product-grid__eyebrow,
 		.product-grid__heading {
 			grid-column: 1 / 8;
 		}
-		.product-grid__lead {
+		:where(.product-grid__intro:has(.product-grid__heading)) .product-grid__lead {
 			grid-column: 8 / -1;
-			grid-row: 1 / span 2;
+			grid-row: 1;
 			align-self: end;
-			margin-block-start: 0;
 		}
 	}
 
@@ -189,10 +187,11 @@
 	/* design-lint-allow selector-weight: the runtime card's rules weigh a class and the scoping class; these name the section too, so they win */
 	.product-grid :global(.shop-card__image) {
 		aspect-ratio: 4 / 5;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	/* design-lint-allow selector-weight: as above: a square label, not the runtime's pill */
 	.product-grid :global(.shop-card__badge) {
+		max-width: calc(100% - 2 * var(--so-space-xs));
 		padding-block: var(--so-space-2xs);
 		padding-inline: var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
@@ -225,7 +224,7 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--product-grid-muted);
 	}
-	/* design-lint-allow selector-weight: as above: the sale price keeps full ink, the old price the muted one */
+	/* design-lint-allow selector-weight: the runtime sets a heavier weight on the current price */
 	.product-grid :global(.shop-price__now) {
 		font-weight: var(--so-text-body-weight);
 	}
@@ -245,13 +244,20 @@
 
 	.product-grid__grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl) var(--so-grid-gutter);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	@media (min-width: 768px) {
+	/* Two across only when both pictures and their labels have enough room.
+	   The count follows the space available inside a column or a full section. */
+	@container catalogue (min-width: 20rem) {
+		:where(.product-grid--phone-pair) .product-grid__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@container catalogue (min-width: 40rem) {
 		.product-grid__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
@@ -259,14 +265,33 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	@media (min-width: 1024px) {
+	@container catalogue (min-width: 56rem) {
 		:where(.product-grid--layout-four-columns) .product-grid__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
 	}
+	.product-grid__grid > li {
+		min-width: 0;
+	}
+	.product-grid__grid > li:where(:only-child) {
+		grid-column: 1 / -1;
+		width: min(100%, 24rem);
+	}
+	:where(.product-grid--layout-rows) .product-grid__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		border-block-end: 1px solid var(--product-grid-rule);
+	}
+	:where(.product-grid--layout-rows) .product-grid__grid > li {
+		width: 100%;
+		padding-block: var(--so-space-md);
+		border-block-start: 1px solid var(--product-grid-rule);
+	}
 	/* Show more: at the start edge under the grid, a quiet secondary button, with its status under it. */
 	.product-grid__more {
 		align-self: start;
+		max-width: 100%;
+		min-height: 44px;
 	}
 	.product-grid__status {
 		margin: 0;
@@ -276,5 +301,93 @@
 	}
 	.product-grid__status:where(:empty) {
 		display: none;
+	}
+	/* design-lint-allow selector-weight: the runtime image sets its own ratio on a scoped class */
+	.product-grid--shape-square :global(.shop-card__image) {
+		aspect-ratio: 1;
+	}
+	/* design-lint-allow selector-weight: the runtime image sets its own ratio on a scoped class */
+	.product-grid--shape-landscape :global(.shop-card__image) {
+		aspect-ratio: 4 / 3;
+	}
+	/* design-lint-allow selector-weight: the runtime image sets cover on a scoped class */
+	.product-grid--fit-contain :global(.shop-card__image) {
+		object-fit: contain;
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+	}
+	/* Prices already use the caption ink. Avoid applying the runtime's fade twice. */
+	/* design-lint-allow selector-weight: the runtime puts colour on the old price's scoped class */
+	.product-grid :global(.shop-price__was) {
+		color: inherit;
+	}
+	:where(.product-grid) :global(.shop-price),
+	:where(.product-grid) :global(.shop-card__add) {
+		min-width: 0;
+		max-width: 100%;
+	}
+	:where(.product-grid) :global(.shop-card__link:where(:focus-visible))::after {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	/* No product picture leaves a rule and the caption, with any badge still in flow. */
+	:where(.product-grid) :global(.shop-card:where(:not(:has(img)))) {
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--product-grid-rule);
+	}
+	:where(.product-grid) :global(.shop-card__frame:where(:not(:has(img, span)))) {
+		display: none;
+	}
+	:where(.product-grid) :global(.shop-card__frame:where(:not(:has(img)))) {
+		grid-column: 1 / -1;
+	}
+	/* design-lint-allow selector-weight: the runtime draws a blank picture and a positioned label */
+	.product-grid :global(div.shop-card__image) {
+		display: none;
+	}
+	/* design-lint-allow selector-weight: release the runtime's positioned badge when the picture is absent */
+	.product-grid :global(.shop-card__badge:where(div + span)) {
+		position: static;
+		display: inline-block;
+		padding: 0;
+		color: inherit;
+		background: transparent;
+	}
+	/* design-lint-allow selector-weight: switch the runtime's flex card to a ruled row */
+	.product-grid--layout-rows :global(.shop-card) {
+		display: grid;
+		grid-template-columns: min(30%, 10rem) minmax(0, 1fr);
+		column-gap: var(--so-grid-gutter);
+		align-items: end;
+	}
+	:where(.product-grid--layout-rows) :global(.shop-card__body:where(:only-child)),
+	:where(.product-grid--layout-rows) :global(:where(.shop-card:not(:has(img))) .shop-card__body) {
+		grid-column: 1 / -1;
+	}
+	:where(.product-grid--layout-rows) :global(.shop-card:where(:not(:has(img)))) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	@container catalogue (min-width: 40rem) {
+		/* design-lint-allow selector-weight: the runtime's title sets a size on its scoped class */
+		.product-grid--layout-rows :global(.shop-card__title) {
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			letter-spacing: var(--so-text-h3-tracking);
+		}
+	}
+	/* In a row the image may be smaller than a translated badge. Put the
+	   label below the thumbnail and let it use more than one line. */
+	/* design-lint-allow selector-weight: move the runtime's positioned label into the row */
+	.product-grid--layout-rows :global(.shop-card__badge) {
+		position: static;
+		display: block;
+		max-width: 100%;
+		padding: 0;
+		margin-block-start: var(--so-space-2xs);
+		color: inherit;
+		background: transparent;
+	}
+	:where(.product-grid) :global(.product-grid__notice) {
+		max-width: var(--so-container-reading);
 	}
 </style>

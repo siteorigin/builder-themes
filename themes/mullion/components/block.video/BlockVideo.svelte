@@ -1,13 +1,5 @@
 <script>
-	/**
-	 * Video, plain: one video and an optional caption, in a figure with nothing around it for the column, slot or design
-	 * it is placed in. Its tone is a modifier class for the theme to design. It keeps the contract and carries no design:
-	 * redesign it in the theme's own language.
-	 *
-	 * The site's runtime VideoPlayer does the playing: a YouTube or Vimeo video waits behind a Play button on its poster
-	 * and loads the host's player only once a visitor presses it, and an MP4 or WebM file plays in the browser's own
-	 * player, with controls or as a muted loop. With no video, or one it cannot play, nothing shows.
-	 */
+	/** A film and its caption. The runtime player waits for a visitor to press Play before contacting a video host. */
 	import { has } from '../runtime/util.js';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 	import { parseVideoUrl } from '../runtime/video.js';
@@ -37,14 +29,14 @@
 </figure>
 
 <style>
-	/* Each tone paints its own ground from the core tokens, at no specificity. Card is a hairline frame, not a filled card. */
+	/* A frame can sit inside a dark section. Keep its paper and ink together. */
 	:where(.video-block--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.video-block--tone-card) {
 		border: 1px solid var(--so-color-border);
-		background-color: transparent;
+		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.video-block--tone-inverse) {
@@ -73,8 +65,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.video-block--tone-inverse) .video-block__caption {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a

@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "An opening for a page that leads with one wide picture: a line of display type with a short statement and up to two actions beside it, then the picture across the page, or edge to edge, with its caption beneath. The caption can name the work and link to it. No window chrome; the Titled frame adds the picture's title as a small line above it.",
+	"description": "A title and short introduction above one wide photograph, drawing or screenshot. A small label below it can link to the project.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -22,6 +22,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Residential architecture",
 			"group": "Text",
 			"sampleDefault": true
@@ -29,6 +30,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "A house for a corner plot, drawn to the last joint",
 			"group": "Text",
 			"sampleDefault": true
@@ -86,6 +88,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Plans, sections and a model, made with the family who will live in it.",
 			"multiline": true,
 			"group": "Text",
@@ -94,8 +97,10 @@
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
+			"maxLength": 90,
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "The button appears when it has both a label and a destination."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -109,8 +114,10 @@
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
+			"maxLength": 90,
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "The button appears when it has both a label and a destination."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -128,19 +135,30 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture: a screenshot of the product, a sample page, or a photograph of the work. It is cropped to 2:1 on wide screens (13:5 edge to edge) and 3:2 on a phone (12:5 edge to edge), around its Image focus.",
+			"description": "The picture fills a wide frame by default. Choose Whole picture to keep every edge of a drawing or screenshot.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
 			"label": "Picture title",
+			"maxLength": 120,
 			"default": "",
-			"description": "Shown above the picture in the Titled frame, such as the project's name. Leave it empty for none.",
-			"group": "Picture"
+			"description": "Name the drawing or view in the line above it.",
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
 		},
 		"captionTitle": {
 			"type": "string",
 			"label": "Work title",
+			"maxLength": 144,
 			"default": "",
 			"description": "The name of the pictured work, at the start of its caption.",
 			"group": "Picture"
@@ -158,6 +176,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
+			"maxLength": 300,
 			"default": "Corner House (concept). The south elevation, drawn at dusk.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
@@ -175,6 +194,78 @@
 		"caption",
 		"image"
 	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copy",
+					"actions",
+					"action"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"content",
+					"copy",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		},
+		"captionTitle": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"figure",
+					"label",
+					"captionTitle"
+				]
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"figure",
+					"label",
+					"caption"
+				]
+			]
+		},
+		"frameTitle": {
+			"variant": {
+				"frame": [
+					"window"
+				]
+			},
+			"has": [
+				"image"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"figure",
+					"frameTitle"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -192,66 +283,80 @@
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "title",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
 											}
 										},
 										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
 											},
-											"label": {
-												"$prop": "secondaryLabel"
+											"text": {
+												"$prop": "heading"
 											},
-											"appearance": "text",
 											"when": {
-												"$prop": "secondaryLabel"
+												"$prop": "heading"
 											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "copy",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -291,7 +396,10 @@
 										}
 									]
 								}
-							]
+							],
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				}
@@ -474,7 +582,11 @@
 			"nodeId": "media",
 			"label": "Picture",
 			"styleControls": [
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"label": {
@@ -571,6 +683,19 @@
 					"label": "Edge to edge"
 				}
 			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -583,5 +708,8 @@
 				"caption": "A bakery window in the first light of the morning."
 			}
 		}
+	],
+	"clippedPictures": [
+		"media"
 	]
 }

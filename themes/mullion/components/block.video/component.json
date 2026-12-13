@@ -109,10 +109,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Plain"
+					"label": "Page background"
 				},
 				"card": {
-					"label": "Card"
+					"label": "Hairline frame"
 				},
 				"inverse": {
 					"label": "Dark"

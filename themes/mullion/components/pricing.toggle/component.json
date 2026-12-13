@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
-	"name": "Pricing with billing switch",
-	"description": "Pricing as service rows with a Monthly and Annual switch that changes every plan's price and billing note, the recommended plan marked by a small square. There is no checkout.",
+	"name": "Pricing by period",
+	"description": "Set two rates for each service. Let visitors switch between them, or show both together. Name the periods for the work you do, such as Half day and Full day.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -21,12 +21,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Retainers for regular work",
 			"group": "Text",
 			"sampleDefault": true
@@ -61,35 +63,73 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Item titles sit one level below this heading. If you leave it blank and the items follow the page title directly, choose Heading 1 to give each item a Heading 2. The type size stays the same.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "For shops, studios and restaurants that need new pictures through the year. Pay monthly, or once for the year and save a tenth.",
+			"maxLength": 440,
+			"default": "Regular photography for shops, studios and restaurants. Compare the fee for one month with the cost of booking a year in advance.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"monthlyLabel": {
 			"type": "string",
-			"label": "Monthly button",
+			"label": "First period",
+			"maxLength": 72,
 			"default": "Monthly",
 			"group": "Billing switch"
 		},
 		"annualLabel": {
 			"type": "string",
-			"label": "Annual button",
+			"label": "Second period",
+			"maxLength": 72,
 			"default": "Annual",
 			"group": "Billing switch"
+		},
+		"initialPeriod": {
+			"type": "enum",
+			"label": "Show first",
+			"default": "monthly",
+			"options": [
+				{
+					"value": "monthly",
+					"label": "First period"
+				},
+				{
+					"value": "annual",
+					"label": "Second period"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "switch"
+					}
+				}
+			],
+			"description": "The opening selection when both periods have prices."
 		},
 		"switchLabel": {
 			"type": "string",
 			"label": "Switch name",
+			"maxLength": 100,
 			"default": "Billing period",
 			"description": "What screen readers call the pair of buttons.",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "switch"
+					}
+				}
+			]
 		},
 		"plans": {
 			"type": "list",
@@ -99,63 +139,61 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": "Plan",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "",
 					"multiline": true
 				},
 				"badge": {
 					"type": "string",
 					"label": "Badge",
+					"maxLength": 72,
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short label above a plan you want to point out. Its action uses a filled button."
 				},
 				"monthlyPrice": {
 					"type": "string",
-					"label": "Monthly price",
+					"label": "First price",
+					"maxLength": 88,
 					"default": ""
 				},
 				"monthlyNote": {
 					"type": "string",
-					"label": "Monthly billing note",
-					"default": "per month"
+					"label": "First price note",
+					"maxLength": 160,
+					"default": "",
+					"description": "What this price covers. If the price is empty, you can leave a note on its own, such as “Day rate only”."
 				},
 				"annualPrice": {
 					"type": "string",
-					"label": "Annual price",
+					"label": "Second price",
+					"maxLength": 88,
 					"default": ""
 				},
 				"annualNote": {
 					"type": "string",
-					"label": "Annual billing note",
-					"default": "per year"
+					"label": "Second price note",
+					"maxLength": 160,
+					"default": "",
+					"description": "What this price covers. If the price is empty, you can leave a note on its own, such as “Day rate only”."
 				},
 				"features": {
 					"type": "richtext",
 					"label": "Features",
-					"default": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "A feature"
-									}
-								]
-							]
-						}
-					],
+					"default": [],
 					"plainAs": "check",
-					"codeForm": "blocks",
-					"sampleDefault": true
+					"codeForm": "blocks"
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"actionLink": {
@@ -278,6 +316,14 @@
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below plans",
+			"description": "A shared condition, such as what the fee includes or when payment is due.",
+			"default": "",
+			"multiline": true,
+			"maxLength": 440
 		}
 	},
 	"copyFields": [
@@ -287,8 +333,22 @@
 		"plans.name",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"note"
 	],
+	"shownWhen": {
+		"plans.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -562,6 +622,17 @@
 									]
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
 						}
 					]
 				}
@@ -592,6 +663,15 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -649,6 +729,25 @@
 			],
 			"list": "plans"
 		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Plan label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
 		"description": {
 			"nodeId": "description",
 			"label": "Plan description",
@@ -656,6 +755,24 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price notes",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "plans"
 		},
@@ -675,6 +792,15 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -684,13 +810,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Presentation",
+			"prop": "variant_layout",
+			"default": "switch",
+			"options": {
+				"switch": {
+					"label": "Switch periods"
+				},
+				"together": {
+					"label": "Both prices"
 				}
 			}
 		}

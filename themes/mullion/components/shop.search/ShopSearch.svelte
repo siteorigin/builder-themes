@@ -13,16 +13,17 @@
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
 	import { rememberSearch } from '../runtime/search-history.js';
-	import { collectionHref, productHref, productSearch } from '../runtime/shop.svelte.js';
+	import { collectionHref, productHref, productSearch, shopOn } from '../runtime/shop.svelte.js';
 	import { fill, visitorText } from '../runtime/visitor-text.js';
 
 	let {
-		heading = 'Search our products',
+		heading = 'Search the shop',
 		headingLevel = 'h2',
 		lead = '',
 		label = '',
 		placeholder = '',
 		pageSize = 12,
+		pictureFit = 'cover',
 		showVendor = false,
 		showBadge = true,
 		quickAdd = false,
@@ -50,10 +51,11 @@
 	const products = $derived(found.value?.products ?? found.value?.nodes ?? []);
 	const links = $derived(found.value?.collections ?? []);
 	const total = $derived(products.length + links.length);
-	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
-	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	// A cleared heading leaves its level to the items. Only the page title can be Heading 1.
+	const sectionLevel = $derived(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2));
+	const cardLevel = $derived(`h${has(heading) ? Math.min(sectionLevel + 1, 6) : Math.max(sectionLevel, 2)}`);
 
-	onMount(() => rememberSearch(input, search.history));
+	onMount(() => input && rememberSearch(input, search.history));
 
 	function submit(event) {
 		event.preventDefault();
@@ -67,70 +69,72 @@
 	}
 </script>
 
-<section
-	class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['shop-search__inner', so_o?.container]}>
-		{#if has(heading) || has(lead)}
-			<div class="shop-search__intro">
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		<form class={['shop-search__form', so_o?.searchForm]} role="search" onsubmit={submit}>
-			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
-			<input
-				class={['shop-search__field', so_o?.field]}
-				id="{uid}-q"
-				type="search"
-				autocomplete="off"
-				{placeholder}
-				bind:this={input}
-				bind:value={search.typed}
-				onkeydown={keydown}
-				aria-controls="{uid}-found"
-			/>
-		</form>
-		<div class="shop-search__found" id="{uid}-found">
-			{#if search.query.length >= 2}
-				<ShopNote status={found.status} empty={!total} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-				{#if suggest && total}
-					<ul class={['shop-search__suggestions', so_o?.suggestions]}>
-						{#each products as item (item.id)}<li><a class="shop-search__link" href={productHref(item.handle)}>{item.title}</a></li>{/each}
-						{#each links as item (item.id)}<li><a class="shop-search__link" href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
-					</ul>
-				{:else if products.length}
-					<ul class={['shop-search__grid', so_o?.grid]}>
-						{#each products as product (product.id)}
-							<li>
-								<ShopCard
-									{product}
-									heading={cardLevel}
-									sample={found.sampled}
-									{showVendor}
-									{showBadge}
-									quickAddOn={quickAdd}
-									{quickAddLabel}
-									cardClass={so_o?.card}
-									imageClass={so_o?.cardImage}
-									titleClass={so_o?.cardTitle}
-									vendorClass={so_o?.cardVendor}
-									priceClass={so_o?.cardPrice}
-									badgeClass={so_o?.cardBadge}
-									actionClass={so_o?.cardAction}
-								/>
-							</li>
-						{/each}
-					</ul>
-				{/if}
-				<p class="so-visually-hidden" role="status">{found.status === 'ready' && total ? fill(total === 1 ? text().browseOne : text().browseMany, { count: total }) : ''}</p>
+{#if shopOn}
+	<section
+		class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--fit-${pictureFit}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['shop-search__inner', so_o?.container]}>
+			{#if has(heading) || has(lead)}
+				<div class="shop-search__intro">
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			{/if}
+			<form class={['shop-search__form', so_o?.searchForm]} role="search" onsubmit={submit}>
+				<label data-so-text={so_text?.('label')} class={['shop-search__label', so_o?.label]} for="{uid}-q">{label || text().searchLabel}</label>
+				<input
+					class={['shop-search__field', so_o?.field]}
+					id="{uid}-q"
+					type="search"
+					autocomplete="off"
+					{placeholder}
+					bind:this={input}
+					bind:value={search.typed}
+					onkeydown={keydown}
+					aria-controls="{uid}-found"
+				/>
+			</form>
+			<div class="shop-search__found" id="{uid}-found">
+				{#if search.query.length >= 2}
+					<ShopNote status={found.status} empty={!total} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+					{#if suggest && total}
+						<ul role="list" class={['shop-search__suggestions', so_o?.suggestions]}>
+							{#each products as item (item.id)}<li><a class="shop-search__link" href={productHref(item.handle)}>{item.title}</a></li>{/each}
+							{#each links as item (item.id)}<li><a class="shop-search__link" href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
+						</ul>
+					{:else if products.length}
+						<ul role="list" class={['shop-search__grid', so_o?.grid]}>
+							{#each products as product (product.id)}
+								<li>
+									<ShopCard
+										{product}
+										heading={cardLevel}
+										sample={found.sampled}
+										{showVendor}
+										{showBadge}
+										quickAddOn={quickAdd}
+										{quickAddLabel}
+										cardClass={so_o?.card}
+										imageClass={so_o?.cardImage}
+										titleClass={so_o?.cardTitle}
+										vendorClass={so_o?.cardVendor}
+										priceClass={so_o?.cardPrice}
+										badgeClass={so_o?.cardBadge}
+										actionClass={so_o?.cardAction}
+									/>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					<p class="so-visually-hidden" role="status">{found.status === 'ready' && total ? fill(total === 1 ? text().browseOne : text().browseMany, { count: total }) : ''}</p>
+				{/if}
+			</div>
 		</div>
-	</div>
-</section>
+	</section>
+{/if}
 
 <style>
 	.shop-search {
@@ -155,6 +159,8 @@
 	}
 
 	.shop-search__inner {
+		container: catalogue / inline-size;
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -169,16 +175,8 @@
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xs);
 	}
-	.shop-search__eyebrow {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--shop-search-muted);
-	}
 	.shop-search__heading {
+		text-wrap: balance;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -188,7 +186,6 @@
 	}
 	.shop-search__lead {
 		max-width: 34em;
-		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -196,20 +193,18 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--shop-search-muted);
 	}
-	@media (min-width: 768px) {
-		.shop-search__intro {
+	@container catalogue (min-width: 40rem) {
+		.shop-search__intro:where(:has(.shop-search__heading)) {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		.shop-search__eyebrow,
 		.shop-search__heading {
 			grid-column: 1 / 8;
 		}
-		.shop-search__lead {
+		:where(.shop-search__intro:has(.shop-search__heading)) .shop-search__lead {
 			grid-column: 8 / -1;
-			grid-row: 1 / span 2;
+			grid-row: 1;
 			align-self: end;
-			margin-block-start: 0;
 		}
 	}
 
@@ -221,10 +216,11 @@
 	/* design-lint-allow selector-weight: the runtime card's rules weigh a class and the scoping class; these name the section too, so they win */
 	.shop-search :global(.shop-card__image) {
 		aspect-ratio: 4 / 5;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	/* design-lint-allow selector-weight: as above: a square label, not the runtime's pill */
 	.shop-search :global(.shop-card__badge) {
+		max-width: calc(100% - 2 * var(--so-space-xs));
 		padding-block: var(--so-space-2xs);
 		padding-inline: var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
@@ -257,7 +253,7 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--shop-search-muted);
 	}
-	/* design-lint-allow selector-weight: as above: the sale price keeps full ink, the old price the muted one */
+	/* design-lint-allow selector-weight: the runtime sets a heavier weight on the current price */
 	.shop-search :global(.shop-price__now) {
 		font-weight: var(--so-text-body-weight);
 	}
@@ -292,10 +288,11 @@
 	.shop-search__field {
 		box-sizing: border-box;
 		width: 100%;
+		min-width: 0;
 		min-height: 48px;
 		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-space-md);
-		border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
@@ -305,15 +302,19 @@
 	}
 	.shop-search__field::placeholder {
 		color: var(--so-color-muted);
+		opacity: 1;
 	}
 	.shop-search__field:where(:focus-visible) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.shop-search__found {
 		min-width: 0;
 	}
-	.shop-search__found:where(:not(:empty)) {
+	.shop-search__found:where(:not(:has(> :global(*)))) {
+		display: none;
+	}
+	.shop-search__found:where(:has(> :global(*))) {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -334,6 +335,7 @@
 	}
 	.shop-search__link {
 		display: block;
+		min-height: 44px;
 		padding-block: var(--so-space-sm);
 		color: inherit;
 		text-decoration: none;
@@ -347,15 +349,71 @@
 
 	.shop-search__grid {
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl) var(--so-grid-gutter);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
-	@media (min-width: 768px) {
+	/* Two across only when both pictures and their labels have enough room.
+	   The count follows the space available inside a column or a full section. */
+	@container catalogue (min-width: 20rem) {
+		.shop-search__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@container catalogue (min-width: 40rem) {
 		.shop-search__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
+	}
+	.shop-search__grid > li {
+		min-width: 0;
+	}
+	.shop-search__grid > li:where(:only-child) {
+		grid-column: 1 / -1;
+		width: min(100%, 24rem);
+	}
+	/* design-lint-allow selector-weight: the runtime image sets cover on a scoped class */
+	.shop-search--fit-contain :global(.shop-card__image) {
+		object-fit: contain;
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+	}
+	/* Prices already use the caption ink. Avoid applying the runtime's fade twice. */
+	/* design-lint-allow selector-weight: the runtime puts colour on the old price's scoped class */
+	.shop-search :global(.shop-price__was) {
+		color: inherit;
+	}
+	:where(.shop-search) :global(.shop-price),
+	:where(.shop-search) :global(.shop-card__add) {
+		min-width: 0;
+		max-width: 100%;
+	}
+	:where(.shop-search) :global(.shop-card__link:where(:focus-visible))::after {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	/* No product picture leaves a rule and the caption, with any badge still in flow. */
+	:where(.shop-search) :global(.shop-card:where(:not(:has(img)))) {
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--shop-search-rule);
+	}
+	:where(.shop-search) :global(.shop-card__frame:where(:not(:has(img, span)))) {
+		display: none;
+	}
+	:where(.shop-search) :global(.shop-card__frame:where(:not(:has(img)))) {
+		grid-column: 1 / -1;
+	}
+	/* design-lint-allow selector-weight: the runtime draws a blank picture and a positioned label */
+	.shop-search :global(div.shop-card__image) {
+		display: none;
+	}
+	/* design-lint-allow selector-weight: release the runtime's positioned badge when the picture is absent */
+	.shop-search :global(.shop-card__badge:where(div + span)) {
+		position: static;
+		display: inline-block;
+		padding: 0;
+		color: inherit;
+		background: transparent;
 	}
 </style>

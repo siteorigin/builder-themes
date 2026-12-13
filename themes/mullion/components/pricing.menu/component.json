@@ -1,10 +1,13 @@
 {
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
-	"name": "Menu / price list",
-	"description": "An itemized price list or menu of services as ruled rows, grouped by category: each item with its name and short description on the start side and its price on the end edge, with badges such as GF, Vegan or 45 min.",
+	"name": "Price list or menu",
+	"description": "Set out services, print sizes or dishes on ruled lines. Group them under one heading per category, with an optional index for longer lists.",
 	"category": "conversion",
 	"tags": [
+		"prints",
+		"commissions",
+		"sizes",
 		"menu",
 		"price list",
 		"dishes",
@@ -25,11 +28,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Price list",
 			"sampleDefault": true
 		},
@@ -63,14 +68,36 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Item titles sit one level below this heading. If you leave it blank and the items follow the page title directly, choose Heading 1 to give each item a Heading 2. The type size stays the same."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "Prices include editing, a private gallery and a licence for personal use. Commercial licensing is quoted with the commission.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"showIndex": {
+			"label": "Link to categories",
+			"type": "boolean",
+			"default": false,
+			"description": "Add a short index above the list when there are at least two named categories."
+		},
+		"indexLabel": {
+			"label": "Index name for screen readers",
+			"type": "string",
+			"default": "Price categories",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showIndex",
+						"equals": true
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -79,34 +106,39 @@
 			"fields": {
 				"category": {
 					"type": "string",
-					"label": "Course or category",
+					"label": "Category",
+					"maxLength": 110,
 					"default": "",
-					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+					"description": "Use the same name to group items. Items without a category come first."
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": "Item name",
-					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Leave the name and price blank for a note in the description column."
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
+					"maxLength": 88,
 					"default": "",
 					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "",
 					"multiline": true
 				},
 				"tags": {
 					"type": "string",
-					"label": "Badges",
+					"label": "Short labels",
+					"maxLength": 160,
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Separate labels with commas, for example “45 min, In the studio”."
 				}
 			},
 			"default": [
@@ -115,7 +147,7 @@
 					"category": "Sessions",
 					"name": "Portrait session",
 					"price": "$480",
-					"description": "Ninety minutes in the studio or at your home, with up to 20 edited pictures.",
+					"description": "Up to 20 edited pictures, taken in the studio or at home.",
 					"tags": "90 min"
 				},
 				{
@@ -139,16 +171,16 @@
 					"category": "Prints",
 					"name": "Archival print, A3",
 					"price": "$95",
-					"description": "Pigment on cotton rag, printed to order and signed on the back.",
-					"tags": "Signed"
+					"description": "Pigment on cotton rag, signed on the back.",
+					"tags": "297 × 420 mm"
 				},
 				{
 					"id": "item-5",
 					"category": "Prints",
 					"name": "Archival print, A2",
 					"price": "$160",
-					"description": "The same paper in the larger size.",
-					"tags": "Signed"
+					"description": "Pigment on cotton rag, with a white border for framing.",
+					"tags": "420 × 594 mm"
 				},
 				{
 					"id": "item-6",
@@ -171,7 +203,7 @@
 					"category": "Commissions",
 					"name": "Full day",
 					"price": "$2,400",
-					"description": "The same, with a second location and up to 80 edited pictures.",
+					"description": "Up to two locations and 80 edited pictures.",
 					"tags": "8 hours"
 				}
 			],
@@ -182,9 +214,10 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
+			"maxLength": 440,
 			"default": "Prices are in US dollars and exclude travel beyond 40 km.",
 			"multiline": true,
-			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"description": "Explain what a price covers, when it applies or how to request a quote.",
 			"sampleDefault": true
 		}
 	},
@@ -223,6 +256,15 @@
 				"rowGap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -239,6 +281,15 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"index": {
+			"nodeId": "index",
+			"label": "Category index",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"columnGap"
 			]
 		},
 		"groups": {
@@ -317,8 +368,18 @@
 			"nodeId": "description",
 			"label": "Item descriptions",
 			"styleControls": [
+				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"badges": {
+			"nodeId": "badges",
+			"label": "Short labels",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"columnGap"
 			]
 		},
 		"note": {
@@ -338,7 +399,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

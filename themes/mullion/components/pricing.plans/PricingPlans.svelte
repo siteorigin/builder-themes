@@ -1,12 +1,7 @@
 <script>
 	/**
-	 * Pricing as service rows: each plan is one line on a hairline, its name and what it is on the start side, what it
-	 * includes beside it, and the price (with the words before and after it) and its action on the end edge. The plan
-	 * with a badge is the recommended one: a small square mark before the badge's words and the filled button, with no
-	 * lift, panel or shadow, so the rows stay equal. Below tablet width a row stacks in the same order.
-	 *
-	 * Under pictures, each plan hangs under an upright photograph of that kind of work, side by side, its price on the
-	 * line after its name.
+	 * A service is one ruled line with its fee at the end. Give each service a small picture
+	 * at the start or hang a complete set above the prices, captions and actions.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -17,10 +12,14 @@
 		eyebrow = '',
 		heading = 'Sessions and commissions',
 		headingLevel = 'h2',
-		lead = 'Every fee is agreed in writing before the day, and covers the shoot, the editing and a private online gallery.',
-		plans = [],
+		lead = 'We agree the fee in writing before the day. It covers the shoot, editing and a private online gallery.',
+		plans,
+		note = '',
+		so_editing,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		imageFit = 'cover',
+		so_eager = false,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -39,21 +38,36 @@
 		return over > 1 ? sizes.replace(/^auto, /, '').replace(/[\d.]+(?=(?:px|vw|rem)(?:,|$))/g, (length) => String(Math.round(Number(length) * over))) : sizes;
 	};
 
-	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	// One level below the section, as the Builder writes it in the page outline.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const shown = (plan) => so_editing || has(plan.name) || has(plan.description) || has(plan.price) || has(plan.priceNote) || has(plan.features) || (has(plan.actionLabel) && has(plan.actionLink)) || (variant_layout !== 'default' && has(plan.image));
+	const services = $derived((plans ?? []).filter(shown));
+	const opening = $derived(so_eager && services.find((plan) => has(plan.image)));
+	const hasPlans = $derived(services.length > 0);
+	const layout = $derived.by(() => {
+		if (variant_layout === 'default' || !services.some((plan) => has(plan.image))) return 'default';
+		if (variant_layout === 'index' || services.some((plan) => !has(plan.image))) return 'index';
+		return services.length === 1 ? 'single' : 'pictures';
+	});
+	const sizes = $derived.by(() => {
+		if (layout === 'index') return '(min-width: 768px) 22vw, 40vw';
+		if (services.length === 3 || services.length > 4) return '(min-width: 960px) 33vw, (min-width: 768px) 50vw, 100vw';
+		return '(min-width: 768px) 50vw, 100vw';
+	});
+	const imageSizes = (image) => imageFit === 'contain' ? sizes : cropped(image, layout === 'index' ? 1 : 4 / 5, sizes);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<section class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, `pricing--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['pricing', 'so-section', !(so_editing || hasIntro || hasPlans || has(note)) && 'pricing--empty', `pricing--tone-${variant_tone}`, `pricing--layout-${layout}`, imageFit === 'contain' && 'pricing--whole', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['pricing__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['pricing__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="pricing__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['pricing__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['pricing__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -61,22 +75,28 @@
 			</div>
 		{/if}
 		{#if has(plans)}
-			<ul class={['pricing__grid', so_o?.grid]}>
+			<ul role="list" class={['pricing__grid', services.length === 4 && 'pricing__grid--pairs', so_o?.grid]}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
-					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						{#if variant_layout === 'pictures' && has(plan.image)}<SoImage image={plan.image} sizes={`${cropped(plan.image, 4 / 5, '(min-width: 768px) 33vw')}, ${cropped(plan.image, 1, '100vw')}`} class={['pricing__image', so_o?.image, so_oi?.[plan.id]?.image]} />{/if}
+					<li class={['pricing__plan', !shown(plan) && 'pricing__plan--empty', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+						{#if layout !== 'default' && has(plan.image)}
+							<div class="pricing__frame">
+								<SoImage image={plan.image} sizes={imageSizes(plan.image)} eager={plan === opening} class={['pricing__image', so_o?.image, so_oi?.[plan.id]?.image]} />
+							</div>
+						{/if}
 						<div class="pricing__head">
 							<div class="pricing__title-row">
-								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
-								{#if featured}<span data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</span>{/if}
+								{#if has(plan.name)}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class={['pricing__name', so_o?.name, so_oi?.[plan.id]?.name]}>{plan.name}</svelte:element>{/if}
+								{#if featured}<span data-so-text={so_text?.('plans.badge', plan.id)} class={['pricing__badge', so_o?.badge, so_oi?.[plan.id]?.badge]}>{plan.badge}</span>{/if}
 							</div>
 							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['pricing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p>{/if}
 						</div>
 						<p class="pricing__price-row">
-							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
-							<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
-							{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+							{#if has(plan.price)}
+								{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
+								<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
+								{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+							{/if}
 							{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
 						</p>
 						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class={['pricing__features', so_o?.features]} />{/if}
@@ -91,6 +111,7 @@
 				{/each}
 			</ul>
 		{/if}
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['pricing__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
 
@@ -118,6 +139,7 @@
 	}
 
 	.pricing__inner {
+		container: rates / inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -161,6 +183,9 @@
 	}
 
 	.pricing__grid {
+		list-style: none;
+		padding: 0;
+		margin: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -174,7 +199,7 @@
 		padding-block: var(--so-space-lg);
 		border-block-start: 1px solid var(--pricing-rule);
 	}
-	.pricing__plan:where(:last-child) {
+	:where(.pricing--layout-default, .pricing--layout-index) .pricing__grid {
 		border-block-end: 1px solid var(--pricing-rule);
 	}
 
@@ -277,10 +302,13 @@
 	}
 	/* The text action is a line of words: padded to a fingertip's height, and optically level with the list's text. */
 	:where(.pricing__actions) :global(.pricing__action) {
-		padding-block: calc((2.75rem - 1lh) / 2);
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		min-height: 44px;
+		padding-block: max(0px, (2.75rem - 1lh) / 2);
 	}
 
-	@media (min-width: 768px) {
+	@container rates (width >= 40rem) {
 		.pricing__intro {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -326,7 +354,7 @@
 	}
 
 	/* From desktop the row is the site's twelve columns: what it is, what it includes, then the price and action. */
-	@media (min-width: 1024px) {
+	@container rates (width >= 56rem) {
 		.pricing__plan {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
@@ -346,45 +374,53 @@
 		}
 	}
 
+	.pricing__price-row:where(:not(:has(.pricing__price, .pricing__price-note))) {
+		display: none;
+	}
+	.pricing__frame {
+		min-width: 0;
+		overflow: clip;
+	}
 	/* Under pictures: the plans side by side, each a photograph, then its words on shared lines, so the names, the prices
 	   and the actions line up across the row however long one plan's words are. */
-	:where(.pricing--layout-pictures .pricing__plan) :global(.pricing__image) {
+	:where(.pricing__frame) :global(.pricing__image) {
 		width: 100%;
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
 		object-position: 50% 20%;
 		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
-	.pricing__plan:where(.pricing--layout-pictures *):where(:has(:global(.pricing__image))) {
+	.pricing__plan:where(.pricing--layout-pictures *, .pricing--layout-single *) {
 		padding-block-start: 0;
 		border-block: 0;
 	}
-	@media (max-width: 767.98px) {
-		:where(.pricing--layout-pictures .pricing__plan) :global(.pricing__image) {
+	/* A full gap between services, including when the next photograph starts a new row on a phone. */
+	:where(.pricing--layout-pictures) .pricing__grid {
+		row-gap: var(--so-space-2xl);
+	}
+	:where(.pricing--layout-pictures) .pricing__plan {
+		padding-block-end: 0;
+	}
+	@container rates (width < 40rem) {
+		:where(.pricing__frame) :global(.pricing__image) {
 			aspect-ratio: 1;
 		}
 	}
-	@media (min-width: 768px) {
+	@container rates (width >= 40rem) {
 		.pricing__grid:where(.pricing--layout-pictures *) {
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(13rem, (100% - 2 * var(--so-space-lg)) / 3)), 1fr));
 			column-gap: var(--so-space-lg);
-			row-gap: var(--so-space-2xl);
+		}
+		:where(.pricing--layout-pictures) .pricing__grid--pairs {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.pricing__plan:where(.pricing--layout-pictures *) {
 			grid-row: span 5;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: subgrid;
 			row-gap: var(--so-space-md);
-			padding-block-end: 0;
-			border-block-end: 0;
 		}
-		/* Placed as a box of its own: Firefox sizes shared rows wrongly from a picture whose wrapper has no box. */
-		.pricing__plan:where(.pricing--layout-pictures *) > :global(picture) {
-			display: block;
-			min-width: 0;
-			grid-row: 1;
-		}
-		:where(.pricing--layout-pictures .pricing__plan) :global(.pricing__image) {
+		:where(.pricing--layout-pictures) .pricing__frame {
 			grid-row: 1;
 		}
 		.pricing__head:where(.pricing--layout-pictures *) {
@@ -413,5 +449,104 @@
 			font-size: var(--so-text-h2-size);
 			line-height: var(--so-text-h2-line-height);
 		}
+	}
+
+	.pricing--empty,
+	.pricing__plan--empty,
+	.pricing__grid:where(:not(:has(> .pricing__plan:not(.pricing__plan--empty)))),
+	.pricing__actions:where(:not(:has(:global(.pricing__action)))),
+	.pricing__title-row:where(:not(:has(.pricing__name, .pricing__badge))),
+	.pricing__head:where(:not(:has(.pricing__name, .pricing__badge, .pricing__description))) {
+		display: none;
+	}
+	.pricing__note {
+		max-width: 52em;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--pricing-muted);
+	}
+	@container rates (width >= 40rem) {
+		:where(.pricing__intro:not(:has(.pricing__heading, .pricing__eyebrow))) .pricing__lead {
+			grid-column: 1 / -1;
+		}
+	}
+
+	/* For a single service the price and the copy form a label beside the picture. */
+	@container rates (width >= 40rem) {
+		:where(.pricing--layout-single) .pricing__plan {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-rows: auto auto auto 1fr;
+		}
+		:where(.pricing--layout-single) .pricing__frame {
+			grid-area: 1 / 1 / -1;
+		}
+		:where(.pricing--layout-single) .pricing__head,
+		:where(.pricing--layout-single) .pricing__price-row,
+		:where(.pricing--layout-single .pricing__plan) :global(.pricing__features),
+		:where(.pricing--layout-single) .pricing__actions {
+			grid-column: 2;
+			grid-row: auto;
+			align-items: start;
+			justify-content: start;
+			text-align: start;
+		}
+	}
+	/* A missing photograph in a set leaves a text row. The other services keep their pictures. */
+	:where(.pricing--layout-index) .pricing__frame {
+		width: min(40%, 10rem);
+	}
+	:where(.pricing--layout-index .pricing__frame) :global(.pricing__image) {
+		aspect-ratio: 1;
+	}
+	@container rates (width >= 40rem) {
+		:where(.pricing--layout-index) .pricing__plan:where(:has(.pricing__frame)) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 2fr);
+		}
+		:where(.pricing--layout-index) .pricing__frame {
+			grid-area: 1 / 1 / span 2;
+			width: 100%;
+		}
+		:where(.pricing--layout-index .pricing__plan:has(.pricing__frame)) .pricing__head,
+		:where(.pricing--layout-index .pricing__plan:has(.pricing__frame)) :global(.pricing__features) {
+			grid-column: 2;
+			grid-row: auto;
+		}
+		:where(.pricing--layout-index .pricing__plan:has(.pricing__frame)) .pricing__price-row,
+		:where(.pricing--layout-index .pricing__plan:has(.pricing__frame)) .pricing__actions {
+			grid-column: 3;
+		}
+	}
+	@container rates (width >= 61rem) {
+		/* Keep fees and inclusions level with their neighbours, even if only one service has a picture. */
+		:where(.pricing--layout-index) .pricing__plan:where(:has(.pricing__frame)) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.pricing--layout-index) .pricing__frame {
+			grid-column: 1 / 3;
+		}
+		:where(.pricing--layout-index .pricing__plan:has(.pricing__frame)) .pricing__head {
+			grid-column: 3 / 6;
+			grid-row: 1 / span 2;
+		}
+		:where(.pricing--layout-index .pricing__plan:has(.pricing__frame)) :global(.pricing__features) {
+			grid-column: 6 / 10;
+			grid-row: 1 / span 2;
+		}
+		:where(.pricing--layout-index .pricing__plan:has(.pricing__frame)) .pricing__price-row,
+		:where(.pricing--layout-index .pricing__plan:has(.pricing__frame)) .pricing__actions {
+			grid-column: 10 / -1;
+		}
+	}
+	:where(.pricing--whole.pricing--layout-pictures) .pricing__frame {
+		align-self: end;
+	}
+	:where(.pricing--whole .pricing__frame) :global(.pricing__image) {
+		aspect-ratio: auto;
+		max-height: 36rem;
+		object-fit: contain;
+		object-position: center bottom;
 	}
 </style>

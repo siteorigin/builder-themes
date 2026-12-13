@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The work index and the journal: a collection's newest entries as captioned pictures, the title as the link and the category and year beneath, with no excerpts unless asked. Lay them out as a grid, masonry, a sequence hung by the shape of each picture, a featured first entry, rows of picture and details, a single column or a ruled text index, with an optional text link to the whole collection after them.",
+	"description": "Show recent work from a collection. Hang a sequence by the shape of each picture, make a contact sheet or grid, lead with one project, or set a journal in rows or a ruled index. Titles link to the work.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -37,11 +37,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Selected work"
 		},
 		"headingLevel": {
@@ -74,11 +76,12 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Item titles sit one level below this heading. If you leave it blank and the items follow the page title directly, choose Heading 1 to give each item a Heading 2. The type size stays the same."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -112,6 +115,15 @@
 			"description": "The most entries shown, newest first.",
 			"group": "Entries shown"
 		},
+		"emptyNote": {
+			"type": "string",
+			"label": "When there are no entries",
+			"default": "",
+			"multiline": true,
+			"maxLength": 320,
+			"group": "Entries shown",
+			"description": "Replaces the supporting text until the first entry appears. Leave blank to hide an empty section. A page title or a link to the full index stays visible."
+		},
 		"columns": {
 			"type": "enum",
 			"label": "Columns",
@@ -131,7 +143,30 @@
 				}
 			],
 			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
-			"group": "Layout options"
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "featured"
+					}
+				}
+			]
 		},
 		"imageShape": {
 			"type": "enum",
@@ -163,8 +198,43 @@
 					"label": "Portrait (3:4)"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
-			"group": "Layout options"
+			"description": "The frame used for each picture. With Layout default, Sequence and Masonry keep the original shape, Standard is wide and the others use a landscape frame.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Whole picture"
+				}
+			],
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			],
+			"group": "Layout options",
+			"description": "Choose Whole picture for prints and drawings. A mount fills the space left in the frame."
 		},
 		"showExcerpt": {
 			"type": "boolean",
@@ -194,18 +264,29 @@
 			"type": "boolean",
 			"label": "Read more",
 			"default": false,
-			"description": "A “Read more” link under each entry, to the same page as its title.",
+			"description": "Add a short invitation under each entry. The whole entry follows the title’s link.",
 			"group": "Each entry shows"
 		},
 		"readMoreLabel": {
 			"type": "string",
 			"label": "Read more wording",
+			"maxLength": 90,
 			"default": "Read more",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				}
+			]
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Text link label",
+			"maxLength": 90,
 			"default": "",
 			"description": "A text link after the entries, such as “All projects”. Empty: no link.",
 			"group": "Actions"
@@ -284,9 +365,24 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"emptyNote",
 		"readMoreLabel",
 		"linkLabel"
 	],
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"link"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -323,6 +419,17 @@
 					}
 				},
 				{
+					"kind": "text",
+					"id": "emptyNote",
+					"tag": "p",
+					"text": {
+						"$prop": "emptyNote"
+					},
+					"when": {
+						"$prop": "emptyNote"
+					}
+				},
+				{
 					"kind": "element",
 					"id": "list",
 					"tag": "ul",
@@ -354,7 +461,8 @@
 													"label": {
 														"$item": "title"
 													},
-													"appearance": "plain"
+													"appearance": "plain",
+													"itemHeading": true
 												},
 												{
 													"kind": "text",
@@ -450,6 +558,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -462,6 +579,15 @@
 		"lead": {
 			"nodeId": "lead",
 			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"emptyNote": {
+			"nodeId": "emptyNote",
+			"label": "Empty collection note",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -556,6 +682,7 @@
 			"label": "Card image",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
 				"radius",
 				"scale",
 				"transition",
@@ -633,7 +760,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -690,5 +817,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

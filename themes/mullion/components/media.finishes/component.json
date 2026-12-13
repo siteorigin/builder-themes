@@ -2,7 +2,7 @@
 	"componentId": "media.finishes",
 	"contractVersion": 1,
 	"name": "Finishes in their amounts",
-	"description": "The finishes of a room laid edge to edge, each taking as much of the board as it takes of the room, with the room's name and the finishes named under it. For an interior, a kitchen, a garment or anything made of a few materials.",
+	"description": "A material palette with the colours in the proportions of the room, or equal samples to compare surfaces. Name each finish in the key below.",
 	"category": "media",
 	"tags": [
 		"materials",
@@ -20,7 +20,8 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "The name of the room",
+			"maxLength": 144,
+			"default": "Red Galley",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -58,6 +59,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -79,6 +81,7 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": ""
 				},
 				"share": {
@@ -87,7 +90,7 @@
 					"default": 1,
 					"min": 0.5,
 					"max": 100,
-					"description": "How much of the room it covers, next to the others. The first is the main one."
+					"description": "Relative area on the board. Equal samples ignore this setting."
 				}
 			},
 			"default": [
@@ -97,7 +100,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "The main finish",
+					"name": "Oxblood lacquer, cupboard doors",
 					"share": 60
 				},
 				{
@@ -106,7 +109,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "The second finish",
+					"name": "Honed limestone, floor",
 					"share": 30
 				},
 				{
@@ -115,16 +118,31 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"name": "The accent",
+					"name": "Cobalt enamel, pendant lamp",
 					"share": 10
 				}
 			],
-			"description": "The one the room has most of first, then the others, each with the parts of the room it covers.",
+			"description": "Start with the main finish. Give each a relative share for the board, or show them as equal samples. Names stay in the key if you clear the pictures.",
 			"sampleDefault": true
+		},
+		"showSwatches": {
+			"type": "boolean",
+			"label": "Show samples beside the names",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "samples"
+					},
+					"value": true
+				}
+			]
 		},
 		"note": {
 			"type": "string",
 			"label": "Note",
+			"maxLength": 440,
 			"default": "",
 			"description": "A quiet line under the finishes, such as the place, the year and who designed it."
 		}
@@ -276,77 +294,91 @@
 			"children": [
 				{
 					"kind": "element",
-					"id": "titleColumn",
+					"id": "container",
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
+							"kind": "element",
+							"id": "titleColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
 						},
 						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
-						}
-					]
-				},
-				{
-					"kind": "element",
-					"id": "names",
-					"tag": "ul",
-					"children": [
-						{
-							"kind": "repeat",
-							"id": "md-finishes",
-							"list": "finishes",
+							"kind": "element",
+							"id": "key",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-finish",
-									"tag": "li",
-									"when": {
-										"$item": "name"
-									},
+									"id": "names",
+									"tag": "ul",
 									"children": [
 										{
-											"kind": "text",
-											"id": "finish",
-											"tag": "span",
-											"text": {
-												"$item": "name"
-											}
+											"kind": "repeat",
+											"id": "md-finishes",
+											"list": "finishes",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-finish",
+													"tag": "li",
+													"when": {
+														"$item": "name"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "finish",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
 								}
 							]
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					},
-					"when": {
-						"$prop": "note"
-					}
 				}
 			]
 		}
@@ -358,13 +390,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Materials",
+			"prop": "variant_layout",
+			"default": "board",
+			"options": {
+				"board": {
+					"label": "By share of the room"
+				},
+				"samples": {
+					"label": "Equal samples"
 				}
 			}
 		}

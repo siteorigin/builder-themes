@@ -23,8 +23,8 @@
 						"target": "https://example.com/projects"
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples and drawings spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -77,7 +77,8 @@
 						"alt": "A small room painted rose pink all over, with one dark green armchair and a wall of books"
 					}
 				}
-			]
+			],
+			"tabIcons": true
 		}
 	},
 	"clinic-inverse": {
@@ -418,8 +419,8 @@
 						"target": "https://example.com/design"
 					},
 					"image": {
-						"assetId": "@media:ar-long-1",
-						"alt": "A bright living room with oak furniture"
+						"assetId": "@media:ar-long-2",
+						"alt": "A low sofa and table under a timber ceiling beside a meadow window"
 					}
 				},
 				{
@@ -503,8 +504,8 @@
 						"target": "https://example.com/projects"
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "عينات مواد ورسومات على طاولة المكتب"
+						"assetId": "@media:in-materials",
+						"alt": "عينات من خشب البلوط والطلاء الأزرق والقماش الأحمر والحجر والنحاس"
 					}
 				},
 				{
@@ -588,8 +589,8 @@
 						"target": ""
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "机に広げた素材見本と図面"
+						"assetId": "@media:in-materials",
+						"alt": "漆喰の上に並ぶオーク材、青い塗料、赤い布、石、真鍮のサンプル"
 					}
 				},
 				{
@@ -669,8 +670,8 @@
 						"target": "https://example.com/projects"
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples and drawings spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -757,8 +758,8 @@
 						"target": "https://example.com/projects"
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples and drawings spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -826,15 +827,15 @@
 			"tabs": [
 				{
 					"id": "item-1",
-					"label": "First tab",
+					"label": "At the press",
 					"icon": "pen-tool",
-					"heading": "What the first tab covers",
+					"heading": "Saturday mornings",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Bring a sketchbook and leave with a print."
 								}
 							]
 						}
@@ -849,61 +850,47 @@
 						"alt": ""
 					}
 				}
-			]
+			],
+			"heading": "Studio visit",
+			"eyebrow": "Open day",
+			"lead": "See how the portraits are printed."
 		}
 	},
 	"no-icons": {
 		"props": {
+			"tabIcons": false,
 			"tabs": [
 				{
-					"id": "item-1",
-					"label": "First tab",
-					"icon": "",
-					"heading": "What the first tab covers",
+					"id": "one",
+					"label": "At home",
+					"heading": "Bring the prints to the room",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the first tab."
+									"text": "Start by seeing how the paper looks against the wall."
 								}
 							]
 						}
 					],
-					"actionLabel": "",
-					"actionLink": {
-						"type": "none",
-						"target": ""
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
+					"icon": "house"
 				},
 				{
-					"id": "item-2",
-					"label": "Second tab",
-					"icon": "",
-					"heading": "What the second tab covers",
+					"id": "two",
+					"label": "At the studio",
+					"heading": "Compare two frames",
 					"copy": [
 						{
 							"type": "p",
 							"spans": [
 								{
-									"text": "A sentence or two about the second tab."
+									"text": "Move a print between them while the light stays the same."
 								}
 							]
 						}
 					],
-					"actionLabel": "An action",
-					"actionLink": {
-						"type": "url",
-						"target": "https://example.com/action"
-					},
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
+					"icon": "image"
 				}
 			]
 		}
@@ -943,8 +930,8 @@
 						"target": "https://example.com/projects"
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples and drawings spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -1029,6 +1016,250 @@
 					"minHeight": "64px"
 				}
 			}
+		}
+	},
+	"two-prints": {
+		"variants": {
+			"fit": "contain",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Details",
+			"heading": "Two prints, two papers",
+			"lead": "The surface of the paper changes how the colour settles.",
+			"tabs": [
+				{
+					"id": "sea",
+					"label": "Sea",
+					"icon": "pen-tool",
+					"heading": "Cotton rag",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The ink lies flat on the smooth sheet."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					},
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "White gulls wheeling above a sheer chalk cliff"
+					}
+				},
+				{
+					"id": "sky",
+					"label": "Sky",
+					"icon": "pen-tool",
+					"heading": "Japanese paper",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "You can see the fibres in the white of the cloud."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					},
+					"image": {
+						"assetId": "@media:ac-weather-1",
+						"alt": "A tree beneath a low cloud"
+					}
+				}
+			]
+		}
+	},
+	"missing-panel": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Studio visits",
+			"eyebrow": "",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "absent",
+					"label": "Removed print",
+					"icon": "pen-tool",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "first",
+					"label": "",
+					"icon": "pen-tool",
+					"heading": "A morning with the artist",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A small group meets at the press on the first Saturday of the month."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "blank",
+					"label": "Cleared action",
+					"icon": "pen-tool",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "See the work",
+					"actionLink": {
+						"type": "none"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "last",
+					"label": "Ink",
+					"icon": "pen-tool",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					},
+					"image": {
+						"assetId": "@media:ac-detail",
+						"alt": "Layered green and ochre brushstrokes on paper"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "old",
+					"label": "Removed",
+					"icon": "pen-tool",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "Read on",
+					"actionLink": {
+						"type": "none"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "second",
+					"label": "",
+					"icon": "pen-tool",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"short-labels": {
+		"props": {
+			"heading": "Two rooms",
+			"eyebrow": "",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "a",
+					"label": "A",
+					"icon": "pen-tool",
+					"heading": "Landing",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Blue limewash on plaster."
+								}
+							]
+						}
+					],
+					"actionLabel": "A",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.org/a"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "B",
+					"icon": "pen-tool",
+					"heading": "Study",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A reading chair in the bay window."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"icons-on": {
+		"props": {
+			"tabIcons": true
 		}
 	}
 }

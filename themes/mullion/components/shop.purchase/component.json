@@ -24,13 +24,24 @@
 			"type": "string",
 			"label": "Quantity label",
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 100
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 100
 		}
 	},
 	"parts": {
@@ -43,7 +54,8 @@
 				"radius",
 				"shadow",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"maxWidth"
 			]
 		},
 		"purchase": {
@@ -82,6 +94,21 @@
 				"textStyle",
 				"color"
 			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Arrangement",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "In a row"
+				},
+				"stacked": {
+					"label": "Button below quantity"
+				}
+			}
 		}
 	}
 }

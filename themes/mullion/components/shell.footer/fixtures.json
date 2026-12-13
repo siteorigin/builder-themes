@@ -284,7 +284,7 @@
 					"label": "This page",
 					"link": {
 						"type": "page",
-						"target": "pg_capture6"
+						"target": "pg_capture7"
 					}
 				},
 				{
@@ -295,7 +295,13 @@
 						"target": "https://example.com/another"
 					}
 				}
-			]
+			],
+			"prompt": "Let’s plan a visit.",
+			"promptLabel": "Visit the studio",
+			"promptLink": {
+				"type": "page",
+				"target": "pg_capture7"
+			}
 		}
 	},
 	"long-copy": {
@@ -406,7 +412,10 @@
 			"links": [],
 			"contact": [],
 			"legal": [],
-			"social": []
+			"social": [],
+			"siteName": "",
+			"copyright": "",
+			"prompt": ""
 		}
 	},
 	"with-prompt": {
@@ -1412,7 +1421,7 @@
 			]
 		},
 		"overrides": {
-			"container": {
+			"rows": {
 				"base": {
 					"var:minimalBrandShare": 2
 				}
@@ -1508,7 +1517,7 @@
 			]
 		},
 		"overrides": {
-			"container": {
+			"rows": {
 				"base": {
 					"var:minimalBrandShare": 5
 				}
@@ -1609,11 +1618,6 @@
 					"minHeight": "640px"
 				}
 			},
-			"container": {
-				"base": {
-					"rowGap": "96px"
-				}
-			},
 			"minimalStudioRail": {
 				"base": {
 					"rowGap": "24px"
@@ -1632,6 +1636,11 @@
 			"smallPrint": {
 				"base": {
 					"paddingBlock": "40px"
+				}
+			},
+			"rows": {
+				"base": {
+					"rowGap": "96px"
 				}
 			}
 		}
@@ -1810,11 +1819,6 @@
 					"minHeight": "900px"
 				}
 			},
-			"container": {
-				"base": {
-					"rowGap": "40px"
-				}
-			},
 			"studioRail": {
 				"base": {
 					"rowGap": "28px"
@@ -1834,7 +1838,2044 @@
 				"base": {
 					"paddingBlock": "40px"
 				}
+			},
+			"rows": {
+				"base": {
+					"rowGap": "40px"
+				}
 			}
+		}
+	},
+	"policy-only": {
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [],
+			"contact": [],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [],
+			"siteName": "",
+			"copyright": "",
+			"prompt": ""
+		}
+	},
+	"one-detail": {
+		"variants": {
+			"layout": "minimal"
+		},
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [],
+			"contact": [
+				{
+					"label": "By appointment at the print room, Kingsgate Yard",
+					"id": "detail",
+					"link": {
+						"type": "none"
+					}
+				}
+			],
+			"legal": [],
+			"social": [],
+			"siteName": "",
+			"copyright": "",
+			"prompt": ""
+		}
+	},
+	"brief": {
+		"variants": {
+			"layout": "minimal"
+		},
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [],
+			"contact": [],
+			"legal": [],
+			"social": [],
+			"siteName": "Iris Knapp",
+			"copyright": "© {year} Iris Knapp",
+			"prompt": ""
+		}
+	},
+	"address": {
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "Studio visits",
+			"links": [],
+			"contact": [
+				{
+					"label": "Wednesdays and Saturdays by appointment",
+					"id": "contact-1",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "contact-2",
+					"label": "Write to Iris",
+					"link": {
+						"type": "email",
+						"target": "iris@example.org"
+					}
+				}
+			],
+			"legal": [],
+			"social": [],
+			"siteName": "",
+			"copyright": "",
+			"prompt": ""
+		}
+	},
+	"missing-links": {
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [
+				{
+					"id": "link",
+					"label": "Archive",
+					"link": {
+						"type": "none"
+					}
+				}
+			],
+			"contact": [
+				{
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/work"
+					},
+					"id": "c"
+				}
+			],
+			"legal": [
+				{
+					"id": "l",
+					"label": "Permissions",
+					"link": {
+						"type": "none"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "i",
+					"icon": "instagram",
+					"label": "Instagram",
+					"link": {
+						"type": "none"
+					}
+				}
+			],
+			"siteName": "",
+			"copyright": "",
+			"prompt": "",
+			"promptLabel": "Visit"
+		}
+	},
+	"logo-only": {
+		"variants": {
+			"layout": "minimal",
+			"tone": "inverse"
+		},
+		"props": {
+			"prompt": "Booking sessions for the spring.",
+			"promptLabel": "Enquire about a session",
+			"promptLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"siteName": "Cloud Press",
+			"tagline": "Portrait and commercial photography in Essex.",
+			"linksHeading": "Pages",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "l4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Essex, England",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Mira Field on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				}
+			],
+			"showLogo": true,
+			"showSiteName": false,
+			"logo": {
+				"assetId": "@media:ac-cloud-block",
+				"alt": "Cloud Press"
+			},
+			"socialStyle": "both",
+			"promptStyle": "primary"
+		}
+	},
+	"social-text": {
+		"variants": {
+			"tone": "light"
+		},
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links3Heading": "Help",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/questions"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Site name on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Site name on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"prompt": "Booking sessions for the spring.",
+			"promptLabel": "Enquire about a session",
+			"promptLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"showLogo": true,
+			"logo": {
+				"assetId": "@media:ac-cloud-block",
+				"alt": "Cloud Press"
+			},
+			"siteName": "Cloud Press",
+			"socialStyle": "names",
+			"promptStyle": "secondary"
+		}
+	},
+	"logo-missing": {
+		"props": {
+			"prompt": "Booking sessions for the spring.",
+			"promptLabel": "Enquire about a session",
+			"promptLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"siteName": "Mira Field Photography",
+			"tagline": "Portrait and commercial photography in Essex.",
+			"linksHeading": "Pages",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "l4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Essex, England",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Mira Field on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				}
+			],
+			"showLogo": true,
+			"showSiteName": false,
+			"logo": {
+				"assetId": null,
+				"alt": ""
+			},
+			"promptStyle": "text"
+		}
+	},
+	"full-list": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"linksHeading": "Prints",
+			"links2Heading": "Projects",
+			"links3Heading": "Shop",
+			"links4Heading": "Studio",
+			"links": [
+				{
+					"id": "p-0",
+					"label": "Aldeburgh",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-1",
+					"label": "Eight rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-2",
+					"label": "Norfolk",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-3",
+					"label": "Open studio",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-4",
+					"label": "Spring prints",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/4"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-5",
+					"label": "Rolled edges",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/5"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-6",
+					"label": "Between tides",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/6"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-7",
+					"label": "Summer light",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/7"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-8",
+					"label": "Warehouse",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/8"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-9",
+					"label": "Works on paper",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/9"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-10",
+					"label": "Annex",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/10"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-11",
+					"label": "Brook House",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/11"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-12",
+					"label": "Garden house",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/12"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-13",
+					"label": "Strand",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/13"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-14",
+					"label": "Salt pan",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/14"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-15",
+					"label": "Street trees",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/15"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-16",
+					"label": "Visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/16"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-17",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/17"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-18",
+					"label": "Print care",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/18"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-19",
+					"label": "Ordering",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/19"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-20",
+					"label": "Archival framing",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/20"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-21",
+					"label": "Licensing",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/21"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-22",
+					"label": "Press",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/22"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-23",
+					"label": "Trade enquiries",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/23"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-24",
+					"label": "Studio",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/24"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-25",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/25"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-26",
+					"label": "Workshops",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/26"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-27",
+					"label": "Programme",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/27"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-28",
+					"label": "Newsletter",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/28"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-29",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/29"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-30",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/30"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-31",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/31"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c-0",
+					"label": "Upper Studio",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-1",
+					"label": "North Mill",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-2",
+					"label": "Wellington Street",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-3",
+					"label": "Leeds",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-4",
+					"label": "First floor",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-5",
+					"label": "Lift from the gate",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-6",
+					"label": "Weekdays 9 to 5",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-7",
+					"label": "Weekends by appointment",
+					"link": {
+						"type": "none"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "l-0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/0"
+					}
+				},
+				{
+					"id": "l-1",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/1"
+					}
+				},
+				{
+					"id": "l-2",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/2"
+					}
+				},
+				{
+					"id": "l-3",
+					"label": "Image use",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/3"
+					}
+				},
+				{
+					"id": "l-4",
+					"label": "Shipping",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/4"
+					}
+				},
+				{
+					"id": "l-5",
+					"label": "Returns",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/5"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "profile-0",
+					"icon": "instagram",
+					"label": "Print room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/0"
+					}
+				},
+				{
+					"id": "profile-1",
+					"icon": "facebook",
+					"label": "Press office",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/1"
+					}
+				},
+				{
+					"id": "profile-2",
+					"icon": "linkedin",
+					"label": "Print workshops",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/2"
+					}
+				},
+				{
+					"id": "profile-3",
+					"icon": "instagram",
+					"label": "Studio",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/3"
+					}
+				},
+				{
+					"id": "profile-4",
+					"icon": "facebook",
+					"label": "Studio visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/4"
+					}
+				},
+				{
+					"id": "profile-5",
+					"icon": "linkedin",
+					"label": "Architects",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/5"
+					}
+				},
+				{
+					"id": "profile-6",
+					"icon": "instagram",
+					"label": "Artist",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/6"
+					}
+				},
+				{
+					"id": "profile-7",
+					"icon": "facebook",
+					"label": "Exhibitions",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/7"
+					}
+				},
+				{
+					"id": "profile-8",
+					"icon": "linkedin",
+					"label": "Talks",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/8"
+					}
+				},
+				{
+					"id": "profile-9",
+					"icon": "instagram",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/9"
+					}
+				},
+				{
+					"id": "profile-10",
+					"icon": "facebook",
+					"label": "Collectors",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/10"
+					}
+				},
+				{
+					"id": "profile-11",
+					"icon": "linkedin",
+					"label": "Residencies",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/11"
+					}
+				}
+			],
+			"prompt": "Booking sessions for the spring.",
+			"promptLabel": "Enquire about a session",
+			"promptLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"contactHeading": "Studio visits"
+		}
+	},
+	"full-list-one-row": {
+		"variants": {
+			"layout": "minimal"
+		},
+		"props": {
+			"linksHeading": "Prints",
+			"links2Heading": "Projects",
+			"links3Heading": "Shop",
+			"links4Heading": "Studio",
+			"links": [
+				{
+					"id": "p-0",
+					"label": "Aldeburgh",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-1",
+					"label": "Eight rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-2",
+					"label": "Norfolk",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-3",
+					"label": "Open studio",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-4",
+					"label": "Spring prints",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/4"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-5",
+					"label": "Rolled edges",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/5"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-6",
+					"label": "Between tides",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/6"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-7",
+					"label": "Summer light",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/7"
+					},
+					"column": "1"
+				},
+				{
+					"id": "p-8",
+					"label": "Warehouse",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/8"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-9",
+					"label": "Works on paper",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/9"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-10",
+					"label": "Annex",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/10"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-11",
+					"label": "Brook House",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/11"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-12",
+					"label": "Garden house",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/12"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-13",
+					"label": "Strand",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/13"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-14",
+					"label": "Salt pan",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/14"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-15",
+					"label": "Street trees",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/15"
+					},
+					"column": "2"
+				},
+				{
+					"id": "p-16",
+					"label": "Visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/16"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-17",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/17"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-18",
+					"label": "Print care",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/18"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-19",
+					"label": "Ordering",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/19"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-20",
+					"label": "Archival framing",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/20"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-21",
+					"label": "Licensing",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/21"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-22",
+					"label": "Press",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/22"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-23",
+					"label": "Trade enquiries",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/23"
+					},
+					"column": "3"
+				},
+				{
+					"id": "p-24",
+					"label": "Studio",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/24"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-25",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/25"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-26",
+					"label": "Workshops",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/26"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-27",
+					"label": "Programme",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/27"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-28",
+					"label": "Newsletter",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/28"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-29",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/29"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-30",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/30"
+					},
+					"column": "4"
+				},
+				{
+					"id": "p-31",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/archive/31"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c-0",
+					"label": "Upper Studio",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-1",
+					"label": "North Mill",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-2",
+					"label": "Wellington Street",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-3",
+					"label": "Leeds",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-4",
+					"label": "First floor",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-5",
+					"label": "Lift from the gate",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-6",
+					"label": "Weekdays 9 to 5",
+					"link": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "c-7",
+					"label": "Weekends by appointment",
+					"link": {
+						"type": "none"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "l-0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/0"
+					}
+				},
+				{
+					"id": "l-1",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/1"
+					}
+				},
+				{
+					"id": "l-2",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/2"
+					}
+				},
+				{
+					"id": "l-3",
+					"label": "Image use",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/3"
+					}
+				},
+				{
+					"id": "l-4",
+					"label": "Shipping",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/4"
+					}
+				},
+				{
+					"id": "l-5",
+					"label": "Returns",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/policy/5"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "profile-0",
+					"icon": "instagram",
+					"label": "Print room",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/0"
+					}
+				},
+				{
+					"id": "profile-1",
+					"icon": "facebook",
+					"label": "Press office",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/1"
+					}
+				},
+				{
+					"id": "profile-2",
+					"icon": "linkedin",
+					"label": "Print workshops",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/2"
+					}
+				},
+				{
+					"id": "profile-3",
+					"icon": "instagram",
+					"label": "Studio",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/3"
+					}
+				},
+				{
+					"id": "profile-4",
+					"icon": "facebook",
+					"label": "Studio visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/4"
+					}
+				},
+				{
+					"id": "profile-5",
+					"icon": "linkedin",
+					"label": "Architects",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/5"
+					}
+				},
+				{
+					"id": "profile-6",
+					"icon": "instagram",
+					"label": "Artist",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/6"
+					}
+				},
+				{
+					"id": "profile-7",
+					"icon": "facebook",
+					"label": "Exhibitions",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/7"
+					}
+				},
+				{
+					"id": "profile-8",
+					"icon": "linkedin",
+					"label": "Talks",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/8"
+					}
+				},
+				{
+					"id": "profile-9",
+					"icon": "instagram",
+					"label": "Shop",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/9"
+					}
+				},
+				{
+					"id": "profile-10",
+					"icon": "facebook",
+					"label": "Collectors",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/10"
+					}
+				},
+				{
+					"id": "profile-11",
+					"icon": "linkedin",
+					"label": "Residencies",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/social/11"
+					}
+				}
+			],
+			"prompt": "Booking sessions for the spring.",
+			"promptLabel": "Enquire about a session",
+			"promptLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"contactHeading": "Studio visits",
+			"socialStyle": "both"
+		}
+	},
+	"narrow": {
+		"variants": {
+			"layout": "minimal"
+		},
+		"props": {
+			"linksHeading": "Pages",
+			"links2Heading": "More pages",
+			"links3Heading": "Help",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "News",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/news"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Questions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/questions"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "c3",
+					"label": "Street address, Town",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Site name on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Site name on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Site name on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"prompt": "Booking sessions for the spring.",
+			"promptLabel": "Enquire about a session",
+			"promptLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"socialStyle": "both",
+			"promptStyle": "secondary"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "32rem"
+				}
+			}
+		}
+	},
+	"newsletter": {
+		"variants": {
+			"layout": "minimal",
+			"tone": "inverse"
+		},
+		"props": {
+			"prompt": "Booking sessions for the spring.",
+			"promptLabel": "Enquire about a session",
+			"promptLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"siteName": "Mira Field Photography",
+			"tagline": "Portrait and commercial photography in Essex.",
+			"linksHeading": "Pages",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "l4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Essex, England",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Mira Field on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				}
+			]
+		},
+		"slots": {
+			"newsletter": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "Studio letters",
+						"privacyNotice": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We use your email for these letters. You can unsubscribe in any issue."
+									}
+								]
+							}
+						]
+					},
+					"variants": {
+						"tone": "inverse"
+					}
+				}
+			]
+		}
+	},
+	"newsletter-columns": {
+		"variants": {
+			"layout": "default",
+			"tone": "default"
+		},
+		"props": {
+			"prompt": "Booking sessions for the spring.",
+			"promptLabel": "Enquire about a session",
+			"promptLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"siteName": "Mira Field Photography",
+			"tagline": "Portrait and commercial photography in Essex.",
+			"linksHeading": "Pages",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "l4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "Essex, England",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Mira Field on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				}
+			]
+		},
+		"slots": {
+			"newsletter": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "Studio letters",
+						"privacyNotice": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We use your email for these letters. You can unsubscribe in any issue."
+									}
+								]
+							}
+						]
+					},
+					"variants": {
+						"tone": "default"
+					}
+				}
+			]
+		}
+	},
+	"signup-alone": {
+		"variants": {
+			"layout": "minimal",
+			"tone": "default"
+		},
+		"props": {
+			"tagline": "",
+			"linksHeading": "",
+			"contactHeading": "",
+			"links": [],
+			"contact": [],
+			"legal": [],
+			"social": [],
+			"siteName": "",
+			"copyright": "",
+			"prompt": ""
+		},
+		"slots": {
+			"newsletter": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "Studio letters",
+						"privacyNotice": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "We use your email for these letters. You can unsubscribe in any issue."
+									}
+								]
+							}
+						]
+					},
+					"variants": {
+						"tone": "default"
+					}
+				}
+			]
 		}
 	}
 }

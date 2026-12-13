@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A process in order: numbered steps, each with a title and a short description, and an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "Show the whole process as numbered rows. Put the introduction above the steps or in a column beside them. Use Steps with pictures for a tour.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -19,6 +19,7 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": "Process",
 			"group": "Text",
 			"sampleDefault": true
@@ -26,6 +27,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "How a project runs",
 			"group": "Text",
 			"sampleDefault": true
@@ -60,13 +62,14 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"description": "Item titles sit one level below this heading. If you leave it blank and the items follow the page title directly, choose Heading 1 to give each item a Heading 2. The type size stays the same.",
 			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Four stages, each with something you can see and approve before the next begins.",
+			"maxLength": 440,
+			"default": "At the end of each stage you see the work and decide how to go on.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -79,12 +82,14 @@
 				"title": {
 					"type": "string",
 					"label": "Title",
+					"maxLength": 144,
 					"default": "Step",
 					"sampleDefault": true
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "Say what happens at this step and what the client sees from it.",
 					"multiline": true,
 					"sampleDefault": true
@@ -93,33 +98,33 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "A conversation and a visit",
-					"description": "We look at the place, talk through what you want, and agree what the work is for."
+					"title": "A visit",
+					"description": "We walk through the rooms and talk about what has to stay."
 				},
 				{
 					"id": "item-2",
 					"title": "A written proposal",
-					"description": "The scope, the timing and a fixed fee, set out plainly so you can decide."
+					"description": "We set out the work, the fee and the time we need for each room."
 				},
 				{
 					"id": "item-3",
-					"title": "The work",
-					"description": "We make the work in stages and show you progress at each one, so nothing arrives as a surprise."
+					"title": "Drawings and samples",
+					"description": "We bring plans, paint and fabric to the house and look at them in the light of each room."
 				},
 				{
 					"id": "item-4",
-					"title": "Handover",
-					"description": "Final files or finished rooms, delivered with notes on how to look after them."
+					"title": "The last walk through",
+					"description": "We check the rooms together and leave a note on caring for each finish."
 				}
 			],
 			"max": 6,
 			"titleField": "title",
-			"min": 2,
 			"sampleDefault": true
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
+			"maxLength": 90,
 			"default": "",
 			"group": "Action"
 		},
@@ -141,6 +146,17 @@
 		"steps.description",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -288,6 +304,15 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -391,7 +416,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

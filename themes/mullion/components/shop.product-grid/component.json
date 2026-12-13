@@ -2,7 +2,7 @@
 	"componentId": "shop.product-grid",
 	"contractVersion": 1,
 	"name": "Product grid",
-	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection.",
+	"description": "Shopify products from a collection or a selection of your own. Hang the pictures in columns or list them in ruled rows. Add Collection filters above a collection.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -19,7 +19,9 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Shop our products"
+			"maxLength": 144,
+			"default": "Studio shop",
+			"sampleDefault": true
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -56,6 +58,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
+			"maxLength": 440,
 			"default": "",
 			"multiline": true
 		},
@@ -81,7 +84,16 @@
 			"bindingKind": "collection",
 			"default": null,
 			"group": "Products",
-			"description": "Empty: the collection the page’s address names."
+			"description": "Leave blank on a collection page to use its collection.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
 		},
 		"products": {
 			"type": "list",
@@ -98,7 +110,16 @@
 			"default": [],
 			"max": 48,
 			"min": 0,
-			"group": "Products"
+			"group": "Products",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "manual"
+					}
+				}
+			]
 		},
 		"pageSize": {
 			"type": "number",
@@ -106,7 +127,23 @@
 			"default": 12,
 			"min": 1,
 			"max": 48,
-			"group": "Products"
+			"group": "Products",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "two-columns"
+					},
+					"value": 6
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": 8
+				}
+			]
 		},
 		"sort": {
 			"type": "enum",
@@ -143,14 +180,24 @@
 				}
 			],
 			"group": "Products",
-			"description": "The order visitors see first, for a collection."
+			"description": "The order visitors see first, for a collection.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					}
+				}
+			]
 		},
 		"moreLabel": {
 			"type": "string",
 			"label": "Show more label",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 100
 		},
 		"showVendor": {
 			"type": "boolean",
@@ -169,42 +216,118 @@
 			"label": "Quick add button",
 			"default": false,
 			"group": "Product cards",
-			"description": "Adds a product that has one variant to the cart; one with options opens its page."
+			"description": "Products with one variant go straight into the cart. Visitors choose options on the product page."
 		},
 		"quickAddLabel": {
 			"type": "string",
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 100,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "quickAdd",
+						"equals": true
+					}
+				}
+			]
+		},
+		"pictureShape": {
+			"type": "enum",
+			"label": "Frame shape",
+			"default": "upright",
+			"options": [
+				{
+					"value": "upright",
+					"label": "Upright (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (4:3)"
+				}
+			],
+			"group": "Pictures",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					},
+					"value": "square"
+				}
+			]
+		},
+		"phoneColumns": {
+			"type": "enum",
+			"label": "On phones",
+			"default": "pair",
+			"options": [
+				{
+					"value": "pair",
+					"label": "Two across when they fit"
+				},
+				{
+					"value": "one",
+					"label": "One across"
+				}
+			],
+			"group": "Pictures",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			]
+		},
+		"storeNotice": {
+			"type": "richtext",
+			"label": "Before the shop opens",
+			"group": "Messages",
+			"codeForm": "blocks",
+			"default": [],
+			"description": "Shown on the published page when no store or item is connected. Add opening dates or a link for enquiries. Leave blank to hide the section."
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Nothing found message",
+			"maxLength": 280,
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording."
 		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",
+			"maxLength": 120,
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording."
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Could not load message",
+			"maxLength": 280,
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording."
 		},
 		"retryLabel": {
 			"type": "string",
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Leave blank to use the site’s wording.",
+			"maxLength": 100
 		}
 	},
 	"copyFields": [
@@ -252,10 +375,6 @@
 			"label": "Product grid",
 			"styleControls": [
 				"columns",
-				"gridTemplateRows",
-				"gridAutoFlow",
-				"gridAutoRows",
-				"gridAutoColumns",
 				"rowGap"
 			]
 		},
@@ -342,12 +461,21 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Before the shop opens",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"slots": {
 		"filters": {
 			"label": "Filters",
-			"description": "Beside the products, for the Collection filters block.",
+			"description": "Collection filters appear above the products when the source is a collection.",
 			"componentIds": [
 				"shop.collection-filters"
 			]
@@ -360,7 +488,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -371,7 +499,7 @@
 			}
 		},
 		"layout": {
-			"label": "Columns",
+			"label": "Layout",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
@@ -383,6 +511,22 @@
 				},
 				"four-columns": {
 					"label": "Four columns"
+				},
+				"rows": {
+					"label": "Ruled rows"
+				}
+			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "cover",
+			"options": {
+				"cover": {
+					"label": "Fill the frame"
+				},
+				"contain": {
+					"label": "Whole picture"
 				}
 			}
 		}

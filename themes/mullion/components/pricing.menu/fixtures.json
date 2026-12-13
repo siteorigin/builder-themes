@@ -81,7 +81,9 @@
 					"tags": "Vegan"
 				}
 			],
-			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
+			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order.",
+			"showIndex": true,
+			"indexLabel": "Categories"
 		},
 		"variants": {
 			"layout": "columns"
@@ -166,7 +168,9 @@
 					"tags": "Vegan"
 				}
 			],
-			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
+			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order.",
+			"showIndex": true,
+			"indexLabel": "Categories"
 		},
 		"variants": {
 			"layout": "columns",
@@ -372,7 +376,9 @@
 					"tags": "Vegan"
 				}
 			],
-			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order."
+			"note": "V vegetarian, GF made without gluten. Please tell us about any allergies before you order.",
+			"showIndex": true,
+			"indexLabel": "Categories"
 		},
 		"variants": {
 			"layout": "columns"
@@ -424,7 +430,10 @@
 					"description": "",
 					"tags": ""
 				}
-			]
+			],
+			"showIndex": true,
+			"indexLabel": "Categories",
+			"note": ""
 		}
 	},
 	"long": {
@@ -449,7 +458,8 @@
 					"description": "",
 					"tags": ""
 				}
-			]
+			],
+			"note": ""
 		}
 	},
 	"one-item": {
@@ -466,7 +476,10 @@
 					"description": "",
 					"tags": "1 hour"
 				}
-			]
+			],
+			"showIndex": true,
+			"indexLabel": "Categories",
+			"note": ""
 		}
 	},
 	"empty": {
@@ -496,7 +509,9 @@
 					"description": "ご飯、味噌汁、小鉢付き。",
 					"tags": ""
 				}
-			]
+			],
+			"showIndex": true,
+			"indexLabel": "献立"
 		}
 	},
 	"category-least": {
@@ -521,7 +536,8 @@
 					"description": "",
 					"tags": ""
 				}
-			]
+			],
+			"note": ""
 		},
 		"overrides": {
 			"groups": {
@@ -698,6 +714,725 @@
 					"rowGap": "20px"
 				}
 			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "أسعار الطباعة",
+			"lead": "تطبع الصور على ورق قطني وتوقّع على الظهر.",
+			"items": [
+				{
+					"id": "a3",
+					"name": "طباعة على ورق قطني",
+					"category": "المطبوعات",
+					"price": "$75–$95",
+					"tags": "A3، ٢٩٧ × ٤٢٠ مم"
+				},
+				{
+					"id": "oak",
+					"name": "إطار من خشب البلوط",
+					"category": "الإطارات",
+					"price": "١٢٠ دولارًا",
+					"description": "إطار خشبي بسيط مع لوح زجاجي."
+				},
+				{
+					"id": "a2",
+					"name": "صورة كبيرة",
+					"category": "المطبوعات",
+					"price": "١٦٠ دولارًا",
+					"tags": "A2، ٤٢٠ × ٥٩٤ مم"
+				}
+			],
+			"showIndex": true,
+			"indexLabel": "الأقسام",
+			"note": "لا تشمل الأسعار التوصيل."
+		}
+	},
+	"rates": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Sittings, prints and commissions",
+			"showIndex": true
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"id": "empty",
+					"name": "",
+					"price": "",
+					"tags": " , ",
+					"category": "Nothing to see here"
+				}
+			]
+		}
+	},
+	"short": {
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Extras",
+			"lead": "",
+			"items": [
+				{
+					"id": "long",
+					"category": "Prints",
+					"name": "An extra set of exhibition proofs",
+					"price": "From £15 per print, plus postage and packing",
+					"tags": "Ten working days, International orders by arrangement"
+				},
+				{
+					"id": "oak",
+					"category": "Framing",
+					"name": "An oak frame for an A2 print",
+					"price": "Quoted individually"
+				},
+				{
+					"id": "message",
+					"category": "Framing",
+					"name": "",
+					"description": "Allow three weeks for larger frames."
+				},
+				{
+					"id": "line",
+					"category": "Framing",
+					"name": "Collection from the studio"
+				},
+				{
+					"id": "wait",
+					"name": "",
+					"price": "On request",
+					"category": "Framing"
+				}
+			],
+			"note": "",
+			"showIndex": true
+		}
+	},
+	"maximum": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"heading": "Prints by size",
+			"lead": "Choose a paper or surface for your picture. The sizes below include the white border.",
+			"items": [
+				{
+					"id": "print-1-1",
+					"category": "Cotton rag",
+					"name": "10 × 15 cm",
+					"price": "£8"
+				},
+				{
+					"id": "print-1-2",
+					"category": "Cotton rag",
+					"name": "15 × 20 cm",
+					"price": "£16"
+				},
+				{
+					"id": "print-1-3",
+					"category": "Cotton rag",
+					"name": "18 × 24 cm",
+					"price": "£24"
+				},
+				{
+					"id": "print-1-4",
+					"category": "Cotton rag",
+					"name": "20 × 30 cm",
+					"price": "£32"
+				},
+				{
+					"id": "print-1-5",
+					"category": "Cotton rag",
+					"name": "24 × 30 cm",
+					"price": "£40"
+				},
+				{
+					"id": "print-1-6",
+					"category": "Cotton rag",
+					"name": "30 × 40 cm",
+					"price": "£48"
+				},
+				{
+					"id": "print-1-7",
+					"category": "Cotton rag",
+					"name": "40 × 50 cm",
+					"price": "£56"
+				},
+				{
+					"id": "print-1-8",
+					"category": "Cotton rag",
+					"name": "50 × 70 cm",
+					"price": "£64"
+				},
+				{
+					"id": "print-1-9",
+					"category": "Cotton rag",
+					"name": "60 × 80 cm",
+					"price": "£72"
+				},
+				{
+					"id": "print-1-10",
+					"category": "Cotton rag",
+					"name": "80 × 100 cm",
+					"price": "£80"
+				},
+				{
+					"id": "print-2-1",
+					"category": "Smooth matte paper",
+					"name": "10 × 15 cm",
+					"price": "£10"
+				},
+				{
+					"id": "print-2-2",
+					"category": "Smooth matte paper",
+					"name": "15 × 20 cm",
+					"price": "£20"
+				},
+				{
+					"id": "print-2-3",
+					"category": "Smooth matte paper",
+					"name": "18 × 24 cm",
+					"price": "£30"
+				},
+				{
+					"id": "print-2-4",
+					"category": "Smooth matte paper",
+					"name": "20 × 30 cm",
+					"price": "£40"
+				},
+				{
+					"id": "print-2-5",
+					"category": "Smooth matte paper",
+					"name": "24 × 30 cm",
+					"price": "£50"
+				},
+				{
+					"id": "print-2-6",
+					"category": "Smooth matte paper",
+					"name": "30 × 40 cm",
+					"price": "£60"
+				},
+				{
+					"id": "print-2-7",
+					"category": "Smooth matte paper",
+					"name": "40 × 50 cm",
+					"price": "£70"
+				},
+				{
+					"id": "print-2-8",
+					"category": "Smooth matte paper",
+					"name": "50 × 70 cm",
+					"price": "£80"
+				},
+				{
+					"id": "print-2-9",
+					"category": "Smooth matte paper",
+					"name": "60 × 80 cm",
+					"price": "£90"
+				},
+				{
+					"id": "print-2-10",
+					"category": "Smooth matte paper",
+					"name": "80 × 100 cm",
+					"price": "£100"
+				},
+				{
+					"id": "print-3-1",
+					"category": "Pearl paper",
+					"name": "10 × 15 cm",
+					"price": "£12"
+				},
+				{
+					"id": "print-3-2",
+					"category": "Pearl paper",
+					"name": "15 × 20 cm",
+					"price": "£24"
+				},
+				{
+					"id": "print-3-3",
+					"category": "Pearl paper",
+					"name": "18 × 24 cm",
+					"price": "£36"
+				},
+				{
+					"id": "print-3-4",
+					"category": "Pearl paper",
+					"name": "20 × 30 cm",
+					"price": "£48"
+				},
+				{
+					"id": "print-3-5",
+					"category": "Pearl paper",
+					"name": "24 × 30 cm",
+					"price": "£60"
+				},
+				{
+					"id": "print-3-6",
+					"category": "Pearl paper",
+					"name": "30 × 40 cm",
+					"price": "£72"
+				},
+				{
+					"id": "print-3-7",
+					"category": "Pearl paper",
+					"name": "40 × 50 cm",
+					"price": "£84"
+				},
+				{
+					"id": "print-3-8",
+					"category": "Pearl paper",
+					"name": "50 × 70 cm",
+					"price": "£96"
+				},
+				{
+					"id": "print-3-9",
+					"category": "Pearl paper",
+					"name": "60 × 80 cm",
+					"price": "£108"
+				},
+				{
+					"id": "print-3-10",
+					"category": "Pearl paper",
+					"name": "80 × 100 cm",
+					"price": "£120"
+				},
+				{
+					"id": "print-4-1",
+					"category": "Baryta paper",
+					"name": "10 × 15 cm",
+					"price": "£14"
+				},
+				{
+					"id": "print-4-2",
+					"category": "Baryta paper",
+					"name": "15 × 20 cm",
+					"price": "£28"
+				},
+				{
+					"id": "print-4-3",
+					"category": "Baryta paper",
+					"name": "18 × 24 cm",
+					"price": "£42"
+				},
+				{
+					"id": "print-4-4",
+					"category": "Baryta paper",
+					"name": "20 × 30 cm",
+					"price": "£56"
+				},
+				{
+					"id": "print-4-5",
+					"category": "Baryta paper",
+					"name": "24 × 30 cm",
+					"price": "£70"
+				},
+				{
+					"id": "print-4-6",
+					"category": "Baryta paper",
+					"name": "30 × 40 cm",
+					"price": "£84"
+				},
+				{
+					"id": "print-4-7",
+					"category": "Baryta paper",
+					"name": "40 × 50 cm",
+					"price": "£98"
+				},
+				{
+					"id": "print-4-8",
+					"category": "Baryta paper",
+					"name": "50 × 70 cm",
+					"price": "£112"
+				},
+				{
+					"id": "print-4-9",
+					"category": "Baryta paper",
+					"name": "60 × 80 cm",
+					"price": "£126"
+				},
+				{
+					"id": "print-4-10",
+					"category": "Baryta paper",
+					"name": "80 × 100 cm",
+					"price": "£140"
+				},
+				{
+					"id": "print-5-1",
+					"category": "Etching paper",
+					"name": "10 × 15 cm",
+					"price": "£16"
+				},
+				{
+					"id": "print-5-2",
+					"category": "Etching paper",
+					"name": "15 × 20 cm",
+					"price": "£32"
+				},
+				{
+					"id": "print-5-3",
+					"category": "Etching paper",
+					"name": "18 × 24 cm",
+					"price": "£48"
+				},
+				{
+					"id": "print-5-4",
+					"category": "Etching paper",
+					"name": "20 × 30 cm",
+					"price": "£64"
+				},
+				{
+					"id": "print-5-5",
+					"category": "Etching paper",
+					"name": "24 × 30 cm",
+					"price": "£80"
+				},
+				{
+					"id": "print-5-6",
+					"category": "Etching paper",
+					"name": "30 × 40 cm",
+					"price": "£96"
+				},
+				{
+					"id": "print-5-7",
+					"category": "Etching paper",
+					"name": "40 × 50 cm",
+					"price": "£112"
+				},
+				{
+					"id": "print-5-8",
+					"category": "Etching paper",
+					"name": "50 × 70 cm",
+					"price": "£128"
+				},
+				{
+					"id": "print-5-9",
+					"category": "Etching paper",
+					"name": "60 × 80 cm",
+					"price": "£144"
+				},
+				{
+					"id": "print-5-10",
+					"category": "Etching paper",
+					"name": "80 × 100 cm",
+					"price": "£160"
+				},
+				{
+					"id": "print-6-1",
+					"category": "Watercolour paper",
+					"name": "10 × 15 cm",
+					"price": "£18"
+				},
+				{
+					"id": "print-6-2",
+					"category": "Watercolour paper",
+					"name": "15 × 20 cm",
+					"price": "£36"
+				},
+				{
+					"id": "print-6-3",
+					"category": "Watercolour paper",
+					"name": "18 × 24 cm",
+					"price": "£54"
+				},
+				{
+					"id": "print-6-4",
+					"category": "Watercolour paper",
+					"name": "20 × 30 cm",
+					"price": "£72"
+				},
+				{
+					"id": "print-6-5",
+					"category": "Watercolour paper",
+					"name": "24 × 30 cm",
+					"price": "£90"
+				},
+				{
+					"id": "print-6-6",
+					"category": "Watercolour paper",
+					"name": "30 × 40 cm",
+					"price": "£108"
+				},
+				{
+					"id": "print-6-7",
+					"category": "Watercolour paper",
+					"name": "40 × 50 cm",
+					"price": "£126"
+				},
+				{
+					"id": "print-6-8",
+					"category": "Watercolour paper",
+					"name": "50 × 70 cm",
+					"price": "£144"
+				},
+				{
+					"id": "print-6-9",
+					"category": "Watercolour paper",
+					"name": "60 × 80 cm",
+					"price": "£162"
+				},
+				{
+					"id": "print-6-10",
+					"category": "Watercolour paper",
+					"name": "80 × 100 cm",
+					"price": "£180"
+				},
+				{
+					"id": "print-7-1",
+					"category": "Canvas",
+					"name": "10 × 15 cm",
+					"price": "£20"
+				},
+				{
+					"id": "print-7-2",
+					"category": "Canvas",
+					"name": "15 × 20 cm",
+					"price": "£40"
+				},
+				{
+					"id": "print-7-3",
+					"category": "Canvas",
+					"name": "18 × 24 cm",
+					"price": "£60"
+				},
+				{
+					"id": "print-7-4",
+					"category": "Canvas",
+					"name": "20 × 30 cm",
+					"price": "£80"
+				},
+				{
+					"id": "print-7-5",
+					"category": "Canvas",
+					"name": "24 × 30 cm",
+					"price": "£100"
+				},
+				{
+					"id": "print-7-6",
+					"category": "Canvas",
+					"name": "30 × 40 cm",
+					"price": "£120"
+				},
+				{
+					"id": "print-7-7",
+					"category": "Canvas",
+					"name": "40 × 50 cm",
+					"price": "£140"
+				},
+				{
+					"id": "print-7-8",
+					"category": "Canvas",
+					"name": "50 × 70 cm",
+					"price": "£160"
+				},
+				{
+					"id": "print-7-9",
+					"category": "Canvas",
+					"name": "60 × 80 cm",
+					"price": "£180"
+				},
+				{
+					"id": "print-7-10",
+					"category": "Canvas",
+					"name": "80 × 100 cm",
+					"price": "£200"
+				},
+				{
+					"id": "print-8-1",
+					"category": "Linen",
+					"name": "10 × 15 cm",
+					"price": "£22"
+				},
+				{
+					"id": "print-8-2",
+					"category": "Linen",
+					"name": "15 × 20 cm",
+					"price": "£44"
+				},
+				{
+					"id": "print-8-3",
+					"category": "Linen",
+					"name": "18 × 24 cm",
+					"price": "£66"
+				},
+				{
+					"id": "print-8-4",
+					"category": "Linen",
+					"name": "20 × 30 cm",
+					"price": "£88"
+				},
+				{
+					"id": "print-8-5",
+					"category": "Linen",
+					"name": "24 × 30 cm",
+					"price": "£110"
+				},
+				{
+					"id": "print-8-6",
+					"category": "Linen",
+					"name": "30 × 40 cm",
+					"price": "£132"
+				},
+				{
+					"id": "print-8-7",
+					"category": "Linen",
+					"name": "40 × 50 cm",
+					"price": "£154"
+				},
+				{
+					"id": "print-8-8",
+					"category": "Linen",
+					"name": "50 × 70 cm",
+					"price": "£176"
+				},
+				{
+					"id": "print-8-9",
+					"category": "Linen",
+					"name": "60 × 80 cm",
+					"price": "£198"
+				},
+				{
+					"id": "print-8-10",
+					"category": "Linen",
+					"name": "80 × 100 cm",
+					"price": "£220"
+				},
+				{
+					"id": "print-9-1",
+					"category": "Brushed aluminium",
+					"name": "10 × 15 cm",
+					"price": "£24"
+				},
+				{
+					"id": "print-9-2",
+					"category": "Brushed aluminium",
+					"name": "15 × 20 cm",
+					"price": "£48"
+				},
+				{
+					"id": "print-9-3",
+					"category": "Brushed aluminium",
+					"name": "18 × 24 cm",
+					"price": "£72"
+				},
+				{
+					"id": "print-9-4",
+					"category": "Brushed aluminium",
+					"name": "20 × 30 cm",
+					"price": "£96"
+				},
+				{
+					"id": "print-9-5",
+					"category": "Brushed aluminium",
+					"name": "24 × 30 cm",
+					"price": "£120"
+				},
+				{
+					"id": "print-9-6",
+					"category": "Brushed aluminium",
+					"name": "30 × 40 cm",
+					"price": "£144"
+				},
+				{
+					"id": "print-9-7",
+					"category": "Brushed aluminium",
+					"name": "40 × 50 cm",
+					"price": "£168"
+				},
+				{
+					"id": "print-9-8",
+					"category": "Brushed aluminium",
+					"name": "50 × 70 cm",
+					"price": "£192"
+				},
+				{
+					"id": "print-9-9",
+					"category": "Brushed aluminium",
+					"name": "60 × 80 cm",
+					"price": "£216"
+				},
+				{
+					"id": "print-9-10",
+					"category": "Brushed aluminium",
+					"name": "80 × 100 cm",
+					"price": "£240"
+				},
+				{
+					"id": "print-10-1",
+					"category": "Acrylic",
+					"name": "10 × 15 cm",
+					"price": "£26"
+				},
+				{
+					"id": "print-10-2",
+					"category": "Acrylic",
+					"name": "15 × 20 cm",
+					"price": "£52"
+				},
+				{
+					"id": "print-10-3",
+					"category": "Acrylic",
+					"name": "18 × 24 cm",
+					"price": "£78"
+				},
+				{
+					"id": "print-10-4",
+					"category": "Acrylic",
+					"name": "20 × 30 cm",
+					"price": "£104"
+				},
+				{
+					"id": "print-10-5",
+					"category": "Acrylic",
+					"name": "24 × 30 cm",
+					"price": "£130"
+				},
+				{
+					"id": "print-10-6",
+					"category": "Acrylic",
+					"name": "30 × 40 cm",
+					"price": "£156"
+				},
+				{
+					"id": "print-10-7",
+					"category": "Acrylic",
+					"name": "40 × 50 cm",
+					"price": "£182"
+				},
+				{
+					"id": "print-10-8",
+					"category": "Acrylic",
+					"name": "50 × 70 cm",
+					"price": "£208"
+				},
+				{
+					"id": "print-10-9",
+					"category": "Acrylic",
+					"name": "60 × 80 cm",
+					"price": "£234"
+				},
+				{
+					"id": "print-10-10",
+					"category": "Acrylic",
+					"name": "80 × 100 cm",
+					"price": "£260"
+				}
+			],
+			"note": "Ask the studio about other sizes.",
+			"showIndex": true,
+			"indexLabel": "Surfaces"
 		}
 	}
 }

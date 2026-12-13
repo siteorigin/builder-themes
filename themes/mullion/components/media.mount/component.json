@@ -1,0 +1,612 @@
+{
+	"componentId": "media.mount",
+	"contractVersion": 1,
+	"name": "Print and mount",
+	"description": "Compare the margins around a single print. The sheet stays the same size as the mount changes. Each option shows the outside measurements, including an optional frame.",
+	"category": "media",
+	"tags": [
+		"art",
+		"print",
+		"photograph",
+		"paper",
+		"mount",
+		"frame",
+		"picture",
+		"size",
+		"border",
+		"mat"
+	],
+	"icon": "image",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 64,
+			"group": "Introduction"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Choosing a mount",
+			"maxLength": 144,
+			"sampleDefault": true,
+			"group": "Introduction"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"maxLength": 440,
+			"multiline": true,
+			"group": "Introduction"
+		},
+		"image": {
+			"type": "image",
+			"label": "Print",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Show one picture whole. Leave this empty for a plain sheet of paper."
+		},
+		"width": {
+			"type": "number",
+			"label": "Paper width",
+			"min": 0,
+			"max": 3000,
+			"default": 30,
+			"group": "Sheet",
+			"description": "Use the outside edge of the sheet. With either dimension at zero, only the original picture and descriptions appear."
+		},
+		"height": {
+			"type": "number",
+			"label": "Paper height",
+			"min": 0,
+			"max": 3000,
+			"default": 40,
+			"group": "Sheet"
+		},
+		"unit": {
+			"type": "enum",
+			"label": "Unit",
+			"default": "cm",
+			"options": [
+				{
+					"value": "cm",
+					"label": "Centimetres"
+				},
+				{
+					"value": "mm",
+					"label": "Millimetres"
+				},
+				{
+					"value": "in",
+					"label": "Inches"
+				}
+			],
+			"description": "Use one unit for the paper, borders and frame. Changing the unit keeps your numbers.",
+			"group": "Sheet"
+		},
+		"mounts": {
+			"type": "list",
+			"label": "Mounts",
+			"itemLabel": "Mount",
+			"titleField": "title",
+			"max": 4,
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "",
+					"maxLength": 80
+				},
+				"border": {
+					"type": "number",
+					"label": "Border",
+					"min": 0,
+					"max": 3000,
+					"default": 0,
+					"description": "Visible margin from the edge of the sheet, the same on all four sides. Use zero for a print without a mount."
+				},
+				"note": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"maxLength": 240,
+					"multiline": true
+				}
+			},
+			"description": "The whole sheet sits on the mount. The outside size includes the paper, two margins and any frame.",
+			"default": [
+				{
+					"id": "mount-1",
+					"title": "Narrow",
+					"border": 3,
+					"note": "A fine band of paper around the print."
+				},
+				{
+					"id": "mount-2",
+					"title": "Standard",
+					"border": 5,
+					"note": "The margin I use when hanging a group of prints."
+				},
+				{
+					"id": "mount-3",
+					"title": "Wide",
+					"border": 8,
+					"note": "More space around a single work."
+				}
+			],
+			"sampleDefault": true
+		},
+		"start": {
+			"type": "number",
+			"label": "Show first",
+			"default": 1,
+			"min": 1,
+			"max": 4,
+			"step": 1,
+			"description": "The mount to select when the page opens, counting from one.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "choose"
+					}
+				}
+			]
+		},
+		"matColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Mount colour",
+			"default": {
+				"token": "color.surface"
+			}
+		},
+		"framed": {
+			"type": "boolean",
+			"label": "Add a frame",
+			"default": false,
+			"group": "Frame"
+		},
+		"frameWidth": {
+			"type": "number",
+			"label": "Frame width",
+			"min": 0,
+			"max": 3000,
+			"default": 2,
+			"description": "Width of one side, outside the mount.",
+			"group": "Frame",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "framed",
+						"equals": true
+					}
+				}
+			]
+		},
+		"frameColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Frame colour",
+			"default": {
+				"token": "color.text"
+			},
+			"group": "Frame",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "framed",
+						"equals": true
+					}
+				}
+			]
+		},
+		"paperLabel": {
+			"type": "string",
+			"label": "Paper size label",
+			"default": "Paper",
+			"maxLength": 48,
+			"group": "Labels"
+		},
+		"borderLabel": {
+			"type": "string",
+			"label": "Border label",
+			"default": "Border",
+			"maxLength": 48,
+			"group": "Labels"
+		},
+		"outsideLabel": {
+			"type": "string",
+			"label": "Overall size label",
+			"default": "Outside size",
+			"maxLength": 48,
+			"group": "Labels"
+		},
+		"frameLabel": {
+			"type": "string",
+			"label": "Frame label",
+			"default": "Frame",
+			"maxLength": 48,
+			"group": "Frame",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "framed",
+						"equals": true
+					}
+				}
+			]
+		},
+		"choiceLabel": {
+			"type": "string",
+			"label": "Name for screen readers",
+			"default": "Mounts",
+			"maxLength": 48,
+			"description": "Names the choices when there is no heading.",
+			"group": "Labels",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "choose"
+					}
+				}
+			]
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the mounts",
+			"default": "",
+			"maxLength": 380,
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"image",
+		"mounts.title",
+		"mounts.note",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "options",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-mounts",
+									"list": "mounts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "label",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "title",
+													"tag": "span",
+													"text": {
+														"$item": "title"
+													},
+													"when": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "detail",
+													"tag": "span",
+													"text": {
+														"$item": "note"
+													},
+													"when": {
+														"$item": "note"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"key": {
+			"nodeId": "key",
+			"label": "Measurements",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"columnGap",
+				"paddingBlockEnd"
+			]
+		},
+		"options": {
+			"nodeId": "options",
+			"label": "Mounts",
+			"variables": {
+				"pictureShare": {
+					"css": "--mount-share",
+					"kind": "number",
+					"label": "Space for the preview",
+					"description": "Twelfths of the line in the interactive layout on a wide screen.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Narrow"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide"
+						}
+					]
+				}
+			}
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Preview",
+			"styleControls": [
+				"background",
+				"paddingBlock"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Option",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			],
+			"list": "mounts"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "mounts"
+		},
+		"sizes": {
+			"nodeId": "sizes",
+			"label": "Measurements",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"columnGap"
+			],
+			"list": "mounts"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "mounts"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Comparison",
+			"prop": "variant_layout",
+			"default": "choose",
+			"options": {
+				"choose": {
+					"label": "Choose a mount"
+				},
+				"together": {
+					"label": "All together"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

@@ -602,33 +602,33 @@
 			"table": {
 				"columns": [
 					{
-						"id": "c0",
+						"id": "col_c0",
 						"label": "Day"
 					},
 					{
-						"id": "c1",
+						"id": "col_c1",
 						"label": "Hours"
 					},
 					{
-						"id": "c2",
+						"id": "col_c2",
 						"label": "Notes"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_1",
 						"cells": {
-							"c0": [
+							"col_c0": [
 								{
 									"text": "Tuesday to Friday"
 								}
 							],
-							"c1": [
+							"col_c1": [
 								{
 									"text": "10:00 to 17:00"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "By appointment"
 								}
@@ -636,19 +636,19 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_2",
 						"cells": {
-							"c0": [
+							"col_c0": [
 								{
 									"text": "Saturday"
 								}
 							],
-							"c1": [
+							"col_c1": [
 								{
 									"text": "10:00 to 14:00"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "Open studio, no booking"
 								}
@@ -656,19 +656,19 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_3",
 						"cells": {
-							"c0": [
+							"col_c0": [
 								{
 									"text": "Sunday and Monday"
 								}
 							],
-							"c1": [
+							"col_c1": [
 								{
 									"text": "Closed"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": ""
 								}
@@ -691,34 +691,34 @@
 			"table": {
 				"columns": [
 					{
-						"id": "c0",
+						"id": "col_c0",
 						"label": "المقاس"
 					},
 					{
-						"id": "c1",
+						"id": "col_c1",
 						"label": "الورق"
 					},
 					{
-						"id": "c2",
+						"id": "col_c2",
 						"label": "السعر",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_1",
 						"cells": {
-							"c0": [
+							"col_c0": [
 								{
 									"text": "A4"
 								}
 							],
-							"c1": [
+							"col_c1": [
 								{
 									"text": "قطن، 310 غ"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "65 $"
 								}
@@ -726,19 +726,19 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_2",
 						"cells": {
-							"c0": [
+							"col_c0": [
 								{
 									"text": "A3"
 								}
 							],
-							"c1": [
+							"col_c1": [
 								{
 									"text": "قطن، 310 غ"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "95 $"
 								}
@@ -746,19 +746,19 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_3",
 						"cells": {
-							"c0": [
+							"col_c0": [
 								{
 									"text": "A2"
 								}
 							],
-							"c1": [
+							"col_c1": [
 								{
 									"text": "قطن، 310 غ"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "160 $"
 								}
@@ -778,34 +778,34 @@
 			"table": {
 				"columns": [
 					{
-						"id": "c0",
+						"id": "col_c0",
 						"label": "サイズ"
 					},
 					{
-						"id": "c1",
+						"id": "col_c1",
 						"label": "用紙"
 					},
 					{
-						"id": "c2",
+						"id": "col_c2",
 						"label": "価格",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_1",
 						"cells": {
-							"c0": [
+							"col_c0": [
 								{
 									"text": "A4"
 								}
 							],
-							"c1": [
+							"col_c1": [
 								{
 									"text": "コットン紙 310 gsm"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "¥9,800"
 								}
@@ -813,19 +813,19 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_2",
 						"cells": {
-							"c0": [
+							"col_c0": [
 								{
 									"text": "A3"
 								}
 							],
-							"c1": [
+							"col_c1": [
 								{
 									"text": "コットン紙 310 gsm"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "¥14,500"
 								}
@@ -833,19 +833,19 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_3",
 						"cells": {
-							"c0": [
+							"col_c0": [
 								{
 									"text": "A2"
 								}
 							],
-							"c1": [
+							"col_c1": [
 								{
 									"text": "コットン紙 310 gsm"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "¥24,000"
 								}
@@ -861,6 +861,711 @@
 		"props": {},
 		"variants": {
 			"tone": "muted"
+		}
+	},
+	"compact": {
+		"variants": {
+			"density": "compact",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Prints for the home",
+			"table": {
+				"columns": [
+					{
+						"id": "col_size",
+						"label": "Sheet"
+					},
+					{
+						"id": "col_single",
+						"label": "Single print",
+						"align": "end"
+					},
+					{
+						"id": "col_pair",
+						"label": "Pair",
+						"align": "end"
+					},
+					{
+						"id": "col_edge",
+						"label": "Border"
+					},
+					{
+						"id": "col_link",
+						"label": "Availability"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"groupColumnId": "col_size",
+						"cells": {
+							"col_size": [
+								{
+									"text": "On cotton rag"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_size": [
+								{
+									"text": "A3"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£95"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£170"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "15 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_size": [
+								{
+									"text": "A2"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£160"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£280"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "30 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"groupColumnId": "col_size",
+						"cells": {
+							"col_size": [
+								{
+									"text": "On handmade paper, with four deckle edges"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_size": [
+								{
+									"text": "20 × 20 cm"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£75"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£125"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "10 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Sold out"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_size": [
+								{
+									"text": "30 × 30 cm"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£110"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£195"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "15 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Prices per sheet, including a white border"
+		}
+	},
+	"one-column": {
+		"props": {
+			"heading": "Ready to collect",
+			"lead": "Ask at the desk for the print with your number.",
+			"caption": "Proof numbers",
+			"table": {
+				"columns": [
+					{
+						"id": "col_proof",
+						"label": "Proof"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_proof": [
+								{
+									"text": "220"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_proof": [
+								{
+									"text": "221"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_proof": [
+								{
+									"text": "222"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_proof": [
+								{
+									"text": "223"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"long-unpinned": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"caption": "A caption that runs a little longer than most, to show how it wraps above the table",
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_1",
+						"label": "Second column",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Third column"
+					},
+					{
+						"id": "col_3",
+						"label": "Fourth column",
+						"align": "end"
+					},
+					{
+						"id": "col_4",
+						"label": "Fifth column"
+					},
+					{
+						"id": "col_5",
+						"label": "Sixth column",
+						"align": "end"
+					},
+					{
+						"id": "col_6",
+						"label": "Seventh column"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$125"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$250"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Bold",
+									"strong": true
+								},
+								{
+									"text": ", "
+								},
+								{
+									"text": "italic",
+									"em": true
+								},
+								{
+									"text": " and "
+								},
+								{
+									"text": "a link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "$750"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,250"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,125"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fourth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$500"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,500"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$2,500"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fifth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$3,125"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": false
+		}
+	},
+	"price-groups": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Unframed prints",
+			"table": {
+				"columns": [
+					{
+						"id": "col_size",
+						"label": "Sheet"
+					},
+					{
+						"id": "col_single",
+						"label": "Single print",
+						"align": "end"
+					},
+					{
+						"id": "col_pair",
+						"label": "Pair",
+						"align": "end"
+					},
+					{
+						"id": "col_edge",
+						"label": "Border"
+					},
+					{
+						"id": "col_link",
+						"label": "Availability"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"groupColumnId": "col_size",
+						"cells": {
+							"col_size": [
+								{
+									"text": "On cotton rag"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_size": [
+								{
+									"text": "A3"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£95"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£170"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "15 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_size": [
+								{
+									"text": "A2"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£160"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£280"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "30 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"groupColumnId": "col_size",
+						"cells": {
+							"col_size": [
+								{
+									"text": "On handmade paper, with four deckle edges"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_size": [
+								{
+									"text": "20 × 20 cm"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£75"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£125"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "10 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Sold out"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_size": [
+								{
+									"text": "30 × 30 cm"
+								}
+							],
+							"col_single": [
+								{
+									"text": "£110"
+								}
+							],
+							"col_pair": [
+								{
+									"text": "£195"
+								}
+							],
+							"col_edge": [
+								{
+									"text": "15 mm"
+								}
+							],
+							"col_link": [
+								{
+									"text": "Enquire",
+									"link": {
+										"type": "email",
+										"target": "prints@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Print prices on our two papers, including the unprinted border around each picture",
+			"rowHeaders": true
 		}
 	}
 }

@@ -756,5 +756,83 @@
 				}
 			}
 		}
+	},
+	"reading-column": {
+		"props": {
+			"eyebrow": "A note from the founder",
+			"heading": "Why we started the studio",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "I spent twelve years designing hotel interiors before I realised the rooms I cared about most were the ordinary ones: a kitchen where a family eats, a bedroom someone has to sleep in after a long shift."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The studio started in 2011 with one rule. "
+						},
+						{
+							"text": "Every room should work before it looks good.",
+							"strong": true
+						},
+						{
+							"text": " We still measure, listen and test layouts long before anyone talks about colour."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What has not changed"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "You meet the designer who will do the work."
+							}
+						],
+						[
+							{
+								"text": "Fees are fixed and agreed before we start."
+							}
+						],
+						[
+							{
+								"text": "We tell you when something is not worth the money."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Thank you for considering us. I hope we get to walk around your home together."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "reading",
+			"tone": "muted"
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": []
+		}
 	}
 }

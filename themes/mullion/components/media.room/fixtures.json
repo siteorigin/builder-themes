@@ -13,15 +13,15 @@
 			},
 			"mainFinish": {
 				"assetId": "@media:in-finish-lacquer",
-				"alt": ""
+				"alt": "Deep red lacquer"
 			},
 			"secondFinish": {
 				"assetId": "@media:in-finish-chalk",
-				"alt": ""
+				"alt": "Chalk white plaster"
 			},
 			"accentFinish": {
 				"assetId": "@media:in-finish-cobalt",
-				"alt": ""
+				"alt": "Cobalt blue enamel"
 			}
 		}
 	},
@@ -30,7 +30,7 @@
 			"heading": "Blue Landing",
 			"image": {
 				"assetId": "@media:in-landing-1",
-				"alt": "A blue landing"
+				"alt": "A bentwood chair beside a blue wall and red handrail"
 			},
 			"note": "Top-floor flat, one long wall",
 			"link": {
@@ -39,15 +39,15 @@
 			},
 			"mainFinish": {
 				"assetId": "@media:in-finish-lacquer",
-				"alt": ""
+				"alt": "Deep red lacquer"
 			},
 			"secondFinish": {
 				"assetId": "@media:in-finish-chalk",
-				"alt": ""
+				"alt": "Chalk white plaster"
 			},
 			"accentFinish": {
 				"assetId": "@media:in-finish-cobalt",
-				"alt": ""
+				"alt": "Cobalt blue enamel"
 			}
 		}
 	},
@@ -79,15 +79,15 @@
 			},
 			"mainFinish": {
 				"assetId": "@media:in-finish-lacquer",
-				"alt": ""
+				"alt": "Deep red lacquer"
 			},
 			"secondFinish": {
 				"assetId": "@media:in-finish-chalk",
-				"alt": ""
+				"alt": "Chalk white plaster"
 			},
 			"accentFinish": {
 				"assetId": "@media:in-finish-cobalt",
-				"alt": ""
+				"alt": "Cobalt blue enamel"
 			}
 		}
 	},
@@ -105,15 +105,15 @@
 			},
 			"mainFinish": {
 				"assetId": "@media:in-finish-lacquer",
-				"alt": ""
+				"alt": "Deep red lacquer"
 			},
 			"secondFinish": {
 				"assetId": "@media:in-finish-chalk",
-				"alt": ""
+				"alt": "Chalk white plaster"
 			},
 			"accentFinish": {
 				"assetId": "@media:in-finish-cobalt",
-				"alt": ""
+				"alt": "Cobalt blue enamel"
 			}
 		}
 	},
@@ -131,15 +131,15 @@
 			},
 			"mainFinish": {
 				"assetId": "@media:in-finish-lacquer",
-				"alt": ""
+				"alt": "Deep red lacquer"
 			},
 			"secondFinish": {
 				"assetId": "@media:in-finish-chalk",
-				"alt": ""
+				"alt": "Chalk white plaster"
 			},
 			"accentFinish": {
 				"assetId": "@media:in-finish-cobalt",
-				"alt": ""
+				"alt": "Cobalt blue enamel"
 			}
 		},
 		"overrides": {
@@ -164,15 +164,15 @@
 			},
 			"mainFinish": {
 				"assetId": "@media:in-finish-lacquer",
-				"alt": ""
+				"alt": "Deep red lacquer"
 			},
 			"secondFinish": {
 				"assetId": "@media:in-finish-chalk",
-				"alt": ""
+				"alt": "Chalk white plaster"
 			},
 			"accentFinish": {
 				"assetId": "@media:in-finish-cobalt",
-				"alt": ""
+				"alt": "Cobalt blue enamel"
 			}
 		},
 		"overrides": {
@@ -197,11 +197,11 @@
 			},
 			"mainFinish": {
 				"assetId": "@media:in-finish-lacquer",
-				"alt": ""
+				"alt": "Deep red lacquer"
 			},
 			"secondFinish": {
 				"assetId": "@media:in-finish-chalk",
-				"alt": ""
+				"alt": "Chalk white plaster"
 			}
 		}
 	},
@@ -219,15 +219,15 @@
 			},
 			"mainFinish": {
 				"assetId": "@media:in-finish-lacquer",
-				"alt": ""
+				"alt": "Deep red lacquer"
 			},
 			"secondFinish": {
 				"assetId": "@media:in-finish-chalk",
-				"alt": ""
+				"alt": "Chalk white plaster"
 			},
 			"accentFinish": {
 				"assetId": "@media:in-finish-cobalt",
-				"alt": ""
+				"alt": "Cobalt blue enamel"
 			}
 		},
 		"overrides": {
@@ -237,6 +237,111 @@
 					"var:secondShare": 4,
 					"var:accentShare": 4
 				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"note": ""
+		}
+	},
+	"accent-only": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Blue on chalk",
+			"note": "Cobalt enamel for the pendant lamp.",
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": "Cobalt blue enamel"
+			}
+		}
+	},
+	"finishes-first": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "finishes"
+		},
+		"props": {
+			"heading": "Red Galley",
+			"image": {
+				"assetId": "@media:in-galley-1",
+				"alt": "A red kitchen"
+			},
+			"note": "Top-floor flat, one long wall",
+			"link": {
+				"type": "none"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": "Deep red lacquer"
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": "Chalk white plaster"
+			},
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": "Cobalt blue enamel"
+			}
+		}
+	},
+	"palette-only": {
+		"props": {
+			"heading": "",
+			"image": {
+				"assetId": "@media:in-galley-1",
+				"alt": "A red kitchen"
+			},
+			"note": "",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": "Deep red lacquer"
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": "Chalk white plaster"
+			},
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": "Cobalt blue enamel"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted",
+			"layout": "finishes"
+		},
+		"props": {
+			"heading": "مطبخ أحمر",
+			"image": {
+				"assetId": "@media:in-galley-1",
+				"alt": "خزائن حمراء ومصباح أزرق فوق طاولة المطبخ"
+			},
+			"note": "شقة في الطابق العلوي",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"mainFinish": {
+				"assetId": "@media:in-finish-lacquer",
+				"alt": "Deep red lacquer"
+			},
+			"secondFinish": {
+				"assetId": "@media:in-finish-chalk",
+				"alt": "Chalk white plaster"
+			},
+			"accentFinish": {
+				"assetId": "@media:in-finish-cobalt",
+				"alt": "Cobalt blue enamel"
 			}
 		}
 	}

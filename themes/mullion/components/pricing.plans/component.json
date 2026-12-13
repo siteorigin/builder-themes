@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
-	"name": "Pricing",
-	"description": "Pricing as service rows: each plan a line on a hairline with what it includes and its price, the recommended plan marked by a small square. There is no checkout.",
+	"name": "Services and prices",
+	"description": "Offer commissions in ruled rows, beside a small picture or under a row of prints. A single offer stands beside its picture. If some pictures are missing, the offers use rows with room for the pictures you have.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -17,11 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
+			"maxLength": 80,
 			"default": ""
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
+			"maxLength": 144,
 			"default": "Sessions and commissions",
 			"sampleDefault": true
 		},
@@ -55,14 +57,40 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Item titles sit one level below this heading. If you leave it blank and the items follow the page title directly, choose Heading 1 to give each item a Heading 2. The type size stays the same."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every fee is agreed in writing before the day, and covers the shoot, the editing and a private online gallery.",
+			"maxLength": 440,
+			"default": "We agree the fee in writing before the day. It covers the shoot, editing and a private online gallery.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"imageFit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Whole picture"
+				}
+			],
+			"description": "Show prints and drawings at their own proportions or fill a matching set of frames.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"plans": {
 			"type": "list",
@@ -72,67 +100,63 @@
 				"name": {
 					"type": "string",
 					"label": "Name",
+					"maxLength": 140,
 					"default": "Plan",
 					"sampleDefault": true
 				},
 				"pricePrefix": {
 					"type": "string",
 					"label": "Before the price",
+					"maxLength": 60,
 					"default": "",
 					"description": "A word before the amount, such as From, for a price that starts there."
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "$0",
-					"sampleDefault": true
+					"maxLength": 88,
+					"default": "",
+					"description": "The fee or a phrase, such as “By quotation”. With no fee, the words before it and the period are left out."
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
+					"maxLength": 96,
 					"default": "",
 					"description": "What the price covers, such as per month or one visit."
 				},
 				"priceNote": {
 					"type": "string",
 					"label": "Price note",
+					"maxLength": 160,
 					"default": "",
 					"description": "A short qualifier after the period, such as plus GST or billed yearly."
 				},
 				"description": {
 					"type": "string",
 					"label": "Description",
+					"maxLength": 540,
 					"default": "",
 					"multiline": true
 				},
 				"badge": {
 					"type": "string",
 					"label": "Badge",
+					"maxLength": 72,
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "A short label above a plan you want to point out. Its action uses a filled button."
 				},
 				"features": {
 					"type": "richtext",
 					"label": "Features",
-					"default": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "A feature"
-									}
-								]
-							]
-						}
-					],
+					"default": [],
 					"plainAs": "check",
-					"codeForm": "blocks",
-					"sampleDefault": true
+					"codeForm": "blocks"
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
+					"maxLength": 90,
 					"default": ""
 				},
 				"actionLink": {
@@ -150,7 +174,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "Shown above the plan in the Under pictures layout: the kind of work it buys."
+					"description": "A picture of the service or its result. Choose Under pictures or Rows with pictures to show it."
 				}
 			},
 			"default": [
@@ -260,6 +284,14 @@
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below plans",
+			"description": "A shared condition, such as what the fee includes or when payment is due.",
+			"default": "",
+			"multiline": true,
+			"maxLength": 440
 		}
 	},
 	"copyFields": [
@@ -274,8 +306,48 @@
 		"plans.description",
 		"plans.features",
 		"plans.actionLabel",
-		"plans.image"
+		"plans.image",
+		"note"
 	],
+	"shownWhen": {
+		"plans.actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan",
+					"action"
+				]
+			]
+		},
+		"plans.pricePrefix": {
+			"has": [
+				"plans.price"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan"
+				]
+			]
+		},
+		"plans.period": {
+			"has": [
+				"plans.price"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"grid",
+					"plan"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -340,7 +412,7 @@
 											"children": [
 												{
 													"kind": "text",
-													"id": "md-name",
+													"id": "name",
 													"tag": "h3",
 													"text": {
 														"$item": "name"
@@ -349,7 +421,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-badge",
+													"id": "badge",
 													"tag": "span",
 													"text": {
 														"$item": "badge"
@@ -357,7 +429,7 @@
 												},
 												{
 													"kind": "text",
-													"id": "md-description",
+													"id": "description",
 													"tag": "p",
 													"text": {
 														"$item": "description"
@@ -374,6 +446,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "pricePrefix"
+															},
+															"when": {
+																"$item": "price"
 															}
 														},
 														{
@@ -390,6 +465,9 @@
 															"tag": "span",
 															"text": {
 																"$item": "period"
+															},
+															"when": {
+																"$item": "price"
 															}
 														},
 														{
@@ -404,7 +482,7 @@
 												},
 												{
 													"kind": "rich",
-													"id": "md-features",
+													"id": "features",
 													"text": {
 														"$item": "features"
 													}
@@ -428,6 +506,17 @@
 									]
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
 						}
 					]
 				}
@@ -458,6 +547,15 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -494,6 +592,25 @@
 				"paddingBlock",
 				"paddingInline",
 				"rowGap"
+			],
+			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Plan label",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "plans"
 		},
@@ -540,9 +657,22 @@
 				"aspectRatio",
 				"objectFit",
 				"objectPosition",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "plans"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -552,7 +682,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -572,6 +702,9 @@
 				},
 				"pictures": {
 					"label": "Under pictures"
+				},
+				"index": {
+					"label": "Rows with pictures"
 				}
 			}
 		}
@@ -610,5 +743,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"image"
 	]
 }

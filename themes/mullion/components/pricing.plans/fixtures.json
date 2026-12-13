@@ -849,5 +849,392 @@
 				}
 			}
 		}
+	},
+	"consultations": {
+		"variants": {
+			"tone": "muted",
+			"layout": "index"
+		},
+		"props": {
+			"eyebrow": "Packages",
+			"heading": "Clear packages, fixed fees",
+			"lead": "Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"plans": [
+				{
+					"name": "Consultation",
+					"price": "$350",
+					"period": "one visit",
+					"description": "Two hours in your home to explore ideas and priorities.",
+					"badge": "",
+					"features": [
+						"Two-hour site visit",
+						"Written summary",
+						"Budget guidance"
+					],
+					"actionLabel": "Book a visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "Swatches of oak, linen and cobalt limewash."
+					}
+				},
+				{
+					"name": "Design",
+					"price": "$4,800",
+					"period": "fixed fee",
+					"description": "A complete design package, ready for builders to quote.",
+					"badge": "Recommended",
+					"features": [
+						"Concept and detailed design",
+						"Materials and finishes",
+						"Drawings for tender",
+						"Three review meetings"
+					],
+					"actionLabel": "Start a project",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/start"
+					},
+					"image": {
+						"assetId": "@media:ar-long-2",
+						"alt": "A timber ceiling above a living room facing a meadow."
+					}
+				},
+				{
+					"name": "Full service",
+					"price": "By quote",
+					"period": "fixed after a visit",
+					"description": "Design plus coordination through to handover.",
+					"badge": "",
+					"features": [
+						"Everything in Design",
+						"Contractor coordination",
+						"Weekly site reports"
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A low timber house in a meadow at dusk."
+					}
+				}
+			],
+			"imageFit": "contain",
+			"note": "Travel beyond the city is priced separately before the visit."
+		}
+	},
+	"partial": {
+		"variants": {
+			"layout": "pictures"
+		},
+		"props": {
+			"eyebrow": "Packages",
+			"heading": "Clear packages, fixed fees",
+			"lead": "Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"plans": [
+				{
+					"name": "Consultation",
+					"price": "$350",
+					"period": "one visit",
+					"description": "Two hours in your home to explore ideas and priorities.",
+					"badge": "",
+					"features": [
+						"Two-hour site visit",
+						"Written summary",
+						"Budget guidance"
+					],
+					"actionLabel": "Book a visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "Swatches of oak, linen and cobalt limewash."
+					}
+				},
+				{
+					"name": "Design",
+					"price": "$4,800",
+					"period": "fixed fee",
+					"description": "A complete design package, ready for builders to quote.",
+					"badge": "Recommended",
+					"features": [
+						"Concept and detailed design",
+						"Materials and finishes",
+						"Drawings for tender",
+						"Three review meetings"
+					],
+					"actionLabel": "Start a project",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/start"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"name": "Full service",
+					"price": "By quote",
+					"period": "fixed after a visit",
+					"description": "Design plus coordination through to handover.",
+					"badge": "",
+					"features": [
+						"Everything in Design",
+						"Contractor coordination",
+						"Weekly site reports"
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A low timber house in a meadow at dusk."
+					}
+				}
+			],
+			"imageFit": "contain",
+			"note": "Travel beyond the city is priced separately before the visit."
+		}
+	},
+	"single-picture": {
+		"variants": {
+			"layout": "pictures",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "Packages",
+			"heading": "Clear packages, fixed fees",
+			"lead": "Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"plans": [
+				{
+					"name": "Consultation",
+					"price": "$350",
+					"period": "one visit",
+					"description": "Two hours in your home to explore ideas and priorities.",
+					"badge": "",
+					"features": [
+						"Two-hour site visit",
+						"Written summary",
+						"Budget guidance"
+					],
+					"actionLabel": "Book a visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "Swatches of oak, linen and cobalt limewash."
+					}
+				}
+			],
+			"imageFit": "contain",
+			"note": "Travel beyond the city is priced separately before the visit."
+		}
+	},
+	"partial-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الباقات",
+			"heading": "باقات واضحة وأتعاب ثابتة",
+			"lead": "نتفق على كل أتعاب كتابيًا قبل بدء العمل.",
+			"plans": [
+				{
+					"name": "استشارة",
+					"price": "$350",
+					"period": "زيارة واحدة",
+					"description": "ساعتان في منزلك لاستكشاف الأفكار والأولويات.",
+					"badge": "",
+					"features": [
+						"زيارة لمدة ساعتين",
+						"ملخص مكتوب",
+						"إرشاد بشأن الميزانية"
+					],
+					"actionLabel": "احجز زيارة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"name": "التصميم",
+					"price": "$4,800",
+					"period": "أتعاب ثابتة",
+					"description": "باقة تصميم كاملة جاهزة لتسعير المقاولين.",
+					"badge": "نوصي بها",
+					"features": [
+						"تصميم مبدئي وتفصيلي",
+						"المواد والتشطيبات",
+						"رسومات للمناقصة"
+					],
+					"actionLabel": "ابدأ مشروعًا",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					},
+					"priceNote": "غير شاملة الضريبة",
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "عينات من الخشب والكتان والطلاء على سطح من الجص"
+					}
+				},
+				{
+					"name": "خدمة كاملة",
+					"price": "$9,500",
+					"period": "تُحدَّد بعد الزيارة",
+					"description": "التصميم مع التنسيق حتى التسليم.",
+					"badge": "",
+					"features": [
+						"كل ما في التصميم",
+						"تنسيق المقاولين"
+					],
+					"actionLabel": "تحدث إلينا",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/c"
+					},
+					"pricePrefix": "ابتداءً من"
+				}
+			]
+		},
+		"variants": {
+			"layout": "index"
+		}
+	},
+	"estimate": {
+		"props": {
+			"heading": "A commission by quotation",
+			"lead": "",
+			"plans": [
+				{
+					"id": "one",
+					"name": "Location work",
+					"price": "",
+					"period": "per day",
+					"pricePrefix": "From",
+					"priceNote": "Quoted after a site visit",
+					"features": [],
+					"actionLabel": "Talk to the studio",
+					"actionLink": {
+						"type": "none"
+					}
+				},
+				{
+					"id": "empty",
+					"name": "",
+					"price": "",
+					"features": []
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"plans": []
+		}
+	},
+	"four-services": {
+		"variants": {
+			"layout": "pictures"
+		},
+		"props": {
+			"eyebrow": "Packages",
+			"heading": "Clear packages, fixed fees",
+			"lead": "Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+			"plans": [
+				{
+					"name": "Consultation",
+					"price": "$350",
+					"period": "one visit",
+					"description": "Two hours in your home to explore ideas and priorities.",
+					"badge": "",
+					"features": [
+						"Two-hour site visit",
+						"Written summary",
+						"Budget guidance"
+					],
+					"actionLabel": "Book a visit",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "Swatches of oak, linen and cobalt limewash."
+					}
+				},
+				{
+					"name": "Design",
+					"price": "$4,800",
+					"period": "fixed fee",
+					"description": "A complete design package, ready for builders to quote.",
+					"badge": "Recommended",
+					"features": [
+						"Concept and detailed design",
+						"Materials and finishes",
+						"Drawings for tender",
+						"Three review meetings"
+					],
+					"actionLabel": "Start a project",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/start"
+					},
+					"image": {
+						"assetId": "@media:ar-long-2",
+						"alt": "A timber ceiling above a living room facing a meadow."
+					}
+				},
+				{
+					"name": "Full service",
+					"price": "By quote",
+					"period": "fixed after a visit",
+					"description": "Design plus coordination through to handover.",
+					"badge": "",
+					"features": [
+						"Everything in Design",
+						"Contractor coordination",
+						"Weekly site reports"
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A low timber house in a meadow at dusk."
+					}
+				},
+				{
+					"id": "garden",
+					"name": "Garden rooms",
+					"price": "",
+					"priceNote": "By quotation",
+					"description": "A room that can open to the garden in summer.",
+					"features": [],
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "The glazed extension of a brick terrace opens to the garden."
+					}
+				}
+			],
+			"imageFit": "contain",
+			"note": "Travel beyond the city is priced separately before the visit."
+		}
 	}
 }

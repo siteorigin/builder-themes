@@ -13,6 +13,7 @@
 	import { onDestroy, onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
+	import SoIcon from '../runtime/Icon.svelte';
 	import { has } from '../runtime/util.js';
 	import { searchSite, searchWords } from '../runtime/site-search.js';
 	import { rememberSearch } from '../runtime/search-history.js';
@@ -29,6 +30,8 @@
 		clearLabel = '',
 		emptyMessage = '',
 		noResultsMessage = '',
+		showExcerpts = true,
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -160,7 +163,7 @@
 	});
 
 	// What the status line says while there is no outcome to give: nothing typed, a search on its way, or one that failed.
-	const message = $derived(status === 'empty' ? emptyMessage || text().searchEmpty : status === 'searching' ? text().searchSearching : status === 'failed' ? text().searchFailed : '');
+	const message = $derived(status === 'empty' ? (has(emptyMessage) ? emptyMessage : text().searchEmpty) : status === 'searching' ? text().searchSearching : status === 'failed' ? text().searchFailed : '');
 	const shown = $derived(found ? found.results.length : 0);
 	// How many pages matched, in pieces: the words searched for are set apart, keeping their own direction.
 	const outcome = $derived(
@@ -169,7 +172,7 @@
 </script>
 
 <section
-	class={['site-search', 'so-section', `site-search--tone-${variant_tone}`, so_o?.root, className]}
+	class={['site-search', 'so-section', `site-search--tone-${variant_tone}`, `site-search--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['site-search__inner', so_o?.container]}>
@@ -190,60 +193,64 @@
 			</div>
 		{/if}
 		<div class={['site-search__body', so_o?.body]}>
-		<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
-		{#if !live}
-			<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
-		{/if}
-		<form
-			class="site-search__form"
-			role="search"
-			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
-			aria-label={has(heading) ? undefined : text().searchLandmark}
-			data-search-ignore
-			onsubmit={submit}
-		>
-			<label class={['site-search__label', so_o?.label]} for={uid + '-q'}>{label || text().searchLabel}</label>
-			<div class={['site-search__field', so_o?.field]}>
-				<input
-					bind:this={input}
-					id={uid + '-q'}
-					class={['site-search__input', so_o?.query]}
-					type="search"
-					name="q"
-					autocomplete="off"
-					enterkeyhint="search"
-					spellcheck="false"
-					placeholder={placeholder || undefined}
-					aria-describedby={uid + '-status'}
-					bind:value={query}
-					onkeydown={keydown}
-				/>
-				<!-- Only while there is something to clear; Escape does the same from the keyboard. -->
-				{#if query}
-					<button class="site-search__clear" type="button" onclick={clear}>{String(clearLabel ?? '').trim() || text().searchClear}</button>
-				{/if}
-				<button class={['so-btn', 'so-btn--primary', 'site-search__button', so_o?.submit]} type="submit">{buttonLabel || text().searchButton}</button>
-			</div>
-		</form>
-		<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
-		<p class="site-search__status" id={uid + '-status'} role="status" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{noResultsMessage || text().searchAdvice}{/if}{/if}</p>
-		{#if status === 'done' && found && shown}
-			<ol class="site-search__results" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
-				{#each found.results as result (result.route)}
-					<li class={['site-search__result', so_o?.result]}>
-						<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
-						<a class="site-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
-							<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
-						</a>
-						{#if result.excerpt.length}
-							<p class={['site-search__excerpt', so_o?.excerpt]} lang={result.lang} dir={result.dir}>
-								{#each result.excerpt as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
-							</p>
-						{/if}
-					</li>
-				{/each}
-			</ol>
-		{/if}
+			<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
+			{#if !live}
+				<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
+			{/if}
+			<form
+				class="site-search__form"
+				role="search"
+				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+				aria-label={has(heading) ? undefined : text().searchLandmark}
+				data-search-ignore
+				onsubmit={submit}
+			>
+				<label class={['site-search__label', so_o?.label]} for={uid + '-q'}>{has(label) ? label : text().searchLabel}</label>
+				<div class={['site-search__field', so_o?.field]}>
+					<input
+						bind:this={input}
+						id={uid + '-q'}
+						class={['site-search__input', so_o?.query]}
+						type="search"
+						dir="auto"
+						name="q"
+						autocomplete="off"
+						enterkeyhint="search"
+						spellcheck="false"
+						placeholder={placeholder || undefined}
+						aria-describedby={uid + '-status'}
+						bind:value={query}
+						onkeydown={keydown}
+					/>
+					<!-- Only while there is something to clear; Escape does the same from the keyboard. -->
+					{#if query}
+						{@const clearName = has(clearLabel) ? clearLabel : text().searchClear}
+						<button class="site-search__clear" type="button" aria-label={clearName} title={clearName} onclick={clear}>
+							<SoIcon name="x" />
+						</button>
+					{/if}
+					<button class={['so-btn', 'so-btn--primary', 'site-search__button', so_o?.submit]} type="submit">{has(buttonLabel) ? buttonLabel : text().searchButton}</button>
+				</div>
+			</form>
+			<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->
+			<p class={['site-search__status', so_o?.status]} id={uid + '-status'} role="status" dir="auto" data-search-ignore>{message}{#if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{has(noResultsMessage) ? noResultsMessage : text().searchAdvice}{/if}{/if}</p>
+			{#if status === 'done' && found && shown}
+				<ol class="site-search__results" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
+					{#each found.results as result (result.route)}
+						<li class={['site-search__result', so_o?.result]}>
+							<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
+							<a class={['site-search__link', so_o?.resultTitle]} href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
+								<span lang={result.lang} dir={result.dir || 'auto'}>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
+							</a>
+							{#if showExcerpts && result.excerpt.length}
+								<p class={['site-search__excerpt', so_o?.excerpt]} lang={result.lang} dir={result.dir || 'auto'}>
+									{#each result.excerpt as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
+								</p>
+							{/if}
+						</li>
+					{/each}
+				</ol>
+			{/if}
 		</div>
 	</div>
 </section>
@@ -253,6 +260,7 @@
 	 * The colours the search draws in, each from the theme's tokens, so the dark tone retones the box by setting these.
 	 */
 	.site-search {
+		container: finder / inline-size;
 		--search-ink: var(--so-color-text);
 		--search-muted: var(--so-color-muted);
 		--search-field: var(--so-color-surface);
@@ -274,7 +282,7 @@
 		--search-ink: var(--so-color-on-inverse);
 		--search-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		--search-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
-		--search-edge: color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
+		--search-edge: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent);
 		--search-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 75%, transparent);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -345,6 +353,7 @@
 		color: var(--search-muted);
 	}
 	.site-search__body {
+		container: query / inline-size;
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
@@ -365,7 +374,8 @@
 	/* The Search box part is one shape: it carries the edge, the fill and the focus ring; the query inside it is clear;
 	   the button is seated against its inner edge, its corners the box's less the inset so they share a centre. */
 	.site-search__field {
-		display: flex;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto fit-content(48%);
 		align-items: center;
 		gap: var(--so-space-2xs);
 		min-width: 0;
@@ -386,7 +396,7 @@
 		outline-offset: 2px;
 	}
 	.site-search__input {
-		flex: 1 1 auto;
+		width: 100%;
 		min-width: 0;
 		min-height: 46px;
 		margin: 0;
@@ -412,11 +422,12 @@
 		appearance: none;
 	}
 	.site-search__clear {
-		flex: none;
+		display: grid;
+		place-items: center;
+		min-width: 44px;
 		min-height: 44px;
 		margin: 0;
-		padding-block: 0;
-		padding-inline: var(--so-space-sm);
+		padding: 0;
 		border: 0;
 		background: none;
 		color: var(--search-muted);
@@ -429,14 +440,13 @@
 	@media (hover: hover) {
 		.site-search__clear:where(:hover) {
 			color: var(--search-ink);
-			text-decoration: underline;
-			text-underline-offset: 0.2em;
 		}
 	}
 	/* Seated in the box, the button changes tone but does not lift out of it. */
 	.site-search__button {
-		flex: 0 1 auto;
-		max-width: 40%;
+		grid-column: 3;
+		min-width: 0;
+		max-width: 100%;
 		min-height: 46px;
 		/* design-lint-allow literal-radius: the box's radius less its inset, floored at square so the corners share a centre */
 		border-radius: max(0px, calc(var(--so-radius-button) - var(--so-space-2xs) - 1px));
@@ -444,6 +454,21 @@
 	}
 	.site-search__button:where(:focus-visible) {
 		outline-offset: 1px;
+	}
+
+	/* Below this measure the actions would leave very little room to type. */
+	@container query (width < 19rem) {
+		.site-search__field {
+			grid-template-columns: minmax(0, 1fr) auto;
+			padding-inline-start: var(--so-space-2xs);
+		}
+		.site-search__input {
+			padding-inline: var(--so-space-xs);
+		}
+		.site-search__button {
+			grid-column: 1 / -1;
+			width: 100%;
+		}
 	}
 
 	/* The status stays in the page while it is empty, so screen readers announce what it says next; it takes room only
@@ -477,6 +502,9 @@
 	/* A title, not prose: no underline at rest, one under the pointer, where the click lands. */
 	.site-search__link {
 		display: inline-flex;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		align-items: center;
 		min-height: 44px;
 		font-family: var(--so-text-h3-family);
@@ -508,7 +536,7 @@
 	.site-search__excerpt :global(mark),
 	.site-search__link :global(mark) {
 		background: color-mix(in srgb, var(--so-color-accent) 28%, transparent);
-		color: inherit;
+		color: var(--search-ink);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.site-search__field {
@@ -525,10 +553,13 @@
 		}
 	}
 
-	@media (min-width: 1024px) {
-		.site-search__inner {
+	:where(.site-search--layout-stack) .site-search__inner {
+		max-width: var(--so-container-reading);
+	}
+	@container finder (width >= 55rem) {
+		:where(.site-search--layout-default) .site-search__inner {
 			--search-columns: max(2, var(--so-grid-columns));
-			--search-rail: round(max(1, min(var(--search-columns) - 1, var(--search-columns) * var(--search-split) / 12)), 1);
+			--search-rail: clamp(round(up, (var(--search-columns) - 0.5) / 4, 1), round(var(--search-columns) * var(--search-split) / 12, 1), var(--search-columns) - 1);
 			display: grid;
 			grid-template-columns: repeat(var(--search-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);

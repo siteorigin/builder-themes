@@ -43,11 +43,11 @@
 	},
 	"sparse": {
 		"props": {
-			"icon": "",
 			"eyebrow": "",
 			"heading": "",
 			"text": "Prices include VAT and every site visit.",
-			"actionLabel": ""
+			"actionLabel": "",
+			"showIcon": false
 		}
 	},
 	"dark": {
@@ -89,13 +89,64 @@
 	},
 	"no-icon": {
 		"props": {
-			"icon": "",
-			"eyebrow": "Short label"
+			"eyebrow": "Short label",
+			"showIcon": false
 		}
 	},
 	"empty": {
 		"props": {
-			"text": ""
+			"eyebrow": "",
+			"heading": "",
+			"text": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none"
+			},
+			"showIcon": false
+		}
+	},
+	"stacked": {
+		"variants": {
+			"tone": "muted",
+			"layout": "stack"
+		},
+		"props": {
+			"eyebrow": "Open studio",
+			"heading": "Bring a plan or a photo",
+			"icon": "calendar",
+			"text": "We set Friday afternoons aside to talk through new projects. The first conversation takes half an hour.",
+			"actionLabel": "Ask for a Friday appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/visits"
+			}
+		}
+	},
+	"rtl-stacked": {
+		"lang": "ar",
+		"props": {
+			"heading": "الاستشارة الأولى مجانية",
+			"text": "أخبرنا عن الغرف التي تفكر فيها وسنقترح الخطوة التالية المناسبة، دون أي التزام.",
+			"actionLabel": "احجز مكالمة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "inverse"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"eyebrow": "Visits",
+			"heading": "The print room",
+			"actionLabel": "Book a visit",
+			"actionLink": {
+				"type": "none"
+			},
+			"text": "Ask to see a proof in daylight."
 		}
 	}
 }
