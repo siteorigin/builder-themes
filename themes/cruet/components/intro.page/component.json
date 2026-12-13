@@ -76,8 +76,7 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Label",
-					"default": "Section",
-					"sampleDefault": true,
+					"default": "",
 					"maxLength": 90
 				},
 				"link": {

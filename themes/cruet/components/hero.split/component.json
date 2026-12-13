@@ -156,10 +156,9 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Label",
-					"default": "Hours and directions",
+					"default": "",
 					"required": true,
-					"maxLength": 90,
-					"sampleDefault": true
+					"maxLength": 90
 				},
 				"link": {
 					"type": "link",

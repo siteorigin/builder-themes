@@ -594,7 +594,7 @@
 	}
 	:where(.intro:not(.intro--layout-default)) .intro__heading {
 		font-family: var(--so-text-display-family);
-		font-size: max(1.625rem, min(var(--so-text-display-size), 100cqi / (var(--intro-word) * 0.6)));
+		font-size: max(var(--so-text-h3-size), min(var(--so-text-display-size), 100cqi / (var(--intro-word) * 0.6)));
 		line-height: var(--so-text-display-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -634,7 +634,7 @@
 		padding-block: clamp(var(--so-space-lg), 3.4vw, var(--so-space-2xl)) clamp(var(--so-space-md), 2.4vw, var(--so-space-xl));
 	}
 	:where(.intro--layout-centered:not(.intro--picture-under)) .intro__heading {
-		font-size: max(1.625rem, min(var(--so-text-display-size) * 1.35, 100cqi / (var(--intro-word) * 0.6)));
+		font-size: max(var(--so-text-h3-size), min(var(--so-text-display-size) * 1.35, 100cqi / (var(--intro-word) * 0.6)));
 	}
 	/* On the page's own paper (the Page tone), the next section's own rule closes the cover: none of its own, no second margin. */
 	.intro:where(.intro--layout-centered.intro--tone-page:not(.intro--picture-under)) {
@@ -902,7 +902,7 @@
 			grid-row: 1 / span 2;
 		}
 		:where(.intro--seated) .intro__heading {
-			font-size: max(1.625rem, min(var(--so-text-h1-size), 4.4cqi));
+			font-size: max(var(--so-text-h3-size), min(var(--so-text-h1-size), 4.4cqi));
 			line-height: 1.05;
 			text-wrap: balance;
 		}
@@ -920,7 +920,7 @@
 		padding-block: var(--so-space-xl);
 	}
 	:where(.intro--layout-poster) .intro__heading {
-		font-size: max(1.625rem, min(var(--so-text-display-size) * 2.1, 100cqi / (var(--intro-word) * 0.6), max(var(--so-text-display-size), 100cqi / (var(--intro-half) * 0.56))));
+		font-size: max(var(--so-text-h3-size), min(var(--so-text-display-size) * 2.1, 100cqi / (var(--intro-word) * 0.6), max(var(--so-text-display-size), 100cqi / (var(--intro-half) * 0.56))));
 		line-height: 0.94;
 	}
 	:where(.intro--layout-poster) .intro__lead {
@@ -1034,7 +1034,7 @@
 		display: contents;
 	}
 	:where(.intro--layout-hatch) .intro__heading {
-		font-size: max(1.625rem, min(var(--so-text-display-size) * 2.1, 100cqi / (var(--intro-word) * 0.6), max(var(--so-text-display-size), 100cqi / (var(--intro-half) * 0.56))));
+		font-size: max(var(--so-text-h3-size), min(var(--so-text-display-size) * 2.1, 100cqi / (var(--intro-word) * 0.6), max(var(--so-text-display-size), 100cqi / (var(--intro-half) * 0.56))));
 		line-height: 0.94;
 	}
 	:where(.intro--layout-hatch) .intro__heading::after {
@@ -1148,7 +1148,7 @@
 		padding-inline: var(--so-space-sm);
 	}
 	:where(.intro__truck) .intro__heading {
-		font-size: max(1.625rem, min(calc(var(--so-text-display-size) * 1.15), 100cqi / (var(--intro-word) * 0.6), 13.5cqi));
+		font-size: max(var(--so-text-h3-size), min(calc(var(--so-text-display-size) * 1.15), 100cqi / (var(--intro-word) * 0.6), 13.5cqi));
 		line-height: 0.95;
 		text-wrap: balance;
 	}
@@ -1286,7 +1286,7 @@
 		display: none;
 	}
 	:where(.intro--layout-mirror) .intro__heading {
-		font-size: max(1.625rem, min(calc(var(--so-text-display-size) * 1.25), 100cqi / (var(--intro-word) * 0.6)));
+		font-size: max(var(--so-text-h3-size), min(calc(var(--so-text-display-size) * 1.25), 100cqi / (var(--intro-word) * 0.6)));
 		line-height: 0.95;
 		text-wrap: balance;
 	}
@@ -1402,7 +1402,7 @@
 		margin: 0;
 		color: inherit;
 		font-family: var(--so-text-display-family);
-		font-size: max(1rem, min(calc(var(--so-text-display-size) * 2.4), 158cqi / var(--intro-number)));
+		font-size: max(var(--so-text-small-size), min(calc(var(--so-text-display-size) * 2.4), 158cqi / var(--intro-number)));
 		line-height: 0.95;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -1411,7 +1411,7 @@
 	:where(.intro__painted) .intro__heading {
 		max-inline-size: none;
 		font-family: var(--so-text-display-family);
-		font-size: max(1.625rem, min(calc(var(--so-text-display-size) * 1.5), 100cqi / (var(--intro-word) * 0.62)));
+		font-size: max(var(--so-text-h3-size), min(calc(var(--so-text-display-size) * 1.5), 100cqi / (var(--intro-word) * 0.62)));
 		line-height: 0.92;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
