@@ -112,7 +112,8 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": false
+			"default": false,
+			"description": "Use the first column to name each row. Its headings stay in view when the table scrolls."
 		}
 	},
 	"parts": {
@@ -175,11 +176,20 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"paddingBlock",
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
 		"density": {
-			"label": "Density",
+			"label": "Row spacing",
 			"prop": "variant_density",
 			"default": "default",
 			"options": {

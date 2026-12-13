@@ -828,5 +828,835 @@
 				]
 			}
 		}
+	},
+	"grouped": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "service",
+						"label": "Service"
+					},
+					{
+						"id": "when",
+						"label": "Available"
+					},
+					{
+						"id": "last",
+						"label": "Last orders",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row-0",
+						"groupColumnId": "service",
+						"cells": {
+							"service": [
+								{
+									"text": "Weekdays"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-1",
+						"cells": {
+							"service": [
+								{
+									"text": "Lunch",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/menu"
+									}
+								}
+							],
+							"when": [
+								{
+									"text": "Tuesday to Friday"
+								}
+							],
+							"last": [
+								{
+									"text": "2:30 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-2",
+						"cells": {
+							"service": [
+								{
+									"text": "Supper"
+								}
+							],
+							"when": [
+								{
+									"text": "Tuesday to Friday"
+								}
+							],
+							"last": [
+								{
+									"text": "9 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-3",
+						"groupColumnId": "service",
+						"cells": {
+							"service": [
+								{
+									"text": "Weekends"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-4",
+						"cells": {
+							"service": [
+								{
+									"text": "Brunch"
+								}
+							],
+							"when": [
+								{
+									"text": "Saturday and Sunday"
+								}
+							],
+							"last": [
+								{
+									"text": "2 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-5",
+						"cells": {
+							"service": [
+								{
+									"text": "Supper"
+								}
+							],
+							"when": [
+								{
+									"text": "Saturday "
+								},
+								{
+									"text": "only",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/menu"
+									}
+								}
+							],
+							"last": [
+								{
+									"text": "10 pm"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "Order from the lunch or supper menu.",
+			"rowHeaders": true,
+			"lead": "The bar stays open for half an hour after the kitchen closes."
+		},
+		"variants": {
+			"density": "compact",
+			"tone": "inverse",
+			"layout": "aside"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "day",
+						"label": "اليوم"
+					},
+					{
+						"id": "lunch",
+						"label": "الغداء",
+						"align": "end"
+					},
+					{
+						"id": "dinner",
+						"label": "العشاء",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row-0",
+						"groupColumnId": "day",
+						"cells": {
+							"day": [
+								{
+									"text": "ساعات المطبخ"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-1",
+						"cells": {
+							"day": [
+								{
+									"text": "الجمعة"
+								}
+							],
+							"lunch": [
+								{
+									"text": "12:00 – 14:30"
+								}
+							],
+							"dinner": [
+								{
+									"text": "18:00 – 23:00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-2",
+						"cells": {
+							"day": [
+								{
+									"text": "السبت"
+								}
+							],
+							"lunch": [
+								{
+									"text": "12:00 – 15:00"
+								}
+							],
+							"dinner": [
+								{
+									"text": "18:00 – 22:00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-3",
+						"cells": {
+							"day": [
+								{
+									"text": "الأحد",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/menu"
+									}
+								}
+							],
+							"lunch": [
+								{
+									"text": "12:00 – 15:00"
+								}
+							],
+							"dinner": [
+								{
+									"text": "مغلق"
+								}
+							]
+						}
+					}
+				]
+			},
+			"caption": "جميع الأوقات محلية",
+			"rowHeaders": true,
+			"heading": "ساعات العمل",
+			"eyebrow": "في نهاية الأسبوع"
+		},
+		"variants": {
+			"density": "compact",
+			"tone": "muted",
+			"layout": "wide"
+		}
+	},
+	"empty-message": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": []
+			},
+			"emptyText": "We’ll post the winter hours here in early November."
+		},
+		"variants": {
+			"layout": "aside",
+			"tone": "muted"
+		}
+	},
+	"wide-comparison": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_1",
+						"label": "Second column",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Third column"
+					},
+					{
+						"id": "col_3",
+						"label": "Fourth column",
+						"align": "end"
+					},
+					{
+						"id": "col_4",
+						"label": "Fifth column"
+					},
+					{
+						"id": "col_5",
+						"label": "Sixth column",
+						"align": "end"
+					},
+					{
+						"id": "col_6",
+						"label": "Seventh column"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$125"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$250"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Bold",
+									"strong": true
+								},
+								{
+									"text": ", "
+								},
+								{
+									"text": "italic",
+									"em": true
+								},
+								{
+									"text": " and "
+								},
+								{
+									"text": "a link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "$750"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,250"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,125"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fourth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$500"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,500"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$2,500"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fifth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$3,125"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					}
+				]
+			},
+			"heading": "Choosing your lunch menu",
+			"eyebrow": "Catering"
+		},
+		"variants": {
+			"layout": "wide"
+		}
+	},
+	"no-intro": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"rowHeaders": false,
+			"table": {
+				"columns": [
+					{
+						"id": "service",
+						"label": "Service"
+					},
+					{
+						"id": "when",
+						"label": "Available"
+					},
+					{
+						"id": "last",
+						"label": "Last orders",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row-0",
+						"groupColumnId": "service",
+						"cells": {
+							"service": [
+								{
+									"text": "Weekdays"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-1",
+						"cells": {
+							"service": [
+								{
+									"text": "Lunch",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/menu"
+									}
+								}
+							],
+							"when": [
+								{
+									"text": "Tuesday to Friday"
+								}
+							],
+							"last": [
+								{
+									"text": "2:30 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-2",
+						"cells": {
+							"service": [
+								{
+									"text": "Supper"
+								}
+							],
+							"when": [
+								{
+									"text": "Tuesday to Friday"
+								}
+							],
+							"last": [
+								{
+									"text": "9 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-3",
+						"groupColumnId": "service",
+						"cells": {
+							"service": [
+								{
+									"text": "Weekends"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-4",
+						"cells": {
+							"service": [
+								{
+									"text": "Brunch"
+								}
+							],
+							"when": [
+								{
+									"text": "Saturday and Sunday"
+								}
+							],
+							"last": [
+								{
+									"text": "2 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-5",
+						"cells": {
+							"service": [
+								{
+									"text": "Supper"
+								}
+							],
+							"when": [
+								{
+									"text": "Saturday "
+								},
+								{
+									"text": "only",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/menu"
+									}
+								}
+							],
+							"last": [
+								{
+									"text": "10 pm"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"layout": "aside"
+		}
+	},
+	"long-heading": {
+		"props": {
+			"heading": "Opening hours from the first Saturday in May until the last Sunday in September",
+			"eyebrow": "",
+			"table": {
+				"columns": [
+					{
+						"id": "service",
+						"label": "Service"
+					},
+					{
+						"id": "when",
+						"label": "Available"
+					},
+					{
+						"id": "last",
+						"label": "Last orders",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row-0",
+						"groupColumnId": "service",
+						"cells": {
+							"service": [
+								{
+									"text": "Weekdays"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-1",
+						"cells": {
+							"service": [
+								{
+									"text": "Lunch",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/menu"
+									}
+								}
+							],
+							"when": [
+								{
+									"text": "Tuesday to Friday"
+								}
+							],
+							"last": [
+								{
+									"text": "2:30 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-2",
+						"cells": {
+							"service": [
+								{
+									"text": "Supper"
+								}
+							],
+							"when": [
+								{
+									"text": "Tuesday to Friday"
+								}
+							],
+							"last": [
+								{
+									"text": "9 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-3",
+						"groupColumnId": "service",
+						"cells": {
+							"service": [
+								{
+									"text": "Weekends"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-4",
+						"cells": {
+							"service": [
+								{
+									"text": "Brunch"
+								}
+							],
+							"when": [
+								{
+									"text": "Saturday and Sunday"
+								}
+							],
+							"last": [
+								{
+									"text": "2 pm"
+								}
+							]
+						}
+					},
+					{
+						"id": "row-5",
+						"cells": {
+							"service": [
+								{
+									"text": "Supper"
+								}
+							],
+							"when": [
+								{
+									"text": "Saturday "
+								},
+								{
+									"text": "only",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/menu"
+									}
+								}
+							],
+							"last": [
+								{
+									"text": "10 pm"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"layout": "aside",
+			"tone": "inverse"
+		}
 	}
 }

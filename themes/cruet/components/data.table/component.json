@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A ruled table with named columns: opening hours, timetables, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"description": "Show opening hours, prices or a timetable. Group rows by service and pin the first column to keep names visible when scrolling. Place the introduction above the table or beside it.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -245,7 +245,15 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": true
+			"default": true,
+			"description": "Use the first column to name each row. Its headings stay in view when the table scrolls."
+		},
+		"emptyText": {
+			"type": "string",
+			"label": "Message without rows",
+			"default": "",
+			"multiline": true,
+			"description": "Shown in place of the table while there are no rows. Clear this to hide the section until the first row is added."
 		}
 	},
 	"parts": {
@@ -273,6 +281,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -316,6 +332,31 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"paddingBlock",
+				"textStyle",
+				"color"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"border"
+			]
+		},
+		"empty": {
+			"nodeId": "empty",
+			"label": "Message without rows",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -334,6 +375,67 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Reading width"
+				},
+				"wide": {
+					"label": "Wide table"
+				},
+				"aside": {
+					"label": "Introduction beside the table"
+				}
+			}
+		},
+		"density": {
+			"label": "Row spacing",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"eyebrow"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"lead"
+				]
+			]
 		}
 	}
 }

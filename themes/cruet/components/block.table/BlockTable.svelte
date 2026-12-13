@@ -12,6 +12,7 @@
 		table,
 		rowHeaders = false,
 		variant_density = 'default',
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -20,9 +21,11 @@
 	} = $props();
 </script>
 
+{#if table?.rows?.length || so_editing}
 <div class={['table-block', `table-block--density-${variant_density}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} />
+	<SoTable {table} {caption} {rowHeaders} tableClass={so_o?.table} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} groupHeadClass={so_o?.groupHead} cellClass={so_o?.cell} />
 </div>
+{/if}
 
 <style>
 	/* The cell padding the runtime Table reads: roomier for a menu, tighter when compact. */
@@ -30,7 +33,7 @@
 		--so-table-cell-padding-block: var(--so-space-sm);
 		--so-table-cell-padding-inline: var(--so-space-md);
 	}
-	:where(.table-block--density-compact) {
+	.table-block:where(.table-block--density-compact) {
 		--so-table-cell-padding-block: var(--so-space-xs);
 		--so-table-cell-padding-inline: var(--so-space-sm);
 	}
@@ -56,8 +59,8 @@
 	}
 	/* design-lint-allow selector-weight: matches the runtime Table's weight */
 	:where(.table-block) :global(.so-table__column-head.so-table__column-head) {
-		border-block-end: 3px double var(--so-color-text);
-		color: var(--so-color-muted);
+		border-block-end: 3px double currentColor;
+		color: var(--so-surface-ink, var(--so-color-muted));
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -67,15 +70,51 @@
 	}
 	/* design-lint-allow selector-weight: matches the runtime Table's weight */
 	:where(.table-block) :global(td.so-table__cell.so-table__cell), :where(.table-block) :global(.so-table__row-head.so-table__row-head) {
-		border-block-end: 1px dotted color-mix(in srgb, var(--so-color-text) 38%, var(--so-color-border));
+		border-block-end: 1px dotted color-mix(in srgb, currentColor 38%, transparent);
 	}
 	/* design-lint-allow selector-weight: matches the runtime Table's weight */
 	:where(.table-block) :global(.so-table__row-head.so-table__row-head) {
 		font-family: var(--so-text-menu-item-family, var(--so-text-body-family));
-		font-weight: var(--so-text-menu-item-weight, 600);
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
 	}
 	/* design-lint-allow selector-weight: matches the runtime Table's weight */
 	:where(.table-block) :global(tbody > tr:last-child > .so-table__cell.so-table__cell) {
-		border-block-end: 1px solid var(--so-color-border);
+		border-block-end: 1px solid currentColor;
+	}
+
+	/* Group headings, for instance Lunch and Dinner, span the table and stay with their rows. */
+	/* design-lint-allow selector-weight: matches the runtime Table's weight */
+	:where(.table-block) :global(.so-table__group-head.so-table__group-head) {
+		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-category-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-category-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-category-weight, var(--so-text-h3-weight));
+		color: inherit;
+		border-block-end: 1px solid currentColor;
+	}
+	/* Keep even a long caption in view while the columns scroll beneath it. */
+	@media screen {
+		:where(.table-block) :global(.so-table__scroll:where(:has(caption))) {
+			container-type: inline-size;
+			contain-intrinsic-inline-size: 24em;
+		}
+		:where(.table-block) :global(.so-table__caption) {
+			position: sticky;
+			inset-inline-start: 0;
+			max-inline-size: 100cqi;
+			overflow-wrap: anywhere;
+		}
+	}
+	/* Keep a short link tappable even when there are other words in the same cell. */
+	@media screen and (max-width: 767.98px), screen and (pointer: coarse) {
+		:where(.table-block) :global(.so-table__cell a) {
+			display: inline-block;
+			min-inline-size: min(44px, 100%);
+			min-block-size: 44px;
+			max-inline-size: 100%;
+			overflow-wrap: anywhere;
+			align-content: center;
+			vertical-align: middle;
+		}
 	}
 </style>
