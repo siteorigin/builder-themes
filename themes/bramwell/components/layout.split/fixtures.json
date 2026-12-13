@@ -257,6 +257,12 @@
 					"var:primaryShare": 8
 				}
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"side": "start",
+			"sticky": "flow",
+			"divider": "none"
 		}
 	},
 	"pinned-divider": {
@@ -1985,6 +1991,628 @@
 			"container": {
 				"base": {
 					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"marked-rail": {
+		"variants": {
+			"divider": "ruled",
+			"sticky": "pin-primary"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Before we meet",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "What to bring",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Pick a recent job that went well and one that took longer than expected.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Bring the estimate, a record of the work and the final invoice for each. Remove names and contact details first. We’ll trace one job from the first call through to payment, then compare it with the other.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you keep this information on paper, bring the folder. There’s no need to prepare a presentation.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 4
+				}
+			}
+		}
+	},
+	"marked-end": {
+		"props": {
+			"markColor": {
+				"token": "color.brand"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"side": "end",
+			"sticky": "pin-primary",
+			"divider": "ruled"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Before we meet",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "What to bring",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Pick a recent job that went well and one that took longer than expected.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Bring the estimate, a record of the work and the final invoice for each. Remove names and contact details first. We’ll trace one job from the first call through to payment, then compare it with the other.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you keep this information on paper, bring the folder. There’s no need to prepare a presentation.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 4
+				}
+			}
+		}
+	},
+	"marked-rtl": {
+		"lang": "ar",
+		"variants": {
+			"divider": "ruled",
+			"side": "end",
+			"sticky": "pin-secondary"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "المذكرة",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "قراءة خطاب الإدارة",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "خطاب الإدارة هو قائمة قصيرة بما لاحظه المحاسب أثناء إعداد حساباتك.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.sm"
+							},
+							"paddingBlock": {
+								"token": "space.lg"
+							},
+							"paddingInline": {
+								"token": "space.lg"
+							},
+							"background": {
+								"token": "color.surface"
+							},
+							"border": "1px solid var(--so-color-border)",
+							"radius": {
+								"token": "radius.md"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "h3",
+							"text": "لمحة سريعة",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h3"
+									}
+								}
+							}
+						},
+						{
+							"kind": "element",
+							"tag": "div",
+							"styles": {
+								"base": {
+									"layout": "row",
+									"gap": {
+										"token": "space.md"
+									},
+									"paddingBlock": {
+										"token": "space.xs"
+									},
+									"border": "1px solid color-mix(in srgb, currentColor 14%, transparent)"
+								}
+							},
+							"children": [
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "مدة القراءة",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											},
+											"color": {
+												"token": "color.muted"
+											}
+										}
+									}
+								},
+								{
+									"kind": "text",
+									"tag": "p",
+									"text": "6 دقائق",
+									"styles": {
+										"base": {
+											"textStyle": {
+												"token": "text.small"
+											}
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 7
+				}
+			}
+		}
+	},
+	"one-side-full": {
+		"variants": {
+			"divider": "ruled",
+			"tone": "inverse",
+			"side": "end"
+		},
+		"slots": {
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Before we meet",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "What to bring",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Pick a recent job that went well and one that took longer than expected.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Bring the estimate, a record of the work and the final invoice for each. Remove names and contact details first. We’ll trace one job from the first call through to payment, then compare it with the other.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you keep this information on paper, bring the folder. There’s no need to prepare a presentation.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"one-side-line": {
+		"variants": {
+			"divider": "line",
+			"side": "end"
+		},
+		"props": {
+			"expandSingle": true
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Before we meet",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "What to bring",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Pick a recent job that went well and one that took longer than expected.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Bring the estimate, a record of the work and the final invoice for each. Remove names and contact details first. We’ll trace one job from the first call through to payment, then compare it with the other.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you keep this information on paper, bring the folder. There’s no need to prepare a presentation.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"one-side-narrow": {
+		"variants": {
+			"divider": "ruled"
+		},
+		"props": {
+			"expandSingle": false
+		},
+		"slots": {
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Before we meet",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "What to bring",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 8
+				}
+			}
+		}
+	},
+	"reverse-hairline": {
+		"variants": {
+			"divider": "line",
+			"side": "end",
+			"sticky": "pin-primary"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Before we meet",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.eyebrow"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "What to bring",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.h2"
+							}
+						}
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Pick a recent job that went well and one that took longer than expected.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Bring the estimate, a record of the work and the final invoice for each. Remove names and contact details first. We’ll trace one job from the first call through to payment, then compare it with the other.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "If you keep this information on paper, bring the folder. There’s no need to prepare a presentation.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.body"
+							}
+						}
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 4
+				}
+			},
+			"primary": {
+				"base": {
+					"paddingInline": {
+						"token": "space.lg"
+					},
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"background": {
+						"token": "color.surface-alt"
+					}
 				}
 			}
 		}
