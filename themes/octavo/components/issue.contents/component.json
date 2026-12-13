@@ -527,6 +527,7 @@
 				"element"
 			],
 			"componentIds": [
+				"block.byline",
 				"block.callout",
 				"block.audio",
 				"block.signup",

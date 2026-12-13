@@ -1857,5 +1857,119 @@
 			"layout": "rail",
 			"tone": "inverse"
 		}
+	},
+	"editor-credits": {
+		"props": {
+			"items": [
+				{
+					"id": "story-1",
+					"title": "The quiet argument for benches",
+					"department": "Essay",
+					"credit": "Tomas Reyes",
+					"folio": "04",
+					"summary": "What a seat on the way home tells us about who can use a street.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-1"
+					}
+				},
+				{
+					"id": "story-2",
+					"title": "A map you are allowed to write on",
+					"department": "Field notes",
+					"credit": "Dara Quill",
+					"folio": "12",
+					"summary": "A pencil on a string changes the way a household plans the weekend.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-2"
+					}
+				},
+				{
+					"id": "story-3",
+					"title": "How a street decides it is evening",
+					"department": "Photo essay",
+					"credit": "Nell Okafor",
+					"folio": "18",
+					"summary": "A walk at dusk, from the rattle of a shutter to the first light in a kitchen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-3"
+					}
+				},
+				{
+					"id": "story-4",
+					"title": "Where the keys go when you come home",
+					"department": "Objects",
+					"credit": "Dara Quill",
+					"folio": "26",
+					"summary": "A shallow dish, a hook by the door and the pockets of yesterday’s coat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stories/story-4"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:evening-street",
+				"alt": "A bicycle beneath a tree silhouetted against the red sky"
+			},
+			"heading": "The way home",
+			"date": "Winter 2026"
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "muted",
+			"marker": "numbers"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sideShare": 4
+				}
+			}
+		},
+		"slots": {
+			"note": [
+				{
+					"component": "block.byline",
+					"props": {
+						"people": [
+							{
+								"id": "writer",
+								"name": "Nell Okafor",
+								"role": "Words",
+								"portrait": {
+									"assetId": "@media:portrait-nell",
+									"alt": "Portrait of Nell Okafor"
+								},
+								"link": {
+									"type": "url",
+									"target": "https://example.com/nell"
+								}
+							},
+							{
+								"id": "art",
+								"name": "Dara Quill",
+								"role": "Drawing",
+								"portrait": {
+									"assetId": "@media:portrait-dara",
+									"alt": "Portrait of Dara Quill"
+								},
+								"link": {
+									"type": "url",
+									"target": "https://example.com/dara"
+								}
+							}
+						],
+						"published": "2026-11-20",
+						"edition": "No. 8 · Streets"
+					},
+					"variants": {
+						"layout": "column"
+					}
+				}
+			]
+		}
 	}
 }

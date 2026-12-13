@@ -66,5 +66,6 @@
 	"edition.preview",
 	"issue.contents",
 	"episode.transcript",
-	"book.excerpt"
+	"book.excerpt",
+	"block.byline"
 ]
