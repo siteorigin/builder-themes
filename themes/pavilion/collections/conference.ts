@@ -7,8 +7,10 @@
  * reference gives only its entries' titles (docs/builder-gaps.md, "Reverse relations in entry layouts"), so a session
  * also keeps its speakers' introductions and a speaker their sessions, as lists of their own.
  */
+import type { CollectionQuery } from '@shared/collection-query';
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
+import { connectLists } from '../connections';
 import type { CollectionLayout } from '@catalogue/content';
 import { OPENING_LINK, TAP_TARGET, action, agendaIntro } from './dated';
 
@@ -25,7 +27,7 @@ const trackLink = (term: string) => ({ type: 'collection', target: '@collection:
 const ZONE = 'Central European Time (CET)';
 
 /** The forum's people, in the order their names sort. */
-const ALL_SPEAKERS = { collectionId: 'speakers', sort: [{ field: 'title', direction: 'asc' }] };
+const ALL_SPEAKERS: CollectionQuery = { collectionId: 'speakers', sort: [{ field: 'title', direction: 'asc' }] };
 const SPEAKER_FIELDS = { name: 'title', role: 'field.organisation', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' };
 
 /** The next step every page of the programme ends on. */
@@ -67,13 +69,13 @@ const moreOfTheTrack = (b: ContentBuilder): string[] =>
       { eyebrow: '', heading, lead: '', items: [], actionLabel: 'Full programme', actionLink: PROGRAMME },
       { id: `more-${term}`, variant: { tone: 'muted' } }
     );
-    (b.nodes[list] as unknown as { listSources: unknown }).listSources = {
+    connectLists(b, list, {
       items: {
         query: { collectionId: 'sessions', where: [{ field: 'terms.categories', op: 'eq', value: term }], sort: [{ field: 'field.start', direction: 'asc' }], excludeCurrent: true, limit: 4 },
         fields: { day: 'field.start', time: 'field.start', length: 'field.duration', title: 'title', link: 'entryLink', people: 'field.speakers', details: 'excerpt', place: 'field.room' },
         empty: ''
       }
-    };
+    });
     return b.el(`more-${term}-group`, 'div', { name: heading, when: { ref: { $entry: 'terms.categories' }, eq: label } as never }, [list]);
   });
 
@@ -212,22 +214,22 @@ const SPEAKER_LAYOUT = collectionLayout(
       talks: { $entry: 'field.talks' }
     });
     // The speaker entries are created before the sessions exist. Resolve the session links from the live programme.
-    (b.nodes[band] as unknown as { listSources: unknown }).listSources = {
+    connectLists(b, band, {
       programme: {
         query: { collectionId: 'sessions', sort: [{ field: 'field.start', direction: 'asc' }] },
         fields: { title: 'title', link: 'entryLink' },
         empty: ''
       }
-    };
+    });
     const content = reading(b, [
       b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead') } }),
       // The sessions collection is made after this one (it refers to the speakers), so its ID is named here, not its kit key.
       b.link('programme', { type: 'collection', target: 'sessions' } as never, 'See the whole programme', 'link', { name: 'Programme', styles: { fontWeight: 650, customCss: TAP_TARGET } } as never)
     ]);
     const others = b.place('team.grid', { eyebrow: '', heading: 'Also speaking', lead: '' }, { id: 'others', variant: { tone: 'muted' } });
-    (b.nodes[others] as unknown as { listSources: unknown }).listSources = {
+    connectLists(b, others, {
       people: { query: { ...ALL_SPEAKERS, excludeCurrent: true, limit: 4 }, fields: SPEAKER_FIELDS, empty: '' }
-    };
+    });
     return [b.el('article', 'article', { name: 'Speaker' }, [band, content]), others, comeAlong(b)];
   }
 );
@@ -252,13 +254,13 @@ const SPEAKERS_LAYOUT = collectionLayout(
       { eyebrow: '', heading: '', lead: '' },
       { id: 'speakers-grid', variant: { layout: 'panel' } }
     );
-    (b.nodes[grid] as unknown as { listSources: unknown }).listSources = {
+    connectLists(b, grid, {
       people: {
         query: ALL_SPEAKERS,
         fields: SPEAKER_FIELDS,
         empty: 'Speakers are announced here as they are confirmed.'
       }
-    };
+    });
     return [intro, grid, comeAlong(b)];
   }
 );

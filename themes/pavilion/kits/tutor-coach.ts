@@ -16,7 +16,7 @@
  *   /contact/                 Contact         contact.form (a page of the exercise book, with the contacts; not connected)
  *
  * Collections: `programmes` (4, entry and index pages), `instructors` (1, data only: the tutor's profile), `faqs` (6,
- * data only: the questions the Home and FAQs pages show). The process steps (4) are the content.steps placements'
+ * data only: each question and answer feeds the FAQs page). The process steps (4) are the content.steps placements'
  * own items. The four programmes' subject is their category and their learner level a grouping of its own, so the
  * Home routes link straight to one level's archive.
  *
@@ -26,6 +26,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { connectQuestions } from '../connections';
 import { demoDate } from './dates';
 
 const PROGRAMMES = '@collection:programmes';
@@ -57,7 +58,7 @@ const MARKS = [
   { working: '45 ÷ 5 = [ ]', title: 'Never rushed past a question', description: 'If it takes the whole lesson, it takes the whole lesson. Every session ends with one thing to try before the next.' }
 ];
 
-/** The six questions of the `faqs` collection; the pages show them as a list of questions and answers. */
+/** The questions that seed the collection and the page preview. */
 const FAQS: Array<{ question: string; answer: string }> = [
   { question: 'Who are lessons for?', answer: 'Primary and secondary school learners, sixth-form and college students, and adults returning to maths or English. The programmes page says which level each programme is written for.' },
   { question: 'Do you guarantee better grades?', answer: 'No. Progress depends on the learner, the time and the practice between lessons, so we make no promise about marks or exam results. We agree goals together and review them as we go.' },
@@ -296,16 +297,16 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Answers to common questions about lessons, formats and fees.' }, (b) => [
-        b.place('faq.list', {
+        connectQuestions(b, b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions and answers',
           headingLevel: 'h1',
-          lead: 'About lessons, formats, fees and what to send. Anything missing? Ask.',
+          lead: 'Find out how lessons work, when we agree on fees and what to send with an enquiry.',
           items: faqItems(),
           openFirst: true,
           actionLabel: 'Ask about lessons',
           actionLink: pageLink('contact')
-        }, { variant: { tone: 'opening', drawing: 'pencil' } })
+        }, { variant: { tone: 'opening', drawing: 'pencil' } }), 'Ask Nadia about lessons, formats and fees.'),
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about lessons with {siteName}.' }, (b) => [
         b.place(
@@ -515,6 +516,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
           name: 'FAQs',
           singularName: 'Question',
           kind: 'structured',
+          description: 'Use the question as the title and write the answer in the body. Questions appear in publication order.',
           pages: { detail: false, archive: false },
           hasBody: true
         },

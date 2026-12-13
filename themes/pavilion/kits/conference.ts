@@ -26,6 +26,7 @@
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
+import { connectLists } from '../connections';
 import { demoDate, demoDateTime } from './dates';
 
 /** Day one and two of the forum, as offsets from the demo anchor: a Thursday and Friday in the spring. */
@@ -109,14 +110,13 @@ const WHEN = `${longDay(DAY1)} ${year}, 9:30 to 15:00\n${longDay(DAY2)} ${year},
  * placement's own `listSources`, which `place` has no option for).
  */
 function connectSpeakers(b: ContentBuilder, id: string): string {
-  (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
+  return connectLists(b, id, {
     people: {
       query: { collectionId: 'speakers', sort: [{ field: 'title', direction: 'asc' }] },
       fields: { name: 'title', role: 'field.organisation', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' },
       empty: 'Speakers are announced here as they are confirmed.'
     }
-  };
-  return id;
+  });
 }
 
 /**
@@ -125,7 +125,7 @@ function connectSpeakers(b: ContentBuilder, id: string): string {
  * another day or hour moves here too. Each has its length, track, speakers and room, its title the link to its page.
  */
 function connectSessions(b: ContentBuilder, id: string): string {
-  (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
+  return connectLists(b, id, {
     items: {
       query: { collectionId: 'sessions', sort: [{ field: 'field.start', direction: 'asc' }], limit: 24 },
       fields: {
@@ -140,8 +140,7 @@ function connectSessions(b: ContentBuilder, id: string): string {
       },
       empty: 'The programme is being put together. Sessions appear here as they are confirmed.'
     }
-  };
-  return id;
+  });
 }
 
 /** The speakers' entry IDs: fixed so a session can name its speakers (a reference field holds entry IDs). */

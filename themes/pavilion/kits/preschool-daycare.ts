@@ -24,6 +24,7 @@
 import type { SiteKit } from '@catalogue/content';
 import type { CollectionQuery } from '@shared/collection-query';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
+import { connectLists } from '../connections';
 import { demoDate } from './dates';
 
 const ORDERED = (collectionId: string, field: string, limit?: number): CollectionQuery => ({
@@ -34,9 +35,7 @@ const ORDERED = (collectionId: string, field: string, limit?: number): Collectio
 
 /** Connect a placed section's list property to a collection: its rows are the entries the query finds. */
 function connect(b: ContentBuilder, nodeId: string, prop: string, query: CollectionQuery, fields: Record<string, string>): string {
-  const node = b.nodes[nodeId] as unknown as { listSources?: Record<string, unknown> };
-  node.listSources = { ...node.listSources, [prop]: { query, fields } };
-  return nodeId;
+  return connectLists(b, nodeId, { [prop]: { query, fields } });
 }
 
 const PHONE = { type: 'tel', target: '+15550148' } as const;

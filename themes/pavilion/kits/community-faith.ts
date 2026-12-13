@@ -21,12 +21,8 @@
  * Collections: gatherings (2, detail pages under /gatherings/<slug>/, no archive: the Gatherings page is its index),
  * events (4: 3 upcoming, 1 past), groups (3), contacts (2, data only; a group's optional leader), faqs (5, data only).
  *
- * Two things the Builder does not do yet, worked around and listed in the handoff report:
- * - A kit entry cannot name another entry, so the entries that are referred to (the groups the routes link to, the
- *   leaders a group names) are given a stable `entryId`, the operation's own field for a batch that links entries.
- * - No component reads a data-only collection's records in place of its own items unless connected: Home's people are
- *   connected to `contacts` (so an owner's edit to a contact reaches Home), and About's questions are written out
- *   beside the `faqs` records they mirror.
+ * Entries that other entries refer to (the groups the routes link to, the leaders a group names) have a stable
+ * `entryId`. The contact names, the open doors and the answers for newcomers come from their collections.
  *
  * Dates are all `demoDate(n)` days from the demo anchor (kits/dates.ts). The Events archive lists upcoming events only,
  * which is worked out when the site is generated (`archiveDates`): the past event keeps its own page, which says it
@@ -34,6 +30,7 @@
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
+import { connectLists, connectQuestions } from '../connections';
 import { tok } from '@catalogue/dsl';
 import { ROW, TAP_TARGET, agendaPanel, linkedTitle, phoneOrder } from '../collections/dated';
 import circle from '../components/hero.circle/component.json' with { type: 'json' };
@@ -434,44 +431,39 @@ const faqs: KitCollection = {
     name: 'Newcomer questions',
     singularName: 'Question',
     kind: 'structured',
-    // Data only: the questions are written out in the FAQ section on About, beside these records.
-    pages: { detail: false, archive: false }
+    pages: { detail: false, archive: false },
+    hasBody: true,
+    description: 'Use the question as the title and write the answer in the body. Questions appear in publication order.'
   },
   entries: FAQS.map((f, i) => entry({ title: f.question, slug: `question-${i + 1}`, publishedAt: demoDate(-300 + i), draft: false, body: f.answer }))
 };
 
 /**
- * Home's next few events, in the rows of the Events index: the events still to come, soonest first, at most three.
- * The query is worked out again with each visitor's own date in the exported site, so an event that has passed drops
- * off without anyone editing the page, and the section says so plainly when nothing is planned.
- */
-/**
  * Home's people, read from the contacts collection (welcome coordinator first), so a contact an owner edits, adds or
  * removes changes here too. The placement's own people are the same two, for previews.
  */
 function connectContacts(b: ContentBuilder, id: string): string {
-  (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
+  return connectLists(b, id, {
     people: {
       query: { collectionId: 'contacts', sort: [{ field: 'publishedAt', direction: 'asc' }], limit: 4 },
       fields: { name: 'title', role: 'field.role', bio: 'excerpt', portrait: 'featuredImage', link: 'field.email' },
       empty: `Call ${PHONE} with any question before you come.`
     }
-  };
-  return id;
+  });
 }
 
 /** The Gatherings page's doors, read from the gatherings collection, so a time an owner changes on one changes here too. */
 function connectGatherings(b: ContentBuilder, id: string): string {
-  (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
+  return connectLists(b, id, {
     items: {
       query: { collectionId: 'gatherings', sort: [{ field: 'publishedAt', direction: 'desc' }], limit: 4 },
       fields: { when: 'field.schedule', title: 'title', description: 'field.expect', image: 'featuredImage', link: 'entryLink' },
       empty: `Call ${PHONE} to ask when we next meet.`
     }
-  };
-  return id;
+  });
 }
 
+/** Home's next three events, soonest first. */
 function comingUp(b: ContentBuilder): string {
   const upcoming = {
     collectionId: 'events',
@@ -670,15 +662,12 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place(
-          'faq.list',
-          {
-            eyebrow: 'Questions',
-            heading: 'Before your first visit',
-            lead: 'Short answers to what newcomers ask most. If yours is not here, ask us.',
-            items: FAQS.map((f) => ({ question: f.question, answer: answer(f.answer) }))
-          }
-        ),
+        connectQuestions(b, b.place('faq.list', {
+          eyebrow: 'Questions',
+          heading: 'Before your first visit',
+          lead: 'What newcomers ask about joining in, children and access.',
+          items: FAQS.map((f) => ({ question: f.question, answer: answer(f.answer) }))
+        }), 'Ask the welcome team about your first visit.'),
         b.place('cta.banner', { eyebrow: 'Still wondering?', heading: 'Ask us anything before you come', lead: 'A friendly volunteer will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'doorway' } })
       ]),
       kitPage({ key: 'gatherings', title: 'Gatherings', route: '/gatherings/', description: 'When and where {siteName} meets each week, and what to expect on a first visit.' }, (b) => [
