@@ -1737,5 +1737,60 @@
 				}
 			}
 		}
+	},
+	"direct-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"headingLevel": "h1",
+			"lead": "",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "direct"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:formShare": 6
+				}
+			}
+		}
 	}
 }

@@ -966,6 +966,9 @@
 				},
 				"inside": {
 					"label": "Second picture leads, title under it"
+				},
+				"map": {
+					"label": "A map with its routes numbered beside it"
 				}
 			}
 		},

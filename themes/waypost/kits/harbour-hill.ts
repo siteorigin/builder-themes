@@ -327,11 +327,17 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Talk to Imogen or Callum', lead: 'Ring or write to the office and the agent for your part of town replies, usually the same working day.', primaryLabel: 'Request a viewing', primaryLink: pageLink('book'), secondaryLabel: 'How selling works', secondaryLink: pageLink('sell'), details: [{ id: 'd1', label: 'The office', value: '4 Quay Street, The Harbour' }, { id: 'd2', label: 'Office hours', value: 'Monday to Friday 9am\u00a0to\u00a05:30pm, Saturday 9am\u00a0to\u00a01pm' }], phone: '+44 1632 960482', email: 'office@harbourandhill.example', note: 'A request is not an offer or an instruction to sell.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'book', title: 'Contact', route: '/contact/', description: 'Request a viewing or talk to {siteName} about selling.' }, (b) => [
+        // The office itself, its six homes in the window: the door is as good a way in as the form.
+        b.place('hero.panorama', {
+          eyebrow: '', heading: 'Knock at number four', headingLevel: 'h1',
+          lead: 'Come in about a home in the window, or about selling yours. Or ring, or write below: a request is not an offer.',
+          image: sampleImage('hh-office'), primaryLabel: '', primaryLink: NONE, secondaryLabel: '', secondaryLink: NONE, note: '', facts: []
+        }, { variant: { layout: 'inside' } }),
         b.place('contact.form', {
-          eyebrow: 'Contact',
-          heading: 'View a home, or talk about selling',
-          headingLevel: 'h1',
-          lead: 'Ask to see a home, or hear about others like it. A request is not an offer.',
+          eyebrow: '',
+          heading: '',
+          headingLevel: 'h2',
+          lead: '',
           routesHeading: '',
           routes: [
             { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960482', link: { type: 'tel', target: '+441632960482' } },

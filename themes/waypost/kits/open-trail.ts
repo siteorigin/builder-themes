@@ -237,32 +237,29 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('hero.panorama', {
-          eyebrow: 'Walks, paddles and rides in small groups',
+          eyebrow: '',
           heading: 'Guided days on the coast',
           headingLevel: 'h1',
-          lead: 'A local guide leads every day out.',
-          image: sampleImage('ot-hero'),
+          lead: 'Every route is drawn to the same scale. A local guide leads each one, for ten people or fewer.',
+          image: sampleImage('ot-map'),
           primaryLabel: 'Compare prices and routes',
           primaryLink: pageLink('tours'),
           // The header's own action asks about dates on every page, so the opening does not repeat it.
           secondaryLabel: '',
           secondaryLink: NONE,
-          note: 'Dates are by enquiry, not booking. We reply with dates and a price.',
-          factsLabel: 'How the tours run',
-          facts: [
-            { id: 'a1', label: 'Group size', value: '10 or fewer' },
-            { id: 'a2', label: 'Length', value: '3 to 7 hours' }
-          ],
-          routesLabel: 'The five tours',
+          note: 'Dates are by enquiry. We reply with dates and a price.',
+          facts: [],
+          routesLabel: '',
+          // In the map's order: each route is numbered by its place here, and the map carries the same numbers.
           routes: [
-            { id: 'r1', label: 'Headland Walk', text: 'Coast walk · 6 hours · moderate', linkLabel: '', link: entryLink(ID.headlandWalk) },
-            { id: 'r2', label: 'Estuary Paddle', text: 'Sea kayak · 4 hours · easy', linkLabel: '', link: entryLink(ID.estuaryPaddle) },
-            { id: 'r3', label: 'Ridge Day', text: 'Hill walk · 7 hours · brisk', linkLabel: '', link: entryLink(ID.ridgeDay) },
-            { id: 'r4', label: 'Marsh Birds', text: 'Wildlife walk · 3 hours · gentle', linkLabel: '', link: entryLink(ID.marshBirds) },
-            { id: 'r5', label: 'Valley Cycle', text: 'Cycle · 5 hours · easy', linkLabel: '', link: entryLink(ID.valleyCycle) }
+            { id: 'r1', label: 'Headland Walk', text: 'Coast walk · 11\u00a0km · 6 hours', linkLabel: '', link: entryLink(ID.headlandWalk) },
+            { id: 'r2', label: 'Estuary Paddle', text: 'Sea kayak · 6\u00a0km · 4 hours', linkLabel: '', link: entryLink(ID.estuaryPaddle) },
+            { id: 'r3', label: 'Ridge Day', text: 'Hill walk · 15\u00a0km · 7 hours', linkLabel: '', link: entryLink(ID.ridgeDay) },
+            { id: 'r4', label: 'Marsh Birds', text: 'Wildlife walk · 3\u00a0km · 3 hours', linkLabel: '', link: entryLink(ID.marshBirds) },
+            { id: 'r5', label: 'Valley Cycle', text: 'Cycle ride · 25\u00a0km · 5 hours', linkLabel: '', link: entryLink(ID.valleyCycle) }
           ]
-        // The path is the rail: the five days out run down it beside the picture and the title.
-        }, { variant: { layout: 'index', shape: 'wide' } }),
+        // The days out are places before they are products: one map of the coast, and the list is its key.
+        }, { variant: { layout: 'map' } }),
         b.place('team.grid', {
           eyebrow: 'Who leads the day',
           heading: 'Two local guides, ten guests at most',
@@ -274,9 +271,14 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           ]
         }),
         listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Three to start with', headingLevel: 'h2', lead: 'A cliff walk, a sea kayak and a day on the ridge, each with a local guide. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits', actionLabel: '', actionLink: NONE }), 'tours', { limit: 3 }),
+        // Route 1 on the map, seen from the path itself, with its day set out under it.
+        b.place('hero.panorama', {
+          eyebrow: '', heading: '', headingLevel: 'h2', lead: '',
+          image: sampleImage('ot-hero'), primaryLabel: '', primaryLink: NONE, secondaryLabel: '', secondaryLink: NONE, note: '', facts: []
+        }, { variant: { layout: 'panel-flush' }, overrides: { image: { base: { objectPosition: '78% 50%' } } } }),
         b.place('trip.itinerary', {
-          eyebrow: 'A day out, step by step', heading: 'The Headland Walk', headingLevel: 'h2',
-          lead: 'About six hours and 11 km on uneven ground, for ages ten and over, from the harbour car park and back.',
+          eyebrow: '', heading: 'A day on the Headland Walk', headingLevel: 'h2',
+          lead: 'About six hours and 11\u00a0km on uneven ground, for ages ten and over, from the harbour car park and back.',
           items: [
             { id: 'h1', time: '09:30', title: 'Meet at the harbour car park', place: 'Harbour car park', text: 'A short welcome and a check of boots and weather.' },
             { id: 'h2', time: '10:00', title: 'Up onto the headland', place: 'South headland', text: 'A steady climb, then the path runs level along the cliff.' },

@@ -154,7 +154,7 @@
 	// While the form sends nowhere, the ways in that do work (a call, an email) stand in the form's own place.
 	const ways = $derived(hasRoutes && !ready ? routes.filter((route) => linked(route.link)) : []);
 	const hasNext = $derived(desk && Array.isArray(next) && next.length > 0);
-	const formBesideAside = $derived(hasNext && (layout === 'key' || (layout === 'direct' && intro && hasRoutes)));
+	const formBesideAside = $derived(hasNext && (layout === 'key' || (layout === 'direct' && hasRoutes)));
 	const headingBesideLead = $derived((layout === 'direct' || layout === 'sheet') && has(heading) && has(lead));
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
@@ -1903,6 +1903,10 @@
 			grid-row: 3;
 			padding-block: var(--so-space-2xl);
 			padding-inline: 0 var(--form-aside-edge);
+		}
+		/* With no heading the ways in are the first row, and the form and what follows the second. */
+		.so-form__next:where(.so-form--layout-direct .so-form__inner:not(:has(> .so-form__intro)) > *) {
+			grid-row: 2;
 		}
 
 		/* Sheet: the title block across the top, and under it the ways in, the form and what follows in ruled columns. */

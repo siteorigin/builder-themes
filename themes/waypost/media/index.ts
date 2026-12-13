@@ -12,6 +12,7 @@ const LICENSE = 'CC0-1.0';
 const picture = (id: string, file: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${file}`, import.meta.url)), name, alt, license: LICENSE });
 
 export const WAYPOST_MEDIA: PackMediaSource[] = [
+  picture('alder-chair', 'alder-chair.jpg', 'A chair made level', 'An old wooden chair on a sloping floor, made level with small stacks of books under two of its legs'),
   picture('alder-hero', 'alder-hero.jpg', 'Alder House exterior', 'A long gabled stone country house across a lawn at dusk, its windows lit, with hydrangeas along the front'),
   picture('alder-garden', 'alder-garden.jpg', 'Walled garden', 'The walled garden at Alder House with clipped hedges, a gravel path and the house behind'),
   picture('alder-lounge', 'alder-lounge.jpg', 'Lounge', 'A quiet lounge with a wood stove, linen sofas and tall windows over the valley'),
@@ -45,12 +46,14 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('sw-bed-single', 'sw-bed-single.png', 'Single bed, drawn', 'A single bed with a low timber headboard and a patchwork quilt'),
   picture('sw-shelf', 'sw-shelf.png', 'The cottage shelf, drawn', 'A long timber shelf with a kettle, a cafetière, a toaster, six plates, six mugs, two pans, a hairdryer, folded towels, striped bed linen and a basket of logs'),
   picture('sw-bring', 'sw-bring.png', 'What to bring, drawn', 'Two rolled beach towels, a pair of muddy walking boots and a book'),
+  picture('sw-house', 'sw-house.png', 'The cottage cut open, drawn', 'The cottage with its front wall away: two dogs asleep by a wood stove, a kitchen with a round table, a double bedroom, a twin bedroom, and a steep stair up to a single bed in the attic'),
   picture('sw-dogs', 'sw-dogs.png', 'Dogs at the foot of the stair, drawn', 'Two dogs seen from behind, sitting on a stone floor and looking up a steep wooden stair with a rope handrail'),
   picture('sw-signal', 'sw-signal.jpg', 'Phone signal in pebbles', 'Four phone signal bars laid out in beach pebbles on damp sand, the tallest one scattering'),
   picture('sw-bathroom', 'sw-bathroom.jpg', 'Bathroom', 'A bathroom with a roll-top bath, white tiles and a small window'),
   picture('sw-terrace', 'sw-terrace.jpg', 'Terrace', 'A sheltered stone terrace with a table and chairs facing the sea'),
   picture('sw-garden', 'sw-garden.jpg', 'Garden', 'A small cottage garden with a path through long grass and wildflowers'),
   picture('sw-view', 'sw-view.jpg', 'Headland view', 'The headland path past the cottage, with the pebble bay and the sea beyond'),
+  picture('ot-map', 'ot-map.png', 'The five routes', 'Map of the coast with five numbered routes in red: 1 round the headland from the harbour, 2 down the estuary, 3 over the ridge from the village, 4 a small loop on the marsh, 5 a long ride up the valley and back'),
   picture('ot-hero', 'ot-hero.jpg', 'Coastal ridge path', 'Two walkers with day packs on a headland path, cliffs and a green sea below them'),
   picture('ot-hide', 'ot-hide.jpg', 'In the bird hide', 'An adult and a child looking out of a timber bird hide through binoculars, side by side'),
   picture('ot-headland-1', 'ot-headland-1.jpg', 'Headland Path Day Walk', 'A path across open headland towards a stone waymarker'),
@@ -66,6 +69,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('ot-guide-1', 'ot-guide-1.jpg', 'Portrait of Maren Holt', 'An outdoor guide in a green fleece, smiling slightly, with hills behind'),
   picture('ot-guide-2', 'ot-guide-2.jpg', 'Portrait of Idris Vane', 'An outdoor guide in a navy jacket, standing on a coast path'),
   picture('ot-meeting', 'ot-meeting.jpg', 'Meeting point', 'A wooden bench beside a stone wall where a coast path begins'),
+  picture('hh-office', 'hh-office.jpg', 'The office on Quay Street', 'A stone office by the harbour with six homes in its window, and an agent with a mug of tea and a bunch of keys leaning in the blue doorway'),
   picture('hh-hero', 'hh-hero.jpg', 'Street to the harbour', 'A cobbled street of white and stone cottages with painted doors, running down to fishing boats in a harbour'),
   picture('hh-area-harbour', 'hh-area-harbour.jpg', 'The harbour', 'Boats moored in a small harbour with a row of terraced houses behind'),
   picture('hh-area-hill', 'hh-area-hill.jpg', 'The hill', 'A tree-lined residential street climbing a hill with stone villas'),

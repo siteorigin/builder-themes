@@ -326,6 +326,26 @@
 		color: var(--so-color-text);
 	}
 
+	/* On a phone the building stands first, in a low band, so the plan under its name is seen to be inside it. */
+	@media (max-width: 767.98px) {
+		.plans__place {
+			order: -1;
+			margin-block-start: calc(-1 * var(--so-space-lg));
+		}
+		:where(.plans__place) :global(.plans__picture) {
+			aspect-ratio: 5 / 2;
+		}
+		/* Its label stands at the foot, clear of the roofs. */
+		.plans__caption {
+			inset-block: auto 0;
+		}
+		.plans__inner {
+			row-gap: var(--so-space-md);
+		}
+		.plans:where(:not(.plans--unpictured)) {
+			padding-block-end: var(--so-space-xl);
+		}
+	}
 	@media (min-width: 768px) {
 		.plans {
 			padding-block-start: var(--so-space-xl);

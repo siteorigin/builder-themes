@@ -9,7 +9,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { listing, listingFields, table, contactFields } from './shared';
+import { listing, listingFields, contactFields } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const NO_PICTURE = { assetId: null, alt: '' };
@@ -72,27 +72,30 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
     variation: 'coastal',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place('hero.panorama', {
-          eyebrow: 'A holiday cottage above a pebble bay',
-          heading: 'Wake to the sound of the sea',
+        // The whole cottage at once, its front wall away: who sleeps where, what is in each room, and where the dogs stay.
+        b.place('stay.cutaway', {
+          heading: 'Sleeps five, and two dogs',
           headingLevel: 'h1',
-          lead: 'A whitewashed cottage near the beach, with a wood stove for the evenings.',
-          image: sampleImage('sw-hero'),
+          lead: 'A whitewashed holiday cottage above a pebble bay, with a wood stove for the evenings.',
           // The header's own action asks about dates on every screen, so the opening leads to the rooms and the pictures.
           primaryLabel: 'See the rooms',
           primaryLink: pageLink('accommodation'),
           secondaryLabel: 'Look around',
           secondaryLink: pageLink('gallery'),
-          note: 'Dates are by enquiry. The owner replies with what is free and the price.',
-          factsLabel: 'The cottage at a glance',
-          facts: [
-            { id: 'a1', label: 'Sleeps', value: '5' },
-            { id: 'a2', label: 'Bedrooms', value: '3' },
-            { id: 'a3', label: 'Bathrooms', value: '1' },
-            { id: 'a4', label: 'Dogs', value: 'Up to two' }
+          note: '',
+          image: sampleImage('sw-house'),
+          rooms: [
+            { id: 'r1', name: 'Living room', text: 'A wood stove and a window seat', width: 31.5 },
+            { id: 'r2', name: 'Kitchen', text: 'Small, and well equipped', width: 20.5 },
+            { id: 'r3', name: 'Main bedroom', text: 'One double bed', width: 20 },
+            { id: 'r4', name: 'Twin and attic', text: 'Two singles, and a single up the stair', width: 28 }
           ]
-        // One cottage, not a catalogue: the picture (the bay's horizon, the teal door) beside the sheet that says whether it fits.
-        }, { variant: { layout: 'panel-beside' } }),
+        }),
+        // Then the place itself, from outside, with the sea beside it.
+        b.place('hero.panorama', {
+          eyebrow: '', heading: 'Wake to the sound of the sea', headingLevel: 'h2', lead: 'The bay is three minutes from the door. Dates are by enquiry: the owner replies with what is free and the price.',
+          image: sampleImage('sw-hero'), primaryLabel: '', primaryLink: NONE, secondaryLabel: '', secondaryLink: NONE, note: '', facts: []
+        }, { variant: { layout: 'panel-flush', tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'The cottage',
           heading: 'Low ceilings and a window seat above the bay',
@@ -100,11 +103,6 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           points: [{ text: 'Sleeps five in three bedrooms' }, { text: 'Wood stove, logs provided' }, { text: 'Two dogs welcome' }],
           image: sampleImage('sw-living'), actionLabel: 'See every room', actionLink: pageLink('accommodation'), linkLabel: '', link: NONE
         }, { variant: { layout: 'media-end' } }),
-        b.place('data.table', {
-          eyebrow: 'Who sleeps where', heading: 'Three bedrooms, sleeps five', headingLevel: 'h2', lead: '', caption: 'Beds in each room',
-          table: table(['Room', 'Beds'], [['Main', '1 double, sleeps 2'], ['Twin', '2 singles, sleeps 2'], ['Attic', '1 single, sleeps 1'], ['In all', 'Sleeps 5']]),
-          rowHeaders: true
-        }, { variant: { tone: 'muted' } }),
         b.place('media.gallery', { eyebrow: '', heading: 'A look around', lead: '', images: [g('sw-bedroom-main', 'The main bedroom'), g('sw-kitchen', 'The kitchen'), g('sw-garden', 'The garden')] }),
         b.place('area.guide', {
           eyebrow: 'Nearby', heading: 'From the front door', headingLevel: 'h2', lead: '',

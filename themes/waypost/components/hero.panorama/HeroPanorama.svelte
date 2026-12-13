@@ -15,7 +15,8 @@
 	 * the facts a ruled ledger beside the picture and the title a block across its foot; panel-overlap stands a panel of
 	 * the content's width on the picture's foot, for a facts.band to join; sequence adds a second picture beside the
 	 * first; inside is flush again, taller, and opens on the second picture where there is one, so a list can show a place
-	 * from outside and its own page can start within. On a phone every layout is the picture, then the stepped title and plain blocks under it, except homes, whose
+	 * from outside and its own page can start within; map is Index with a drawn map for its picture, seen whole, its title
+	 * on a plate at the map's foot and each route numbered in order, to match the numbers on the map. On a phone every layout is the picture, then the stepped title and plain blocks under it, except homes, whose
 	 * title comes first. With no picture, the frame shows quiet contour lines.
 	 */
 	import { has } from '../runtime/util.js';
@@ -68,6 +69,9 @@
 	// A heading of a dozen words steps down from the display style to the page-title style, so it stays within three or four lines.
 	const long = $derived(String(heading ?? '').trim().length > 46);
 	const inside = $derived(variant_layout === 'inside');
+	const map = $derived(variant_layout === 'map');
+	/** The layout whose arrangement is used: Inside is Flush with another picture, and Map is Index with numbers. */
+	const arrangement = $derived(inside ? 'panel-flush' : map ? 'index' : variant_layout);
 	/** The picture that leads: Inside opens on the second one, and keeps the first for an entry that has no other. */
 	const opening = $derived(inside && has(image2) ? image2 : image);
 	const pair = $derived(variant_layout === 'sequence' && has(image2));
@@ -77,7 +81,7 @@
 	// place to click.
 	const empty = $derived(!has(opening) && !pair && !hasPanel && routeList.length === 0);
 	const shaped = $derived(typeof so_o?.image === 'string' && so_o.image.split(/\s+/).some((name) => name && !name.startsWith('so-part--')));
-	const routedIndex = $derived(variant_layout === 'index' && routeList.length > 0);
+	const routedIndex = $derived(arrangement === 'index' && routeList.length > 0);
 	const homesSplit = $derived(variant_layout === 'homes' && !routeList.length && hasPanel);
 	const fullCrop = $derived(['panel-beside', 'homes', 'sheet'].includes(variant_layout));
 
@@ -113,8 +117,9 @@
 			'hero',
 			'so-section',
 			`hero--tone-${variant_tone}`,
-			`hero--layout-${inside ? 'panel-flush' : variant_layout}`,
+			`hero--layout-${arrangement}`,
 			inside && 'hero--inside',
+			map && 'hero--map',
 			`hero--shape-${variant_shape}`,
 			pair && 'hero--pair',
 			!has(opening) && 'hero--no-image',
@@ -211,7 +216,7 @@
 												{/if}
 											</p>
 											{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class={['hero__route-text', so_o?.routeText, so_oi?.[route.id]?.routeText]}>{route.text}</p>{/if}
-											{#if variant_layout === 'index' && has(route.link) && !has(route.linkLabel)}<SoIcon name="arrow-right" class="hero__route-arrow" />{/if}
+											{#if arrangement === 'index' && has(route.link) && !has(route.linkLabel)}<SoIcon name="arrow-right" class="hero__route-arrow" />{/if}
 											{#if has(route.linkLabel) && has(route.link)}
 												<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance="text" class={['hero__route-link', so_o?.routeLink]}>{route.linkLabel}</SoLink>
 											{/if}
@@ -294,8 +299,9 @@
 	.hero:where(.hero--shape-strip) {
 		--hero-ratio: 5 / 2;
 	}
+	/* Square on a phone, so the title it sets up is read with it on the first screen. */
 	.hero:where(.hero--inside) {
-		--hero-ratio: 4 / 5;
+		--hero-ratio: 1 / 1;
 	}
 
 	.hero__inner {
@@ -633,6 +639,42 @@
 		outline: 2px solid currentColor;
 		outline-offset: -2px;
 	}
+	/* Map: the routes are numbered in their order, as the map numbers them. */
+	.hero__route-list:where(.hero--map *) {
+		counter-reset: hero-route;
+	}
+	.hero__route:where(.hero--map *):where(:not(:has(> .hero__route-media))) {
+		grid-template-columns: 2rem minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+	}
+	.hero__route:where(.hero--map *):where(:not(:has(> .hero__route-media)))::before {
+		counter-increment: hero-route;
+		content: counter(hero-route);
+		grid-row: 1 / span 3;
+		align-self: center;
+		display: grid;
+		place-content: center;
+		block-size: 2rem;
+		border-radius: 50%;
+		background: var(--hero-key-ink);
+		color: var(--hero-key-ground);
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-body-size);
+		line-height: 1;
+		font-weight: 700;
+		font-variant-numeric: lining-nums;
+	}
+	:is(.hero__route-label, .hero__route-text):where(.hero--map .hero__route:not(:has(> .hero__route-media)) > *) {
+		grid-column: 2;
+	}
+	/* The map is seen whole, so every route on it is. */
+	.hero:where(.hero--map) {
+		--hero-ratio: 7 / 5;
+	}
+	.hero__title:where(.hero--map *):where(:not(:has(.hero__eyebrow))) {
+		padding-block-start: var(--so-space-md);
+	}
+
 	/* On a phone a route's picture is a small one at its start. */
 	.hero__route:where(:has(> .hero__route-media)) {
 		grid-template-columns: 6.5rem minmax(0, 1fr);
@@ -1291,6 +1333,33 @@
 			font-size: calc(var(--so-text-h3-size) * 1.2);
 		}
 
+		/* Map: as wide as its column and whole, until a wide window trims the foot, where the plate stands. */
+		:where(.hero--map.hero--has-routes) .hero__media:where(:nth-child(n)) {
+			--hero-ratio: 7 / 5;
+		}
+		:where(.hero--map.hero--has-routes .hero__media) :global(.hero__image) {
+			max-height: 46rem;
+			object-position: 50% 0;
+		}
+		:where(.hero--map.hero--has-routes) .hero__panel {
+			--hero-lift: min(10.5rem, 13cqi);
+		}
+		/* With no label over them the routes share the column's whole height. */
+		:where(.hero--map.hero--has-routes) .hero__routes:where(:not(:has(> .hero__routes-label))) {
+			grid-template-rows: 1fr;
+			padding-block-start: var(--so-space-md);
+		}
+		.hero__route:where(.hero--map.hero--has-routes .hero__routes:not(:has(> .hero__routes-label)) *):where(:first-child) {
+			border-block-start: 0;
+		}
+		/* The title keeps its lines on its plate however much of the width the map takes. */
+		:where(.hero--map.hero--has-routes) .hero__heading:where(:not(.hero__heading--long)):where(:nth-child(n)) {
+			font-size: min(var(--hero-display), calc(5.1cqi * var(--hero-index-split) / 8));
+		}
+		:where(.hero--map.hero--has-routes) .hero__route-label:where(:nth-child(n)) {
+			font-size: calc(var(--so-text-h3-size) * 1.08);
+		}
+
 		/* Homes: an agent's window. The title, the copy and an index of the other homes stand in a narrow column; the home
 		   pictured takes the rest of the window, from the header to the fold, with its plate stepped out of the column. */
 		.hero__inner:where(.hero--layout-homes *) {
@@ -1505,6 +1574,10 @@
 				content: '';
 				inline-size: 100%;
 				aspect-ratio: 13 / 6;
+			}
+			.hero__media:where(.hero--map.hero--has-routes:not(.hero--no-image) *):where(:not(.hero__media--shaped))::before {
+				aspect-ratio: 7 / 5;
+				max-block-size: 46rem;
 			}
 			.hero__crop:where(.hero--layout-index.hero--has-routes:not(.hero--no-image) *) {
 				display: block;

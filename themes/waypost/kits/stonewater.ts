@@ -160,7 +160,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         // The largest home leads, cut out and drawn from above: the page says it sells homes before it says where. Its three
-        // neighbours are a choice away, all at one scale, and the building itself stands at the foot.
+        // neighbours are a choice away, all at one scale, and the building itself stands at the foot (first, on a phone).
         b.place('hero.plans', {
           eyebrow: '',
           heading: 'Limestone homes by the water',

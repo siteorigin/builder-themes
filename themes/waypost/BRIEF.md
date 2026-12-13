@@ -61,11 +61,11 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   full-height action that stays beside the menu on phones; a dark footer in one block whose columns hang from one rule.
 - `hero`: `hero.panorama`, a panorama meeting a solid title surface with no gap (never text on the photograph), which can
   carry the facts that decide a visit and a few linked routes, so each kit's first screen answers where, what, whether
-  it fits and what to do. Seven layouts: `panel-overlap` (the panel stepped over the picture's lower corner, for
+  it fits and what to do. Its layouts: `panel-overlap` (the panel stepped over the picture's lower corner, for
   detail pages), `panel-below` (the title stepping up over a long low picture), `panel-beside` (a full-height panel
   stepping over a tall picture), `index` (the routes as a full-height key column), `homes` (an agent's window: the title
   beside the picture over a row of large homes, each linked, with its price), `sheet` (a ledger of facts beside the picture over a title block, as on a
-  drawing sheet) and `sequence` (two pictures); each has its own phone composition. `hero.centered` is a start-aligned
+  drawing sheet), `sequence` (two pictures) and `map` (a drawn map seen whole, its routes numbered in a key beside it); each has its own phone composition. `hero.centered` is a start-aligned
   type-led opening; `hero.split` hangs copy from a rule beside a picture that runs to the page edge;
   `hero.screenshot` is a ruled introduction over a hairline plate.
 - `intro`: `intro.page`, a large title with the lead in a side rail, on a band of the scheme's introduction colour, so an
@@ -74,7 +74,8 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
 - `log`: `blog.posts` with the `log` layout, the newest update large beside its picture and the earlier ones as rows read down
   their dates. `storeys` stacks the updates with the first at the foot, as a building goes up; the `progress-log`
   archive layout opens a development's progress page with it.
-- `stay`: `stay.welcome`, a whole place introduced by its one house rule beside a cut-out drawing that hangs from the top of
+- `stay`: `stay.cutaway`, the whole house with its front wall away and each room named under it, walked through sideways on a
+  phone; `stay.welcome`, a whole place introduced by its one house rule beside a cut-out drawing that hangs from the top of
   the page. Hero `inside` opens an update on a picture taken within the work, where the list shows it from outside.
 - `facts`: `facts.band`, a ruled `<dl>` of three to five label-over-value facts, joined to the title surface above it.
 - `listing`: `listing.cards`, built to compare: a picture (or, for a home, its whole plan) with its status in words and a

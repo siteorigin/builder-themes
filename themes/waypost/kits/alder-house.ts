@@ -134,30 +134,36 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
     variation: 'countryside',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
+        // What only this house would say first: it is old, it leans, and somebody has seen to your chair.
         b.place('hero.panorama', {
           eyebrow: '',
-          heading: 'A quiet house beside the river',
+          heading: 'The floors slope a little',
           headingLevel: 'h1',
-          lead: 'A country-house hotel with fourteen rooms, a walled garden, and breakfast at a long oak table.',
-          image: sampleImage('alder-hero'),
+          lead: 'Alder House was a river-keeper’s home before it was a hotel. Fourteen rooms, a walled garden, and breakfast at a long oak table.',
+          image: sampleImage('alder-chair'),
           // The header's own action asks for dates on every screen, so the opening leads to what there is to choose.
           primaryLabel: 'See the rooms',
           primaryLink: pageLink('rooms'),
-          secondaryLabel: 'Find the house',
-          secondaryLink: pageLink('location'),
+          secondaryLabel: '',
+          secondaryLink: { type: 'none', target: '' },
           note: '',
           facts: []
-        // The whole front, from its chimneys to the door and the lawn, with nothing stepped over it.
-        }, { variant: { layout: 'panel-flush' } }),
+        }, { variant: { layout: 'inside' } }),
         listFrom(
           b,
           b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'From a small double in the old gatehouse to a two-room suite under the beams. Rates shown are illustrative.', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { tone: 'muted' } }),
           'rooms'
         ),
+        // The whole front, from its chimneys to the door and the lawn, with nothing stepped over it.
+        b.place('hero.panorama', {
+          eyebrow: '', heading: 'A quiet house beside the river', headingLevel: 'h2',
+          lead: 'It stands at the end of the lane, with the river on two sides.',
+          image: sampleImage('alder-hero'), primaryLabel: '', primaryLink: { type: 'none', target: '' }, secondaryLabel: 'Find the house', secondaryLink: pageLink('location'), note: '', facts: []
+        }, { variant: { layout: 'panel-flush' } }),
         b.place('content.media', {
           eyebrow: 'The house',
           heading: 'Slow mornings, long evenings, and a garden to walk in',
-          body: ['Alder House was a river-keeper’s home before it was a hotel. The walls are two feet thick, the floors slope a little, and every room looks out at something green.', 'There is a wood stove in the lounge, a long table in the breakfast room and a walled garden that is open all day.'],
+          body: ['The walls are two feet thick and the stairs creak. Every room looks out at something green.', 'There is a wood stove in the lounge, a long table in the breakfast room and a walled garden that is open all day.'],
           points: [{ text: 'Breakfast cooked to order, from half past seven' }, { text: 'Step-free from the car park to the Garden Room' }, { text: 'Dogs welcome in the Garden Room and the Gatehouse' }],
           image: sampleImage('alder-garden'),
           actionLabel: '',
