@@ -1,41 +1,43 @@
 {
 	"with-actions": {
 		"props": {
-			"primaryLabel": "Browse the programme",
+			"primaryLabel": "Join the garden team",
 			"primaryLink": {
-				"type": "url",
-				"target": "https://example.com/primary"
+				"type": "email",
+				"target": "hello@openhands.example"
 			},
-			"secondaryLabel": "Ask about a session",
+			"secondaryLabel": "How to get here",
 			"secondaryLink": {
 				"type": "url",
-				"target": "https://example.com/secondary"
+				"target": "https://example.org/visit"
 			},
 			"image": {
 				"assetId": "@media:charity-hero",
-				"alt": "A programme page showing this term’s sessions"
-			}
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
+			},
+			"fill": true,
+			"frameTitle": "Saturday at the hall"
 		}
 	},
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
-			"frameTitle": "Autumn programme, Tuesday to Saturday, with dates, rooms and who each session is for",
-			"caption": "The programme as it appears on this site: each session lists its date, its room, who it is for and whether you need to book.",
+			"heading": "Where Saturday’s harvest goes after the last basket is filled",
+			"lead": "We divide the vegetables at the hall. Some go home with the gardeners. The rest go to the kitchen next door, where the cooks plan Wednesday lunch around them.",
+			"frameTitle": "Millbrook Community Hall · The first autumn harvest after a summer of dry weather",
+			"caption": "The garden team sets aside carrots, kale and beetroot for Wednesday’s lunch. We put a spare basket near the garden gate for anyone passing.",
 			"primaryLabel": "Browse the programme",
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/primary"
 			},
-			"secondaryLabel": "Download the large-print version",
+			"secondaryLabel": "Find the accessible way into the hall",
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/secondary"
 			},
 			"image": {
 				"assetId": "@media:charity-hero",
-				"alt": "A programme page showing this term’s sessions"
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
 			}
 		}
 	},
@@ -53,33 +55,33 @@
 			},
 			"image": {
 				"assetId": "@media:charity-hero",
-				"alt": "A programme page showing this term’s sessions"
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
 			}
 		},
 		"variants": {
-			"layout": "centered",
+			"layout": "stacked",
 			"frame": "plain"
 		}
 	},
 	"inverse-long": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
-			"frameTitle": "Autumn programme, Tuesday to Saturday, with dates, rooms and who each session is for",
-			"caption": "The programme as it appears on this site: each session lists its date, its room, who it is for and whether you need to book.",
+			"heading": "Where Saturday’s harvest goes after the last basket is filled",
+			"lead": "We divide the vegetables at the hall. Some go home with the gardeners. The rest go to the kitchen next door, where the cooks plan Wednesday lunch around them.",
+			"frameTitle": "Millbrook Community Hall · The first autumn harvest after a summer of dry weather",
+			"caption": "The garden team sets aside carrots, kale and beetroot for Wednesday’s lunch. We put a spare basket near the garden gate for anyone passing.",
 			"primaryLabel": "Browse the programme",
 			"primaryLink": {
 				"type": "url",
 				"target": "https://example.com/primary"
 			},
-			"secondaryLabel": "Download the large-print version",
+			"secondaryLabel": "Find the accessible way into the hall",
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/secondary"
 			},
 			"image": {
 				"assetId": "@media:charity-hero",
-				"alt": "A programme page showing this term’s sessions"
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
 			}
 		},
 		"variants": {
@@ -97,8 +99,12 @@
 		"props": {
 			"image": {
 				"assetId": "@media:charity-portrait",
-				"alt": "A tall page: the volunteer rota, one row per session"
-			}
+				"alt": "Mara Ellison, the volunteer coordinator, in the community garden"
+			},
+			"frameTitle": "Meet the team",
+			"caption": "Mara organises the rota for Saturday mornings.",
+			"heading": "Meet the gardeners",
+			"lead": "Mara will show you where we keep the tools and introduce you to the team."
 		}
 	},
 	"link-cleared": {
@@ -115,7 +121,7 @@
 			},
 			"image": {
 				"assetId": "@media:charity-hero",
-				"alt": "A programme page showing this term’s sessions"
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
 			}
 		}
 	},
@@ -152,7 +158,7 @@
 			},
 			"image": {
 				"assetId": "@media:charity-hero",
-				"alt": "A programme page showing this term’s sessions"
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
 			}
 		},
 		"overrides": {
@@ -182,11 +188,11 @@
 			},
 			"image": {
 				"assetId": "@media:charity-hero",
-				"alt": "A programme page showing this term’s sessions"
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
 			}
 		},
 		"variants": {
-			"layout": "centered",
+			"layout": "stacked",
 			"frame": "plain"
 		},
 		"overrides": {
@@ -199,6 +205,158 @@
 				"base": {
 					"maxWidth": "220px"
 				}
+			}
+		}
+	},
+	"centred-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
+			},
+			"primaryLabel": "Join the garden team",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "How to get here",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"frame": "plain"
+		}
+	},
+	"filled-window": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
+			},
+			"fill": true,
+			"primaryLabel": "Join the garden team",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "How to get here",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"whole-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
+			},
+			"fill": false
+		},
+		"variants": {
+			"layout": "stacked",
+			"frame": "plain",
+			"tone": "muted"
+		}
+	},
+	"rtl-window": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "أربعة جيران يتقاسمون الخضار في القاعة"
+			},
+			"frameTitle": "قاعة الحي",
+			"caption": "حصاد صباح السبت",
+			"eyebrow": "كل أسبوع",
+			"heading": "من الحديقة إلى المائدة",
+			"lead": "نجمع الخضار في الحديقة صباح السبت ونحضّر الغداء معاً يوم الأربعاء.",
+			"primaryLabel": "شارك معنا",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "الطريق إلى القاعة",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "inverse"
+		}
+	},
+	"zoomed-photo": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
+			},
+			"fill": true
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"scale": 1.2,
+					"objectPosition": "50% 75%"
+				}
+			},
+			"frameTitle": {
+				"base": {
+					"textStyle": {
+						"token": "text.h3"
+					}
+				}
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"photo-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": "",
+			"frameTitle": "",
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "Four neighbours sharing carrots, kale and beetroot at a table in the hall"
+			}
+		}
+	},
+	"copy-only": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"primaryLabel": "Join the garden team",
+			"primaryLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"secondaryLabel": "How to get here",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.org/visit"
+			}
+		}
+	},
+	"no-image": {
+		"props": {
+			"frameTitle": "Hidden frame",
+			"caption": "This line belongs to an absent picture.",
+			"image": {
+				"assetId": null,
+				"alt": "The old view"
 			}
 		}
 	}

@@ -1,28 +1,26 @@
 <script>
 	/**
-	 * Framed-view hero. The strong move: the page's statement above, and below it one real view of what a visitor
-	 * will use (a programme page, a sign-up form, a timetable) in a ruled frame with its own title and a caption that
-	 * says what it shows. The introduction is the heading beside its copy and actions from desktop up (split) or one
-	 * start-aligned column (stacked); the window frame adds a title row, the plain frame is the picture alone. With
-	 * no picture there is nothing to frame, so the section is the introduction alone.
+	 * A framed image at page width. The window shows an entire document by default. A plain frame
+	 * fills with a photograph unless the author opts out. Only the picture zooms inside its frame.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'This term',
-		heading = 'Every session on one page',
+		eyebrow = 'Saturday mornings',
+		heading = 'From the garden to the table',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'Dates, rooms and who each session is for, so you can plan the week.',
+		lead = 'We meet at the raised beds at ten. By lunchtime the first baskets are on their way to the hall.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		frameTitle = 'Autumn programme',
-		caption = 'The autumn programme as it appears on this site.',
+		fill = false,
+		frameTitle = 'Millbrook Community Hall',
+		caption = 'The garden team shares out the morning’s harvest.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
@@ -95,11 +93,13 @@
 		{/if}
 		{#if pictured}
 			<figure class={['hero__figure', so_o?.figure]}>
-				<div class={['hero__frame', so_o?.frame]}>
+				<div class={['hero__frame', fill && 'hero__frame--filled', so_o?.frame]}>
 					{#if variant_frame === 'window' && has(frameTitle)}
-						<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+						<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
 					{/if}
-					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
+					<div class="hero__viewport">
+						<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
+					</div>
 				</div>
 				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 			</figure>
@@ -114,6 +114,7 @@
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
+		overflow-wrap: anywhere;
 		/* The opening ground of the look, as under the board. */
 		background: var(--so-color-opening, var(--so-color-background));
 		color: var(--so-color-on-opening, var(--so-color-text));
@@ -211,6 +212,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
+		max-width: 100%;
 		gap: var(--so-space-xs) var(--so-space-lg);
 		width: 100%;
 	}
@@ -222,7 +224,8 @@
 		align-self: start;
 		width: auto;
 		min-height: 44px;
-		padding-block: 0.8em;
+		max-width: 100%;
+		padding-block: var(--so-space-sm);
 		color: var(--so-surface-ink, var(--so-color-brand));
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
@@ -235,7 +238,7 @@
 		display: inline-block;
 		content: '→';
 		content: '→' / '';
-		margin-inline-start: 0.4em;
+		margin-inline-start: var(--so-space-xs);
 	}
 	:where(.hero__actions) :global(.hero__route:where(:dir(rtl)))::after {
 		content: '←';
@@ -263,7 +266,8 @@
 		display: flex;
 		flex-direction: column;
 		border: 1px solid var(--so-color-border);
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-board, var(--so-radius-md));
+		overflow: clip;
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
@@ -286,29 +290,22 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
-	/* The Image part: a wide screen's shape, 16:9, filling the frame's width. The whole view fits inside it, never
-	   cropped, so a tall page (a timetable, a form) keeps every row, on the panel's own surface either side; inside
-	   the window frame its top corners are square under the title row, the bottom ones nested in the frame's. */
-	:where(.hero__frame) :global(.hero__media) {
+	/* Clipping below the heading keeps a zoomed picture out of both lines of type. */
+	.hero__viewport {
+		overflow: clip;
+	}
+	:where(.hero__viewport) :global(.hero__media) {
+		display: block;
 		width: 100%;
 		height: auto;
 		aspect-ratio: 16 / 9;
 		object-fit: contain;
-		border-radius: calc(var(--so-radius-md) - 1px);
 	}
-	:where(.hero--frame-window .hero__frame) :global(.hero__media) {
-		border-start-start-radius: 0;
-		border-start-end-radius: 0;
+	:where(.hero__frame--filled .hero__viewport) :global(.hero__media) {
+		object-fit: cover;
 	}
-	/* The plain frame is the picture alone, on a hairline of its own. */
 	:where(.hero--frame-plain) .hero__frame {
-		border: 0;
-		background: none;
-	}
-	:where(.hero--frame-plain .hero__frame) :global(.hero__media) {
-		border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-		border-radius: var(--so-radius-md);
-		/* A faint panel behind a picture that does not fill the shape, so the space beside it reads as the frame. */
+		border-color: color-mix(in srgb, currentColor 12%, transparent);
 		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 
@@ -325,8 +322,26 @@
 	}
 
 	/* Stacked: one start-aligned column held to a reading measure. */
+	:where(.hero--layout-stacked) .hero__intro {
+		max-width: 52rem;
+	}
+
 	:where(.hero--layout-centered) .hero__intro {
 		max-width: 52rem;
+		margin-inline: auto;
+		text-align: center;
+		text-wrap: balance;
+	}
+	:where(.hero--layout-centered) .hero__title,
+	:where(.hero--layout-centered) .hero__copy {
+		align-items: center;
+	}
+	:where(.hero--layout-centered) .hero__actions {
+		justify-content: center;
+	}
+	:where(.hero--layout-centered .hero__actions) :global(.hero__route) {
+		align-self: center;
+		text-align: center;
 	}
 
 	@media (min-width: 600px) {
@@ -345,7 +360,7 @@
 	}
 
 	@media (min-width: 1024px) {
-		:where(.hero:not(.hero--layout-centered)) .hero__intro {
+		:where(.hero--layout-default) .hero__intro {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			--hero-line: calc(var(--hero-span) + 1);
@@ -354,19 +369,19 @@
 			align-items: end;
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.hero:not(.hero--layout-centered)) .hero__title {
+		:where(.hero--layout-default) .hero__title {
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
 		}
-		:where(.hero:not(.hero--layout-centered)) .hero__copy {
+		:where(.hero--layout-default) .hero__copy {
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
 		}
 		/* With no heading beside it, the copy keeps the page's start edge rather than a column of its own. */
-		:where(.hero:not(.hero--layout-centered)) .hero__copy:where(:only-child) {
+		:where(.hero--layout-default) .hero__copy:where(:only-child) {
 			grid-column: 1 / -1;
 		}
-		:where(.hero:not(.hero--layout-centered)) .hero__title:where(:only-child) {
+		:where(.hero--layout-default) .hero__title:where(:only-child) {
 			grid-column: 1 / -1;
 		}
 	}
