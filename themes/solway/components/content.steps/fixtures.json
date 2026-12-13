@@ -342,44 +342,44 @@
 			"steps": [
 				{
 					"id": "item-1",
-					"title": "A comprehensive first assessment with a full history, movement testing and a written plan",
-					"description": "A longer passage that runs to several sentences, to show how a stage holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap as they should, and nothing is clipped on a phone.",
-					"note": "Bring any referral letters, scan results or reports, and wear loose clothing you can move in comfortably."
+					"title": "Tell us what you’d like to get back to, from a walk to the shops to a weekend on the hills",
+					"description": "Perhaps your usual walk has started to feel too far, or you’d like to get back to a favourite route. We’ll talk through a typical day and what’s changed for you, with plenty of time for your questions.",
+					"note": "Bring any letters or reports that would help us understand your story."
 				},
 				{
 					"id": "item-2",
 					"icon": "",
-					"title": "A comprehensive first assessment with a full history, movement testing and a written plan",
-					"description": "A longer passage that runs to several sentences, to show how a stage holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap as they should, and nothing is clipped on a phone.",
-					"note": "Bring any referral letters, scan results or reports, and wear loose clothing you can move in comfortably."
+					"title": "Take a closer look at the movements you use every day, at home and at work",
+					"description": "We might ask you to show us how you sit down or stand up, or how you reach for something on a shelf. We’ll explain what we’re looking at first. If you’d prefer to skip anything, just tell us.",
+					"note": "There is a private space to change into something comfortable."
 				},
 				{
 					"id": "item-3",
 					"icon": "",
-					"title": "Stage 3",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Bring a list of any medicines you take."
+					"title": "Talk through what we noticed",
+					"description": "We’ll take the time to explain it in your own words and ours.",
+					"note": "Ask us to write anything down."
 				},
 				{
 					"id": "item-4",
 					"icon": "",
-					"title": "Stage 4",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour."
+					"title": "Try a movement together",
+					"description": "We practise in the room and check what space you have at home.",
+					"note": "There’s no need to buy equipment."
 				},
 				{
 					"id": "item-5",
 					"icon": "",
-					"title": "Stage 5",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Bring a list of any medicines you take."
+					"title": "Choose a first step",
+					"description": "Take home a short written plan, with a drawing if that helps.",
+					"note": "Keep it somewhere handy."
 				},
 				{
 					"id": "item-6",
 					"icon": "",
-					"title": "Stage 6",
-					"description": "Say what happens at this step, in a sentence or two.",
-					"note": "Allow about an hour."
+					"title": "Agree when to check in",
+					"description": "We can agree a return visit or leave things open for you to call us.",
+					"note": "Allow an hour in total."
 				}
 			],
 			"actionStyle": "primary"
@@ -696,5 +696,538 @@
 				}
 			}
 		}
+	},
+	"opening": {
+		"props": {
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "Before you come",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply within a working day to agree a time and tell you who you will see.",
+					"note": "Bring referral letters, scan reports and a list of your medicines. Tell us about any access needs when you ask."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"when": "On the day",
+					"title": "Arrive and settle in",
+					"description": "Come a few minutes early. There is a quiet waiting area and a private space to change if you need one.",
+					"note": "Wear clothes you can move in comfortably."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"when": "In the room",
+					"title": "Talk, then a gentle look",
+					"description": "We ask what has been happening and what you would like to be able to do, then look at how you move, explaining each step first.",
+					"note": "You can stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"when": "Before you leave",
+					"title": "Agree what comes next",
+					"description": "We explain what we found in plain words and agree a plan with you, with any exercises written down to take home.",
+					"note": ""
+				}
+			],
+			"actionStyle": "primary",
+			"eyebrow": "Getting here"
+		},
+		"variants": {
+			"tone": "opening"
+		}
+	},
+	"one": {
+		"props": {
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "Before you come",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply within a working day to agree a time and tell you who you will see.",
+					"note": "Bring referral letters, scan reports and a list of your medicines. Tell us about any access needs when you ask."
+				}
+			],
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "inverse"
+		}
+	},
+	"two-across": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply within a working day to agree a time and tell you who you will see.",
+					"note": "Bring referral letters, scan reports and a list of your medicines. Tell us about any access needs when you ask."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"when": "",
+					"title": "Arrive and settle in",
+					"description": "Come a few minutes early. There is a quiet waiting area and a private space to change if you need one.",
+					"note": "Wear clothes you can move in comfortably."
+				}
+			]
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "opening",
+			"notes": "plain"
+		}
+	},
+	"six-across": {
+		"props": {
+			"actionLabel": "Book a first appointment, and we will send you everything you need to know in advance",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Tell us what you’d like to get back to, from a walk to the shops to a weekend on the hills",
+					"description": "Perhaps your usual walk has started to feel too far, or you’d like to get back to a favourite route. We’ll talk through a typical day and what’s changed for you, with plenty of time for your questions.",
+					"note": "Bring any letters or reports that would help us understand your story."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Take a closer look at the movements you use every day, at home and at work",
+					"description": "We might ask you to show us how you sit down or stand up, or how you reach for something on a shelf. We’ll explain what we’re looking at first. If you’d prefer to skip anything, just tell us.",
+					"note": "There is a private space to change into something comfortable."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Talk through what we noticed",
+					"description": "We’ll take the time to explain it in your own words and ours.",
+					"note": "Ask us to write anything down."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Try a movement together",
+					"description": "We practise in the room and check what space you have at home.",
+					"note": "There’s no need to buy equipment."
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"title": "Choose a first step",
+					"description": "Take home a short written plan, with a drawing if that helps.",
+					"note": "Keep it somewhere handy."
+				},
+				{
+					"id": "item-6",
+					"icon": "",
+					"title": "Agree when to check in",
+					"description": "We can agree a return visit or leave things open for you to call us.",
+					"note": "Allow an hour in total."
+				}
+			],
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "inverse"
+		}
+	},
+	"no-note-label": {
+		"props": {
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "Before you come",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply within a working day to agree a time and tell you who you will see.",
+					"note": "Bring referral letters, scan reports and a list of your medicines. Tell us about any access needs when you ask."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"when": "On the day",
+					"title": "Arrive and settle in",
+					"description": "Come a few minutes early. There is a quiet waiting area and a private space to change if you need one.",
+					"note": "Wear clothes you can move in comfortably."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"when": "In the room",
+					"title": "Talk, then a gentle look",
+					"description": "We ask what has been happening and what you would like to be able to do, then look at how you move, explaining each step first.",
+					"note": "You can stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"when": "Before you leave",
+					"title": "Agree what comes next",
+					"description": "We explain what we found in plain words and agree a plan with you, with any exercises written down to take home.",
+					"note": ""
+				}
+			],
+			"actionStyle": "primary",
+			"noteLabel": ""
+		},
+		"variants": {
+			"notes": "plain",
+			"tone": "opening"
+		}
+	},
+	"no-link": {
+		"props": {
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "Before you come",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply within a working day to agree a time and tell you who you will see.",
+					"note": "Bring referral letters, scan reports and a list of your medicines. Tell us about any access needs when you ask."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"when": "On the day",
+					"title": "Arrive and settle in",
+					"description": "Come a few minutes early. There is a quiet waiting area and a private space to change if you need one.",
+					"note": "Wear clothes you can move in comfortably."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"when": "In the room",
+					"title": "Talk, then a gentle look",
+					"description": "We ask what has been happening and what you would like to be able to do, then look at how you move, explaining each step first.",
+					"note": "You can stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"when": "Before you leave",
+					"title": "Agree what comes next",
+					"description": "We explain what we found in plain words and agree a plan with you, with any exercises written down to take home.",
+					"note": ""
+				}
+			],
+			"actionStyle": "primary"
+		}
+	},
+	"long-button": {
+		"props": {
+			"actionLabel": "Arrange a convenient time for a conversation about visiting the practice",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "Before you come",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply within a working day to agree a time and tell you who you will see.",
+					"note": "Bring referral letters, scan reports and a list of your medicines. Tell us about any access needs when you ask."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"when": "On the day",
+					"title": "Arrive and settle in",
+					"description": "Come a few minutes early. There is a quiet waiting area and a private space to change if you need one.",
+					"note": "Wear clothes you can move in comfortably."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"when": "In the room",
+					"title": "Talk, then a gentle look",
+					"description": "We ask what has been happening and what you would like to be able to do, then look at how you move, explaining each step first.",
+					"note": "You can stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"when": "Before you leave",
+					"title": "Agree what comes next",
+					"description": "We explain what we found in plain words and agree a plan with you, with any exercises written down to take home.",
+					"note": ""
+				}
+			],
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "split"
+		}
+	},
+	"note-only": {
+		"props": {
+			"steps": [
+				{
+					"id": "a",
+					"title": "",
+					"note": "Leave a few minutes to fill in a form.",
+					"description": "",
+					"when": "",
+					"icon": ""
+				}
+			]
+		}
+	},
+	"small": {
+		"props": {
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "Before you come",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply within a working day to agree a time and tell you who you will see.",
+					"note": "Bring referral letters, scan reports and a list of your medicines. Tell us about any access needs when you ask."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"when": "On the day",
+					"title": "Arrive and settle in",
+					"description": "Come a few minutes early. There is a quiet waiting area and a private space to change if you need one.",
+					"note": "Wear clothes you can move in comfortably."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"when": "In the room",
+					"title": "Talk, then a gentle look",
+					"description": "We ask what has been happening and what you would like to be able to do, then look at how you move, explaining each step first.",
+					"note": "You can stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"when": "Before you leave",
+					"title": "Agree what comes next",
+					"description": "We explain what we found in plain words and agree a plan with you, with any exercises written down to take home.",
+					"note": ""
+				}
+			],
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "row"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:markerSize": 2
+				}
+			}
+		}
+	},
+	"large": {
+		"props": {
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "Before you come",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply within a working day to agree a time and tell you who you will see.",
+					"note": "Bring referral letters, scan reports and a list of your medicines. Tell us about any access needs when you ask."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"when": "On the day",
+					"title": "Arrive and settle in",
+					"description": "Come a few minutes early. There is a quiet waiting area and a private space to change if you need one.",
+					"note": "Wear clothes you can move in comfortably."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"when": "In the room",
+					"title": "Talk, then a gentle look",
+					"description": "We ask what has been happening and what you would like to be able to do, then look at how you move, explaining each step first.",
+					"note": "You can stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"when": "Before you leave",
+					"title": "Agree what comes next",
+					"description": "We explain what we found in plain words and agree a plan with you, with any exercises written down to take home.",
+					"note": ""
+				}
+			],
+			"actionStyle": "primary",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:markerSize": 3.5
+				}
+			}
+		}
+	},
+	"narrow": {
+		"props": {
+			"actionLabel": "Book a first appointment, and we will send you everything you need to know in advance",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Tell us what you’d like to get back to, from a walk to the shops to a weekend on the hills",
+					"description": "Perhaps your usual walk has started to feel too far, or you’d like to get back to a favourite route. We’ll talk through a typical day and what’s changed for you, with plenty of time for your questions.",
+					"note": "Bring any letters or reports that would help us understand your story."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"title": "Take a closer look at the movements you use every day, at home and at work",
+					"description": "We might ask you to show us how you sit down or stand up, or how you reach for something on a shelf. We’ll explain what we’re looking at first. If you’d prefer to skip anything, just tell us.",
+					"note": "There is a private space to change into something comfortable."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"title": "Talk through what we noticed",
+					"description": "We’ll take the time to explain it in your own words and ours.",
+					"note": "Ask us to write anything down."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"title": "Try a movement together",
+					"description": "We practise in the room and check what space you have at home.",
+					"note": "There’s no need to buy equipment."
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"title": "Choose a first step",
+					"description": "Take home a short written plan, with a drawing if that helps.",
+					"note": "Keep it somewhere handy."
+				},
+				{
+					"id": "item-6",
+					"icon": "",
+					"title": "Agree when to check in",
+					"description": "We can agree a return visit or leave things open for you to call us.",
+					"note": "Allow an hour in total."
+				}
+			],
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "opening"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "24rem",
+					"var:markerSize": 3.5
+				}
+			}
+		}
+	},
+	"rtl-row": {
+		"props": {
+			"heading": "ما تتوقعه في زيارتك الأولى",
+			"lead": "معرفة ما سيحدث تجعل الزيارة الأولى أسهل.",
+			"actionLabel": "احجز موعدًا",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "قبل أن تأتي",
+					"title": "أخبرنا بما حدث",
+					"description": "نبدأ بحديث عما أتى بك، وما جربته من قبل، وما تود أن تعود إلى فعله.",
+					"note": "أحضر أي تقارير لديك."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"when": "في الغرفة",
+					"title": "نظرة لطيفة على حركتك",
+					"description": "نراقب كيف تقف وتنحني وتمشي، ونفحص المنطقة التي تزعجك، ونشرح كل خطوة قبل أن نبدأ.",
+					"note": "الجلسة من 9:00 – 10:00 صباحًا."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"when": "قبل أن تغادر",
+					"title": "نتفق على خطة",
+					"description": "نشرح ما وجدناه بكلمات بسيطة، ونقترح ما نفعله بعد ذلك، والقرار لك.",
+					"note": "خصص نحو ساعة."
+				}
+			],
+			"noteLabel": "من المفيد أن تعرف",
+			"actionStyle": "primary"
+		},
+		"variants": {
+			"layout": "row",
+			"tone": "opening",
+			"notes": "plain"
+		},
+		"lang": "ar"
 	}
 }
