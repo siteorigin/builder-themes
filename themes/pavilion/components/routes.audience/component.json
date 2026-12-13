@@ -2,7 +2,7 @@
 	"componentId": "routes.audience",
 	"contractVersion": 1,
 	"name": "Audience routes",
-	"description": "Two to four routes for different visitors (families, volunteers, supporters), set in one ruled panel: a label for who it is for, a title, one sentence and an arrow. Each route is a single link. The Week layout lists up to seven regular routes as a timetable, each row led by its day and time. The Pictures layout gives each route a tall photograph over its title set large, the three joined edge to edge.",
+	"description": "Give each visitor a way in. Show up to seven routes as a panel, rows, a weekly timetable, pictures or drawings. Each route can link to a page, an entry or an outside service.",
 	"category": "content",
 	"tags": [
 		"routes",
@@ -64,7 +64,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose the route that fits you. Each one says what happens next.",
+			"default": "Visit the hall, lend a hand at a session or help pay for the next one.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -72,7 +72,7 @@
 			"type": "list",
 			"label": "Routes",
 			"itemLabel": "Route",
-			"min": 2,
+			"min": 1,
 			"max": 7,
 			"titleField": "title",
 			"sampleDefault": true,
@@ -80,8 +80,7 @@
 				"audience": {
 					"type": "string",
 					"label": "Who it is for",
-					"default": "For everyone",
-					"sampleDefault": true
+					"default": ""
 				},
 				"title": {
 					"type": "string",
@@ -110,9 +109,8 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "One sentence on what this route offers and what happens next.",
-					"multiline": true,
-					"sampleDefault": true
+					"default": "",
+					"multiline": true
 				},
 				"image": {
 					"type": "image",
@@ -121,7 +119,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "Shown by the Pictures layout, over the route's words."
+					"description": "Shown in Pictures. Keep the subject near the middle so it stays in view on a narrow screen."
 				},
 				"drawing": {
 					"type": "enum",
@@ -145,7 +143,7 @@
 							"label": "Pencil and paper"
 						}
 					],
-					"description": "Shown by the Things to pick up layout, over the route's words."
+					"description": "Used in Things to pick up, or in place of a missing picture when you choose Draw the object."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -169,7 +167,7 @@
 					"id": "item-1",
 					"audience": "For families",
 					"title": "Start with a visit",
-					"description": "See the rooms, meet the people who run them and ask anything you need to before you decide.",
+					"description": "Come to the hall on Wednesday, meet the volunteers and stay for lunch.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -181,7 +179,7 @@
 					"id": "item-2",
 					"audience": "For volunteers",
 					"title": "Give a few hours",
-					"description": "Pick a regular slot or a one-off event. We explain the job and a named person looks after you from day one.",
+					"description": "Help at the table, the repair bench or the garden. A regular volunteer will work alongside you.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
@@ -193,13 +191,60 @@
 					"id": "item-3",
 					"audience": "For supporters",
 					"title": "Help us keep going",
-					"description": "Find out how gifts, small and large, are used, and the other ways to take part that cost nothing.",
+					"description": "See what a bag of seed, a box of spare parts or a week’s groceries costs.",
 					"linkLabel": "",
 					"link": {
 						"type": "none",
 						"target": ""
 					},
 					"drawing": "towel"
+				}
+			]
+		},
+		"missingPicture": {
+			"type": "enum",
+			"label": "Without a picture",
+			"default": "text",
+			"options": [
+				{
+					"value": "text",
+					"label": "Use the full width for text"
+				},
+				{
+					"value": "drawing",
+					"label": "Draw the object"
+				}
+			],
+			"description": "Choose a drawing for each route that has no picture.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "pictures"
+					}
+				}
+			]
+		},
+		"pairRoutes": {
+			"type": "boolean",
+			"label": "Keep routes in pairs",
+			"default": false,
+			"description": "Use up to two columns for longer descriptions. A final unpaired route fills its row.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "week"
+					}
 				}
 			]
 		}
@@ -217,6 +262,22 @@
 		"items.linkLabel",
 		"items.image"
 	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"list",
+					"route",
+					"routeAction"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -421,6 +482,14 @@
 				"paddingInline"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -445,8 +514,7 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius",
-				"columns"
+				"radius"
 			],
 			"variables": {
 				"phonePictureShare": {
@@ -551,7 +619,7 @@
 		},
 		"routeFrame": {
 			"nodeId": "routeFrame",
-			"label": "Picture frame",
+			"label": "Picture or drawing frame",
 			"styleControls": [
 				"minHeight"
 			],
@@ -561,8 +629,11 @@
 			"nodeId": "routeImage",
 			"label": "Picture",
 			"styleControls": [
-				"objectFit",
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		}
@@ -588,7 +659,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -653,5 +724,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"routeImage"
 	]
 }

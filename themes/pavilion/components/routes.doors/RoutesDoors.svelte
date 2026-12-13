@@ -265,6 +265,12 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
+	:where(.doors__title) :global(.doors__link) {
+		display: inline-block;
+		min-width: min(44px, 100%);
+		max-width: 100%;
+		margin-block: min(0px, (1lh - 46px) / 2);
+	}
 	/* The whole door is its link. */
 	:where(.doors__step) :global(.doors__link) {
 		color: inherit;

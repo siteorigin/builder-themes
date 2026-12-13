@@ -1881,5 +1881,1168 @@
 			"tone": "opening",
 			"layout": "week"
 		}
+	},
+	"one-route": {
+		"props": {
+			"heading": "Visit the garden",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				}
+			]
+		}
+	},
+	"no-audience": {
+		"props": {
+			"heading": "Give an afternoon",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"audience": "",
+					"title": "Cook",
+					"day": "Wednesday",
+					"schedule": "12:00 to 14:00",
+					"description": "Make lunch and serve it.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": "Four people sorting vegetables"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "c",
+					"audience": "",
+					"title": "Mend",
+					"day": "Thursday",
+					"schedule": "18:00 to 20:30",
+					"description": "Fix what people bring in.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands repairing a toaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"one-picture": {
+		"props": {
+			"heading": "Lend a hand",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pictures"
+		},
+		"overrides": {}
+	},
+	"mixed-pictures": {
+		"props": {
+			"heading": "Lend a hand",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"audience": "",
+					"title": "Cook",
+					"day": "Wednesday",
+					"schedule": "12:00 to 14:00",
+					"description": "Make lunch and serve it. Leave the washing up to the next team.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"audience": "",
+					"title": "Mend",
+					"day": "Thursday",
+					"schedule": "18:00 to 20:30",
+					"description": "Fix what people bring in.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands repairing a toaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pictures"
+		},
+		"overrides": {}
+	},
+	"mixed-objects": {
+		"props": {
+			"heading": "Lend a hand",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"audience": "",
+					"title": "Cook",
+					"day": "Wednesday",
+					"schedule": "12:00 to 14:00",
+					"description": "Make lunch and serve it. Leave the washing up to the next team.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"audience": "",
+					"title": "Mend",
+					"day": "Thursday",
+					"schedule": "18:00 to 20:30",
+					"description": "Fix what people bring in.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands repairing a toaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			],
+			"missingPicture": "drawing"
+		},
+		"variants": {
+			"layout": "pictures"
+		},
+		"overrides": {}
+	},
+	"five-pictures": {
+		"props": {
+			"heading": "Lend a hand",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"audience": "",
+					"title": "Cook",
+					"day": "Wednesday",
+					"schedule": "12:00 to 14:00",
+					"description": "Make lunch and serve it.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": "Four people sorting vegetables"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "c",
+					"audience": "",
+					"title": "Mend",
+					"day": "Thursday",
+					"schedule": "18:00 to 20:30",
+					"description": "Fix what people bring in.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands repairing a toaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Host",
+					"day": "Wednesday",
+					"description": "Help a new neighbour find a seat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/host"
+					},
+					"drawing": "chair"
+				},
+				{
+					"id": "e",
+					"title": "Collect",
+					"description": "Bring vegetables to the hall.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two people passing a wooden crate of vegetables"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/collect"
+					}
+				}
+			],
+			"missingPicture": "drawing"
+		},
+		"variants": {
+			"layout": "pictures"
+		},
+		"overrides": {}
+	},
+	"seven-pictures": {
+		"props": {
+			"heading": "Lend a hand",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"audience": "",
+					"title": "Cook",
+					"day": "Wednesday",
+					"schedule": "12:00 to 14:00",
+					"description": "Make lunch and serve it.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": "Four people sorting vegetables"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "c",
+					"audience": "",
+					"title": "Mend",
+					"day": "Thursday",
+					"schedule": "18:00 to 20:30",
+					"description": "Fix what people bring in.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands repairing a toaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Host",
+					"day": "Wednesday",
+					"description": "Help a new neighbour find a seat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/host"
+					},
+					"drawing": "chair"
+				},
+				{
+					"id": "e",
+					"title": "Collect",
+					"description": "Bring vegetables to the hall.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two people passing a wooden crate of vegetables"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/collect"
+					}
+				},
+				{
+					"id": "f",
+					"title": "Wash up",
+					"day": "Wednesday",
+					"description": "Join the team at the sink.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/kitchen"
+					},
+					"drawing": "towel"
+				},
+				{
+					"id": "g",
+					"title": "Count",
+					"day": "Thursday",
+					"description": "Count supplies before we open.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/supplies"
+					},
+					"drawing": "pencil"
+				}
+			],
+			"missingPicture": "drawing"
+		},
+		"variants": {
+			"layout": "pictures"
+		},
+		"overrides": {}
+	},
+	"zoom": {
+		"props": {
+			"heading": "Lend a hand",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"audience": "",
+					"title": "Cook",
+					"day": "Wednesday",
+					"schedule": "12:00 to 14:00",
+					"description": "Make lunch and serve it.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": "Four people sorting vegetables"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "c",
+					"audience": "",
+					"title": "Mend",
+					"day": "Thursday",
+					"schedule": "18:00 to 20:30",
+					"description": "Fix what people bring in.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands repairing a toaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pictures"
+		},
+		"overrides": {
+			"routeImage": {
+				"base": {
+					"scale": 1.25,
+					"objectPosition": "75% 35%"
+				}
+			}
+		}
+	},
+	"partial": {
+		"props": {
+			"heading": "Visit the garden",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "xx",
+					"title": " ",
+					"description": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/no-link"
+					}
+				},
+				{
+					"id": "yy",
+					"title": "",
+					"description": "Share a lunch with us.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/meal"
+					}
+				},
+				{
+					"id": "zz",
+					"title": "",
+					"linkLabel": "Ask us first",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/ask"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "week"
+		}
+	},
+	"clear-week": {
+		"props": {
+			"heading": "Only the introduction",
+			"lead": "",
+			"items": [
+				{
+					"id": "1",
+					"title": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/visit"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "week"
+		}
+	},
+	"long-week": {
+		"props": {
+			"heading": "The week",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Sundays",
+					"schedule": "Every weekday from 10:30–11:45 and after school until 17:00",
+					"audience": "Families fitting in a visit between lunch and the end of the school day",
+					"title": "Weekly gathering",
+					"description": "A welcome at the door, a shared time together, then tea.",
+					"joining": "Book the room by Friday morning to give us time to make space.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "First and third Mondays",
+					"schedule": "7:30 to 9:00 pm",
+					"audience": "For adults",
+					"title": "Conversation circle",
+					"description": "An evening of talking things through, around a theme the group chooses.",
+					"joining": "Just come along",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Thursdays",
+					"schedule": "12:00 to 1:30 pm",
+					"audience": "For older neighbours",
+					"title": "Friendship lunch",
+					"description": "A cooked lunch and company, for anyone who would like a table to join.",
+					"joining": "Ask first, so we can plan the meal",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Saturdays",
+					"schedule": "Mornings, by arrangement",
+					"audience": "For anyone",
+					"title": "A route with no link and a long title that runs onto a second line",
+					"description": "A row without a link still shows, as text.",
+					"joining": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "week",
+			"tone": "opening"
+		}
+	},
+	"rtl-panel": {
+		"lang": "ar",
+		"props": {
+			"heading": "هذا الأسبوع في القاعة",
+			"lead": "اختر النشاط المناسب لك.",
+			"items": [
+				{
+					"id": "plant",
+					"audience": "لجميع الأعمار",
+					"title": "زراعة الخضروات",
+					"day": "السبت",
+					"schedule": "10:00–13:00",
+					"description": "شارك في زراعة الخضروات في الحديقة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/planting"
+					},
+					"joining": "الدخول مجاني",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "متطوعون يزرعون الخضروات"
+					}
+				},
+				{
+					"id": "lunch",
+					"title": "الغداء معاً",
+					"day": "الأربعاء",
+					"schedule": "12:00–14:00",
+					"description": "نجلس حول مائدة طويلة في القاعة.",
+					"linkLabel": "شاركنا الغداء",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/eat"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "mend",
+					"title": "تعلّم الإصلاح",
+					"day": "الخميس",
+					"schedule": "18:00–20:30",
+					"description": "أحضر شيئاً لإصلاحه.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/mend"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "محمصة خبز على الطاولة"
+					}
+				}
+			],
+			"missingPicture": "drawing"
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "opening"
+		}
+	},
+	"rtl-week": {
+		"lang": "ar",
+		"props": {
+			"heading": "هذا الأسبوع في القاعة",
+			"lead": "اختر النشاط المناسب لك.",
+			"items": [
+				{
+					"id": "plant",
+					"audience": "لجميع الأعمار",
+					"title": "زراعة الخضروات",
+					"day": "السبت",
+					"schedule": "10:00–13:00",
+					"description": "شارك في زراعة الخضروات في الحديقة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/planting"
+					},
+					"joining": "الدخول مجاني",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "متطوعون يزرعون الخضروات"
+					}
+				},
+				{
+					"id": "lunch",
+					"title": "الغداء معاً",
+					"day": "الأربعاء",
+					"schedule": "12:00–14:00",
+					"description": "نجلس حول مائدة طويلة في القاعة.",
+					"linkLabel": "شاركنا الغداء",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/eat"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "mend",
+					"title": "تعلّم الإصلاح",
+					"day": "الخميس",
+					"schedule": "18:00–20:30",
+					"description": "أحضر شيئاً لإصلاحه.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/mend"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "محمصة خبز على الطاولة"
+					}
+				}
+			],
+			"missingPicture": "drawing"
+		},
+		"variants": {
+			"layout": "week",
+			"tone": "opening"
+		}
+	},
+	"rtl-pictures": {
+		"lang": "ar",
+		"props": {
+			"heading": "هذا الأسبوع في القاعة",
+			"lead": "اختر النشاط المناسب لك.",
+			"items": [
+				{
+					"id": "plant",
+					"audience": "لجميع الأعمار",
+					"title": "زراعة الخضروات",
+					"day": "السبت",
+					"schedule": "10:00–13:00",
+					"description": "شارك في زراعة الخضروات في الحديقة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/planting"
+					},
+					"joining": "الدخول مجاني",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "متطوعون يزرعون الخضروات"
+					}
+				},
+				{
+					"id": "lunch",
+					"title": "الغداء معاً",
+					"day": "الأربعاء",
+					"schedule": "12:00–14:00",
+					"description": "نجلس حول مائدة طويلة في القاعة.",
+					"linkLabel": "شاركنا الغداء",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/eat"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "mend",
+					"title": "تعلّم الإصلاح",
+					"day": "الخميس",
+					"schedule": "18:00–20:30",
+					"description": "أحضر شيئاً لإصلاحه.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/mend"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "محمصة خبز على الطاولة"
+					}
+				}
+			],
+			"missingPicture": "drawing"
+		},
+		"variants": {
+			"layout": "pictures",
+			"tone": "opening"
+		}
+	},
+	"rtl-rows": {
+		"lang": "ar",
+		"props": {
+			"heading": "هذا الأسبوع في القاعة",
+			"lead": "اختر النشاط المناسب لك.",
+			"items": [
+				{
+					"id": "plant",
+					"audience": "لجميع الأعمار",
+					"title": "زراعة الخضروات",
+					"day": "السبت",
+					"schedule": "10:00–13:00",
+					"description": "شارك في زراعة الخضروات في الحديقة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/planting"
+					},
+					"joining": "الدخول مجاني",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "متطوعون يزرعون الخضروات"
+					}
+				},
+				{
+					"id": "lunch",
+					"title": "الغداء معاً",
+					"day": "الأربعاء",
+					"schedule": "12:00–14:00",
+					"description": "نجلس حول مائدة طويلة في القاعة.",
+					"linkLabel": "شاركنا الغداء",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/eat"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "mend",
+					"title": "تعلّم الإصلاح",
+					"day": "الخميس",
+					"schedule": "18:00–20:30",
+					"description": "أحضر شيئاً لإصلاحه.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/mend"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "محمصة خبز على الطاولة"
+					}
+				}
+			],
+			"missingPicture": "drawing"
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "opening"
+		}
+	},
+	"rtl-drawings": {
+		"lang": "ar",
+		"props": {
+			"heading": "هذا الأسبوع في القاعة",
+			"lead": "اختر النشاط المناسب لك.",
+			"items": [
+				{
+					"id": "plant",
+					"audience": "لجميع الأعمار",
+					"title": "زراعة الخضروات",
+					"day": "السبت",
+					"schedule": "10:00–13:00",
+					"description": "شارك في زراعة الخضروات في الحديقة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/planting"
+					},
+					"joining": "الدخول مجاني",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "متطوعون يزرعون الخضروات"
+					}
+				},
+				{
+					"id": "lunch",
+					"title": "الغداء معاً",
+					"day": "الأربعاء",
+					"schedule": "12:00–14:00",
+					"description": "نجلس حول مائدة طويلة في القاعة.",
+					"linkLabel": "شاركنا الغداء",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/eat"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "mend",
+					"title": "تعلّم الإصلاح",
+					"day": "الخميس",
+					"schedule": "18:00–20:30",
+					"description": "أحضر شيئاً لإصلاحه.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/mend"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "محمصة خبز على الطاولة"
+					}
+				}
+			],
+			"missingPicture": "drawing"
+		},
+		"variants": {
+			"layout": "things",
+			"tone": "opening"
+		}
+	},
+	"pair-panel": {
+		"props": {
+			"heading": "Five ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"audience": "For anyone not sure yet",
+					"title": "Ask us first",
+					"description": "Tell us what you are looking for and we will point you to the right place.",
+					"linkLabel": "Send us a question before you choose",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			],
+			"pairRoutes": true
+		},
+		"variants": {
+			"layout": "panel"
+		}
+	},
+	"pair-pictures": {
+		"props": {
+			"heading": "Lend a hand",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"audience": "",
+					"title": "Dig",
+					"day": "Saturday",
+					"schedule": "10:00 to 13:00",
+					"description": "Sow, weed and pick in the garden.",
+					"image": {
+						"assetId": "@media:charity-planting",
+						"alt": "A person planting a raised bed"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"audience": "",
+					"title": "Cook",
+					"day": "Wednesday",
+					"schedule": "12:00 to 14:00",
+					"description": "Make lunch and serve it.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": "Four people sorting vegetables"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "c",
+					"audience": "",
+					"title": "Mend",
+					"day": "Thursday",
+					"schedule": "18:00 to 20:30",
+					"description": "Fix what people bring in.",
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "Hands repairing a toaster"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				},
+				{
+					"id": "d",
+					"title": "Host",
+					"day": "Wednesday",
+					"description": "Help a new neighbour find a seat.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/host"
+					},
+					"drawing": "chair"
+				},
+				{
+					"id": "e",
+					"title": "Collect",
+					"description": "Bring vegetables to the hall.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": "Two people passing a wooden crate of vegetables"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.org/collect"
+					}
+				},
+				{
+					"id": "f",
+					"title": "Wash up",
+					"day": "Wednesday",
+					"description": "Join the team at the sink.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/kitchen"
+					},
+					"drawing": "towel"
+				},
+				{
+					"id": "g",
+					"title": "Count",
+					"day": "Thursday",
+					"description": "Count supplies before we open.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/supplies"
+					},
+					"drawing": "pencil"
+				}
+			],
+			"missingPicture": "drawing",
+			"pairRoutes": true
+		},
+		"variants": {
+			"layout": "pictures"
+		}
+	},
+	"pair-things": {
+		"props": {
+			"heading": "Five ways in",
+			"items": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the team and ask what you need to before you decide anything.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "cup"
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. A named person looks after you from day one.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "chair"
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "towel"
+				},
+				{
+					"id": "item-4",
+					"audience": "For schools and groups",
+					"title": "Book a group visit",
+					"description": "Bring a class or club for a morning. We plan the session with you.",
+					"linkLabel": "Arrange a visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "pencil"
+				},
+				{
+					"id": "item-5",
+					"audience": "For anyone not sure yet",
+					"title": "Ask us first",
+					"description": "Tell us what you are looking for and we will point you to the right place.",
+					"linkLabel": "Send us a question before you choose",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"drawing": "cup"
+				}
+			],
+			"pairRoutes": true
+		},
+		"variants": {
+			"layout": "things"
+		}
 	}
 }
