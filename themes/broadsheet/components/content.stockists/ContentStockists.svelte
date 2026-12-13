@@ -238,8 +238,9 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
+	/* A district repeats down the directory. Give it the quiet ink of a date (REVIEW.md D32). */
 	.stockists__area {
-		color: var(--stockists-red);
+		color: var(--stockists-quiet);
 	}
 	.stockists__input {
 		display: flex;
