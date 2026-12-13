@@ -417,11 +417,12 @@ export const BROADSHEET_EXAMPLES: AiExample[] = [
     variants: { layout: 'two-columns' },
     props: {
       heading: 'One garden, four seasons',
-      lead: '',
+      lead: '', imageShape: 'square', openImages: true,
       slides: [
         { image: NO_IMAGE, caption: 'March, the beds cleared and mulched' },
         { image: NO_IMAGE, caption: 'June, the borders full' },
-        { image: NO_IMAGE, caption: 'October, the hedges cut back' }
+        { image: NO_IMAGE, caption: 'October, the hedges cut back' },
+        { image: NO_IMAGE, caption: 'January, frost on the seed heads' }
       ]
     }
   },

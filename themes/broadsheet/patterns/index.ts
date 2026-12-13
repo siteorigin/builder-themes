@@ -185,6 +185,16 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
       ].map((caption) => ({ image: { assetId: null, alt: '' }, caption, credit: 'Mara Lindqvist', action: 'image' }))
     }, { variant: { layout: 'grid' } })
   ]),
+  pattern({ id: 'picture-strip', name: 'Photographer’s selection', description: 'A scrolling selection with captions, credits and a full-size viewer. Each photograph keeps its shape.', category: 'media', tags: ['pictures', 'photography', 'carousel', 'slideshow', 'portfolio'] }, (b) => [
+    b.place('media.carousel', {
+      heading: 'A walk along the towpath',
+      lead: 'One mile of the canal, from the first lock to the old mill.',
+      openImages: true,
+      slides: ['Lock gates at dawn.', 'The shed where they keep the paint.', 'A kingfisher on the rail.', 'The turning basin behind the mill.'].map((caption) => ({
+        image: { assetId: null, alt: '' }, caption, credit: 'Nora Lee'
+      }))
+    })
+  ]),
   pattern({ id: 'photo-essay', name: 'Photo essay', description: 'Pictures with their captions, then the essay that goes with them.', category: 'media', tags: ['gallery', 'photo essay', 'pictures'] }, (b) => [
     b.place('media.gallery', { eyebrow: '' }),
     b.place('content.text', { eyebrow: '', heading: '' })
