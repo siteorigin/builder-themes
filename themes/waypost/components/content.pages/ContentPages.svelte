@@ -304,6 +304,9 @@
 		min-height: 44px;
 		/* The arrow's room: its gap and its 0.8em glyph. */
 		padding-inline-end: calc(var(--so-space-xs) + 0.8em);
+		/* No narrower than its longest word and the arrow's room, so a word too long for the column carries the arrow past
+		   it, as the flex row did, rather than running under it. */
+		min-inline-size: min-content;
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
