@@ -403,6 +403,14 @@
 				"fontWeight",
 				"color"
 			]
+		},
+		"letterName": {
+			"nodeId": "letterName",
+			"label": "Name side, letterhead"
+		},
+		"letterContact": {
+			"nodeId": "letterContact",
+			"label": "Contact side, letterhead"
 		}
 	},
 	"slots": {
@@ -462,8 +470,8 @@
 			"part": "columns",
 			"variable": "letterBrandShare",
 			"between": [
-				"about",
-				"contact"
+				"letterName",
+				"letterContact"
 			],
 			"of": 11,
 			"sizing": "space"

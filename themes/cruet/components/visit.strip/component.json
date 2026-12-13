@@ -692,6 +692,13 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio"
+			]
 		}
 	},
 	"variantAxes": {

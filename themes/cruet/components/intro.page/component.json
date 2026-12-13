@@ -295,6 +295,30 @@
 							"label": "Wide heading"
 						}
 					]
+				},
+				"arrivalShare": {
+					"css": "--intro-arrival-share",
+					"kind": "number",
+					"label": "Directions width",
+					"description": "How many of twelve shares the directions take beside the hours, in the Corner layout from a tablet up; the hours take the rest.",
+					"min": 5,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wider hours"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wider directions"
+						}
+					]
 				}
 			}
 		},
@@ -456,6 +480,14 @@
 				"radius",
 				"shadow"
 			]
+		},
+		"arrivalDirections": {
+			"nodeId": "arrivalDirections",
+			"label": "Directions side"
+		},
+		"arrivalHours": {
+			"nodeId": "arrivalHours",
+			"label": "Hours side"
 		}
 	},
 	"variantAxes": {
@@ -554,6 +586,18 @@
 				"factsColumn"
 			],
 			"of": 11,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Directions and hours",
+			"part": "container",
+			"variable": "arrivalShare",
+			"between": [
+				"arrivalDirections",
+				"arrivalHours"
+			],
+			"of": 12,
 			"sizing": "space"
 		}
 	]

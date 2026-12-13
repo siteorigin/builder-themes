@@ -83,7 +83,7 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore style:--footer-word={word} style:--footer-letters={letters} style:--footer-count={count} style:--footer-tablet-count={Math.min(count, 3)}>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
-			<div class={['footer__about', so_o?.about]}>
+			<div class={['footer__about', so_o?.about, variant_layout === 'letter' && so_o?.letterName]}>
 				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
 				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
@@ -117,7 +117,7 @@
 				</nav>
 			{/each}
 			{#if contactShown}
-				<div class={['footer__column', 'footer__column--contact', so_o?.contact]}>
+				<div class={['footer__column', 'footer__column--contact', so_o?.contact, variant_layout === 'letter' && so_o?.letterContact]}>
 					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 					<ul class="footer__contact">
 						{#each contact as item (item.id)}

@@ -138,7 +138,7 @@
 		</div>
 	{/if}
 	<div class={['visit__top', !has(image) && 'visit__top--bare']}>
-		{#if has(image)}<SoImage {image} eager sizes="100vw" class={['visit__picture', so_o?.picture]} />{/if}
+		{#if has(image)}<SoImage {image} eager sizes="100vw" class="visit__picture" />{/if}
 	</div>
 	<div class="visit__front">
 		<div class={['visit__container', so_o?.container]}>
@@ -208,7 +208,7 @@
 				<SoLink data-so-text={so_text?.('addressLabel')} link={addressLink} appearance="link" class="visit__link">{addressLabel}</SoLink>
 			{/if}
 		</div>
-		{#if has(image)}<SoImage {image} eager sizes="(min-width: 768px) 100vw, 190vw" class={['visit__picture', so_o?.picture]} />{/if}
+		{#if has(image)}<SoImage {image} eager sizes="(min-width: 768px) 100vw, 190vw" class="visit__picture" />{/if}
 	</div>
 	<div class="visit__front">
 		<div class={['visit__container', so_o?.container]}>

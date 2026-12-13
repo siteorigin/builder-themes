@@ -80,7 +80,8 @@
 </script>
 
 {#snippet picture()}
-	<figure class={['intro__figure', so_o?.figure]}>
+	<!-- In the chair layout the words stand in the clear foot of the picture, so its shape is fixed and it offers no crop. -->
+	<figure class={['intro__figure', variant_layout !== 'chair' && so_o?.figure]}>
 		<SoImage {image} eager={so_eager} sizes={place === 'beside' ? '(min-width: 1024px) 50vw, 100vw' : '100vw'} class={['intro__image', so_o?.media]} />
 	</figure>
 {/snippet}
@@ -186,11 +187,11 @@
 		</div>
 		{#if has(lead) || shown.length || jumps.length}
 			<div class={['intro__inner', 'intro__arrive', so_o?.container]}>
-				<div class="intro__beside">
+				<div class={['intro__beside', shown.length && so_o?.arrivalDirections]}>
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 					{@render ways()}
 				</div>
-				{#if shown.length}{@render details()}{/if}
+				{#if shown.length}<div class={['intro__hours', so_o?.arrivalHours]}>{@render details()}</div>{/if}
 			</div>
 		{/if}
 	{:else if variant_layout === 'mirror'}
@@ -286,6 +287,7 @@
 	/* How many of eleven shares the title takes beside the facts on the board. */
 	.intro__inner {
 		--intro-heading-share: 5;
+		--intro-arrival-share: 6;
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -1391,7 +1393,7 @@
 			mask-image: linear-gradient(to bottom, transparent, currentColor 12%);
 		}
 		.intro__arrive {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--intro-arrival-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			padding-block: var(--so-space-2xl) var(--so-space-section);
 		}
