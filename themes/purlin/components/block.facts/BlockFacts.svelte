@@ -26,6 +26,15 @@
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
 </script>
 
+<!-- Let a long address break at the domain. Copying it still gives the exact address. -->
+{#snippet address(copy)}
+	{#if /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(copy)}
+		<bdi dir="ltr">{#each String(copy).split(/(?<=@)/u) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}</bdi>
+	{:else}
+		{@render prose(copy)}
+	{/if}
+{/snippet}
+
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <!-- A published sheet with no row to show is left out: no heading or frame over nothing. -->
@@ -44,9 +53,9 @@
 							{#if !has(item.value)}
 								—
 							{:else if item.link?.href}
-								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir={/^(tel|mailto):/i.test(item.link.href) ? 'ltr' : 'auto'}>{@render prose(item.value)}</SoLink>
+								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir={/^(tel|mailto):/i.test(item.link.href) ? 'ltr' : 'auto'}>{@render address(item.value)}</SoLink>
 							{:else}
-								<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{@render prose(item.value)}</span>
+								<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{@render address(item.value)}</span>
 							{/if}
 						</dd>
 					</div>

@@ -1671,5 +1671,25 @@
 			"drawing": "street"
 		},
 		"lang": "ar"
+	},
+	"narrow-email": {
+		"lang": "ar",
+		"props": {
+			"contact": [
+				{
+					"id": "email",
+					"label": "workshop@westside-workshop.example",
+					"link": {
+						"type": "email",
+						"target": "workshop@westside-workshop.example"
+					}
+				}
+			],
+			"contactHeading": "اتصل بنا",
+			"copyright": "",
+			"siteName": "ورشة السيارات",
+			"tagline": "خدمات السيارات",
+			"showSiteName": true
+		}
 	}
 }

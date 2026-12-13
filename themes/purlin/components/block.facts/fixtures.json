@@ -410,5 +410,22 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"narrow-email": {
+		"lang": "ar",
+		"props": {
+			"items": [
+				{
+					"id": "office",
+					"label": "البريد الإلكتروني",
+					"value": "workshop@westside-workshop.example",
+					"link": {
+						"type": "email",
+						"target": "workshop@westside-workshop.example"
+					}
+				}
+			],
+			"heading": "معلومات الاتصال"
+		}
 	}
 }

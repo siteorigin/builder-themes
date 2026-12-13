@@ -67,6 +67,15 @@
 	const hasBrand = $derived(named || logoShown || has(tagline) || has(profiles) || so_editing);
 </script>
 
+<!-- Let a long address break at the domain. Copying it still gives the exact address. -->
+{#snippet address(copy)}
+	{#if /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(copy)}
+		<bdi dir="ltr">{#each String(copy).split(/(?<=@)/u) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}</bdi>
+	{:else}
+		{copy}
+	{/if}
+{/snippet}
+
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		{#if hasBrand || has(contactLines) || has(columns)}
@@ -100,7 +109,7 @@
 									<SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain"
 										aria-current={isCurrent(item.link) ? 'page' : undefined}
 										class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent, item.link?.href?.startsWith('tel:') && so_o?.phone]}
-									>{item.label}</SoLink>
+									>{@render address(item.label)}</SoLink>
 								</li>
 							{/each}
 						</ul>

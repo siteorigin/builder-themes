@@ -3073,5 +3073,40 @@
 			"layout": "map",
 			"tone": "muted"
 		}
+	},
+	"narrow-email": {
+		"lang": "ar",
+		"props": {
+			"facts": [
+				{
+					"id": "office",
+					"label": "البريد الإلكتروني",
+					"value": "workshop@westside-workshop.example",
+					"link": {
+						"type": "email",
+						"target": "workshop@westside-workshop.example"
+					},
+					"icon": "mail"
+				}
+			],
+			"heading": "نطاق عملنا",
+			"lead": "",
+			"areas": [
+				{
+					"id": "home",
+					"name": "الميناء",
+					"note": "وسط المدينة",
+					"base": true,
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"direction": "auto"
+				}
+			],
+			"baseLabel": "موقعنا",
+			"edgeHeading": "هل منطقتك خارج النطاق؟",
+			"edgeText": "تواصل معنا للتأكد."
+		}
 	}
 }

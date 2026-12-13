@@ -64,6 +64,15 @@
 	const bare = $derived(!has(places) && !has(edgeHeading) && !has(edgeText));
 </script>
 
+<!-- Let a long address break at the domain. Copying it still gives the exact address. -->
+{#snippet address(copy)}
+	{#if /^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(copy)}
+		<bdi dir="ltr">{#each String(copy).split(/(?<=@)/u) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}</bdi>
+	{:else}
+		{copy}
+	{/if}
+{/snippet}
+
 {#snippet water(d, id)}
 	<clipPath {id}><path {d} /></clipPath>
 	<path class="areas__sea" {d} />
@@ -156,7 +165,7 @@
 									<li class={['areas__fact', fact.id === phone && 'areas__fact--phone', so_o?.fact, so_oi?.[fact.id]?.fact]}>
 										{#if fact.icon}<span class="areas__fact-icon"><SoIcon name={fact.icon} /></span>{/if}
 										{#if has(fact.label)}<span data-so-text={so_text?.('facts.label', fact.id)} class="areas__fact-label">{fact.label}</span>{/if}
-										<SoLink data-so-text={so_text?.('facts.value', fact.id)} link={fact.link} appearance="plain" class="areas__fact-value">{fact.value}</SoLink>
+										<SoLink data-so-text={so_text?.('facts.value', fact.id)} link={fact.link} appearance="plain" class="areas__fact-value">{@render address(fact.value)}</SoLink>
 									</li>
 								{/if}
 							{/each}
