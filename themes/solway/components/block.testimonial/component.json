@@ -46,14 +46,16 @@
 			"type": "string",
 			"label": "Initials",
 			"default": "CN",
-			"description": "One to three letters in place of a missing portrait. Clear this field for a text credit.",
-			"sampleDefault": true
+			"description": "Shown in place of a portrait. Leave this blank to use a name alone.",
+			"sampleDefault": true,
+			"maxLength": 8
 		},
 		"sourceLabel": {
 			"type": "string",
 			"label": "Source link label",
 			"default": "",
-			"description": "The publication or service where the quote appeared. Add a link to make this a clickable source."
+			"description": "The publication or service where the quote appeared. Add a link to make this a clickable source.",
+			"maxLength": 120
 		},
 		"sourceLink": {
 			"type": "link",
@@ -191,9 +193,7 @@
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
-				"width",
 				"objectPosition",
-				"radius",
 				"scale",
 				"transition",
 				"transitionDuration",
@@ -229,6 +229,14 @@
 				"color",
 				"textStyle",
 				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Portrait frame",
+			"styleControls": [
+				"width",
+				"radius"
 			]
 		}
 	},
@@ -305,5 +313,8 @@
 				"portrait"
 			]
 		}
-	}
+	},
+	"clippedPictures": [
+		"portrait"
+	]
 }

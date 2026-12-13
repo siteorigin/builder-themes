@@ -242,4 +242,16 @@
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 		}
 	}
+
+	/* The open version sits directly on the containing band's ground, even on a dark or brand band. */
+	.facts:where(.facts--layout-list.facts--tone-default) {
+		color: inherit;
+		--so-surface-ink: currentColor;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.facts--layout-list.facts--tone-default) .facts__icon,
+	:where(.facts--layout-list.facts--tone-default) .facts__label {
+		color: inherit;
+	}
 </style>

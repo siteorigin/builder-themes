@@ -140,4 +140,21 @@
 			text-underline-offset: 0.25em;
 		}
 	}
+
+	/* The open version sits directly on the containing band's ground, even on a dark or brand band. */
+	.download:where(.download--tone-default) {
+		color: inherit;
+		--so-surface-ink: currentColor;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.download--tone-default) .download__size,
+	:where(.download--tone-default) .download__description {
+		color: inherit;
+	}
+	:where(.download--tone-default) .download__tile {
+		background: transparent;
+		border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+		color: inherit;
+	}
 </style>

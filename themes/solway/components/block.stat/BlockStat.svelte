@@ -30,13 +30,13 @@
 		<dl class={['stat__figure', so_o?.figure]}>
 			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
 			<dd class="stat__reading">
-				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+				<span dir={/\p{L}/u.test(value) ? 'auto' : 'ltr'} data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
 				{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 			</dd>
 		</dl>
 	{:else}
 		<p class={['stat__figure', 'stat__reading', so_o?.figure]}>
-			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
+			<span dir={/\p{L}/u.test(value) ? 'auto' : 'ltr'} data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
 			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
 		</p>
 	{/if}
@@ -97,6 +97,9 @@
 		font-weight: var(--so-text-stat-weight);
 		letter-spacing: var(--so-text-stat-tracking);
 	}
+	.stat__value:where([dir="ltr"]) {
+		unicode-bidi: isolate-override;
+	}
 	.stat__unit {
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -112,5 +115,15 @@
 	:where(.stat--tone-inverse) .stat__label,
 	:where(.stat--tone-inverse) .stat__footnote {
 		color: color-mix(in srgb, currentColor 82%, transparent);
+	}
+
+	/* The open version sits directly on the containing band's ground, even on a dark or brand band. */
+	.stat:where(.stat--tone-default) {
+		color: inherit;
+	}
+	:where(.stat--tone-default) .stat__label,
+	:where(.stat--tone-default) .stat__reading,
+	:where(.stat--tone-default) .stat__footnote {
+		color: inherit;
 	}
 </style>

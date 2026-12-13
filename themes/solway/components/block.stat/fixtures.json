@@ -76,5 +76,35 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"rtl-range": {
+		"props": {
+			"label": "الموعد الأول",
+			"value": "٤٥–٦٠",
+			"unit": "دقيقة",
+			"footnote": "يشمل وقتاً للأسئلة."
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"lang": "ar"
+	},
+	"fee": {
+		"props": {
+			"label": "Six visits",
+			"unit": "total",
+			"value": "£1,250.50",
+			"footnote": "Includes the first appointment."
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
 	}
 }

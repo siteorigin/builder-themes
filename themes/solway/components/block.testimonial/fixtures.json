@@ -138,7 +138,7 @@
 	},
 	"long-initials": {
 		"props": {
-			"initials": "Client name",
+			"initials": "S·D·K·L",
 			"role": "",
 			"name": "Anonymous visitor"
 		}
@@ -160,5 +160,29 @@
 			"tone": "inverse"
 		},
 		"lang": "ar"
+	},
+	"large-portrait": {
+		"props": {
+			"quote": "Replace this with the client's own words, used with their permission.",
+			"portrait": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"initials": "",
+			"name": "Name",
+			"role": "Role"
+		},
+		"variants": {
+			"tone": "inverse",
+			"size": "featured"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"width": "5rem",
+					"radius": "12px"
+				}
+			}
+		}
 	}
 }

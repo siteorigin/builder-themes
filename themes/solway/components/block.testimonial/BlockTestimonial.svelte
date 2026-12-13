@@ -44,7 +44,9 @@
 	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
 		<figcaption class={['testimonial__attribution', !has(portrait) && !has(initials) && 'testimonial__attribution--plain', so_o?.attribution]}>
 			{#if has(portrait)}
-				<SoImage image={portrait} eager={so_eager} sizes="3rem" class={['testimonial__portrait', so_o?.portrait]} />
+				<div class={['testimonial__frame', so_o?.frame]}>
+					<SoImage image={portrait} eager={so_eager} sizes="3rem" class={['testimonial__portrait', so_o?.portrait]} />
+				</div>
 			{:else if has(initials)}
 				<span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span>
 			{/if}
@@ -107,14 +109,20 @@
 	.testimonial__attribution:where(.testimonial__attribution--plain) {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	:where(.testimonial__attribution) > :global(*:not(picture, .testimonial__portrait, .testimonial__initials, .testimonial__name, .testimonial__role)) {
+	:where(.testimonial__attribution) > :global(*:not(.testimonial__frame, .testimonial__initials, .testimonial__name, .testimonial__role)) {
 		grid-column: 1 / -1;
 	}
-	:where(.testimonial__attribution) :global(.testimonial__portrait) {
+	.testimonial__frame {
 		grid-row: span 2;
 		inline-size: 3rem;
-		block-size: 3rem;
+		max-inline-size: 100%;
+		aspect-ratio: 1;
+		overflow: hidden;
 		border-radius: var(--so-radius-pill);
+	}
+	:where(.testimonial__frame) :global(.testimonial__portrait) {
+		width: 100%;
+		height: 100%;
 		object-fit: cover;
 	}
 	.testimonial__initials {
@@ -195,5 +203,22 @@
 		border: 0;
 		border-radius: var(--so-radius-lg);
 		background: var(--so-color-inverse);
+	}
+
+	/* The open version sits directly on the containing band's ground, even on a dark or brand band. */
+	.testimonial:where(.testimonial--size-featured.testimonial--tone-default) {
+		color: inherit;
+		--so-surface-ink: currentColor;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.testimonial--size-featured.testimonial--tone-default) .testimonial__role,
+	:where(.testimonial--size-featured.testimonial--tone-default) .testimonial__disclosure {
+		color: inherit;
+	}
+	:where(.testimonial--size-featured.testimonial--tone-default) .testimonial__initials {
+		background: transparent;
+		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		color: inherit;
 	}
 </style>

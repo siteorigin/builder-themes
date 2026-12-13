@@ -523,5 +523,215 @@
 				}
 			]
 		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stat"
+				},
+				{
+					"component": "block.facts",
+					"variants": {
+						"layout": "list"
+					}
+				},
+				{
+					"component": "block.download",
+					"props": {
+						"files": [
+							{
+								"id": "item-1",
+								"title": "New client form",
+								"format": "PDF",
+								"size": "180 KB",
+								"description": "Fill this in before your first visit.",
+								"file": {
+									"type": "url",
+									"target": "https://example.com/f.pdf"
+								}
+							}
+						]
+					}
+				},
+				{
+					"component": "block.testimonial",
+					"variants": {
+						"size": "featured"
+					},
+					"props": {
+						"sourceLabel": "Read the full story",
+						"sourceLink": {
+							"type": "url",
+							"target": "https://example.com/story"
+						}
+					}
+				},
+				{
+					"component": "block.feature",
+					"props": {
+						"linkLabel": "Visit the practice",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				},
+				{
+					"component": "block.callout",
+					"props": {
+						"actionLabel": "Get directions",
+						"actionLink": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				}
+			]
+		}
+	},
+	"on-brand": {
+		"variants": {
+			"tone": "brand",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stat"
+				},
+				{
+					"component": "block.facts",
+					"variants": {
+						"layout": "list"
+					}
+				},
+				{
+					"component": "block.download",
+					"props": {
+						"files": [
+							{
+								"id": "item-1",
+								"title": "New client form",
+								"format": "PDF",
+								"size": "180 KB",
+								"description": "Fill this in before your first visit.",
+								"file": {
+									"type": "url",
+									"target": "https://example.com/f.pdf"
+								}
+							}
+						]
+					}
+				},
+				{
+					"component": "block.testimonial",
+					"variants": {
+						"size": "featured"
+					},
+					"props": {
+						"sourceLabel": "Read the full story",
+						"sourceLink": {
+							"type": "url",
+							"target": "https://example.com/story"
+						}
+					}
+				},
+				{
+					"component": "block.feature",
+					"props": {
+						"linkLabel": "Visit the practice",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				},
+				{
+					"component": "block.callout",
+					"props": {
+						"actionLabel": "Get directions",
+						"actionLink": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				}
+			]
+		}
+	},
+	"on-opening": {
+		"variants": {
+			"tone": "opening",
+			"width": "reading-center"
+		},
+		"slots": {
+			"content": [
+				{
+					"component": "block.stat"
+				},
+				{
+					"component": "block.facts",
+					"variants": {
+						"layout": "list"
+					}
+				},
+				{
+					"component": "block.download",
+					"props": {
+						"files": [
+							{
+								"id": "item-1",
+								"title": "New client form",
+								"format": "PDF",
+								"size": "180 KB",
+								"description": "Fill this in before your first visit.",
+								"file": {
+									"type": "url",
+									"target": "https://example.com/f.pdf"
+								}
+							}
+						]
+					}
+				},
+				{
+					"component": "block.testimonial",
+					"variants": {
+						"size": "featured"
+					},
+					"props": {
+						"sourceLabel": "Read the full story",
+						"sourceLink": {
+							"type": "url",
+							"target": "https://example.com/story"
+						}
+					}
+				},
+				{
+					"component": "block.feature",
+					"props": {
+						"linkLabel": "Visit the practice",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				},
+				{
+					"component": "block.callout",
+					"props": {
+						"actionLabel": "Get directions",
+						"actionLink": {
+							"type": "url",
+							"target": "https://example.com/contact"
+						}
+					}
+				}
+			]
+		}
 	}
 }
