@@ -1,4 +1,463 @@
 {
+	"visitor-pack": {
+		"props": {
+			"heading": "For your visit",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Visitor guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Where to park, how to find us and what happens on the day.",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-1.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Registration form",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "Print it, fill it in and bring it with you.",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-2.docx"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Large-print programme",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-3.pdf"
+					}
+				}
+			]
+		}
+	},
+	"one-file": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Visitor guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Where to park, how to find us and what happens on the day.",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-1.pdf"
+					}
+				}
+			]
+		}
+	},
+	"one-unlinked": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "The only file",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"grid": {
+		"props": {
+			"files": [
+				{
+					"id": "f-0",
+					"title": "Visitor guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-1.pdf"
+					}
+				},
+				{
+					"id": "f-1",
+					"title": "Registration form",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-2.docx"
+					}
+				},
+				{
+					"id": "f-2",
+					"title": "Large-print programme",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-3.pdf"
+					}
+				},
+				{
+					"id": "f-3",
+					"title": "Ingredients list",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-4.pdf"
+					}
+				},
+				{
+					"id": "f-4",
+					"title": "Cedar Lane walking route",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-5.docx"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
+		}
+	},
+	"compact": {
+		"props": {
+			"files": [
+				{
+					"id": "f-1",
+					"title": "Registration form",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-2.docx"
+					}
+				},
+				{
+					"id": "f-2",
+					"title": "Large-print programme",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-3.pdf"
+					}
+				},
+				{
+					"id": "f-3",
+					"title": "Ingredients list",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-4.pdf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "compact"
+		}
+	},
+	"no-title": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Where to park, how to find us and what happens on the day.",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-1.pdf"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"files": []
+		}
+	},
+	"name-only": {
+		"props": {
+			"heading": "",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Visitor guide",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-1.pdf"
+					}
+				}
+			]
+		}
+	},
+	"long-format": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Hall entrance and parking",
+					"format": "Plain text, large print (20 pt)",
+					"size": "180 KB",
+					"description": "Where to park, how to find us and what happens on the day.",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-1.pdf"
+					}
+				}
+			]
+		}
+	},
+	"narrow": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Visitor guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Where to park, how to find us and what happens on the day.",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-1.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Registration form",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "Print it, fill it in and bring it with you.",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-2.docx"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Large-print programme",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-3.pdf"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"maxWidth": "224px"
+				}
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "ملفات الزيارة",
+			"files": [
+				{
+					"id": "item-1",
+					"title": "دليل الزوار",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "خطوات الوصول والعودة",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-1.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "برنامج اللقاء",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "يوم الخميس، ١٨:٠٠–٢٠:٣٠",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-2.docx"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"max": {
+		"props": {
+			"files": [
+				{
+					"id": "f-0",
+					"title": "Visitor guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-1.pdf"
+					}
+				},
+				{
+					"id": "f-1",
+					"title": "Registration form",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-2.docx"
+					}
+				},
+				{
+					"id": "f-2",
+					"title": "Large-print programme",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-3.pdf"
+					}
+				},
+				{
+					"id": "f-3",
+					"title": "Ingredients list",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-4.pdf"
+					}
+				},
+				{
+					"id": "f-4",
+					"title": "Cedar Lane walking route",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-5.docx"
+					}
+				},
+				{
+					"id": "f-5",
+					"title": "Volunteer notes",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-6.pdf"
+					}
+				},
+				{
+					"id": "f-6",
+					"title": "Library catalogue",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-7.pdf"
+					}
+				},
+				{
+					"id": "f-7",
+					"title": "Reading list",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-8.docx"
+					}
+				},
+				{
+					"id": "f-8",
+					"title": "Kitchen rota",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-9.pdf"
+					}
+				},
+				{
+					"id": "f-9",
+					"title": "Garden plan",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-10.pdf"
+					}
+				},
+				{
+					"id": "f-10",
+					"title": "Tool lending sheet",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-11.docx"
+					}
+				},
+				{
+					"id": "f-11",
+					"title": "Annual report",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "",
+					"file": {
+						"type": "url",
+						"target": "https://example.org/resource-12.pdf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
@@ -37,29 +496,6 @@
 					}
 				}
 			]
-		}
-	},
-	"one-file": {
-		"props": {
-			"files": [
-				{
-					"id": "item-1",
-					"title": "The only file",
-					"format": "",
-					"size": "",
-					"description": "",
-					"file": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			]
-		}
-	},
-	"empty": {
-		"props": {
-			"heading": "",
-			"files": []
 		}
 	},
 	"every-control": {
@@ -116,8 +552,7 @@
 			},
 			"tile": {
 				"base": {
-					"width": "96px",
-					"height": "96px"
+					"var:tileSize": 96
 				}
 			}
 		}
