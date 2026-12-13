@@ -48,5 +48,26 @@
 				}
 			}
 		}
+	},
+	"offline-note": {
+		"props": {
+			"eyebrow": "Morning Crumb",
+			"heading": "Weekend orders",
+			"unavailableMessage": "We take orders at the counter from 7 am. Please order by Thursday for Saturday collection."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"offline-rtl": {
+		"props": {
+			"eyebrow": "المخبز",
+			"heading": "طلبات نهاية الأسبوع",
+			"lead": "اختر ما تحب من المخبوزات.",
+			"unavailableMessage": "نستقبل الطلبات في المخبز من السابعة صباحاً."
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

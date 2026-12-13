@@ -89,5 +89,21 @@
 				}
 			}
 		}
+	},
+	"offline-note": {
+		"props": {
+			"unavailableMessage": "We take orders at the counter from 7 am. Please order by Thursday for Saturday collection."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"offline-rtl": {
+		"props": {
+			"unavailableMessage": "نستقبل الطلبات في المخبز من السابعة صباحاً."
+		},
+		"variants": {
+			"tone": "muted"
+		}
 	}
 }

@@ -8,10 +8,11 @@
 	 */
 	import { has } from '../runtime/util.js';
 	import ShopNote from '../runtime/ShopNote.svelte';
-	import { collectionHref, collectionList, picture } from '../runtime/shop.svelte.js';
+	import { collectionHref, collectionList, picture, shopOn } from '../runtime/shop.svelte.js';
 
 	let {
-		heading = 'Collections',
+		eyebrow = '',
+		heading = 'Shop by collection',
 		headingLevel = 'h2',
 		lead = '',
 		collections = [],
@@ -20,6 +21,7 @@
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
+		unavailableMessage = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -32,32 +34,50 @@
 
 	const list = collectionList(() => ({ collections, count }));
 	const found = $derived(list.value ?? []);
+	// Samples belong in the editor. A disconnected section on the site needs a message or no space at all.
+	const available = $derived(shopOn && list.status !== 'idle');
 </script>
 
-<section
-	class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['collection-grid__inner', so_o?.container]}>
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-		<ShopNote status={list.status} empty={!found.length} sampled={list.unreached} retry={list.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if found.length}
-			<ul class={['collection-grid__grid', so_o?.grid]}>
-				{#each found as item (item.id)}
-					{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
-					<li class={['collection-grid__card', so_o?.card]}>
-						<!-- The title names the link, so the picture beside it is decorative. -->
-						{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
-						<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+{#if available || has(unavailableMessage)}
+	<section
+		class={['collection-grid', 'so-section', `collection-grid--tone-${variant_tone}`, `collection-grid--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['collection-grid__inner', so_o?.container]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['collection-grid__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if available}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['collection-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+				<ShopNote
+					status={list.status}
+					empty={!found.length}
+					sampled={list.unreached}
+					retry={list.retry}
+					loadingMessage={has(loadingMessage) ? loadingMessage : ''}
+					emptyMessage={has(emptyMessage) ? emptyMessage : ''}
+					errorMessage={has(errorMessage) ? errorMessage : ''}
+					retryLabel={has(retryLabel) ? retryLabel : ''}
+				/>
+				{#if found.length}
+					<ul class={['collection-grid__grid', so_o?.grid]}>
+						{#each found as item (item.id)}
+							{@const image = picture(item.image, '(min-width: 1024px) 33vw, 50vw')}
+							<li class={['collection-grid__card', so_o?.card]}>
+								<!-- The title names the link, so the picture beside it is decorative. -->
+								{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
+								<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+			{:else}
+				<p data-so-text={so_text?.('unavailableMessage')} class={['collection-grid__unavailable', so_o?.unavailable]}>{unavailableMessage}</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	/* The tone's colours, at no weight, so each option below replaces them. */
@@ -82,6 +102,7 @@
 	}
 	/* The band: the tone's ground, the section's room, and an inner column kept to the page's width. */
 	.collection-grid {
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -214,5 +235,14 @@
 			text-decoration-thickness: max(1px, 0.0625em);
 			text-underline-offset: 0.2em;
 		}
+	}
+	.collection-grid__unavailable {
+		max-inline-size: 38em;
+		margin: 0;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		white-space: pre-line;
+		overflow-wrap: anywhere;
 	}
 </style>

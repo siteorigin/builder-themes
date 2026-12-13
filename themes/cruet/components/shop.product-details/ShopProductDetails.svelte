@@ -16,7 +16,7 @@
 	import ShopOptions from '../runtime/ShopOptions.svelte';
 	import ShopPrice from '../runtime/ShopPrice.svelte';
 	import ShopPurchase from '../runtime/ShopPurchase.svelte';
-	import { productDetails } from '../runtime/shop.svelte.js';
+	import { productDetails, shopOn } from '../runtime/shop.svelte.js';
 
 	let {
 		product = null,
@@ -31,11 +31,13 @@
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
+		unavailableMessage = '',
 		variant_tone = 'default',
 		variant_content = 'built-in',
 		variant_layout = 'split',
 		slot_gallery = undefined,
 		slot_details = undefined,
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -44,46 +46,62 @@
 	} = $props();
 
 	const shop = productDetails(() => ({ product }));
+	// Samples belong in the editor. A disconnected section on the site needs a message or no space at all.
+	const available = $derived(shopOn && shop.status !== 'idle');
 </script>
 
-<section
-	class={[
-		'product-details',
-		'so-section',
-		`product-details--tone-${variant_tone}`,
-		`product-details--content-${variant_content}`,
-		`product-details--layout-${variant_layout}`,
-		so_o?.root,
-		className
-	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['product-details__inner', so_o?.container]}>
-		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if shop.product}
-			<div class={['product-details__columns', so_o?.columns]}>
-				<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
-					{#if variant_content === 'built-in'}
-						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
-					{:else}
-						{@render slot_gallery?.()}
-					{/if}
-				</div>
-				<div class={['product-details__column', 'product-details__details', so_o?.details]}>
-					{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
-					<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
-					{#if variant_content !== 'blocks'}
-						<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={so_o?.price} />
-						<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
-						<ShopPurchase {showQuantity} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
-					{/if}
-					{@render slot_details?.()}
-					{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
-				</div>
-			</div>
-		{/if}
-	</div>
-</section>
+{#if available || has(unavailableMessage)}
+	<section
+		class={[
+			'product-details',
+			'so-section',
+			`product-details--tone-${variant_tone}`,
+			`product-details--content-${variant_content}`,
+			`product-details--layout-${variant_layout}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['product-details__inner', so_o?.container]}>
+			{#if available}
+				<ShopNote
+					status={shop.status}
+					sampled={shop.unreached}
+					retry={shop.retry}
+					loadingMessage={has(loadingMessage) ? loadingMessage : ''}
+					emptyMessage={has(emptyMessage) ? emptyMessage : ''}
+					errorMessage={has(errorMessage) ? errorMessage : ''}
+					retryLabel={has(retryLabel) ? retryLabel : ''}
+				/>
+				{#if shop.product}
+					<div class={['product-details__columns', so_o?.columns]}>
+						<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
+							{#if variant_content === 'built-in'}
+								<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
+							{:else}
+								{@render slot_gallery?.()}
+							{/if}
+						</div>
+						<div class={['product-details__column', 'product-details__details', so_o?.details]}>
+							{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
+							<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
+							{#if variant_content !== 'blocks'}
+								<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={so_o?.price} />
+								<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
+								<ShopPurchase {showQuantity} buttonLabel={has(buttonLabel) ? buttonLabel : ''} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
+							{/if}
+							{@render slot_details?.()}
+							{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
+						</div>
+					</div>
+				{/if}
+			{:else}
+				<p data-so-text={so_text?.('unavailableMessage')} class={['product-details__unavailable', so_o?.unavailable]}>{unavailableMessage}</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	/* The tone's colours, at no weight, so each option below replaces them. */
@@ -108,6 +126,7 @@
 	}
 	/* The band: the tone's ground, the section's room, and an inner column kept to the page's width. */
 	.product-details {
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -214,5 +233,14 @@
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
+	}
+	.product-details__unavailable {
+		max-inline-size: 38em;
+		margin: 0;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		white-space: pre-line;
+		overflow-wrap: anywhere;
 	}
 </style>

@@ -6,9 +6,10 @@
 	 * product or cannot be reached, it says so, with a button to try again. Its options (tone, and a card or one featured
 	 * large) are modifier classes.
 	 */
+	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
-	import { productCard } from '../runtime/shop.svelte.js';
+	import { productCard, shopOn } from '../runtime/shop.svelte.js';
 
 	let {
 		product = null,
@@ -21,8 +22,10 @@
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
+		unavailableMessage = '',
 		variant_tone = 'default',
 		variant_layout = 'card',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -31,35 +34,51 @@
 	} = $props();
 
 	const card = productCard(() => ({ product }));
+	// Samples belong in the editor. A disconnected section on the site needs a message or no space at all.
+	const available = $derived(shopOn && card.status !== 'idle');
 </script>
 
-<section
-	class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['product-feature__inner', so_o?.container]}>
-		<ShopNote status={card.status} sampled={card.unreached} retry={card.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if card.value}
-			<ShopCard
-				product={card.value}
-				heading={headingLevel}
-				featured={variant_layout === 'featured'}
-				sample={card.sampled}
-				{showVendor}
-				{showBadge}
-				quickAddOn={quickAdd}
-				{quickAddLabel}
-				cardClass={so_o?.card}
-				imageClass={so_o?.cardImage}
-				titleClass={so_o?.cardTitle}
-				vendorClass={so_o?.cardVendor}
-				priceClass={so_o?.cardPrice}
-				badgeClass={so_o?.cardBadge}
-				actionClass={so_o?.cardAction}
-			/>
-		{/if}
-	</div>
-</section>
+{#if available || has(unavailableMessage)}
+	<section
+		class={['product-feature', 'so-section', `product-feature--tone-${variant_tone}`, `product-feature--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['product-feature__inner', so_o?.container]}>
+			{#if available}
+				<ShopNote
+					status={card.status}
+					sampled={card.unreached}
+					retry={card.retry}
+					loadingMessage={has(loadingMessage) ? loadingMessage : ''}
+					emptyMessage={has(emptyMessage) ? emptyMessage : ''}
+					errorMessage={has(errorMessage) ? errorMessage : ''}
+					retryLabel={has(retryLabel) ? retryLabel : ''}
+				/>
+				{#if card.value}
+					<ShopCard
+						product={card.value}
+						heading={headingLevel}
+						featured={variant_layout === 'featured'}
+						sample={card.sampled}
+						{showVendor}
+						{showBadge}
+						quickAddOn={quickAdd}
+						quickAddLabel={has(quickAddLabel) ? quickAddLabel : ''}
+						cardClass={so_o?.card}
+						imageClass={so_o?.cardImage}
+						titleClass={so_o?.cardTitle}
+						vendorClass={so_o?.cardVendor}
+						priceClass={so_o?.cardPrice}
+						badgeClass={so_o?.cardBadge}
+						actionClass={so_o?.cardAction}
+					/>
+				{/if}
+			{:else}
+				<p data-so-text={so_text?.('unavailableMessage')} class={['product-feature__unavailable', so_o?.unavailable]}>{unavailableMessage}</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	/* The tone's colours, at no weight, so each option below replaces them. */
@@ -84,6 +103,7 @@
 	}
 	/* The band: the tone's ground, the section's room, and an inner column kept to the page's width. */
 	.product-feature {
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -153,5 +173,14 @@
 	/* A single card keeps a card's width on a wide page; the featured layout takes the whole column. */
 	:where(.product-feature--layout-card) .product-feature__inner {
 		max-inline-size: 24rem;
+	}
+	.product-feature__unavailable {
+		max-inline-size: 38em;
+		margin: 0;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		white-space: pre-line;
+		overflow-wrap: anywhere;
 	}
 </style>

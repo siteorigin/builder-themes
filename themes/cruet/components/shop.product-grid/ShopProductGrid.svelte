@@ -10,11 +10,12 @@
 	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
-	import { productGrid } from '../runtime/shop.svelte.js';
+	import { productGrid, shopOn } from '../runtime/shop.svelte.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 
 	let {
-		heading = 'Shop our products',
+		eyebrow = '',
+		heading = 'From the counter',
 		headingLevel = 'h2',
 		lead = '',
 		source = 'collection',
@@ -31,6 +32,7 @@
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
+		unavailableMessage = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		slot_filters = undefined,
@@ -47,53 +49,72 @@
 	const grid = productGrid(() => ({ source, collection, products, pageSize, sort, address: so_id }));
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
 	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
+	// Samples belong in the editor. A disconnected section on the site needs a message or no space at all.
+	const available = $derived(shopOn && grid.status !== 'idle');
 </script>
 
-<section
-	class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['product-grid__inner', so_o?.container]}>
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if slot_filters && grid.canSort}{@render slot_filters()}{/if}
-		<ShopNote status={grid.status} empty={!grid.products.length} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{#if grid.products.length}
-			<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
-				{#each grid.products as product (product.id)}
-					<li>
-						<ShopCard
-							{product}
-							heading={cardLevel}
-							sample={grid.sampled}
-							{showVendor}
-							{showBadge}
-							quickAddOn={quickAdd}
-							{quickAddLabel}
-							cardClass={so_o?.card}
-							imageClass={so_o?.cardImage}
-							titleClass={so_o?.cardTitle}
-							vendorClass={so_o?.cardVendor}
-							priceClass={so_o?.cardPrice}
-							badgeClass={so_o?.cardBadge}
-							actionClass={so_o?.cardAction}
-						/>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-		{#if grid.hasMore}
-			<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>
-				{moreLabel || text().browseMore}
-			</button>
-			<p class="product-grid__status" role="status">
-				{grid.more === 'loading' ? loadingMessage || text().browseLoading : grid.more === 'error' ? errorMessage || text().browseFailed : ''}
-			</p>
-		{/if}
-	</div>
-</section>
+{#if available || has(unavailableMessage)}
+	<section
+		class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['product-grid__inner', so_o?.container]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['product-grid__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['product-grid__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if available}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['product-grid__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if slot_filters && grid.canSort}{@render slot_filters()}{/if}
+				<ShopNote
+					status={grid.status}
+					empty={!grid.products.length}
+					sampled={grid.unreached}
+					retry={grid.retry}
+					loadingMessage={has(loadingMessage) ? loadingMessage : ''}
+					emptyMessage={has(emptyMessage) ? emptyMessage : ''}
+					errorMessage={has(errorMessage) ? errorMessage : ''}
+					retryLabel={has(retryLabel) ? retryLabel : ''}
+				/>
+				{#if grid.products.length}
+					<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+						{#each grid.products as product (product.id)}
+							<li>
+								<ShopCard
+									{product}
+									heading={cardLevel}
+									sample={grid.sampled}
+									{showVendor}
+									{showBadge}
+									quickAddOn={quickAdd}
+									quickAddLabel={has(quickAddLabel) ? quickAddLabel : ''}
+									cardClass={so_o?.card}
+									imageClass={so_o?.cardImage}
+									titleClass={so_o?.cardTitle}
+									vendorClass={so_o?.cardVendor}
+									priceClass={so_o?.cardPrice}
+									badgeClass={so_o?.cardBadge}
+									actionClass={so_o?.cardAction}
+								/>
+							</li>
+						{/each}
+					</ul>
+				{/if}
+				{#if grid.hasMore}
+					<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>
+						{has(moreLabel) ? moreLabel : text().browseMore}
+					</button>
+					<p class="product-grid__status" role="status">
+						{#if grid.more === 'loading'}{has(loadingMessage) ? loadingMessage : text().browseLoading}
+						{:else if grid.more === 'error'}{has(errorMessage) ? errorMessage : text().browseFailed}{/if}
+					</p>
+				{/if}
+			{:else}
+				<p data-so-text={so_text?.('unavailableMessage')} class={['product-grid__unavailable', so_o?.unavailable]}>{unavailableMessage}</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	/* The tone's colours, at no weight, so each option below replaces them. */
@@ -118,6 +139,7 @@
 	}
 	/* The band: the tone's ground, the section's room, and an inner column kept to the page's width. */
 	.product-grid {
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -265,5 +287,14 @@
 	}
 	.product-grid__status:where(:empty) {
 		display: none;
+	}
+	.product-grid__unavailable {
+		max-inline-size: 38em;
+		margin: 0;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		white-space: pre-line;
+		overflow-wrap: anywhere;
 	}
 </style>
