@@ -25,6 +25,7 @@
 import type { SiteKit, PackNode } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { entryTitle } from '../collections/entry';
 
 // A collection's ID in the made project is its key. A connected list names it so (its query is carried as written).
 const PRACTICE = 'practice-areas';
@@ -83,6 +84,46 @@ function theDoor(b: ContentBuilder): string[] {
   ];
 }
 
+const PAGE_EDGE = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
+/**
+ * An opening on one photograph whose empty start side carries the words. The ink belongs to the picture, not to the look.
+ * Narrower than a desktop the words stand over it, on the page's own ground, and the picture keeps its subject's end.
+ */
+export function wordsOnPicture(b: ContentBuilder, id: string, o: { name: string; picture: string; ink: string; shape: string; crop: string; frame: string; measure: string; size: string; heading: string; lead: string; action: string; page: string; ground: Record<string, unknown>; button?: Record<string, unknown> }): string {
+  const stacked = { ...o.ground, paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), customCss: 'grid-column: 1; grid-row: 1; align-self: stretch; width: auto; display: grid; gap: 1.25rem; justify-items: start' };
+  const above = (aspectRatio: string) => ({ aspectRatio, objectPosition: o.crop, customCss: 'display: block; grid-column: 1; grid-row: 2' });
+  return b.el(id, 'section', { name: o.name, styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' } } }, [
+    b.image(`${id}-picture`, sampleImage(o.picture), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: o.shape, objectFit: 'cover', objectPosition: o.frame, customCss: 'display: block; grid-column: 1; grid-row: 1; max-height: 76rem' }, tablet: above('2/1'), phone: above('1/1') } }),
+    b.el(`${id}-words`, 'div', { name: 'Introduction', styles: { base: { color: o.ink, customCss: `grid-column: 1; grid-row: 1; align-self: start; display: grid; gap: 1.5rem; justify-items: start; width: ${o.measure}; padding-block-start: clamp(2rem, 4.5vw, 5.5rem); padding-inline-start: ${PAGE_EDGE}` }, tablet: stacked, phone: stacked } }, [
+      b.text(`${id}-title`, 'h1', o.heading, { name: 'Heading', styles: { base: { fontFamily: tok('font.heading'), fontWeight: tok('text.display.weight'), customCss: `font-size: ${o.size}; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance` }, tablet: { textStyle: tok('text.display') }, phone: { textStyle: tok('text.display') } } }),
+      b.text(`${id}-lead`, 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '25em', customCss: 'text-wrap: pretty' } }),
+      b.link(`${id}-action`, pageLink(o.page) as never, o.action, o.button ? 'light' : 'primary', { name: 'Action', ...(o.button ? { styles: o.button } : {}) })
+    ])
+  ]);
+}
+
+/** The three solicitors, each where their work is done, and each a way to their own page. */
+function theThree(b: ContentBuilder): string {
+  const person = (id: string, entryId: string, picture: string, name: string, work: string) =>
+    b.el(id, 'div', { name, link: entry(entryId) as never, interactionGroup: true, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none' }, phone: { customCss: 'display: grid; grid-template-columns: 38vw minmax(0, 1fr); gap: 1rem; align-items: center' } } }, [
+      b.image(`${id}-picture`, sampleImage(picture), { name: 'Portrait', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '50% 20%' }, phone: { aspectRatio: '1/1' } } }),
+      b.el(`${id}-words`, 'div', { name: 'Who it is', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+        b.text(`${id}-name`, 'h3', name, { name: 'Name', styles: entryTitle({ textStyle: tok('text.h2') }) }),
+        b.text(`${id}-work`, 'p', work, { name: 'Work', styles: { textStyle: tok('text.body'), customCss: 'text-wrap: balance' } })
+      ])
+    ]);
+  return b.el('three', 'section', { name: 'The three solicitors', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+    b.el('three-column', 'div', { name: 'The three solicitors', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('three-title', 'h2', 'Ring Helen, Oluwaseun or Ingrid', { name: 'Heading', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+      b.el('three-people', 'div', { name: 'People', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--so-grid-gutter)' }, phone: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem' } } }, [
+        person('helen', 'en_helen', 'helen-doorstep', 'Helen Marsh', 'Property, tenancy and business agreements'),
+        person('oluwaseun', 'en_seun', 'bello-canteen', 'Oluwaseun Bello', 'Employment, and disputes at work'),
+        person('ingrid', 'en_ingrid', 'solberg-kitchen', 'Ingrid Solberg', 'Wills, powers of attorney and estates')
+      ])
+    ])
+  ]);
+}
+
 /** A link straight to one entry: a row that names a service opens that service. */
 const entry = (entryId: string) => ({ type: 'entry', target: entryId });
 /** An entry with an ID of its own, so that a row on Home can name it. The kit type leaves `entryId` out. */
@@ -101,25 +142,13 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is a small law firm acting for individuals, families and owner-run businesses on property, employment, estates and business agreements.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: legal advice on property, employment, estates and business agreements, from three solicitors you can name.' }, (b) => {
-        const hero = b.place(
-          'hero.split',
-          {
-            eyebrow: '',
-            heading: 'Know your lawyer by name',
-            lead: 'Three solicitors for homes, work, families and business. The one you speak to first is the one who handles your matter.',
-            primaryLabel: 'Contact the firm',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: '',
-            factsHeading: '',
-            // The three solicitors, each where their work is done: a buyer's doorstep, a staff canteen, a family's kitchen table.
-            facts: [
-              { label: 'Helen Marsh', value: 'Property, tenancy and business agreements', image: sampleImage('helen-doorstep'), link: entry('en_helen') },
-              { label: 'Oluwaseun Bello', value: 'Employment, and disputes at work', image: sampleImage('bello-canteen'), link: entry('en_seun') },
-              { label: 'Ingrid Solberg', value: 'Wills, powers of attorney and estates', image: sampleImage('solberg-kitchen'), link: entry('en_ingrid') }
-            ]
-          },
-          { variant: { panel: 'portraits', layout: 'column-end' } }
-        );
+        const hero = wordsOnPicture(b, 'note', {
+          name: 'A note on the fridge', picture: 'fridge-note', ink: '#2A1E1A', shape: '9/5', frame: '100% 12%', crop: '78% 50%', measure: '43vw', size: 'clamp(3.5rem, 6.6vw, 5.5rem)',
+          heading: 'Know your lawyer by name',
+          lead: 'Three solicitors for homes, work, families and business. The one you speak to first is the one who handles your matter.',
+          action: 'Contact the firm', page: 'contact', ground: { color: tok('color.text') }
+        });
+        const people = theThree(b);
         // The people are the opening, so the work comes next: each practice area, opening its own page.
         const areas = connect(
           b,
@@ -166,7 +195,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'brand' } }
         );
-        return [hero, areas, article, steps, contact];
+        return [hero, people, areas, article, steps, contact];
       }),
       kitPage({ key: 'our-approach', title: 'Our approach', route: '/our-approach/', description: 'How {siteName} works with clients: the first conversation, agreeing scope and costs in writing, and keeping you informed.' }, (b) => [
         b.place('intro.page', {

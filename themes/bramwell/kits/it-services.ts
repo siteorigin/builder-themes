@@ -29,11 +29,29 @@ import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { connect } from './law-firm';
+import { connect, wordsOnPicture } from './law-firm';
 
 const PROJECTS = '@collection:projects';
 
 const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+
+const ACTION = { background: tok('color.accent'), color: tok('color.inverse'), borderColor: tok('color.accent') };
+
+/** The services and the example projects, each a way in, two rows of three. */
+function whatWeLookAfter(b: ContentBuilder): string {
+  const way = (id: string, title: string, link: unknown) =>
+    b.link(id, link as never, title, 'text', { name: title, icon: 'arrow-right', styles: { textStyle: tok('text.h3'), customCss: 'justify-self: start' } });
+  return b.el('ways', 'section', { name: 'What we look after', styles: { base: { background: tok('color.surface'), color: tok('color.text'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('ways-column', 'div', { name: 'What we look after', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', customCss: 'display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); row-gap: 1.25rem' }, tablet: { customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem' }, phone: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0.5rem' } } }, [
+      way('way-managed', 'Managed support', entry('en_managed')),
+      way('way-networks', 'Networks', entry('en_networks')),
+      way('way-cloud', 'Cloud migration', entry('en_cloud')),
+      way('way-backup', 'Backup and recovery', entry('en_backup')),
+      way('way-planning', 'Technology planning', entry('en_planning')),
+      way('way-projects', 'Example projects', collectionLink('projects'))
+    ])
+  ]);
+}
 
 /** A queue drawn as four bands across the page: last in, the one that stops people working rises to the top. */
 function theQueue(b: ContentBuilder): string[] {
@@ -207,24 +225,16 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} provides managed IT support, infrastructure and technology projects for small and mid-sized businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides managed IT support, network and cloud projects and technology planning for growing businesses.' }, (b) => [
-        b.place('hero.split', {
-          eyebrow: '',
+        // The business without an IT team: whoever is nearest goes under the desk.
+        wordsOnPicture(b, 'desk', {
+          name: 'Under the desk', picture: 'under-desk', ink: '#F4F8FC', shape: '9/5', frame: '100% 50%', crop: '92% 60%', measure: '46vw', size: 'clamp(3rem, 5.4vw, 5rem)',
           heading: 'Managed IT for businesses without an IT team',
-          lead: 'We look after the devices, accounts, networks and backups you run on, and plan the bigger changes with you.',
-          primaryLabel: 'Discuss your needs',
-          primaryLink: CONTACT,
-          secondaryLabel: '',
-          image: sampleImage('patch-cables'),
-          factsHeading: '',
-          facts: [
-            { label: 'Managed support', value: '', link: entry('en_managed') },
-            { label: 'Networks', value: '', link: entry('en_networks') },
-            { label: 'Cloud migration', value: '', link: entry('en_cloud') },
-            { label: 'Backup and recovery', value: '', link: entry('en_backup') },
-            { label: 'Technology planning', value: '', link: entry('en_planning') },
-            { label: 'Example projects', value: '', link: collectionLink('projects') }
-          ]
-        }, { variant: { panel: 'index', layout: 'patch' }, overrides: { media: { base: { objectPosition: '100% 50%' } } } }),
+          lead: 'We look after the devices, accounts, networks and backups you run on, so nobody in the office has to.',
+          action: 'Discuss your needs', page: 'contact', ground: { background: tok('color.inverse'), color: tok('color.on-inverse') },
+          // On the picture the button is the ochre of the socks and the cable, whatever the look.
+          button: { base: { background: '#E7A33A', color: '#0B1F37', borderColor: '#E7A33A' }, tablet: ACTION, phone: ACTION }
+        }),
+        whatWeLookAfter(b),
         // How support runs, right under the index of what is supported.
         b.place(
           'content.steps',
@@ -278,9 +288,9 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             heading: 'The people you will deal with',
             lead: 'Three people with your setup on file, so you rarely explain anything twice.',
             people: [
-              { portrait: sampleImage('p-rahul-mehta', 'Rahul Mehta'), name: 'Rahul Mehta', role: 'Technical director', specialism: 'Planning, cloud and infrastructure projects', bio: 'Rahul designs the larger changes and writes the plans.', link: NO_LINK },
-              { portrait: sampleImage('p-sofia-lindqvist', 'Sofia Lindqvist'), name: 'Sofia Lindqvist', role: 'Service delivery lead', specialism: 'Managed support', bio: 'Sofia runs the support team and the regular reviews.', link: NO_LINK },
-              { portrait: sampleImage('p-marcus-boateng', 'Marcus Boateng'), name: 'Marcus Boateng', role: 'Senior engineer', specialism: 'Networks, devices and backups', bio: 'Marcus builds networks, sets up devices and tests the backups.', link: NO_LINK }
+              { portrait: sampleImage('w-rahul-mehta', 'Rahul Mehta'), name: 'Rahul Mehta', role: 'Technical director', specialism: 'Planning, cloud and infrastructure projects', bio: 'Rahul designs the larger changes and writes the plans.', link: NO_LINK },
+              { portrait: sampleImage('w-sofia-lindqvist', 'Sofia Lindqvist'), name: 'Sofia Lindqvist', role: 'Service delivery lead', specialism: 'Managed support', bio: 'Sofia runs the support team and the regular reviews.', link: NO_LINK },
+              { portrait: sampleImage('w-marcus-boateng', 'Marcus Boateng'), name: 'Marcus Boateng', role: 'Senior engineer', specialism: 'Networks, devices and backups', bio: 'Marcus builds networks, sets up devices and tests the backups.', link: NO_LINK }
             ]
           },
           { variant: { tone: 'muted' } }

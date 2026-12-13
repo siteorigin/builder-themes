@@ -151,8 +151,8 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           heading: 'The people you will meet',
           lead: 'Two planners. Whoever you meet first keeps your plan.',
           people: [
-            { portrait: sampleImage('p-clara-vance'), name: 'Clara Vance', role: 'Founder and planner', bio: 'Clara works with people approaching retirement and families facing a change, and leads the practice.' },
-            { portrait: sampleImage('p-daniel-reyes'), name: 'Daniel Reyes', role: 'Planner', bio: 'Daniel works with owner-managed businesses and with people starting to put their finances in order.' }
+            { portrait: sampleImage('w-clara-vance'), name: 'Clara Vance', role: 'Founder and planner', bio: 'Clara works with people approaching retirement and families facing a change, and leads the practice.' },
+            { portrait: sampleImage('w-daniel-reyes'), name: 'Daniel Reyes', role: 'Planner', bio: 'Daniel works with owner-managed businesses and with people starting to put their finances in order.' }
           ]
         }, { variant: { layout: 'rows', tone: 'default' } });
         const resources = b.place(

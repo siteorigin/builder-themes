@@ -204,14 +204,14 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             lead: 'You deal with the same named consultant from the first call to the offer.',
             people: [
               {
-                portrait: sampleImage('p-anita-sharma', 'Anita Sharma'),
+                portrait: sampleImage('w-anita-sharma', 'Anita Sharma'),
                 name: 'Anita Sharma',
                 role: 'Managing consultant',
                 specialism: 'Finance and operations, healthcare administration',
                 bio: 'Anita leads the finance and operations desk and the healthcare administration work.'
               },
               {
-                portrait: sampleImage('p-yusuf-kaya', 'Yusuf Kaya'),
+                portrait: sampleImage('w-yusuf-kaya', 'Yusuf Kaya'),
                 name: 'Yusuf Kaya',
                 role: 'Senior consultant',
                 specialism: 'Technology, engineering',

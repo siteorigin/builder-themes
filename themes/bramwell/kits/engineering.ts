@@ -91,7 +91,7 @@ function madeToHoldYours(b: ContentBuilder): string[] {
   ];
 }
 
-/** Three sectors by the one thing each one's part must do, and the part doing it: seated in its slot, on its size, washed clean. */
+/** Three sectors by the one thing each one's part must do, and the part doing it: one drawing of a block seated in its slot, on its size, then a corner washed clean. */
 function whatThePartMustDo(b: ContentBuilder): string[] {
   const about = (id: string, title: string, text: string) =>
     b.el(id, 'div', { name: title, styles: { base: { layout: 'stack', gap: tok('space.xs') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
@@ -99,7 +99,10 @@ function whatThePartMustDo(b: ContentBuilder): string[] {
       b.text(`${id}-text`, 'p', text, { name: 'What they send us', styles: { base: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '7' } } })
     ]);
   const plate = (id: string, css: string) => b.el(id, 'div', { name: 'The plate', styles: { base: { background: tok('color.muted'), customCss: css } } }, []);
-  const limit = (id: string, text: string) => b.text(id, 'span', text, { name: 'Limit', styles: { customCss: 'display: block; font-size: 0.3em; line-height: 1.1; letter-spacing: -0.02em; font-weight: 400' } });
+  const limit = (id: string, text: string) => b.text(id, 'span', text, { name: 'Limit' });
+  // Half of the dimension line: it runs from the number to the block's own edge, and stops at a tick.
+  const line = (id: string) => b.el(id, 'span', { name: 'Dimension line', styles: { base: { background: 'currentColor', customCss: 'flex: 1 1 0; height: 2px' } } }, []);
+  const tick = (id: string, css: string) => b.el(id, 'span', { name: 'Tick', styles: { base: { background: 'currentColor', customCss: `flex: none; width: 2px; height: 0.8em; ${css}` } } }, []);
   return [
     b.el('must', 'section', { name: 'Introduction', styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockStart: tok('space.2xl') } } }, [
       b.el('must-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.xs') } } }, [
@@ -108,27 +111,26 @@ function whatThePartMustDo(b: ContentBuilder): string[] {
       ])
     ]),
     b.el('fits', 'section', { name: 'Industrial machinery', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } }, [
-      // A block seated in a slot: half of it above the plate, a hair's breadth on either side.
-      b.el('fits-joint', 'div', { name: 'A block in its slot', styles: { base: { customCss: 'display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: 1fr 1fr clamp(1rem, 3vw, 3rem); column-gap: 3px' } } }, [
-        plate('fits-left', 'grid-row: 2; grid-column: 1'),
-        b.text('fits-word', 'p', 'Fits.', { name: 'The block', styles: { background: tok('color.field'), color: tok('color.on-field'), fontWeight: '600', customCss: 'grid-row: 1 / 3; grid-column: 2; font-size: clamp(7rem, 29vw, 27rem); line-height: 0.8; letter-spacing: -0.055em; padding-block: 0.1em 0.14em; padding-inline: 0.12em 0.16em; margin-block-end: 3px' } }),
-        plate('fits-right', 'grid-row: 2; grid-column: 3'),
-        plate('fits-base', 'grid-row: 3; grid-column: 1 / 4')
-      ]),
-      b.el('fits-words', 'div', { name: 'Industrial machinery', styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
-        b.el('fits-column', 'div', { name: 'Industrial machinery', styles: { base: COLUMN } }, [
-          about('fits-about', 'Industrial machinery', 'Brackets, shafts, housings, fixtures and guards, in carbon steel, stainless or aluminum. They have to go together without rework, so we work from the revision you name and say before we quote if something cannot be made as drawn.')
-        ])
-      ])
-    ]),
-    b.el('size', 'section', { name: 'Test and measurement equipment', styles: { base: { background: tok('color.field'), color: tok('color.on-field'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('size-column', 'div', { name: 'Test and measurement equipment', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
-        b.el('size-drawing', 'p', { name: 'A dimension and its limits', styles: { base: { fontWeight: '600', customCss: 'display: flex; align-items: center; gap: 0.12em; font-size: clamp(5rem, 25.5vw, 21.5rem); line-height: 0.8; white-space: nowrap; letter-spacing: -0.06em; padding-block: 0.06em' } } }, [
+      // A block seated in a slot, half of it above the plate, with its size and limits drawn over it from edge to edge.
+      b.el('fits-joint', 'div', { name: 'A block in its slot', styles: { base: { customCss: 'display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto 1fr 1fr clamp(1rem, 3vw, 3rem); column-gap: 3px' } } }, [
+        b.el('size-drawing', 'p', { name: 'Its size and limits', styles: { base: { customCss: 'grid-row: 1; grid-column: 2; display: flex; align-items: center; gap: 0.35em; font-size: clamp(1.75rem, 5.4vw, 5rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; padding-block: 0.1em 0.35em' } } }, [
+          tick('size-tick-start', 'margin-inline-end: -0.35em'),
+          line('size-start'),
           b.text('size-number', 'span', '40.00', { name: 'The number on the drawing' }),
-          b.el('size-limits', 'span', { name: 'Limits', styles: { base: { customCss: 'display: grid; row-gap: 0.18em' } } }, [limit('size-over', '40.02'), limit('size-under', '39.98')])
+          b.el('size-limits', 'span', { name: 'Limits', styles: { base: { customCss: 'display: grid; font-size: 0.42em; line-height: 1.1; letter-spacing: -0.01em' } } }, [limit('size-over', '40.02'), limit('size-under', '39.98')]),
+          line('size-end'),
+          tick('size-tick-end', 'margin-inline-start: -0.35em')
         ]),
-        b.text('size-note', 'p', 'An example, in millimeters: the number on the drawing, and how far either side of it the part may be.', { name: 'What it shows', styles: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' } }),
-        about('size-about', 'Test and measurement equipment', 'Manifolds, enclosures and mounting plates in smaller runs, in aluminum, stainless steel and plastics. The inspection record agreed when we quote goes in the box with them.')
+        plate('fits-left', 'grid-row: 3; grid-column: 1'),
+        b.text('fits-word', 'p', 'Fits.', { name: 'The block', styles: { background: tok('color.field'), color: tok('color.on-field'), fontWeight: '600', customCss: 'grid-row: 2 / 4; grid-column: 2; font-size: clamp(7rem, 29vw, 27rem); line-height: 0.8; letter-spacing: -0.055em; padding-block: 0.1em 0.14em; padding-inline: 0.12em 0.16em; margin-block-end: 3px' } }),
+        plate('fits-right', 'grid-row: 3; grid-column: 3'),
+        plate('fits-base', 'grid-row: 4; grid-column: 1 / 4')
+      ]),
+      b.el('fits-words', 'div', { name: 'Two kinds of equipment', styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('fits-column', 'div', { name: 'Two kinds of equipment', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
+          about('fits-about', 'Industrial machinery fits', 'Brackets, shafts, housings, fixtures and guards, in carbon steel, stainless or aluminum. They have to go together without rework, so we work from the revision you name and say before we quote if something cannot be made as drawn.'),
+          about('size-about', 'Test and measurement equipment holds its size', 'Manifolds, enclosures and mounting plates in smaller runs, in aluminum, stainless steel and plastics. In the example above, 40 millimeters may come out two hundredths over or under, and the inspection record in the box says what it measured.')
+        ])
       ])
     ]),
     b.el('clean', 'section', { name: 'Food and packaging equipment', styles: { base: { paddingBlockEnd: tok('space.2xl') } } }, [
@@ -136,7 +138,7 @@ function whatThePartMustDo(b: ContentBuilder): string[] {
       b.el('clean-words', 'div', { name: 'Food and packaging equipment', styles: { base: { paddingBlockStart: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
         b.el('clean-column', 'div', { name: 'Food and packaging equipment', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
           b.text('clean-line', 'p', 'Nowhere to hide', { name: 'What it must do', styles: { fontWeight: '600', customCss: 'font-size: clamp(3rem, 12.6vw, 10.5rem); line-height: 0.95; letter-spacing: -0.05em; text-wrap: balance' } }),
-          about('clean-about', 'Food and packaging equipment', 'Guards, frames and covers in stainless steel and aluminum, with the welds ground smooth so the corners wash clean. We pack them as kits, in the order the line goes together.')
+          about('clean-about', 'Food and packaging equipment washes clean', 'Guards, frames and covers in stainless steel and aluminum, with the welds ground smooth so the corners wash clean. We pack them as kits, in the order the line goes together.')
         ])
       ])
     ])
