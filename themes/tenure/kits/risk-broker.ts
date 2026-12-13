@@ -17,6 +17,7 @@
  *   /broker-or-insurer/        Broker or insurer?           static page: the difference, side by side, how we are paid
  *   /people/                   People directory             collection `people` (structured), archive layout
  *   /people/<slug>/            Profile (3 entries)          collection `people`, entry layout
+ *   /search/                   Search                       static page, from the header
  *   /privacy/                  Privacy notice               static page, from the form and footer
  *   /disclosures/              Disclosures                  static page, footer only (layout `tenure-disclosures`)
  *   /contact/                  Contact                      static page: the ledger, the form, its notice
@@ -34,7 +35,7 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import { clientDocument } from '../layouts/index';
-import { personId as entryIdFor, personLink as entryLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, PRIVACY_LINE } from './shared';
+import { personId as entryIdFor, personLink as entryLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, searchPage, PRIVACY_LINE } from './shared';
 
 const PHONE = '+44 20 7946 0587';
 const EMAIL = 'cover@fairwater.example';
@@ -515,6 +516,8 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           b.place('cta.banner', { ...review('See what your cover really does', 'Bring the policies you have. We will read them with you before suggesting anything.'), secondaryLabel: 'Policy words', secondaryLink: pageLink('glossary') }, closing)
         ];
       }),
+
+      searchPage('Search the brokerage', 'Look for a broker, a type of cover or help with a claim.', ['When you claim', 'Life cover', 'Income protection', 'Policy words']),
 
       privacyPage({
         opening, phone: PHONE, email: EMAIL, office: OFFICE,

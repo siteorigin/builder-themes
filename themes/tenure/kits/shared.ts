@@ -271,6 +271,7 @@ export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; 
     b.place('shell.header', {
       siteName: '{siteName}',
       links: o.links,
+      showSearch: true,
       ctaLabel: o.ctaLabel,
       ctaLink: o.ctaLink ?? pageLink('contact'),
       ctaStyle: 'secondary',
@@ -309,3 +310,19 @@ export function footer(
 }
 
 export { collectionLink, pageLink };
+
+/** The header and the optional missing-page form both find this page through the search section. */
+export function searchPage(heading: string, lead: string, terms: string[]) {
+  return kitPage({
+    key: 'search', title: 'Search', route: '/search/', description: lead, inMenu: false
+  }, (b) => [
+    b.place('site.search', {
+      eyebrow: 'Index', heading, headingLevel: 'h1', lead,
+      label: 'What are you looking for?',
+      suggestionsLabel: 'Try',
+      suggestions: terms.map((words) => ({ words })),
+      numbered: true,
+      helpLabel: 'Ask the office', helpLink: pageLink('contact')
+    }, { variant: { layout: 'beside' } })
+  ]);
+}

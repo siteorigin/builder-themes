@@ -37,6 +37,7 @@
 		ctaLink = null,
 		ctaStyle = 'secondary',
 		showSearch = false,
+		searchStyle = 'adaptive',
 		notice = '',
 		noticeLabel = '',
 		noticeLink = null,
@@ -399,6 +400,7 @@
 				'so-header__brand',
 				`so-header__brand--${logoSize}`,
 				name.length > 18 && 'so-header__brand--long',
+				searchRoute && telHref && has(callLabel) && (callLabel.length > 6 || name.length > 18) && 'hdr__wide-row',
 				(name.length > 30 || (nameShown && logo?.src)) && 'so-header__brand--extended'
 			]}
 			href={resolve(home())}
@@ -413,8 +415,20 @@
 			{/if}
 		</a>
 		{#if searchRoute}
-			<a class="so-header__search" href={resolve(searchRoute)} aria-current={onSearchPage ? 'page' : undefined} bind:this={searchLink}>
-				<span lang={textLang('searchLink')}>{text().searchLink}</span>
+			<a
+				class={['so-header__search', 'hdr__search--' + searchStyle]}
+				href={resolve(searchRoute)}
+				aria-current={onSearchPage ? 'page' : undefined}
+				aria-label={text().searchLink}
+				lang={textLang('searchLink')}
+				title={text().searchLink}
+				bind:this={searchLink}
+			>
+				<svg class="hdr__lens" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+					<circle cx="10.5" cy="10.5" r="7" />
+					<path d="m15.5 15.5 6 6" />
+				</svg>
+				<span class="hdr__search-label">{text().searchLink}</span>
 			</a>
 		{/if}
 		{#if telHref && has(callLabel)}
@@ -711,11 +725,30 @@
 		order: 0;
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
+		max-width: 100%;
 		min-height: max(44px, 2.75rem);
 		min-width: 44px;
 		color: var(--hdr-quiet);
 		font-size: var(--so-text-small-size);
 		text-decoration: none;
+	}
+	.hdr__lens {
+		display: none;
+	}
+	:where(.hdr__search--icon) .hdr__lens {
+		display: block;
+	}
+	:where(.hdr__search--icon) .hdr__search-label {
+		display: none;
+	}
+	@media (max-width: 1279.98px) {
+		:where(.hdr__search--adaptive) .hdr__lens {
+			display: block;
+		}
+		:where(.hdr__search--adaptive) .hdr__search-label {
+			display: none;
+		}
 	}
 	.so-header__search:where([aria-current='page']) {
 		color: var(--hdr-mark);
@@ -971,8 +1004,14 @@
 		.so-header__brand {
 			flex: 1 1 6rem;
 		}
+		.so-header__inner:where(:has(.so-header__search)) {
+			column-gap: calc(var(--so-space-xs) / 2);
+		}
+		:where(.so-header__inner:has(.so-header__search)) .so-header__brand {
+			flex-basis: 7.5rem;
+		}
 		.so-header__brand:where(.so-header__brand--extended),
-		:where(.so-header__inner:has(.so-header__search):has(.hdr__call)) .so-header__brand {
+		:where(.so-header__inner:has(.hdr__search--text):has(.hdr__call)) .so-header__brand {
 			flex-basis: min(100%, 22rem);
 		}
 		.hdr__call {
@@ -1009,6 +1048,30 @@
 			overflow-wrap: anywhere;
 			list-style: none;
 			cursor: pointer;
+		}
+		:where(.so-header__inner:has(.so-header__search)) .so-header__toggle {
+			padding-inline: var(--so-space-sm);
+			gap: var(--so-space-xs);
+		}
+		:where(.so-header__inner:has(.so-header__search)) .hdr__call {
+			padding-inline: var(--so-space-xs);
+		}
+		@media (max-width: 40rem) {
+			.so-header__brand:where(.hdr__wide-row, .so-header__brand--extended),
+			:where(.so-header__inner:has(.hdr__search--text):has(.hdr__call)) .so-header__brand {
+				flex-basis: 100%;
+			}
+		}
+		@media (max-width: 22rem) {
+			:where(.so-header__inner:has(.so-header__search):has(.hdr__call)) .so-header__brand {
+				flex-basis: 100%;
+			}
+		}
+		@media (max-width: 30rem) {
+			:where(.so-header__inner:has(.so-header__search):has(.hdr__call)) .so-header__name {
+				font-size: var(--so-text-h4-size, var(--so-text-lead-size));
+				line-height: var(--so-text-h4-line-height, var(--so-text-lead-line-height));
+			}
 		}
 		.so-header__toggle::-webkit-details-marker {
 			display: none;

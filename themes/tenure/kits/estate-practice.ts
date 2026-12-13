@@ -22,6 +22,7 @@
  *                                                           a worked grant bill, questions
  *   /people/                   People directory             collection `people` (structured), archive layout
  *   /people/<slug>/            Profile (3 entries)          collection `people`, entry layout
+ *   /search/                   Search                       static page, from the header
  *   /privacy/                  Privacy notice               static page, from the form and footer
  *   /disclosures/              Disclosures                  static page, footer only (layout `tenure-disclosures`)
  *   /contact/                  Contact                      static page: the ledger, the form, the notice that it
@@ -37,7 +38,7 @@
 import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, PRIVACY_LINE } from './shared';
+import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, privacyPage, searchPage, PRIVACY_LINE } from './shared';
 import { clientDocument } from '../layouts/index';
 
 const PHONE = '+44 20 7946 0735';
@@ -531,6 +532,8 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         }),
         b.place('cta.banner', consult('Ask for a fixed quote', 'Tell us what you need. We confirm the fee in writing, and nothing is charged until you agree it.'), closing)
       ]),
+
+      searchPage('Search the practice', 'Look for a solicitor, a document or a guide to our work.', ['Wills', 'Executor services', 'Trusts', 'Fees']),
 
       privacyPage({
         opening, phone: PHONE, email: EMAIL, office: OFFICE,

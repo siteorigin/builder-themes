@@ -141,6 +141,36 @@
 			"default": false,
 			"description": "A link in the header to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
 		},
+		"searchStyle": {
+			"label": "Search link",
+			"group": "Navigation",
+			"type": "enum",
+			"default": "adaptive",
+			"options": [
+				{
+					"value": "adaptive",
+					"label": "Icon on smaller screens"
+				},
+				{
+					"value": "text",
+					"label": "Text"
+				},
+				{
+					"value": "icon",
+					"label": "Icon"
+				}
+			],
+			"description": "The icon keeps the translated search label for screen readers and in its tooltip.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showSearch",
+						"equals": true
+					}
+				}
+			]
+		},
 		"regulatory": {
 			"type": "string",
 			"label": "Information line",

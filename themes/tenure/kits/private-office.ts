@@ -21,6 +21,7 @@
  *   /fees/                     How we are paid              static page: the fee schedule, worked examples, questions
  *   /insights/                 Insights index               collection `insights` (editorial), archive layout
  *   /insights/<slug>/          Insight (3 entries)          collection `insights`, entry layout
+ *   /search/                   Search                       static page, from the header
  *   /privacy/                  Privacy notice               static page, from the form and footer
  *   /disclosures/              Disclosures                  static page, footer only: registration, complaints,
  *                                                           the investment notice, documents
@@ -59,6 +60,7 @@ import { personId, personLink, EXAMPLE_NOTICE,
   DEMO_PROFILE,
   registrationBlock,
   privacyPage,
+  searchPage,
   PRIVACY_LINE
 } from './shared';
 
@@ -574,6 +576,8 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         }, answered),
         b.place('cta.banner', introduction('Ask for a proposal', 'After the introductory meetings we set out in writing what we would do and what it would cost, within two weeks. Nothing is charged until you agree it.'), closing)
       ]),
+
+      searchPage('Search the office', 'Find a member of the office, an investment report or a letter.', ['Mandates', 'Reporting', 'Quarterly letter', 'Fees']),
 
       privacyPage({
         opening, phone: PHONE, email: EMAIL, office: OFFICE,

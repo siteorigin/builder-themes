@@ -330,8 +330,17 @@
 						"target": "https://example.com/contact"
 					}
 				}
-			]
-		}
+			],
+			"searchStyle": "adaptive"
+		},
+		"after": [
+			{
+				"component": "site.search",
+				"props": {
+					"headingLevel": "h1"
+				}
+			}
+		]
 	},
 	"secondary-action": {
 		"props": {
@@ -1258,6 +1267,150 @@
 					}
 				}
 			]
+		}
+	},
+	"search-label": {
+		"props": {
+			"showSearch": true,
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"searchStyle": "text",
+			"siteName": "The Partnership for Family Businesses and Private Estates"
+		},
+		"after": [
+			{
+				"component": "site.search",
+				"props": {
+					"headingLevel": "h1"
+				}
+			}
+		]
+	},
+	"search-icon": {
+		"props": {
+			"siteName": "Harrow & Lane",
+			"phone": "+44 20 7946 0000",
+			"email": "hello@harrowlane.example",
+			"loginLabel": "Client login",
+			"loginLink": {
+				"type": "url",
+				"target": "https://example.com/login"
+			},
+			"ctaLabel": "Arrange a conversation",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"links": [
+				{
+					"id": "a",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "b1",
+					"label": "Retirement planning",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "b2",
+					"label": "Investment management",
+					"sub": true,
+					"link": {
+						"type": "url",
+						"target": "https://example.com/investments"
+					}
+				},
+				{
+					"id": "c",
+					"label": "People",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					}
+				},
+				{
+					"id": "d",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "e",
+					"label": "Insights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/insights"
+					}
+				}
+			],
+			"showSearch": true,
+			"searchStyle": "icon"
+		},
+		"after": [
+			{
+				"component": "site.search",
+				"props": {
+					"headingLevel": "h1"
+				}
+			}
+		]
+	},
+	"no-search-page": {
+		"props": {
+			"showSearch": true,
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"searchStyle": "adaptive"
 		}
 	}
 }

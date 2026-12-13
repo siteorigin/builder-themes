@@ -16,6 +16,7 @@
  *   /fees/                     Fees                         static page: how we are paid, worked examples
  *   /insights/                 Insights index               collection `insights` (editorial), archive layout
  *   /insights/<slug>/          Insight (3 entries)          collection `insights`, entry layout
+ *   /search/                   Search                       static page, from the header
  *   /privacy/                  Privacy notice               static page, from the form and footer
  *   /disclosures/              Disclosures                  static page, footer only: registration, complaints,
  *                                                           documents
@@ -57,6 +58,7 @@ import { personId,
   DEMO_PROFILE,
   registrationBlock,
   privacyPage,
+  searchPage,
   PRIVACY_LINE
 } from './shared';
 
@@ -418,6 +420,8 @@ export const PLANNER_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'ledger' } }),
         b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within a week. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: 'What to expect', secondaryLink: pageLink('first-meeting') }, closing)
       ]),
+
+      searchPage('Search the practice', 'Look for a planner, a service or a note from our team.', ['Retirement', 'Fees', 'First meeting', 'Pensions']),
 
       privacyPage({
         opening, phone: PHONE, email: EMAIL, office: OFFICE,
