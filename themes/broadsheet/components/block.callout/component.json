@@ -1,8 +1,8 @@
 {
 	"componentId": "block.callout",
 	"contractVersion": 1,
-	"name": "Callout box",
-	"description": "A box with a short heading, a sentence or two, an optional icon and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Editor’s note",
+	"description": "An italic note for a correction or an aside in a column. Choose Notice to set a larger announcement. Add a mark and a button when appropriate.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -13,7 +13,10 @@
 		"offer",
 		"cta",
 		"box",
-		"block"
+		"block",
+		"correction",
+		"editor",
+		"update"
 	],
 	"icon": "badge-info",
 	"properties": {
@@ -70,7 +73,8 @@
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
-			"default": ""
+			"default": "",
+			"description": "Add a label and a destination to show the action."
 		},
 		"actionLink": {
 			"type": "link",
@@ -79,6 +83,25 @@
 				"type": "none",
 				"target": ""
 			}
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Solid button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				},
+				{
+					"value": "text",
+					"label": "Text and arrow"
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -208,7 +231,102 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"size": {
+			"label": "Type",
+			"prop": "variant_size",
+			"default": "note",
+			"options": {
+				"note": {
+					"label": "Editor’s note"
+				},
+				"notice": {
+					"label": "Notice"
+				}
+			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			],
+			"parts": [
+				[
+					"root",
+					"action"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"callout"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "h3",
+				"classes": [
+					"callout__heading"
+				],
+				"part": "heading",
+				"text": {
+					"prop": "heading",
+					"tagProp": "headingLevel"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.h3"
+					},
+					"size-notice": {
+						"textStyle": "text.h2"
+					}
+				}
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"callout__text"
+				],
+				"part": "text",
+				"text": {
+					"prop": "text"
+				},
+				"rules": {
+					"base": {
+						"textStyle": "text.body"
+					},
+					"size-notice": {
+						"textStyle": "text.lead"
+					}
+				}
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		}
+	}
 }

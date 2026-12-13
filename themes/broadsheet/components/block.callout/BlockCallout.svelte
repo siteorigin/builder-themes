@@ -17,6 +17,8 @@
 		text = 'An earlier version gave the year the Wren Street library opened as 1913. It opened in 1911, as a reader whose grandmother was its first borrower wrote to tell us.',
 		actionLabel = '',
 		actionLink = null,
+		actionStyle = 'primary',
+		variant_size = 'note',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -32,14 +34,14 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['callout', `callout--tone-${variant_tone}`, `callout--size-${variant_size}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
 	{#if has(heading)}
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{@render prose(text)}</p>{/if}
-	{#if has(actionLabel)}
-		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
+	{#if has(actionLabel) && has(actionLink)}
+		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'text' ? 'text' : actionStyle === 'secondary' ? 'secondary' : 'primary'} class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
 	{/if}
 </div>
 
@@ -52,7 +54,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		container-type: inline-size;
+		overflow-wrap: anywhere;
 		width: 100%;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -111,10 +113,31 @@
 		margin-block-start: 0;
 	}
 
+	/* A notice can stand on its own. Keep corrections in the reading face’s italic. */
+	:where(.callout--size-notice) .callout__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	:where(.callout--size-notice) .callout__text {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		font-style: normal;
+	}
+
 	/* The button keeps its label's width up to the note's measure; a longer label wraps inside it. */
 	:where(.callout) > :global(.callout__action) {
 		align-self: start;
-		max-inline-size: var(--callout-measure);
+		min-block-size: 44px;
+		min-inline-size: min(44px, 100%);
+		max-inline-size: min(100%, var(--callout-measure));
 		margin-block-start: var(--so-space-lg);
 		/* A label that wraps breaks into even lines. */
 		text-wrap: balance;
@@ -122,13 +145,8 @@
 	:where(.callout) > :global(.callout__action:where(:first-child)) {
 		margin-block-start: 0;
 	}
-	/* In a narrow column the button takes the whole line, and a long label wraps inside it. */
-	@container (width < 22rem) {
-		:where(.callout) > :global(.callout__action) {
-			align-self: stretch;
-			inline-size: 100%;
-			min-inline-size: 0;
-			max-inline-size: none;
-		}
+	/* The button grows to fill its measure as the column narrows from 28 to 22rem. */
+	:where(.callout) > :global(.callout__action:where(:not(.so-btn--text))) {
+		min-inline-size: clamp(min(44px, 100%), calc((28rem - 100%) * 4), 100%);
 	}
 </style>
