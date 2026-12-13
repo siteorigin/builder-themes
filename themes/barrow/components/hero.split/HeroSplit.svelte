@@ -20,6 +20,7 @@
 		image = { src: null, alt: '' },
 		phoneOrder = 'picture',
 		wholePicture = false,
+		fullShelf = false,
 		mat = 'var(--so-color-surface-alt)',
 		pictureLabel = '',
 		pictureLink = null,
@@ -56,6 +57,7 @@
 		`hero--layout-${variant_layout}`,
 		`hero--height-${variant_height}`,
 		`hero--phone-${phoneOrder}`,
+		fullShelf && hasContent && (variant_layout === 'default' || variant_layout === 'media-start') && 'hero--full-shelf',
 		!has(image) && 'hero--no-picture',
 		!hasContent && 'hero--no-copy',
 		so_o?.root,
@@ -451,13 +453,14 @@
 			grid-template-rows: minmax(0, 1fr);
 			align-items: center;
 			gap: 0;
-			min-height: clamp(24rem, min(31.6cqi, calc(100svh - 8.4rem - 20.84cqi)), 44rem);
+			min-height: var(--band-height);
+			--band-height: clamp(24rem, min(31.6cqi, calc(100svh - 8.4rem - 20.84cqi)), 44rem);
 		}
 		.hero__inner:where(.hero--height-screen *) {
-			min-height: clamp(32rem, min(57.4cqi, calc(100svh - 4.0625rem)), 60rem);
+			--band-height: clamp(32rem, min(57.4cqi, calc(100svh - 4.0625rem)), 60rem);
 		}
 		.hero__inner:where(.hero--height-story *) {
-			min-height: clamp(28rem, 41cqi, 38rem);
+			--band-height: clamp(28rem, 41cqi, 38rem);
 		}
 		.hero__content {
 			grid-row: 1;
@@ -506,6 +509,15 @@
 		}
 		.hero__products:where(.hero--layout-media-start *) {
 			grid-column: var(--hero-line) / -1;
+		}
+
+		/* On a full-width shelf the band keeps its height independently of the products. */
+		:where(.hero--full-shelf:not(.hero--no-picture)) .hero__figure {
+			grid-row: 1;
+			min-height: var(--band-height);
+		}
+		:where(.hero--full-shelf) .hero__products {
+			grid-column: 1 / -1;
 		}
 
 		/* The wall: the shelf takes the far columns and the band's whole height, two rows deep; the copy and the picture

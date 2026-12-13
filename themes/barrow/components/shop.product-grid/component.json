@@ -442,7 +442,7 @@
 					"css": "--product-shelf",
 					"kind": "number",
 					"label": "Shelf: products across",
-					"description": "How many products a Shelf sets side by side from desktop up. On a phone and a tablet it scrolls sideways.",
+					"description": "Products per desktop row. The shelf scrolls in narrow spaces to keep the names and prices readable.",
 					"min": 2,
 					"max": 8,
 					"step": 1,

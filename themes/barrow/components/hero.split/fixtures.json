@@ -987,5 +987,181 @@
 				}
 			]
 		}
+	},
+	"whole-shelf": {
+		"props": {
+			"eyebrow": "On the move",
+			"heading": "The morning listen",
+			"lead": "Over-ear headphones for the long way to work.",
+			"image": {
+				"assetId": "@media:relay-commute",
+				"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+			},
+			"pictureLabel": "Monitor headphones",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/monitor"
+			},
+			"primaryLabel": "Shop headphones",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/headphones"
+			},
+			"secondaryLabel": "",
+			"fullShelf": true
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"source": "manual",
+						"heading": "",
+						"lead": "",
+						"pageSize": 5,
+						"linkLabel": ""
+					},
+					"variants": {
+						"layout": "shelf"
+					},
+					"overrides": {
+						"grid": {
+							"base": {
+								"var:shelfColumns": 5
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"whole-shelf-first": {
+		"props": {
+			"eyebrow": "On the move",
+			"heading": "The morning listen",
+			"lead": "Over-ear headphones for the long way to work.",
+			"image": {
+				"assetId": "@media:relay-commute",
+				"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+			},
+			"pictureLabel": "Monitor headphones",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/monitor"
+			},
+			"primaryLabel": "Shop headphones",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/headphones"
+			},
+			"secondaryLabel": "",
+			"fullShelf": true,
+			"phoneOrder": "title"
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "default",
+			"height": "story"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"source": "manual",
+						"heading": "",
+						"lead": "",
+						"pageSize": 5,
+						"linkLabel": ""
+					},
+					"variants": {
+						"layout": "shelf"
+					},
+					"overrides": {
+						"grid": {
+							"base": {
+								"var:shelfColumns": 5
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"narrow-shelf": {
+		"props": {
+			"eyebrow": "On the move",
+			"heading": "The morning listen",
+			"lead": "Over-ear headphones for the long way to work.",
+			"image": {
+				"assetId": "@media:relay-commute",
+				"alt": "A woman wearing powder-blue over-ear headphones with an orange cable looks through a train window"
+			},
+			"pictureLabel": "Monitor headphones",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/monitor"
+			},
+			"primaryLabel": "Shop headphones",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/headphones"
+			},
+			"secondaryLabel": "",
+			"fullShelf": false
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		},
+		"slots": {
+			"products": [
+				{
+					"component": "shop.product-grid",
+					"props": {
+						"source": "manual",
+						"heading": "",
+						"lead": "",
+						"pageSize": 5,
+						"linkLabel": ""
+					},
+					"variants": {
+						"layout": "shelf"
+					},
+					"overrides": {
+						"grid": {
+							"base": {
+								"var:shelfColumns": 5
+							}
+						}
+					}
+				}
+			]
+		}
 	}
 }

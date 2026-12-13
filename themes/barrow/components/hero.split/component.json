@@ -242,6 +242,29 @@
 				}
 			],
 			"description": "Put a small link in the corner of the photograph. Choose a product different from the main action."
+		},
+		"fullShelf": {
+			"type": "boolean",
+			"label": "Run products under the whole opening",
+			"group": "Media",
+			"default": false,
+			"description": "On wide screens, take the shelf under both the picture and the title. Otherwise it sits under the title alone.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-start"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -523,7 +546,7 @@
 	"slots": {
 		"products": {
 			"label": "Products or details",
-			"description": "Follow the title with a priced shelf, a single product or key facts. For Tall bays, use the same layout on the product grid. On stage, choose On the picture.",
+			"description": "Put a shelf below the title or run it under the whole opening. A single product or key facts fit here too. Pair Tall bays with the same layout on the product grid. On stage, choose On the picture.",
 			"componentIds": [
 				"shop.product-grid",
 				"shop.product-card",

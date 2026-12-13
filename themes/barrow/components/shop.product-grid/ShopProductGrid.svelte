@@ -335,6 +335,7 @@
 	   the headline and the shop's name. */
 	.product-grid:where(.product-grid--layout-shelf) {
 		/* Its tiles fill the height an opening gives it. */
+		container: shelf / inline-size;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		padding: 0;
@@ -358,22 +359,22 @@
 		grid-template-columns: none;
 		grid-auto-flow: column;
 		/* Two whole products on a phone and a third of the next, enough of it to read as more to come. */
-		grid-auto-columns: minmax(min((100% - 2 * var(--so-space-shelf-gap, 2px)) / 2.34, 13rem), 1fr);
+		grid-auto-columns: minmax(min(100%, clamp(8rem, (100% - 2 * var(--so-space-shelf-gap, 2px)) / 2.34, 13rem)), 1fr);
 		gap: var(--so-space-shelf-gap, 2px);
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
 		scroll-snap-type: x proximity;
 		scrollbar-width: none;
 	}
-	/* Four whole products on a tablet, and the same third of the fifth. */
-	@media (min-width: 768px) {
+	/* Count the room on the shelf, including one placed beneath a narrow title. */
+	@container shelf (min-width: 42rem) {
 		.product-grid__grid:where(.product-grid--layout-shelf *) {
 			grid-auto-columns: minmax(calc((100% - 4 * var(--so-space-shelf-gap, 2px)) / 4.34), 1fr);
 		}
 	}
-	/* Three are the whole shelf on a phone too: side by side, nothing to scroll for. */
+	/* Three fit together on most phones. Keep enough room for a price at larger text sizes. */
 	.product-grid__grid:where(.product-grid--layout-shelf *):where(:has(> .product-grid__item:nth-child(3):last-child)) {
-		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-columns: minmax(min(100%, 7rem), 1fr);
 	}
 	.product-grid__item:where(.product-grid--layout-shelf *) {
 		display: grid;
@@ -394,16 +395,15 @@
 		.product-grid__grid:where(.product-grid--layout-shelf *) {
 			grid-auto-flow: row;
 			grid-auto-columns: auto;
-			/* A short row still reaches both edges when a merchant removes an item. */
+			/* Share remaining room. When a narrow slot cannot take the requested count, keep the shelf scrollable. */
 			--shelf-places: var(--shelf-count);
-			grid-template-columns: repeat(min(var(--product-shelf), var(--shelf-places)), minmax(0, 1fr));
-			overflow: visible;
+			grid-template-columns: repeat(min(var(--product-shelf), var(--shelf-places)), minmax(min(100%, 9rem), 1fr));
 		}
 		:where(.product-grid--layout-shelf .product-grid__item) > :global(.shop-card) {
 			--shop-card-inset: var(--so-space-md);
 		}
 		:where(.product-grid--layout-shelf > .product-grid__inner .product-grid__item) > :global(.shop-card) {
-			--shop-card-inset: var(--so-container-gutter);
+			--shop-card-inset: min(4cqi, var(--so-container-gutter));
 		}
 		.product-grid__grid:where(.product-grid__grid--wide) {
 			--shelf-places: calc(var(--shelf-count) + var(--product-staged) - 1);
