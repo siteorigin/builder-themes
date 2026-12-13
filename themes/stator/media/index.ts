@@ -2,7 +2,8 @@
  * Stator's sample pictures: original, fictional interface screens in the public domain (see NOTICE.md), shown by its site
  * kits, layouts and patterns through `sampleImage('<id>')`. They show invented products only. Taskline's screens
  * are drawn from one set of sample data by `screens/render.ts`, Draftwise's ten by `screens/draftwise.ts` from the
- * documents its kit prints as text, and Trailnote's eight phone screens by `screens/trailnote.ts`. Branchkit, a command
+ * documents its kit prints as text, and Trailnote's eight phone screens by `screens/trailnote.ts`, with
+ * the photo in one of its notes as a picture of its own. Branchkit, a command
  * line tool, has no pictures: its kit shows the tool's output as real text (`kits/branchkit-samples.ts`). The build
  * makes each into `media/<id>.webp`.
  */
@@ -46,6 +47,7 @@ export const STATOR_MEDIA: PackMediaSource[] = [
   picture('draftwise-update', 'draftwise-update.jpg', 'Draftwise project update', 'A sample first draft, Website relaunch: week of 3 March, with what is next, and its commitments still to check'),
   picture('draftwise-policy', 'draftwise-policy.jpg', 'Draftwise policy summary', 'A sample first draft, Remote work: what is changing, core hours 10 to 3 with full details in the policy, and its obligations still to check'),
   picture('draftwise-email', 'draftwise-email.jpg', 'Draftwise customer email', 'A sample first draft, About your order, offering another day if Friday does not work, with the words we will arrange another day marked as not in the brief'),
+  picture('trailnote-garlic', 'screens/trailnote-garlic.jpg', 'Wild garlic', 'Wild garlic in flower beside a mossy tree in a wood: two round heads of small white flowers over broad green leaves'),
   picture('trailnote-map', 'trailnote-map.jpg', 'Trailnote map', 'A sample walk in a notes app for walks: the Heron Hill loop on a map, 4.2 km with three numbered notes, listed below in the order walked: Wild garlic by the stile, Hilltop viewpoint and Stream crossing, and a button to add a note'),
   picture('trailnote-note', 'trailnote-note.jpg', 'Trailnote note', 'A sample note, Wild garlic by the stile, with a photo of the flowers, the words smells strongly from the path, pick only a few leaves, the tags Plants and Spring, and where and when it was written on the Heron Hill loop'),
   picture('trailnote-walks', 'trailnote-walks.jpg', 'Trailnote walks', 'A sample list of four walks, each with its route, distance, number of notes and date, the Heron Hill loop first, and a button to start a walk'),

@@ -113,6 +113,44 @@ function changedParts(b: ContentBuilder): string {
   ]);
 }
 
+/** Features opens on a thing worth finding again: its photo in a map pin as large as the screen, standing on its note. */
+function thingYouFound(b: ContentBuilder): string {
+  const over = 'grid-column: 1; grid-row: 1';
+  return b.el('found', 'section', { name: 'A thing you found', styles: { base: { overflow: 'clip', background: tok('color.surface-alt'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('found-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', align: 'center', gap: tok('space.lg'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', textAlign: 'center' } } }, [
+      b.text('found-title', 'h1', 'Where was that wild garlic?', { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
+      // The pin is a square with one sharp corner, turned to point down; the photo lies in its round head.
+      b.el('found-pin', 'div', { name: 'Pin', styles: { base: { layout: 'grid', width: 'clamp(20rem, 32vw, 30rem)', aspectRatio: '1/1', customCss: 'margin-block-end: clamp(3.75rem, 6.2vw, 5.75rem)' }, phone: { width: '17rem', customCss: 'margin-block-end: 3.25rem' } } }, [
+        b.el('found-pin-shape', 'div', { name: 'Shape', styles: { base: { background: tok('color.stage'), customCss: `${over}; border-radius: 50% 50% 0 50%; transform: rotate(45deg)` } } }, []),
+        b.image('found-photo', sampleImage('trailnote-garlic'), { name: 'What was found', styles: { base: { width: '100%', height: '100%', objectFit: 'cover', objectPosition: '29% 50%', customCss: `${over}; transform: scale(0.91); border-radius: 50%; min-width: 0; min-height: 0` } } })
+      ]),
+      b.el('found-note', 'div', { name: 'Its note', styles: { base: { layout: 'stack', gap: tok('space.xs'), align: 'center', maxWidth: '36rem' } } }, [
+        b.text('found-place', 'p', 'Heron Hill loop, 0.6\u00a0km in', { name: 'Place', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+        b.text('found-name', 'h2', 'Wild garlic by the stile', { name: 'Note', styles: { textStyle: tok('text.h2'), color: tok('color.brand') } }),
+        b.text('found-words', 'p', 'Smells strongly from the path. Pick only a few leaves.', { name: 'What was written', styles: { textStyle: tok('text.lead') } })
+      ])
+    ])
+  ]);
+}
+
+/** What else the app does, each as the thing someone would want it for, with the screens one link away. */
+function afterYouFoundIt(b: ContentBuilder): string {
+  const uses = [
+    ['Keep it', 'The note stays pinned where you stood, with your words, your photo and its tags. Tap its number on the map to read it again.'],
+    ['Find it with no signal', 'Save the area over Wi-Fi before you leave. The map, your notes and your photos open without a signal.'],
+    ['Show someone the way', 'Send the walk as a link, which you can turn off. Or export it as a PDF, or as a GPX route file for other apps.']
+  ];
+  return b.el('uses', 'section', { name: 'What you can do with it', styles: { base: { background: tok('color.stage'), color: tok('color.on-stage'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('uses-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.xl') } } }, [
+      ...uses.map(([name, does], i) => b.el(`use-${i + 1}`, 'div', { name, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+        b.text(`use-${i + 1}-name`, 'h2', name, { name: 'Use', styles: { base: { textStyle: tok('text.display') }, phone: { textStyle: tok('text.h1') } } }),
+        b.text(`use-${i + 1}-does`, 'p', does, { name: 'How', styles: { textStyle: tok('text.lead'), maxWidth: '36em' } })
+      ])),
+      b.link('uses-link', pageLink('screenshots'), 'See the screenshots', 'plain', { name: 'Screenshots', styles: { textStyle: tok('text.lead'), customCss: 'align-self: start; padding-block: 0.6em; text-decoration: underline; text-underline-offset: 0.25em' } })
+    ])
+  ]);
+}
+
 /** What the app's screens are for: each one's name large, what it does beside it. */
 function screensInWords(b: ContentBuilder): string {
   const screens = [
@@ -155,7 +193,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
   {
     id: 'mobile-app',
     name: 'Mobile app',
-    description: 'For an iPhone and Android app: a deep green, rounded site that opens on two large phones beside the download buttons, then features beside phone screens, a screenshot gallery, support answers, FAQs, release notes and a contact form.',
+    description: 'For an iPhone and Android app: a deep green, rounded site that opens on two large phones beside the download buttons, then a photo held in a map pin on the features page, a screenshot gallery, support answers, FAQs, release notes and a contact form.',
     siteTypes: ['product', 'other'],
     tags: ['mobile app', 'app landing page', 'ios', 'android', 'iphone', 'app store', 'google play', 'screenshots', 'release notes'],
     siteDescription: DESCRIPTION,
@@ -216,17 +254,8 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         downloadBand(b, 'download')
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: notes on the map, offline use and sharing.' }, (b) => [
-        b.place('features.bento', {
-          eyebrow: 'Features',
-          heading: 'Made for the time between the trailhead and the car',
-          headingLevel: 'h1',
-          lead: 'Three groups of features, each built around being outdoors.',
-          featured: { title: 'Notes tied to places', description: 'Write a note, attach a photo and tag it. Each note stays pinned to the place you wrote it, numbered on the map in the order you walked.', image: sampleImage('trailnote-note'), linkLabel: 'See the screenshots', link: pageLink('screenshots') },
-          items: [
-            { title: 'A map that comes with you', description: 'Save areas to your phone over Wi-Fi. When you have no signal, the map and your notes still open.', image: sampleImage('trailnote-offline'), linkLabel: '', link: NO_LINK },
-            { title: 'Send a walk, not a screenshot', description: 'Anyone with the link can view the walk while sharing is on. Or export it as a PDF, or as a GPX route file for other apps.', image: sampleImage('trailnote-share'), linkLabel: '', link: NO_LINK }
-          ]
-        }, { variant: { layout: 'panels' } }),
+        thingYouFound(b),
+        afterYouFoundIt(b),
         downloadBand(b, 'features-download', 'default')
       ]),
       kitPage({ key: 'screenshots', title: 'Screenshots', route: '/screenshots/', description: 'Screenshots of {siteName}.' }, (b) => [
