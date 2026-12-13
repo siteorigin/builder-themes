@@ -1151,5 +1151,293 @@
 			"layout": "columns",
 			"tone": "muted"
 		}
+	},
+	"backpack": {
+		"props": {
+			"eyebrow": "The first day",
+			"heading": "What to pack",
+			"lead": "Put your child’s name on the things you bring. There’s a peg for their bag and coat by the green door.",
+			"items": [
+				{
+					"id": "clothes",
+					"title": "A spare set of clothes",
+					"detail": "A dry outfit, right down to the socks."
+				},
+				{
+					"id": "outside",
+					"title": "For the garden",
+					"detail": "Bring a jacket and boots for muddy days."
+				},
+				{
+					"id": "sleep",
+					"title": "Something familiar",
+					"detail": "A small toy or a book to share with a key adult."
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "backpack"
+		}
+	},
+	"backpack-one": {
+		"props": {
+			"eyebrow": "The first day",
+			"heading": "What to pack",
+			"lead": "Put your child’s name on the things you bring. There’s a peg for their bag and coat by the green door.",
+			"items": [
+				{
+					"id": "clothes",
+					"title": "A spare set of clothes",
+					"detail": "A dry outfit, right down to the socks."
+				}
+			],
+			"actionLabel": "Ask about a visit",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@littleoaks.example"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "backpack"
+		}
+	},
+	"backpack-plain": {
+		"props": {
+			"eyebrow": "The first day",
+			"heading": "What to pack",
+			"lead": "Put your child’s name on the things you bring. There’s a peg for their bag and coat by the green door.",
+			"items": [
+				{
+					"id": "clothes",
+					"title": "A spare set of clothes",
+					"detail": "A dry outfit, right down to the socks."
+				},
+				{
+					"id": "outside",
+					"title": "For the garden",
+					"detail": "Bring a jacket and boots for muddy days."
+				},
+				{
+					"id": "sleep",
+					"title": "Something familiar",
+					"detail": "A small toy or a book to share with a key adult."
+				}
+			],
+			"interactive": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "backpack"
+		}
+	},
+	"backpack-empty": {
+		"props": {
+			"eyebrow": "The first day",
+			"heading": "What to pack",
+			"lead": "Put your child’s name on the things you bring. There’s a peg for their bag and coat by the green door.",
+			"items": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "backpack"
+		}
+	},
+	"backpack-no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "clothes",
+					"title": "A spare set of clothes",
+					"detail": "A dry outfit, right down to the socks."
+				},
+				{
+					"id": "outside",
+					"title": "For the garden",
+					"detail": "Bring a jacket and boots for muddy days."
+				},
+				{
+					"id": "sleep",
+					"title": "Something familiar",
+					"detail": "A small toy or a book to share with a key adult."
+				}
+			],
+			"hint": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "backpack"
+		}
+	},
+	"backpack-rtl": {
+		"props": {
+			"eyebrow": "حديقة الحي",
+			"heading": "ماذا تحضر معك؟",
+			"lead": "ستجد أدوات الحديقة بجوار القاعة.",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "زجاجة ماء",
+					"detail": "يمكنك ملؤها عند وصولك."
+				},
+				{
+					"id": "item-2",
+					"title": "سترة للمطر",
+					"detail": ""
+				},
+				{
+					"id": "item-3",
+					"title": "حذاء مريح",
+					"detail": "للعمل في التربة."
+				}
+			],
+			"hint": "ضع علامة عند تجهيز كل غرض.",
+			"actionLabel": "اسأل عن الحديقة",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "backpack"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"backpack-long": {
+		"props": {
+			"heading": "What to have with you when you arrive for your first morning at the community garden",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "WaterproofOverallsForTheWholeCommunityGardenTeam",
+					"detail": "A second pair is useful if you are coming back to the hall for lunch. Pack them alongside a spare pair of socks."
+				},
+				{
+					"id": "item-1",
+					"title": "Shoes for the beds",
+					"detail": "Wear a pair you can get wet."
+				},
+				{
+					"id": "item-2",
+					"title": "A water bottle",
+					"detail": "Fill it at the hall before you go outside."
+				},
+				{
+					"id": "item-3",
+					"title": "Something for the weather",
+					"detail": "A hat for the sun or a jacket for the rain."
+				}
+			],
+			"actionLabel": "Find out about the Saturday morning gardening group",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.org/garden"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "backpack"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
+	},
+	"backpack-maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Shoes for the beds",
+					"detail": "Wear a pair you can get wet."
+				},
+				{
+					"id": "item-2",
+					"title": "A water bottle",
+					"detail": "Fill it at the hall before you go outside."
+				},
+				{
+					"id": "item-3",
+					"title": "Something for the weather",
+					"detail": "A hat for the sun or a jacket for the rain."
+				},
+				{
+					"id": "extra-1",
+					"title": "Questions",
+					"detail": "What would you like to grow this year?"
+				},
+				{
+					"id": "extra-2",
+					"title": "A bag or basket",
+					"detail": "For carrying vegetables home."
+				},
+				{
+					"id": "extra-3",
+					"title": "A notebook",
+					"detail": "Write down the variety and where you sowed it."
+				},
+				{
+					"id": "extra-4",
+					"title": "Spare gloves",
+					"detail": "A dry pair for the journey home."
+				},
+				{
+					"id": "extra-5",
+					"title": "Labels",
+					"detail": "Keep the names of the varieties you plant."
+				},
+				{
+					"id": "extra-6",
+					"title": "A small pot",
+					"detail": "If you would like to take home a cutting."
+				},
+				{
+					"id": "extra-7",
+					"title": "A layer for lunch",
+					"detail": "For a break outside after a morning in the beds."
+				},
+				{
+					"id": "extra-8",
+					"title": "Seed packets",
+					"detail": "Bring what you would like to share."
+				},
+				{
+					"id": "extra-9",
+					"title": "A change of socks",
+					"detail": "Keep these in a dry bag."
+				}
+			],
+			"actionLabel": "Ask about the garden",
+			"actionLink": {
+				"type": "email",
+				"target": "hello@openhands.example"
+			},
+			"interactive": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "backpack"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:markSize": 44
+				}
+			}
+		}
 	}
 }

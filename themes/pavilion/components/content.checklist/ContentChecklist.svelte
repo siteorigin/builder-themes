@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * A list on a clipboard, as open rows or in two columns. The ticks belong to this visitor alone.
+	 * A list on a clipboard, in a backpack pocket, as open rows or in two columns. The ticks belong to this visitor alone.
 	 * Each box is a native checkbox outside a form, with no stored value or submission.
 	 */
 	import { has } from '../runtime/util.js';
@@ -58,6 +58,22 @@
 						<path class="checklist__metal" fill-rule="evenodd" d="M9 24h62C85 24 78 2 104 2s19 22 33 22h62q6 0 6 6v25q0 6-6 6H9q-6 0-6-6V30q0-6 6-6Zm95-15a6 6 0 1 0 0 12 6 6 0 1 0 0-12Z" />
 						<path class="checklist__ridge" d="M5 34h198M28 43h152" />
 						<path class="checklist__grip" d="M1 48h206v10a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4Z" />
+					</svg>
+				{:else if variant_layout === 'backpack'}
+					<svg class="checklist__pack" viewBox="0 0 500 144" fill="none" aria-hidden="true">
+						<!-- Carry loop, stitched patch, zip and pull. The pocket below grows with its contents. -->
+						<path class="checklist__strap" d="M188 19V-8C188-75 312-75 312-8V19" />
+						<path class="checklist__tabs" d="M174 10h28v33h-28zM298 10h28v33h-28z" />
+						<path class="checklist__thread" d="m179 17 18 19m-18 0 18-19m106 0 18 19m-18 0 18-19" />
+						<circle class="checklist__patch" cx="250" cy="50" r="36" />
+						<circle class="checklist__stitch" cx="250" cy="50" r="31" />
+						<g class="checklist__seed" transform="rotate(24 250 50)">
+							<path d="M234 48h32q0 18-16 24-16-6-16-24Zm-3-4q0-10 16-12v-7h6v7q16 2 16 12Z" />
+						</g>
+						<path class="checklist__packed" d="m232 49 13 14 23-28" />
+						<path class="checklist__zip" d="M10 103h480" />
+						<path class="checklist__teeth" d="M10 103h480" />
+						<path class="checklist__pull" fill-rule="evenodd" d="M54 98h18l15 25q4 7-3 12l-6 4q-7 4-11-4L54 110Zm23 25a5 5 0 1 0 0 10 5 5 0 1 0 0-10Z" />
 					</svg>
 				{/if}
 				<div class={['checklist__paper', so_o?.sheet]}>
@@ -173,10 +189,80 @@
 		}
 	}
 	@media (min-width: 768px) {
+		.checklist__inner:where(.checklist--layout-backpack *):where(:has(> .checklist__rail + .checklist__board)),
 		.checklist__inner:where(.checklist--layout-clipboard *):where(:has(> .checklist__rail + .checklist__board)) {
 			column-gap: var(--so-space-2xl);
 			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--checklist-share) / 12)) minmax(0, 1fr);
 		}
+	}
+
+	/* The same bag as the one hanging on the nursery pegs. Only its top corners follow the shoulders. */
+	:where(.checklist--layout-backpack) .checklist__board {
+		--checklist-edge: var(--so-space-md);
+		--checklist-shoulder: min(30%, calc(18% + var(--so-radius-lg))) min(20%, calc(var(--so-space-2xl) + var(--so-radius-lg)));
+		background: var(--so-color-brand);
+		margin-block-start: 13%;
+		padding: 0 var(--checklist-edge) var(--checklist-edge);
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+		border-start-start-radius: var(--checklist-shoulder);
+		border-start-end-radius: var(--checklist-shoulder);
+	}
+	:where(.checklist--layout-backpack) .checklist__board:where(:only-child) {
+		margin-block-start: min(13%, calc(var(--so-container-reading) * 0.13));
+	}
+	.checklist__pack {
+		position: relative;
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+		pointer-events: none;
+	}
+	.checklist__strap {
+		stroke: var(--so-color-inverse);
+		stroke-width: 18;
+	}
+	:where(.checklist--tone-inverse) .checklist__strap {
+		stroke: var(--so-color-on-inverse);
+	}
+	.checklist__tabs,
+	.checklist__seed {
+		fill: var(--so-color-inverse);
+	}
+	.checklist__patch,
+	.checklist__pull {
+		fill: var(--so-color-accent);
+		stroke: var(--so-color-inverse);
+		stroke-width: 2;
+	}
+	.checklist__stitch {
+		stroke: var(--so-color-inverse);
+		stroke-width: 1.5;
+		stroke-dasharray: 4 3;
+	}
+	.checklist__thread {
+		stroke: var(--so-color-on-inverse);
+		stroke-width: 2;
+	}
+	.checklist__zip {
+		stroke: var(--so-color-inverse);
+		stroke-width: 9;
+	}
+	.checklist__teeth {
+		stroke: var(--so-color-on-inverse);
+		stroke-dasharray: 2 4;
+		stroke-width: 5;
+	}
+	.checklist__packed {
+		display: none;
+		stroke: var(--so-color-inverse);
+		stroke-width: 7;
+	}
+	:where(.checklist__board:has(input:checked):not(:has(input:not(:checked)))) .checklist__packed {
+		display: block;
+	}
+	:where(.checklist__board:has(input:checked):not(:has(input:not(:checked)))) .checklist__seed {
+		display: none;
 	}
 
 	/* The clip sits astride the top edge. The paper and board corners share a centre. */
@@ -189,6 +275,7 @@
 		border-radius: var(--so-radius-board, var(--so-radius-lg));
 		background: var(--so-color-brand);
 	}
+	:where(.checklist--layout-backpack) .checklist__board:where(:only-child),
 	:where(.checklist--layout-clipboard) .checklist__board:where(:only-child) {
 		width: min(100%, var(--so-container-reading));
 		margin-inline: auto;
@@ -219,14 +306,19 @@
 		stroke: var(--so-color-inverse);
 		stroke-width: 2;
 	}
+	:where(.checklist--layout-backpack) .checklist__paper,
 	:where(.checklist--layout-clipboard) .checklist__paper,
 	:where(.checklist--layout-columns) .checklist__paper {
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
+	:where(.checklist--layout-backpack) .checklist__paper,
 	:where(.checklist--layout-clipboard) .checklist__paper {
-		padding: var(--so-space-lg) var(--so-space-md) 0;
+		padding: var(--so-space-md) var(--so-space-md) 0;
 		border-radius: max(0px, var(--so-radius-board, var(--so-radius-lg)) - var(--checklist-edge));
+	}
+	:where(.checklist--layout-clipboard) .checklist__paper {
+		padding-block-start: var(--so-space-lg);
 	}
 	:where(.checklist--layout-columns) .checklist__paper {
 		padding-inline: var(--so-space-md);
@@ -355,10 +447,13 @@
 		.checklist__row {
 			break-inside: avoid;
 		}
+		.checklist__pack,
 		.checklist__clip,
 		.checklist__hint {
 			display: none;
 		}
+		:where(.checklist--layout-backpack) .checklist__board,
+		:where(.checklist--layout-backpack) .checklist__paper,
 		:where(.checklist--layout-clipboard) .checklist__board,
 		:where(.checklist--layout-clipboard) .checklist__paper {
 			padding: 0;

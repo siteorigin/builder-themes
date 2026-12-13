@@ -2,7 +2,7 @@
 	"componentId": "content.checklist",
 	"contractVersion": 1,
 	"name": "Visitor checklist",
-	"description": "A packing list or a few things to do before a visit. Let visitors tick the items off on this page, or show a read-only list of what you supply. Works on paper too.",
+	"description": "A packing list on a clipboard, in a backpack pocket or in open rows or columns. Let visitors tick things off or list what you supply. Works on paper too.",
 	"category": "content",
 	"tags": [
 		"checklist",
@@ -12,7 +12,9 @@
 		"clipboard",
 		"preparation",
 		"supplies",
-		"tick boxes"
+		"tick boxes",
+		"backpack",
+		"school"
 	],
 	"icon": "list-checks",
 	"properties": {
@@ -566,6 +568,14 @@
 									}
 								],
 								"rules": {
+									"layout-backpack": {
+										"background": {
+											"token": "color.surface"
+										},
+										"color": {
+											"token": "color.text"
+										}
+									},
 									"layout-clipboard": {
 										"background": {
 											"token": "color.surface"
@@ -586,6 +596,11 @@
 							}
 						],
 						"rules": {
+							"layout-backpack": {
+								"background": {
+									"token": "color.brand"
+								}
+							},
 							"layout-clipboard": {
 								"position": "relative",
 								"background": {
@@ -643,7 +658,7 @@
 					"css": "--checklist-share",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "Columns out of twelve for the introduction beside the clipboard.",
+					"description": "Columns out of twelve for the introduction beside the clipboard or backpack.",
 					"min": 4,
 					"max": 7,
 					"step": 1,
@@ -651,7 +666,7 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Wide clipboard"
+							"label": "Wide list"
 						},
 						{
 							"value": 5,
@@ -833,7 +848,7 @@
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Heading and clipboard",
+			"label": "Heading and packing list",
 			"part": "container",
 			"variable": "introShare",
 			"between": [
@@ -868,6 +883,9 @@
 			"options": {
 				"clipboard": {
 					"label": "On a clipboard"
+				},
+				"backpack": {
+					"label": "In a backpack pocket"
 				},
 				"rows": {
 					"label": "Open rows"
@@ -931,6 +949,31 @@
 						"id": "item-4",
 						"title": "Labels and pencils",
 						"detail": "To mark the ends of the rows."
+					}
+				]
+			}
+		},
+		{
+			"description": "A preschool backpack for the first day",
+			"props": {
+				"eyebrow": "The first day",
+				"heading": "What to pack",
+				"lead": "Put your child’s name on the things you bring. There’s a peg for their bag and coat by the green door.",
+				"items": [
+					{
+						"id": "clothes",
+						"title": "A spare set of clothes",
+						"detail": "A dry outfit, right down to the socks."
+					},
+					{
+						"id": "outside",
+						"title": "For the garden",
+						"detail": "Bring a jacket and boots for muddy days."
+					},
+					{
+						"id": "sleep",
+						"title": "Something familiar",
+						"detail": "A small toy or a book to share with a key adult."
 					}
 				]
 			}
