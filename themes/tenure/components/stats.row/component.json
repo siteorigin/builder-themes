@@ -306,7 +306,7 @@
 																},
 																{
 																	"kind": "text",
-																	"id": "md-unit",
+																	"id": "unit",
 																	"tag": "span",
 																	"text": {
 																		"$item": "unit"
@@ -559,7 +559,7 @@
 			]
 		},
 		"unit": {
-			"nodeId": "md-unit",
+			"nodeId": "unit",
 			"label": "Unit",
 			"styleControls": [
 				"textStyle",

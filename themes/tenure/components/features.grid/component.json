@@ -475,7 +475,7 @@
 												},
 												{
 													"kind": "element",
-													"id": "md-advisers",
+													"id": "advisers",
 													"tag": "p",
 													"when": {
 														"$item": "advisers"
@@ -681,7 +681,7 @@
 			]
 		},
 		"advisers": {
-			"nodeId": "md-advisers",
+			"nodeId": "advisers",
 			"label": "Adviser line",
 			"styleControls": [
 				"textStyle",
