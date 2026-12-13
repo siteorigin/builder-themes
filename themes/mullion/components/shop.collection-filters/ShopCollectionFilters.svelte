@@ -12,6 +12,8 @@
 	let {
 		showSort = true,
 		showFilters = true,
+		variant_layout = 'default',
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -20,27 +22,28 @@
 	const grid = gridAround();
 </script>
 
-<div class={['collection-filters', so_o?.root, className]} id={so_id}>
-	{#if grid?.canSort}
-		<ShopFilters {showSort} {showFilters} rootClass={so_o?.filters} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} sortClass={so_o?.sort} clearClass={so_o?.clear} />
-	{:else}
-		<ShopHint needs="Product grid (showing a collection)" />
-	{/if}
-</div>
+{#if so_editing || (grid?.canSort && (showSort || showFilters))}
+	<div class={['collection-filters', `collection-filters--layout-${variant_layout}`, so_o?.root, className]} id={so_id}>
+		{#if grid?.canSort}
+			<ShopFilters {showSort} {showFilters} rootClass={so_o?.filters} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} sortClass={so_o?.sort} clearClass={so_o?.clear} />
+		{:else}
+			<ShopHint needs="Product grid (showing a collection)" />
+		{/if}
+	</div>
+{/if}
 
 <style>
 	.collection-filters {
-		--filters-rule: var(--so-color-border);
-		--filters-muted: var(--so-color-muted);
+		container: shop-filters / inline-size;
+		overflow-wrap: anywhere;
 		min-width: 0;
 		padding-block: var(--so-space-md);
-		border-block: 1px solid var(--filters-rule);
+		border-block: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 		color: inherit;
 	}
-	/* On a dark section the hairline and the muted ink follow its ground. */
-	:where(.so-surface--inverse, [class*='--tone-inverse']) .collection-filters {
-		--filters-rule: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);
-		--filters-muted: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+	/* A collection can have no filters. Avoid two empty rules when sorting is off. */
+	:global(:where(html:not([data-so-editing]))) .collection-filters:where(:has(:global(.shop-filters)):not(:has(:global(select, fieldset, button)))) {
+		display: none;
 	}
 	/* The runtime's rows and groups, laid out in a band: a column on a phone, a row of groups from tablet up. */
 	/* design-lint-allow selector-weight: the runtime's rules weigh a class and its scoping class, so these name the block too */
@@ -52,6 +55,7 @@
 	.collection-filters :global(.shop-filters__sort),
 	.collection-filters :global(.shop-filters__group) {
 		gap: var(--so-space-2xs);
+		max-width: 100%;
 	}
 	/* design-lint-allow selector-weight: the runtime's rules weigh a class and its scoping class, so these name the block too */
 	.collection-filters :global(.shop-filters__sort label),
@@ -62,7 +66,8 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--filters-muted);
+		color: inherit;
+		opacity: 0.78;
 	}
 	/* design-lint-allow selector-weight: the runtime's rules weigh a class and its scoping class, so these name the block too */
 	.collection-filters :global(.shop-filters__option) {
@@ -71,11 +76,13 @@
 	}
 	/* design-lint-allow selector-weight: the runtime's rules weigh a class and its scoping class, so these name the block too */
 	.collection-filters :global(.shop-filters__count) {
-		color: var(--filters-muted);
+		color: inherit;
+		opacity: 0.78;
 	}
 	/* The native boxes, a little larger, in the theme's own ink. */
 	/* design-lint-allow selector-weight: the runtime's rules weigh a class and its scoping class, so these name the block too */
 	.collection-filters :global(.shop-filters__option input) {
+		flex: none;
 		width: 1.125rem;
 		height: 1.125rem;
 		margin: 0;
@@ -85,29 +92,39 @@
 	.collection-filters :global(.shop-filters__sort select),
 	.collection-filters :global(.shop-filters__price input) {
 		border-radius: var(--so-radius-sm);
+		max-width: 100%;
+		min-width: 0;
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
 	/* design-lint-allow selector-weight: the runtime's rules weigh a class and its scoping class, so these name the block too */
 	.collection-filters :global(.shop-filters__sort select) {
-		min-width: 14rem;
+		min-width: min(14rem, 100%);
 	}
 	/* design-lint-allow selector-weight: the runtime's rules weigh a class and its scoping class, so these name the block too */
 	.collection-filters :global(.shop-filters__wrong) {
-		color: var(--so-color-error);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: inherit;
 	}
 
-	@media (min-width: 768px) {
+	:where(.collection-filters) :global(.shop-filters__price label) {
+		min-width: 0;
+		max-width: 100%;
+	}
+	:where(.collection-filters) :global(.so-btn--text) {
+		min-height: 44px;
+	}
+	@container shop-filters (min-width: 36rem) {
 		/* design-lint-allow selector-weight: the runtime's rules weigh a class and its scoping class, so these name the block too */
-		.collection-filters :global(.shop-filters) {
+		.collection-filters--layout-default :global(.shop-filters) {
 			flex-direction: row;
 			flex-wrap: wrap;
 			align-items: start;
 			column-gap: var(--so-space-2xl);
 		}
 		/* design-lint-allow selector-weight: the runtime's rules weigh a class and its scoping class, so these name the block too */
-		.collection-filters :global(.shop-filters__sort),
-		.collection-filters :global(.shop-filters__group) {
+		.collection-filters--layout-default :global(.shop-filters__sort),
+		.collection-filters--layout-default :global(.shop-filters__group) {
 			width: auto;
 		}
 	}
