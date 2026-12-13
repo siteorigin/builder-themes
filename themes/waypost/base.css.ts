@@ -212,6 +212,10 @@ ${SURFACES}
   z-index: 1; background-color: var(--so-color-on-inverse);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
 }
+/* On edge-to-edge images the outer focus ring can be outside the window. Keep the expansion mark in focus too. */
+.so-action--image:where(:focus-visible)::after {
+  border: 2px solid var(--so-color-inverse); outline: 2px solid var(--so-color-on-inverse);
+}
 @media (hover: hover) { .so-action--image:hover::after { background-color: color-mix(in srgb, var(--so-color-inverse) 90%, transparent); } }
 
 /* A component's dialog or drawer (where each one sits is the generated components stylesheet's): the page's own
