@@ -120,7 +120,8 @@ export const SPREAD_LAYOUT = collectionLayout(
     kind: 'editorial'
   },
   (b) => {
-    const art = { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.picture') };
+    // On a phone a note is its drawing and its title side by side, with the rest under both.
+    const art = { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.picture') }, phone: { width: 'auto', customCss: 'flex: 0 0 47%; min-width: 0' } };
     const note = b.el('entry', 'article', {
       name: 'Note',
       link: { $item: 'entryLink' },
@@ -128,14 +129,14 @@ export const SPREAD_LAYOUT = collectionLayout(
         base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px', paddingBlock: tok('space.2xl'), paddingInline: tok('space.2xl'), color: tok('color.text'), textDecorationLine: 'none', customCss: 'flex: 0 0 50%' },
         'base:hover': { color: tok('color.brand') },
         tablet: { paddingBlock: tok('space.xl'), paddingInline: tok('space.lg') },
-        phone: { paddingBlock: tok('space.lg'), paddingInline: tok('space.md'), customCss: 'flex: 1 0 100%' }
+        phone: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.md'), rowGap: tok('space.sm'), paddingBlock: tok('space.lg'), paddingInline: tok('space.md'), customCss: 'flex: 1 0 100%' }
       }
     }, [
       b.image('drawing', { $item: 'field.drawing' }, { name: 'Drawing', when: { $item: 'field.drawing' }, styles: art }),
       b.image('picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, unless: { $item: 'field.drawing' }, styles: art }),
-      b.text('title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } } }),
-      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: '32em' } }),
-      b.el('who', 'p', { name: 'Date and writer', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'font-style: italic; font-weight: 400; font-size: 1.1875rem; line-height: 1.5' } } }, [
+      b.text('title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, phone: { minWidth: '0px', customCss: 'flex: 1 1 40%; font-size: 1.375rem; line-height: 1.2; text-wrap: balance; overflow-wrap: anywhere' } } }),
+      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.body'), color: tok('color.muted'), maxWidth: '32em' }, phone: { maxWidth: 'none', customCss: 'flex: 1 1 100%' } } }),
+      b.el('who', 'p', { name: 'Date and writer', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'font-style: italic; font-weight: 400; font-size: 1.1875rem; line-height: 1.5' }, phone: { customCss: 'flex: 1 1 100%; font-style: italic; font-weight: 400; font-size: 1.1875rem; line-height: 1.5' } } }, [
         b.text('date', 'span', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' } }),
         b.text('writer', 'span', { $item: 'author' }, { name: 'Writer', when: { $item: 'author' } })
       ])

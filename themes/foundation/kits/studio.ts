@@ -80,22 +80,24 @@ const WALK = [
   ['Come back down for water.', 'Did you need the big light?']
 ] as const;
 
+/** On a phone the room stands beside its question, out to the edge of the screen and as tall as the words. */
+const PHONE_ROOM: ResponsiveStyles['base'] = { width: 'calc(100% + var(--so-container-gutter))', maxWidth: 'none', height: '100%', minHeight: '15rem', aspectRatio: 'auto' };
 /** What is asked before anything is drawn, each with a room that answers it and how much of the row it takes. */
 const QUESTIONS: { id: string; name: string; asks: string; answer: string; room: string; roomFirst?: boolean; columns: string; shape: ResponsiveStyles }[] = [
   {
     id: 'waking', name: 'Waking', asks: 'What wakes you up?', room: 'bedroom', columns: 'minmax(0, 8fr) minmax(0, 4fr)',
     answer: 'If it is the sun, we turn the bed to the wall it reaches at seven. If it is the garbage truck, we move the room.',
-    shape: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '30% 40%', radius: '0px' }, phone: { aspectRatio: '4/3' } }
+    shape: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '30% 40%', radius: '0px' }, phone: { ...PHONE_ROOM, objectPosition: '62% 50%', marginInlineEnd: 'calc(0px - var(--so-container-gutter))' } }
   },
   {
     id: 'cooking', name: 'Cooking', asks: 'Do you ever chop in your own shadow?', room: 'kitchen', roomFirst: true, columns: 'minmax(0, 5fr) minmax(0, 7fr)',
     answer: 'Then the worktop goes where the daylight lands, and for the evening the lamp hangs in front of you, never behind.',
-    shape: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', radius: '0px' }, phone: { aspectRatio: '4/3', customCss: 'order: 1' } }
+    shape: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', radius: '0px' }, phone: { ...PHONE_ROOM, marginInlineStart: 'calc(0px - var(--so-container-gutter))' } }
   },
   {
     id: 'ending', name: 'Last light', asks: 'Which light do you leave on?', room: 'lamp-on', columns: 'minmax(0, 9fr) minmax(0, 3fr)',
     answer: 'We choose that lamp first, and let the corners go.',
-    shape: { base: { width: 'fill', aspectRatio: '3/4', objectFit: 'cover', radius: '0px' }, phone: { aspectRatio: '4/3' } }
+    shape: { base: { width: 'fill', aspectRatio: '3/4', objectFit: 'cover', radius: '0px' }, phone: { ...PHONE_ROOM, marginInlineEnd: 'calc(0px - var(--so-container-gutter))' } }
   }
 ];
 /** The picture before the words, or after them. */
@@ -182,10 +184,10 @@ export const STUDIO_KIT: SiteKit = siteKit(
         // What the studio asks first, as large as the opening, and beside each a room that answers it.
         b.el('asked-first', 'section', { name: 'Asked first', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
           b.el('asked-first-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: 'clamp(3.5rem, 7vw, 7rem)', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.2xl') } } }, [
-            ...QUESTIONS.map((q) => b.el(q.id, 'div', { name: q.name, styles: { base: { layout: 'grid', gridTemplate: q.columns, columnGap: tok('space.2xl'), align: 'end' }, tablet: { columnGap: tok('space.lg') }, phone: { layout: 'stack', gap: tok('space.md'), align: 'stretch' } } }, [
+            ...QUESTIONS.map((q) => b.el(q.id, 'div', { name: q.name, styles: { base: { layout: 'grid', gridTemplate: q.columns, columnGap: tok('space.2xl'), align: 'end' }, tablet: { columnGap: tok('space.lg') }, phone: { gridTemplate: q.roomFirst ? 'minmax(0, 4fr) minmax(0, 6fr)' : 'minmax(0, 6fr) minmax(0, 4fr)', columnGap: tok('space.md'), align: 'center' } } }, [
               ...put(q.roomFirst, [
                 b.el(`${q.id}-words`, 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px' }, phone: { gap: tok('space.sm') } } }, [
-                  b.text(`${q.id}-question`, 'h2', q.asks, { name: 'Question', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } } }),
+                  b.text(`${q.id}-question`, 'h2', q.asks, { name: 'Question', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, phone: { textStyle: tok('text.h1'), customCss: 'font-size: 1.75rem; line-height: 1.12; text-wrap: balance' } } }),
                   b.text(`${q.id}-answer`, 'p', q.answer, { name: 'Answer', styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: '28em', customCss: 'text-wrap: pretty' } } })
                 ]),
                 b.image(`${q.id}-room`, sampleImage(q.room), { name: 'The room that answers it', styles: q.shape })
