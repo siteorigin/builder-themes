@@ -49,7 +49,7 @@ const UNDER_THE_STRIPS = {
 const PLACES = [
   { id: 'hannah', name: 'Hannah Wells', brings: 'Brings the plan and a pencil. Walks the house with you, draws every room and answers for the whole.', at: 'grid-column: 1; grid-row: 1; align-self: center; text-align: end' },
   { id: 'sofia', name: 'Sofia Alvarez', brings: 'Brings cloth, timber and one brass fitting. Chooses and orders every material, lamp and piece of furniture.', at: 'grid-column: 3; grid-row: 1; align-self: center' },
-  { id: 'marcus', name: 'Marcus Lee', brings: 'Brings the diary and your keys. Runs the dates and the trades, and writes to you every Friday.', at: 'grid-column: 2; grid-row: 2; justify-self: center; text-align: center; max-width: 24rem' }
+  { id: 'marcus', name: 'Marcus Lee', brings: 'Brings the diary and your keys. Runs the dates and the trades, and writes to you every Friday.', at: 'grid-column: 2; grid-row: 2; justify-self: center; text-align: center; max-width: 30rem' }
 ];
 
 /** Lamplight from the shade down to the floor: flat, and cut away at both sides so it widens from the lamp to the window. */
@@ -57,6 +57,8 @@ const lamplight = (shade: string) => {
   const side = `calc((100% - ${shade}) / 2 + 1px) 100%`;
   return `linear-gradient(to bottom right, var(--so-color-inverse) 50%, transparent 50.2%) 0 0 / ${side} no-repeat, linear-gradient(to bottom left, var(--so-color-inverse) 50%, transparent 50.2%) 100% 0 / ${side} no-repeat, var(--so-color-accent)`;
 };
+/** Dark metal, catching a little light in the middle. */
+const metal = (light: number) => `linear-gradient(90deg, color-mix(in srgb, var(--so-color-on-inverse) ${light / 2}%, var(--so-color-inverse)), color-mix(in srgb, var(--so-color-on-inverse) ${light}%, var(--so-color-inverse)) 45%, color-mix(in srgb, var(--so-color-on-inverse) ${light / 3}%, var(--so-color-inverse)))`;
 /** The headline's lines, each longer than the one above it, as the light is. */
 const UNDER_THE_LAMP = 'We set\nthe lamp when\nyou are sitting down';
 
@@ -273,17 +275,18 @@ export const STUDIO_KIT: SiteKit = siteKit(
         b.el('evening', 'section', { name: 'Under the lamp', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), overflow: 'hidden' } } }, [
           b.el('lamp', 'div', { name: 'Lamp', styles: { base: { layout: 'stack', gap: '0px', align: 'center' } } }, [
             b.el('cord', 'div', { name: 'Cord', styles: { base: { width: '3px', height: '2.5rem', background: tok('color.accent') }, phone: { height: '1.5rem' } } }, []),
-            b.el('shade', 'div', { name: 'Shade', styles: { base: { width: '28rem', height: '7.5rem', radius: '14rem 14rem 0px 0px', background: 'color-mix(in srgb, var(--so-color-on-inverse) 24%, var(--so-color-inverse))' }, phone: { width: '15rem', height: '4.5rem', radius: '7.5rem 7.5rem 0px 0px' } } }, [])
+            b.el('cap', 'div', { name: 'Cap', styles: { base: { width: '3.5rem', height: '1rem', radius: '0.5rem 0.5rem 0px 0px', background: metal(20) }, phone: { width: '2rem', height: '0.625rem' } } }, []),
+            b.el('shade', 'div', { name: 'Shade', styles: { base: { width: '36rem', height: '5rem', background: metal(30), borderBlockEnd: '4px solid var(--so-color-on-inverse)', customCss: 'border-radius: 50% 50% 0 0 / 100% 100% 0 0' }, phone: { width: '17rem', height: '2.75rem', borderBlockEnd: '3px solid var(--so-color-on-inverse)' } } }, [])
           ]),
-          b.el('light', 'div', { name: 'Light', styles: { base: { background: lamplight('28rem'), color: tok('color.inverse'), width: 'fill', paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl') }, phone: { background: lamplight('15rem'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.lg') } } }, [
+          b.el('light', 'div', { name: 'Light', styles: { base: { background: lamplight('36rem'), color: tok('color.inverse'), width: 'fill', paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl') }, phone: { background: lamplight('17rem'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.lg') } } }, [
             b.text('title', 'h1', UNDER_THE_LAMP, { name: 'Title', styles: { base: { textStyle: tok('text.display'), whiteSpace: 'pre-line', customCss: 'text-align: center; font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1.04' }, phone: { customCss: 'text-align: center; font-size: min(8.6vw, 2.5rem); line-height: 1.1' } } })
           ]),
           b.el('pool', 'div', { name: 'Where it lands', styles: { base: { background: tok('color.accent'), color: tok('color.inverse'), width: 'fill', marginBlockStart: '-1px', paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section'), customCss: 'border-radius: 0 0 50% 50% / 0 0 18rem 18rem' }, tablet: { paddingBlockEnd: '11rem', customCss: 'border-radius: 0 0 50% 50% / 0 0 9rem 9rem' }, phone: { paddingBlockEnd: '6rem', customCss: 'border-radius: 0 0 50% 50% / 0 0 5rem 5rem' } } }, [
             b.el('places', 'div', { name: 'Around the table', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr)', columnGap: tok('space.xl'), rowGap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, tablet: { gridTemplate: 'repeat(3, minmax(0, 1fr))' }, phone: { layout: 'stack', gap: tok('space.xl') } } }, [
               b.image('round-table', sampleImage('round-table'), { name: 'The table from above', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', radius: '50%', columnStart: 2, customCss: 'grid-row: 1' }, tablet: { columnStart: 1, columnSpan: 3, customCss: 'grid-row: 1; max-width: 34rem; justify-self: center' }, phone: { customCss: 'grid-row: auto' } } }),
               ...PLACES.map((p) => b.el(p.id, 'div', { name: p.name, styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0px', customCss: p.at }, tablet: { customCss: 'grid-column: auto; grid-row: 2; align-self: start; justify-self: auto; text-align: center' }, phone: { customCss: 'align-self: center; text-align: center; max-width: 20rem' } } }, [
-                b.text(`${p.id}-name`, 'h2', p.name, { name: 'Name', styles: { base: { textStyle: tok('text.h3') } } }),
-                b.text(`${p.id}-brings`, 'p', p.brings, { name: 'What they do', styles: { base: { textStyle: tok('text.body'), customCss: 'text-wrap: pretty' } } })
+                b.text(`${p.id}-name`, 'h2', p.name, { name: 'Name', styles: { base: { textStyle: tok('text.h2'), customCss: 'font-size: 1.75rem; line-height: 1.2' }, tablet: { textStyle: tok('text.h3') } } }),
+                b.text(`${p.id}-brings`, 'p', p.brings, { name: 'What they do', styles: { base: { textStyle: tok('text.lead'), customCss: 'font-size: 1.1875rem; line-height: 1.5; text-wrap: pretty' }, tablet: { customCss: 'font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty' } } })
               ]))
             ])
           ]),

@@ -18,8 +18,8 @@ const MODEL_FIRST = {
     tablet: { aspectRatio: '16/9' },
     phone: { aspectRatio: '1/1', overflow: 'hidden' }
   },
-  // The card edge shows above and below the room, so it can't be taken for a real one. A phone moves in to the fingers on the stool.
-  media: { base: { objectPosition: '50% 64%' }, tablet: { objectPosition: '50% 80%' }, phone: { objectPosition: '68% 50%', customCss: 'transform: scale(1.62); transform-origin: 50% 64%' } },
+  // The card edge shows above and below the room, so it can't be taken for a real one. A phone holds the whole model, wall to wall, and the fingers in it.
+  media: { base: { objectPosition: '50% 64%' }, tablet: { objectPosition: '50% 80%' }, phone: { objectPosition: '24% 50%' } },
   content: {
     base: { width: 'fill', paddingBlockStart: tok('space.sm'), paddingBlockEnd: '0px', paddingInline: '0px', customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-2xl); row-gap: var(--so-space-sm); align-items: center' },
     tablet: { customCss: 'display: flex' },
@@ -83,6 +83,9 @@ const WHO = [
   { name: 'Marcus Lee', role: 'Project manager', does: 'has the next strip of wall.' },
   { name: 'Sofia Alvarez', role: 'Interior designer', does: 'has just cut this one too short.' }
 ];
+
+/** A line drawn on the worktop. */
+const LINE = '3px solid var(--so-color-mat-soft)';
 
 /** A line of lettering that is also the way to ring or write. */
 const LETTERED = { base: { textStyle: tok('text.h1'), color: tok('color.on-inverse'), textDecorationLine: 'none', customCss: 'display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere' }, 'base:hover': { textDecorationLine: 'underline' }, phone: { customCss: 'display: inline-flex; align-items: center; min-height: 44px; font-size: min(8.4vw, 2.25rem)' } } as const;
@@ -221,14 +224,20 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         b.el('hip', 'section', { name: 'The corner', styles: { base: { background: tok('color.background'), color: tok('color.text'), overflow: 'hidden', layout: 'grid', gridTemplate: 'minmax(0, 11fr) minmax(0, 9fr)', align: 'stretch', paddingBlockEnd: tok('space.section') }, phone: { layout: 'stack', gap: '0px', paddingBlockEnd: tok('space.2xl') } } }, [
           b.el('hip-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', justify: 'end', gap: tok('space.lg'), paddingBlockStart: tok('space.section'), paddingInlineStart: 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))', paddingInlineEnd: tok('space.2xl') }, phone: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), gap: tok('space.md') } } }, [
             b.text('hip-title', 'h2', 'Where do you catch your hip?', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), maxWidth: '7em', customCss: 'font-size: clamp(3rem, 7vw, 6.5rem); line-height: 1; text-wrap: balance' } } }),
-            b.text('hip-text', 'p', 'Start with the thing you would change first. We will cut it out of card and try it with you.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } } })
+            b.text('hip-text', 'p', 'Here it was the corner of the worktop, so we cut it back in card. Tell us the first thing you would change.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } } })
           ]),
-          b.el('worktop', 'div', { name: 'Worktop from above', styles: { base: { layout: 'stack', gap: tok('space.lg') }, phone: { paddingInlineStart: '22%', customCss: 'order: -1' } } }, [
+          b.el('worktop', 'div', { name: 'Worktop from above', styles: { base: { layout: 'stack', gap: '0px' }, phone: { paddingInlineStart: '22%', customCss: 'order: -1' } } }, [
             b.el('drawn-corner', 'div', { name: 'The corner as it was drawn', styles: { base: { minHeight: '28rem', layout: 'stack', borderInlineStart: '3px dashed var(--so-color-brand)', borderBlockEnd: '3px dashed var(--so-color-brand)', customCss: 'flex: 1 1 auto' }, phone: { minHeight: '13rem' } } }, [
-              b.el('cut-corner', 'div', { name: 'The corner as it was cut', styles: { base: { layout: 'stack', align: 'end', background: tok('color.brand'), radius: '0px 0px 0px 16rem', paddingBlockStart: '3.5rem', paddingInlineEnd: '4rem', customCss: 'flex: 1 1 auto' }, phone: { radius: '0px 0px 0px 8rem', paddingBlockStart: '1.75rem', paddingInlineEnd: '1.5rem' } } }, [
-                b.el('sink', 'div', { name: 'Sink', styles: { base: { width: '48%', height: '11rem', radius: '1.25rem', border: '3px solid var(--so-color-mat-soft)', background: 'radial-gradient(circle, var(--so-color-mat-soft) 0.5rem, transparent calc(0.5rem + 1px))' }, phone: { height: '5.5rem', radius: '0.75rem' } } }, [])
+              b.el('cut-corner', 'div', { name: 'The corner as it was cut', styles: { base: { layout: 'row', justify: 'end', align: 'start', gap: tok('space.2xl'), background: tok('color.brand'), radius: '0px 0px 0px 16rem', paddingBlockStart: '4rem', paddingInlineEnd: '3rem', customCss: 'flex: 1 1 auto' }, phone: { radius: '0px 0px 0px 8rem', paddingBlockStart: '2.25rem', paddingInlineEnd: '1.25rem' } } }, [
+                b.el('hob', 'div', { name: 'Hob', styles: { base: { width: '9.5rem', height: '9.5rem', radius: '0.75rem', border: LINE, background: 'radial-gradient(circle, transparent calc(1.4rem - 1px), var(--so-color-mat-soft) 1.4rem calc(1.4rem + 3px), transparent calc(1.4rem + 4px)) 0 0 / 50% 50%', customCss: 'flex: none' }, tablet: { hidden: true }, phone: { hidden: true } } }, []),
+                b.el('sink', 'div', { name: 'Sink', styles: { base: { layout: 'stack', align: 'center', width: '13rem', height: '9.5rem', radius: '1.25rem', border: LINE, background: 'radial-gradient(circle at 50% 62%, var(--so-color-mat-soft) 0.4rem, transparent calc(0.4rem + 1px))', customCss: 'flex: none' }, tablet: { width: '11rem' }, phone: { width: '8.5rem', height: '5.5rem', radius: '0.75rem' } } }, [
+                  b.el('tap', 'div', { name: 'Tap', styles: { base: { width: '0.75rem', height: '3.75rem', radius: '0px 0px 0.375rem 0.375rem', background: tok('color.mat-soft'), marginBlockStart: '-1.5rem' }, phone: { width: '0.5rem', height: '2.25rem', marginBlockStart: '-1rem' } } }, [])
+                ])
               ])
-            ])
+            ]),
+            // Three stools drawn up to it, half under the worktop.
+            b.el('stools', 'div', { name: 'Stools', styles: { base: { layout: 'row', justify: 'end', gap: tok('space.xl'), paddingInlineEnd: '3rem' }, tablet: { gap: tok('space.md'), paddingInlineEnd: tok('space.md') }, phone: { gap: tok('space.sm'), paddingInlineEnd: '1.25rem' } } }, [1, 2, 3].map((n) =>
+              b.el(`stool-${n}`, 'div', { name: 'Stool', styles: { base: { width: '5.5rem', height: '3.25rem', radius: '0px 0px 2.75rem 2.75rem', background: tok('color.mat-soft') }, tablet: { width: '4.5rem', height: '2.75rem' }, phone: { width: '3.25rem', height: '2rem' } } }, [])))
           ])
         ]),
         // The studio's table from above, with what to bring already on it, and each thing's line right under the thing.
