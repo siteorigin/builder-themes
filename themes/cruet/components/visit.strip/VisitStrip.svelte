@@ -63,8 +63,9 @@
 	const hasWhere = $derived(has(address) || hasDirections);
 	// The hours a visitor sees: a row with neither days nor time is left out, and a note alone (about times that are
 	// not there) does not make a column.
-	const rows = $derived((Array.isArray(hours) ? hours : []).filter((item) => so_editing || has(item?.days) || has(item?.time)));
-	const hasWhen = $derived(rows.length > 0);
+	// Each layout iterates the original hours here in the markup, so the editor can pick and restyle one row.
+	const listed = (item) => so_editing || has(item?.days) || has(item?.time);
+	const hasWhen = $derived((hours ?? []).some(listed));
 	const hasNext = $derived(
 		has(contactText) || has(phone) || (has(primaryLink) && has(primaryLabel)) ||
 		(variant_layout === 'linen' && has(secondaryLink) && has(secondaryLabel))
@@ -85,23 +86,6 @@
 			{/if}
 		</div>
 	{/if}
-{/snippet}
-
-{#snippet week()}
-	{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
-	{#if rows.length}
-		<dl class="visit__hours">
-			{#each hours ?? [] as item (item.id)}
-				{#if rows.includes(item)}
-					<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
-						<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
-						<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
-					</div>
-				{/if}
-			{/each}
-		</dl>
-	{/if}
-	{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 {/snippet}
 
 {#snippet telephone()}
@@ -151,7 +135,20 @@
 			<div class="visit__after">
 				{#if showWhen}
 					<div class={['visit__when', so_o?.when]}>
-						{@render week()}
+						{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
+						{#if hasWhen}
+							<dl class="visit__hours">
+								{#each hours ?? [] as item (item.id)}
+									{#if listed(item)}
+										<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+											<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+											<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+										</div>
+									{/if}
+								{/each}
+							</dl>
+						{/if}
+						{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 					</div>
 				{/if}
 				{#if hasDirections || so_editing}
@@ -178,7 +175,20 @@
 				{/if}
 				{#if showWhen}
 					<div class={['visit__when', so_o?.when]}>
-						{@render week()}
+						{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
+						{#if hasWhen}
+							<dl class="visit__hours">
+								{#each hours ?? [] as item (item.id)}
+									{#if listed(item)}
+										<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+											<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+											<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+										</div>
+									{/if}
+								{/each}
+							</dl>
+						{/if}
+						{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 					</div>
 				{/if}
 				{#if hasDirections || showNext}
@@ -221,7 +231,20 @@
 			<div class={['visit__grid', 'visit__panels', so_o?.grid]}>
 				{#if showWhen}
 					<div class={['visit__when', so_o?.when]}>
-						{@render week()}
+						{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
+						{#if hasWhen}
+							<dl class="visit__hours">
+								{#each hours ?? [] as item (item.id)}
+									{#if listed(item)}
+										<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+											<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+											<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+										</div>
+									{/if}
+								{/each}
+							</dl>
+						{/if}
+						{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 					</div>
 				{/if}
 				{#if has(addressNote) || so_editing}
@@ -250,7 +273,20 @@
 			{@render masthead()}
 			{#if showWhen}
 				<div class={['visit__when', so_o?.when]}>
-					{@render week()}
+					{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
+					{#if hasWhen}
+						<dl class="visit__hours">
+							{#each hours ?? [] as item (item.id)}
+								{#if listed(item)}
+									<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+										<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+										<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+									</div>
+								{/if}
+							{/each}
+						</dl>
+					{/if}
+					{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 				</div>
 			{/if}
 			{#if showNext}
@@ -289,7 +325,20 @@
 			{/if}
 			{#if showWhen}
 			<div class={['visit__col', 'visit__when', so_o?.when]}>
-				{@render week()}
+				{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
+				{#if hasWhen}
+					<dl class="visit__hours">
+						{#each hours ?? [] as item (item.id)}
+							{#if listed(item)}
+								<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+									<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+									<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+								</div>
+							{/if}
+						{/each}
+					</dl>
+				{/if}
+				{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
 			</div>
 			{/if}
 			{#if showNext}

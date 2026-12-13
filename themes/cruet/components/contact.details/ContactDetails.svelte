@@ -23,6 +23,7 @@
 		variant_layout = 'default',
 		so_text,
 		so_oi,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -32,14 +33,15 @@
 
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const action = $derived(has(actionLabel) && has(actionLink));
-	const methods = $derived((items ?? []).filter((item) => has(item?.label) || has(item?.value)));
+	const filled = (item) => has(item?.label) || has(item?.value);
+	const hasMethods = $derived((items ?? []).some(filled));
 </script>
 
 <section
 	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} hidden={!intro && !action && !methods.length} data-appear={so_appear} data-appear-stagger={so_stagger}
+	id={so_id} hidden={!intro && !action && !hasMethods && !so_editing} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['contact__inner', variant_layout === 'default' && (intro || action) && methods.length > 0 && 'contact__inner--split', so_o?.container]}>
+	<div class={['contact__inner', variant_layout === 'default' && (intro || action) && hasMethods && 'contact__inner--split', so_o?.container]}>
 		{#if intro || has(actionLabel)}
 			<div class={['contact__content', so_o?.content]}>
 				{#if intro}
@@ -57,20 +59,22 @@
 				{/if}
 			</div>
 		{/if}
-		{#if methods.length}
+		{#if hasMethods}
 			<ul class={['contact__list', so_o?.list]}>
-				{#each methods as item (item.id)}
-					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-						{#if showIcons && has(item.icon)}
-							<div class="contact__mark"><div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div></div>
-						{/if}
-						{#if has(item.label)}
-							<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>
-						{/if}
-						{#if has(item.value)}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={['contact__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</SoLink>
-						{/if}
-					</li>
+				{#each items ?? [] as item (item.id)}
+					{#if filled(item)}
+						<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
+							{#if showIcons && has(item.icon)}
+								<div class="contact__mark"><div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div></div>
+							{/if}
+							{#if has(item.label)}
+								<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>
+							{/if}
+							{#if has(item.value)}
+								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={['contact__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</SoLink>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
