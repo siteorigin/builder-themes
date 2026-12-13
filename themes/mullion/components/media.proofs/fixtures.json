@@ -1,0 +1,1657 @@
+{
+	"roll": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-05",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-06",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-7",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-07",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-8",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-08",
+					"caption": "A collar out of place"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		}
+	},
+	"one": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "",
+					"caption": ""
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message.",
+			"limit": 3
+		}
+	},
+	"two": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		}
+	},
+	"shortlist": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-05",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-06",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-7",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-07",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-8",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-08",
+					"caption": "A collar out of place"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message.",
+			"limit": 3
+		}
+	},
+	"rows": {
+		"variants": {
+			"layout": "rows"
+		},
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message.",
+			"limit": 1
+		}
+	},
+	"max": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-05",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-06",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-7",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-07",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-8",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-08",
+					"caption": "A collar out of place"
+				},
+				{
+					"id": "frame-9",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-09",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-10",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-10",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-11",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-11",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-12",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-12",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-13",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-13",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-14",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-14",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-15",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-15",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-16",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-16",
+					"caption": "A collar out of place"
+				},
+				{
+					"id": "frame-17",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-17",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-18",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-18",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-19",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-19",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-20",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-20",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-21",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-21",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-22",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-22",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-23",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-23",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-24",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-24",
+					"caption": "A collar out of place"
+				},
+				{
+					"id": "frame-25",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-25",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-26",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-26",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-27",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-27",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-28",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-28",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-29",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-29",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-30",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-30",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-31",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-31",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-32",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-32",
+					"caption": "A collar out of place"
+				},
+				{
+					"id": "frame-33",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-33",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-34",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-34",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-35",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-35",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-36",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-36",
+					"caption": "The way back"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		}
+	},
+	"automatic": {
+		"variants": {
+			"fit": "crop"
+		},
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "",
+					"caption": ""
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "",
+					"caption": ""
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "",
+					"caption": ""
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "",
+					"caption": ""
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "",
+					"caption": ""
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "",
+					"caption": ""
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		}
+	},
+	"duplicates": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "A",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "B",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "A",
+					"caption": "On the harbour wall"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message.",
+			"limit": 2
+		}
+	},
+	"missing-image": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "",
+					"caption": ""
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"reference": "",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "",
+					"caption": ""
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "",
+					"caption": ""
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		}
+	},
+	"without-viewer": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-05",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-06",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-7",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-07",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-8",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-08",
+					"caption": "A collar out of place"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message.",
+			"openImage": false,
+			"lead": "Mark the frames to print."
+		}
+	},
+	"without-tools": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message.",
+			"countLabel": "",
+			"filterLabel": "",
+			"clearLabel": "",
+			"copyLabel": "",
+			"lead": ""
+		}
+	},
+	"no-photos": {
+		"props": {
+			"heading": "The next roll",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				}
+			],
+			"emptyNote": "The contact sheet will be here after the shoot."
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"frames": []
+		}
+	},
+	"title-only": {
+		"props": {
+			"heading": "Photographs",
+			"headingLevel": "h1",
+			"frames": []
+		}
+	},
+	"mixed": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-estuary-pano",
+						"alt": "A long view across the water"
+					},
+					"reference": "H-01",
+					"caption": "Panorama"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-salt-1",
+						"alt": "A baker pauses at the window"
+					},
+					"reference": "H-02",
+					"caption": "Portrait"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ac-garden-2",
+						"alt": "Moths among ferns"
+					},
+					"reference": "H-03",
+					"caption": "Square"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Which of these pictures would you like to print for the family album?",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "LastNightOfTheMonthPhotographNumber000000019",
+					"caption": "A pair of friends who have been walking this stretch of the shore for forty years without ever having their picture taken here."
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message.",
+			"filterLabel": "Show only photographs with a mark",
+			"clearLabel": "Remove all the marks from the sheet",
+			"copyLabel": "Copy all of the chosen references",
+			"countLabel": "Photographs chosen for printing"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "صُوَر الميناء",
+			"lead": "اختر الصور التي تريد طباعتها.",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "تجربة 1",
+					"caption": "على شاطئ البحر"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "تجربة 2",
+					"caption": "على شاطئ البحر"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "تجربة 3",
+					"caption": "على شاطئ البحر"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "تجربة 4",
+					"caption": "على شاطئ البحر"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "تجربة 5",
+					"caption": "على شاطئ البحر"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "تجربة 6",
+					"caption": "على شاطئ البحر"
+				}
+			],
+			"countLabel": "الصور المحددة",
+			"filterLabel": "المحددة فقط",
+			"clearLabel": "إلغاء التحديد",
+			"copyLabel": "نسخ الأرقام"
+		}
+	},
+	"narrow": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-05",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-06",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-7",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-07",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-8",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-08",
+					"caption": "A collar out of place"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
+	},
+	"full-labels": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "Negative-number-0001",
+					"caption": "A picture in the middle of a contact sheet"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "Negative-number-0002",
+					"caption": "A picture in the middle of a contact sheet"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "Negative-number-0003",
+					"caption": "A picture in the middle of a contact sheet"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "Negative-number-0004",
+					"caption": "A picture in the middle of a contact sheet"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "Negative-number-0005",
+					"caption": "A picture in the middle of a contact sheet"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "Negative-number-0006",
+					"caption": "A picture in the middle of a contact sheet"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:columns": 6
+				}
+			}
+		}
+	},
+	"ordering": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-05",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-06",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-7",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-07",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-8",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-08",
+					"caption": "A collar out of place"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		},
+		"slots": {
+			"after": [
+				{
+					"component": "block.callout",
+					"props": {
+						"heading": "Ask for a print",
+						"text": "Include the roll name with your list of picture numbers.",
+						"showIcon": false,
+						"actionLabel": "Print enquiries",
+						"actionLink": {
+							"type": "email",
+							"target": "studio@example.com"
+						}
+					}
+				}
+			]
+		}
+	},
+	"columns-2": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-05",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-06",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-7",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-07",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-8",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-08",
+					"caption": "A collar out of place"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:columns": 2
+				}
+			}
+		}
+	},
+	"columns-3": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-05",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-06",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-7",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-07",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-8",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-08",
+					"caption": "A collar out of place"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:columns": 3
+				}
+			}
+		}
+	},
+	"columns-4": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-05",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-06",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-7",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-07",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-8",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-08",
+					"caption": "A collar out of place"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:columns": 4
+				}
+			}
+		}
+	},
+	"columns-6": {
+		"props": {
+			"heading": "Off Season",
+			"eyebrow": "Harbour wall",
+			"frames": [
+				{
+					"id": "frame-1",
+					"image": {
+						"assetId": "@media:ph-sheet-15",
+						"alt": "Two friends leaning in to look at the camera"
+					},
+					"reference": "H-01",
+					"caption": "Looking straight ahead"
+				},
+				{
+					"id": "frame-2",
+					"image": {
+						"assetId": "@media:ph-sheet-04",
+						"alt": "Two friends laughing, one bent double"
+					},
+					"reference": "H-02",
+					"caption": "A gust of wind"
+				},
+				{
+					"id": "frame-3",
+					"image": {
+						"assetId": "@media:ph-sheet-12",
+						"alt": "Two friends lean into the wind with their arms out"
+					},
+					"reference": "H-03",
+					"caption": "On the harbour wall"
+				},
+				{
+					"id": "frame-4",
+					"image": {
+						"assetId": "@media:ph-sheet-18",
+						"alt": "Two people arm in arm facing a grey sea"
+					},
+					"reference": "H-04",
+					"caption": "The way back"
+				},
+				{
+					"id": "frame-5",
+					"image": {
+						"assetId": "@media:ph-sheet-08",
+						"alt": "Two hands around a steaming flask"
+					},
+					"reference": "H-05",
+					"caption": "Tea"
+				},
+				{
+					"id": "frame-6",
+					"image": {
+						"assetId": "@media:ph-sheet-16",
+						"alt": "One sitter ducks under a gull"
+					},
+					"reference": "H-06",
+					"caption": "The gull"
+				},
+				{
+					"id": "frame-7",
+					"image": {
+						"assetId": "@media:ph-sheet-02",
+						"alt": "Two figures in blue work jackets by the sea"
+					},
+					"reference": "H-07",
+					"caption": "The long wall"
+				},
+				{
+					"id": "frame-8",
+					"image": {
+						"assetId": "@media:ph-sheet-11",
+						"alt": "One friend straightening the other’s collar"
+					},
+					"reference": "H-08",
+					"caption": "A collar out of place"
+				}
+			],
+			"note": "Mark the frames, then copy the list into your message."
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:columns": 6
+				}
+			}
+		}
+	}
+}

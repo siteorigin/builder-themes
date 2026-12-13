@@ -1,0 +1,418 @@
+{
+	"componentId": "media.proofs",
+	"contractVersion": 1,
+	"name": "Proof sheet",
+	"description": "Mark favourite frames, compare a selection and copy its references for an enquiry. Printing keeps the marked pictures. Picks stay on this page. Use public photographs only.",
+	"category": "media",
+	"tags": [
+		"photographer",
+		"proofing",
+		"contact",
+		"sheet",
+		"selection",
+		"favourites",
+		"shortlist",
+		"prints",
+		"pictures",
+		"gallery",
+		"frames"
+	],
+	"icon": "grid-3x3",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 64,
+			"group": "Introduction"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Choose your prints",
+			"maxLength": 144,
+			"sampleDefault": true,
+			"group": "Introduction"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Open a photograph to see it full size. Tick the references you’d like to keep.",
+			"maxLength": 440,
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Introduction"
+		},
+		"frames": {
+			"type": "list",
+			"label": "Frames",
+			"itemLabel": "Frame",
+			"titleField": "reference",
+			"description": "Use public pictures only. The sheet does not restrict who can see them.",
+			"max": 36,
+			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Photograph",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Describe what is visible. A frame without a file is skipped."
+				},
+				"reference": {
+					"type": "string",
+					"label": "Reference",
+					"default": "",
+					"maxLength": 48,
+					"description": "A negative number or file name. Leave blank to use the frame’s number on the sheet."
+				},
+				"caption": {
+					"type": "string",
+					"label": "Caption",
+					"default": "",
+					"maxLength": 200,
+					"multiline": true
+				}
+			},
+			"default": []
+		},
+		"limit": {
+			"type": "number",
+			"label": "Maximum choices",
+			"min": 0,
+			"max": 36,
+			"step": 1,
+			"default": 0,
+			"description": "Zero lets visitors choose as many as they like. When scripts are disabled the marks work on paper without a limit."
+		},
+		"openImage": {
+			"type": "boolean",
+			"label": "Open full pictures",
+			"default": true
+		},
+		"countLabel": {
+			"type": "string",
+			"label": "Count",
+			"default": "Selected",
+			"maxLength": 48,
+			"group": "Selection"
+		},
+		"filterLabel": {
+			"type": "string",
+			"label": "Show the selection",
+			"default": "Selected only",
+			"maxLength": 48,
+			"group": "Selection",
+			"description": "Leave blank to hide the filter."
+		},
+		"clearLabel": {
+			"type": "string",
+			"label": "Reset button",
+			"default": "Clear selection",
+			"maxLength": 48,
+			"group": "Selection",
+			"description": "Leave blank to hide the button."
+		},
+		"copyLabel": {
+			"type": "string",
+			"label": "Copy button",
+			"default": "Copy references",
+			"maxLength": 48,
+			"group": "Selection",
+			"description": "Copy the marked references, one per line in sheet order. Leave blank to hide the button."
+		},
+		"note": {
+			"type": "string",
+			"label": "Below the sheet",
+			"default": "",
+			"maxLength": 320,
+			"multiline": true
+		},
+		"emptyNote": {
+			"type": "string",
+			"label": "With no photographs",
+			"default": "",
+			"maxLength": 320,
+			"multiline": true,
+			"description": "Leave blank to hide an empty sheet. A page title and any content below it stay visible."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"frames.caption",
+		"note",
+		"emptyNote"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Content",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"tools": {
+			"nodeId": "tools",
+			"label": "Selection controls",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"columnGap",
+				"paddingBlock"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Proof sheet",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"columns": {
+					"css": "--proofs-columns",
+					"kind": "number",
+					"label": "Columns on a wide sheet",
+					"description": "The most frames in a row. Narrow columns and short selections show fewer.",
+					"min": 2,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Two"
+						},
+						{
+							"value": 3,
+							"label": "Three"
+						},
+						{
+							"value": 4,
+							"label": "Four"
+						},
+						{
+							"value": 6,
+							"label": "Six"
+						}
+					]
+				}
+			}
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Frame",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "frames"
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Photograph",
+			"list": "frames"
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Image",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "frames"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Check and label",
+			"styleControls": [
+				"columnGap",
+				"paddingBlock"
+			],
+			"list": "frames"
+		},
+		"reference": {
+			"nodeId": "reference",
+			"label": "Reference",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "frames"
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "frames"
+		},
+		"selected": {
+			"nodeId": "selected",
+			"label": "Marked references",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"columnGap",
+				"paddingBlock"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Below the sheet",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"emptyNote": {
+			"nodeId": "emptyNote",
+			"label": "When empty",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"slots": {
+		"after": {
+			"label": "After the proofs",
+			"description": "Ordering instructions, a contact link or another block."
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "sheet",
+			"options": {
+				"sheet": {
+					"label": "Contact sheet"
+				},
+				"rows": {
+					"label": "One frame per row"
+				}
+			}
+		},
+		"fit": {
+			"label": "Picture fit",
+			"prop": "variant_fit",
+			"default": "whole",
+			"options": {
+				"whole": {
+					"label": "Whole photograph"
+				},
+				"crop": {
+					"label": "Fill the frame"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}
