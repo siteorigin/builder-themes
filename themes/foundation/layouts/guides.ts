@@ -69,6 +69,7 @@ export const roomTimetable = (b: ContentBuilder) => b.place('data.table', {
 export const roomQuestions = (b: ContentBuilder) => b.place('faq.list', {
   eyebrow: '',
   heading: 'What the fee covers',
+  startOpen: 'first',
   lead: '',
   items: [
     { question: 'Do we keep the drawings?', answer: 'Yes. We give you the plan, the wall drawings, a list of finishes and a copy of the estimate. You can take them to a builder of your choice.' },
@@ -112,6 +113,7 @@ export const visitList = (b: ContentBuilder) => b.place('layout.split', {}, {
 export const visitQuestions = (b: ContentBuilder) => b.place('faq.list', {
   eyebrow: '',
   heading: 'Questions about the visit',
+  marker: 'chevron',
   lead: '',
   items: [
     { question: 'Should we clear the room?', answer: 'Leave it just as it is. The stack of shoes by the back door is a good clue to where we should put a cupboard.' },
@@ -119,7 +121,7 @@ export const visitQuestions = (b: ContentBuilder) => b.place('faq.list', {
     { question: 'What if a visit is difficult?', answer: 'Tell us on the call. We can arrange a video walk-through and agree what you would like us to look at before we meet.' },
     { question: 'Can we stop after the visit?', answer: 'Yes. Once the notes arrive you can make the changes yourself, ask a builder for a quote or come back to us for a design.' }
   ]
-});
+}, { variant: { layout: 'columns' } });
 
 export function firstVisit(b: ContentBuilder): string[] {
   return [

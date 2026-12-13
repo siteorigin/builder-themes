@@ -101,8 +101,8 @@
 	},
 	"faq.list": {
 		"check": "static",
-		"shipped": "9712f71bdb58bab8e3d3fb49d311b1f20a18c30959d626256f623142073e420a",
-		"unmarked": "269c86c6b81771aebeadaefe23cce60631e7783c64e2d6ff08296f4ebaec672f"
+		"shipped": "53446c25604603e8b93337ea487ddb0ed0b8015ac139a1aa0c4b47ef53e69373",
+		"unmarked": "6fa3e6a6e8e748bd6780dc23460622358879d76298e649d87dc9a4d19934bdab"
 	},
 	"blog.featured": {
 		"check": "static",

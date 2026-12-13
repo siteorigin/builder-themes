@@ -268,7 +268,13 @@ export const BUSINESS_KIT: SiteKit = siteKit(
             b.text('bring-text', 'p', 'A rough plan on a napkin. A photo from each corner, dishes and all. Something old that has to stay. If you have none of those, come anyway.', { name: 'Text', styles: { base: { textStyle: tok('text.h1'), maxWidth: '24em', fontWeight: '400', lineHeight: '1.22' }, phone: { fontWeight: '400', fontSize: '1.75rem', lineHeight: '1.3' } } })
           ])
         ]),
-        b.place('faq.list', { eyebrow: '', heading: 'Asked at the first visit' }, {})
+        b.place('faq.list', {
+          eyebrow: '',
+          heading: 'Asked at the first visit',
+          lead: 'If we’ve missed your question, send it with your message. We’ll cover it on the call.',
+          startOpen: 'first',
+          oneAtATime: true
+        })
       ])
     ]
   },

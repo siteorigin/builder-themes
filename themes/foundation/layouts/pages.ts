@@ -74,13 +74,12 @@ export function servicesPage(b: ContentBuilder): string[] {
 export function questionsPage(b: ContentBuilder): string[] {
   return [
     b.place('faq.list', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: '' }, {
-      variant: { tone: 'inverse' },
+      variant: { tone: 'inverse', layout: 'headlines' },
       overrides: {
         root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } },
-        container: { base: { layout: 'stack', rowGap: tok('space.xl') } },
+        container: { base: { rowGap: tok('space.xl') } },
         heading: { base: { textStyle: tok('text.h3'), color: tok('color.accent') } },
         summary: { base: { paddingBlock: tok('space.lg') }, phone: { paddingBlock: tok('space.md') } },
-        question: { base: { textStyle: tok('text.display'), maxWidth: '20em', customCss: 'text-wrap: balance' }, phone: { fontSize: '1.75rem', lineHeight: '1.2' } },
         answer: { base: { textStyle: tok('text.lead'), maxWidth: '38em' } }
       }
     }),
