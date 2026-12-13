@@ -91,10 +91,12 @@
 	}
 	:where(.stores--tone-inverse) :global(.stores__store) {
 		--so-btn-bg: var(--so-color-on-inverse);
+		--so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-btn-fg: var(--so-color-inverse);
 		border-color: var(--so-color-on-inverse);
 	}
 	:where(.stores--tone-stage) :global(.stores__store) {
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
 		--so-btn-bg: var(--so-color-stage-action, var(--so-color-on-brand));
 		--so-btn-bg-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
 		--so-btn-fg: var(--so-color-on-stage-action, var(--so-color-brand-strong));

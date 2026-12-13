@@ -456,6 +456,7 @@
 	}
 	.pricing__plans:where(.pricing--tone-stage *) {
 		--pricing-muted: var(--so-color-muted);
+		--so-surface-link: initial;
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-secondary: initial;
@@ -466,6 +467,7 @@
 	/* Over the stage the recommended plan takes its soft shade: the full colour would run into the ground behind. */
 	.pricing__plan--featured:where(.pricing--tone-stage *) {
 		--pricing-muted: color-mix(in srgb, var(--so-color-text) 80%, var(--so-color-stage-soft, var(--so-color-surface-alt)));
+		--so-surface-link: initial;
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
@@ -512,6 +514,7 @@
 		background: none;
 		color: inherit;
 		--pricing-muted: var(--so-color-muted);
+		--so-surface-link: initial;
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;

@@ -188,6 +188,11 @@
 	"stage": {
 		"variants": {
 			"layout": "stage"
+		},
+		"props": {
+			"heading": "Review the work still waiting",
+			"frameTitle": "Sample output",
+			"output": "$ example-cli review\n2 tasks ready · 1 pending\n\ntask              owner   status\nUpdate navigation Lee     ready\nProof new copy    Sam     ready\nConfirm totals    Jo      pending"
 		}
 	},
 	"prompt": {
@@ -337,7 +342,14 @@
 			"layout": "stage"
 		},
 		"props": {
-			"secondaryPlace": "output"
+			"secondaryPlace": "output",
+			"secondaryLabel": "Read the reference",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reference"
+			},
+			"frameTitle": "A sample session",
+			"output": "$ example-cli list\n12  Review the launch checklist   Fri\n14  Update the pricing page       Mon\n15  Answer the support queue      Tue"
 		}
 	}
 }

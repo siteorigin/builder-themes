@@ -591,6 +591,7 @@
 	}
 	.tabs__content:where(.tabs--layout-wide.tabs--tone-stage:not(.tabs--bare) *) {
 		--tabs-muted: var(--so-color-muted);
+		--so-surface-link: initial;
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;

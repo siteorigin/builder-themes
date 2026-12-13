@@ -1,8 +1,7 @@
-/* Started from Foundation's contrast.ts: restyle it freely, within the theme contract (shared/core-contract.ts). */
 import type { ContrastPair } from '@shared/contrast';
 
 /**
- * The colours Foundation's stylesheet and components set against each other, checked against base.css.ts:
+ * The colours Stator’s stylesheet and components set against each other, checked against base.css.ts:
  * a primary button is Text on brand on Brand (Brand (strong) on hover); a light button, used on brand
  * panels, reverses them and hovers to a mix of the two; brand-coloured links and text buttons sit straight
  * on the page, cards and alternate sections; text sits on the same three; dark sections set Text on dark
@@ -46,7 +45,17 @@ export const STATOR_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
-  // The product stage: its text and labels, its button at rest and on hover, and the pending state in a command's output.
+  // The ink around a control is also its focus ring. Stage actions have a fill of their own, which needs to
+  // stand out from the stage even on looks where the fill and the text are different colours.
+  { id: 'focus-dark', use: 'Keyboard focus outline in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'focus-brand', use: 'Keyboard focus outline on brand panels', fg: 'color.on-brand', bg: 'color.brand', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'focus-stage', use: 'Keyboard focus outline on stage output', fg: 'color.on-stage', bg: 'color.stage', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'stage-action-edge', use: 'Button fill and focus outline on the product stage', fg: 'color.stage-action', bg: 'color.stage', state: 'rest', group: 'stage-action-edge', fixable: false, min: 3 },
+  { id: 'stage-action-edge-hover', use: 'Button fill on hover on the product stage', fg: 'color.stage-action', bg: 'color.stage', opacity: 0.88, state: 'hover', group: 'stage-action-edge', fixable: false, min: 3 },
+  { id: 'focus-stage-line', use: 'Keyboard focus outline across a stage ring', fg: 'color.stage-action', bg: 'color.stage-line', state: 'rest', group: 'focus', fixable: false, min: 3 },
+  { id: 'stage-text-line', use: 'Text across a stage ring', fg: 'color.on-stage', bg: 'color.stage-line', state: 'rest', group: 'stage', fixable: false },
+  { id: 'stage-text-soft-line', use: 'Supporting text across a stage ring', fg: 'color.stage-line', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false },
+  // The product stage, marked words, and pending states in a command's output.
   { id: 'stage-text', use: 'Text on the product stage', fg: 'color.on-stage', bg: 'color.stage', state: 'rest', group: 'stage' },
   { id: 'stage-text-soft', use: 'Supporting text on the product stage', fg: 'color.stage', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false },
   { id: 'highlight-text', use: 'Words marked by the highlighter', fg: 'color.text', bg: 'color.highlight', state: 'rest', group: 'highlight', fixable: false },

@@ -232,7 +232,7 @@
 		outline-offset: 0;
 	}
 	.product-details__inner :global(.shop-gallery__thumbnail:focus-visible) {
-		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.product-details__inner :global(.shop-gallery__thumbnail img) {
@@ -295,7 +295,7 @@
 		color: var(--so-color-brand-strong);
 	}
 	.product-details__inner :global(.shop-options__value:has(input:focus-visible)) {
-		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.product-details__inner :global(.shop-options__value--off) {
@@ -319,7 +319,7 @@
 		color: var(--so-color-text);
 	}
 	.product-details__inner :global(.shop-options__select:focus-visible) {
-		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	/* Purchase: a mono stock line, a joined quantity stepper, one primary action. */
@@ -357,7 +357,7 @@
 	}
 	.product-details__inner :global(.shop-buy__quantity button:focus-visible),
 	.product-details__inner :global(.shop-buy__quantity input:focus-visible) {
-		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: -3px;
 	}
 	/* On a dark band the quiet text is a softer shade of the band's own text; the controls keep their light surfaces. */

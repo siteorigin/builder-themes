@@ -519,7 +519,7 @@
 	}
 	/* A tab panel takes focus (its command is plain text), ringed inside the dark bar in the bar's own ink. */
 	.install__panel:where(:focus-visible) {
-		outline: 2px solid var(--so-color-on-inverse);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: -4px;
 		border-radius: var(--so-radius-md);
 	}
@@ -575,7 +575,7 @@
 	}
 	/* Ringed inside its own edge in the terminal's ink: the terminal is dark on any ground, and clips what runs past it. */
 	.install__copy:where(:focus-visible) {
-		outline: 2px solid var(--so-color-on-inverse);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: -4px;
 	}
 	.install__copy:where(.install__copy--done) {
@@ -683,6 +683,7 @@
 	   40-column line (a terminal sample's width) to the panel, between small and body size, so a phone keeps every
 	   column of a table at a readable size; a longer line scrolls inside the panel. */
 	.install__screen {
+		--so-surface-ink: var(--so-color-on-inverse);
 		container-type: inline-size;
 		overflow-x: auto;
 		background: var(--so-color-inverse);
@@ -690,7 +691,7 @@
 		text-align: start;
 	}
 	.install__screen:where(:focus-visible) {
-		outline: 2px solid var(--so-color-on-inverse);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: -2px;
 	}
 	.install__pre {
@@ -789,7 +790,7 @@
 		z-index: -1;
 		inset-block: 0;
 		inset-inline: calc(50% - 50vw);
-background-color: var(--so-color-stage, var(--so-color-brand));
+		background-color: var(--so-color-stage, var(--so-color-brand));
 		background-image: repeating-radial-gradient(
 			circle at 88% 115%,
 			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
@@ -797,6 +798,9 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 		);
 	}
 	:where(.install--layout-stage) .install__frame:where(:has(.install__screen)) {
+		/* The frame is transparent here. Its link and the scrolling output both take focus on the stage. */
+		--so-surface-ink: var(--so-color-on-stage, var(--so-color-on-brand));
+		overflow: visible;
 		border: 0;
 		border-radius: 0;
 		background: none;
@@ -827,6 +831,8 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	}
 	:where(.install) :global(.install__second) {
 		align-self: center;
+		min-height: 44px;
+		align-content: center;
 		padding-block: max(0.2em, calc((2.75rem - 1lh) / 2));
 	}
 	:where(.install__bar) :global(.install__second) {
@@ -861,6 +867,8 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 		}
 	}
 	.install__screen:where(.install--layout-stage *) {
+		--so-surface-ink: inherit;
+		outline-offset: 3px;
 		background: none;
 		color: inherit;
 	}
@@ -1064,7 +1072,6 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	}
 	:where(.install--layout-prompt) .install__panel:where(:focus-visible),
 	:where(.install--layout-prompt) .install__copy:where(:focus-visible) {
-		outline-color: var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 3px;
 	}
 	/* A line never ends between an option's dash and its letter. */

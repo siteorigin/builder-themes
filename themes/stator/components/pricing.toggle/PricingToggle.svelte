@@ -671,6 +671,7 @@
 	/* Over the stage the recommended plan takes its soft shade: the full colour would run into the ground behind. */
 	.billing__plan--featured:where(.billing--tone-stage *) {
 		--billing-muted: color-mix(in srgb, var(--so-color-text) 80%, var(--so-color-stage-soft, var(--so-color-surface-alt)));
+		--so-surface-link: initial;
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
