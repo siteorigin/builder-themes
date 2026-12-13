@@ -355,5 +355,364 @@
 				}
 			}
 		}
+	},
+	"on-default": {
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"name-first": {
+		"variants": {
+			"emphasis": "name"
+		},
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			},
+			"actionLabel": "Ask about dates",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"preferPhoto": true
+		}
+	},
+	"name-and-drawing": {
+		"variants": {
+			"emphasis": "name",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				},
+				{
+					"id": "f6",
+					"label": "Check-in",
+					"value": "After 4 pm"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			},
+			"actionLabel": "Ask about dates",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"wide-photo": {
+		"props": {
+			"heading": "Seaward Cottage",
+			"line": "Dogs downstairs, please.",
+			"lead": "Up to two, and off the furniture.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5 guests"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				},
+				{
+					"id": "f5",
+					"label": "Parking",
+					"value": "One car"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-view",
+				"alt": "Headland and sea from the garden"
+			},
+			"preferPhoto": true,
+			"fitPhoto": true
+		}
+	},
+	"rule-only": {
+		"variants": {
+			"emphasis": "name"
+		},
+		"props": {
+			"heading": "",
+			"line": "Dogs downstairs, please.",
+			"facts": [
+				{
+					"id": "f6",
+					"label": "Check-in",
+					"value": "After 4 pm"
+				}
+			]
+		}
+	},
+	"incomplete": {
+		"props": {
+			"heading": "",
+			"line": "",
+			"actionLabel": "Check dates",
+			"facts": [
+				{
+					"id": "f6",
+					"label": "Check-in",
+					"value": ""
+				}
+			]
+		}
+	},
+	"drawing-only": {
+		"props": {
+			"heading": "",
+			"line": "",
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"preferPhoto": true,
+			"facts": []
+		}
+	},
+	"unbroken": {
+		"props": {
+			"heading": "TheOldHarbourmaster’sCottageByTheSea",
+			"lead": "arrivals@seawardcottageontheheadland.example",
+			"facts": [
+				{
+					"id": "f6",
+					"label": "Collectingthekeysonthefirstday",
+					"value": "Fouroclockintheafternoon"
+				}
+			],
+			"actionLabel": "Ask about dates",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "بيت على الشاطئ",
+			"line": "يرجى إبقاء الكلاب في الطابق الأرضي.",
+			"lead": "يبدأ طريق الساحل من باب الحديقة.",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "غرف النوم",
+					"value": "ثلاث غرف"
+				}
+			],
+			"image": {
+				"assetId": "@media:sw-dogs",
+				"alt": "Two dogs looking up a steep stair"
+			},
+			"photo": {
+				"assetId": "@media:sw-living",
+				"alt": ""
+			},
+			"actionLabel": "اسأل عن المواعيد",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		},
+		"lang": "ar"
+	},
+	"custom-colours": {
+		"props": {
+			"heading": "The old rectory",
+			"line": "Boots by the door, please.",
+			"lead": "You’ll find slippers on the kitchen step.",
+			"facts": [
+				{
+					"id": "f6",
+					"label": "Check-in",
+					"value": "After 4 pm"
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"background": {
+						"token": "color.surface"
+					}
+				}
+			},
+			"line": {
+				"base": {
+					"color": {
+						"token": "color.brand"
+					}
+				}
+			}
+		}
 	}
 }

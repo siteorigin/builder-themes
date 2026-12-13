@@ -2,7 +2,7 @@
 	"componentId": "block.table",
 	"contractVersion": 1,
 	"name": "Table",
-	"description": "A table with named columns and an optional caption, such as a price list, a timetable or a comparison, with no heading or section of its own. Every cell keeps its column header, and a wide table scrolls sideways on a phone. A block: it goes inside a column, a grid cell or a component’s slot, or into a design that supplies the heading and spacing around it.",
+	"description": "A compact table for a column, grid or section. Add a caption, group rows under headings and pin the first column. Numeric columns line up on their last digit.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -21,8 +21,9 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "",
-			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+			"default": "Example prices per person",
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is.",
+			"sampleDefault": true
 		},
 		"table": {
 			"type": "table",
@@ -154,7 +155,7 @@
 		},
 		"rowHead": {
 			"nodeId": "rowHead",
-			"label": "Row heading",
+			"label": "Row and group headings",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -188,6 +189,9 @@
 				},
 				"compact": {
 					"label": "Compact"
+				},
+				"roomy": {
+					"label": "Spacious"
 				}
 			}
 		}

@@ -57,7 +57,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "165"
+									"text": "£165"
 								}
 							]
 						}
@@ -87,7 +87,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "210"
+									"text": "£210"
 								}
 							]
 						}
@@ -117,7 +117,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "140"
+									"text": "£140"
 								}
 							]
 						}
@@ -147,7 +147,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "125"
+									"text": "£125"
 								}
 							]
 						}
@@ -217,7 +217,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "165"
+									"text": "£165"
 								}
 							]
 						}
@@ -247,7 +247,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "210"
+									"text": "£210"
 								}
 							]
 						}
@@ -277,7 +277,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "140"
+									"text": "£140"
 								}
 							]
 						}
@@ -307,7 +307,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "125"
+									"text": "£125"
 								}
 							]
 						}
@@ -377,7 +377,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "165"
+									"text": "£165"
 								}
 							]
 						}
@@ -407,7 +407,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "210"
+									"text": "£210"
 								}
 							]
 						}
@@ -437,7 +437,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "140"
+									"text": "£140"
 								}
 							]
 						}
@@ -467,7 +467,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "125"
+									"text": "£125"
 								}
 							]
 						}
@@ -681,9 +681,9 @@
 	},
 	"linked-cells": {
 		"props": {
-			"eyebrow": "Rooms and rates",
-			"heading": "Compare the rooms",
-			"lead": "Rates are illustrative, per room per night, and shown so the rooms can be compared. Ask for availability for your dates.",
+			"eyebrow": "Outdoors",
+			"heading": "Walks from the harbour",
+			"lead": "",
 			"table": {
 				"columns": [
 					{
@@ -751,7 +751,8 @@
 						}
 					}
 				]
-			}
+			},
+			"caption": "Walking distances and itineraries"
 		}
 	},
 	"long-copy": {
@@ -812,7 +813,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "165"
+									"text": "£165"
 								}
 							]
 						}
@@ -842,7 +843,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "165"
+									"text": "£165"
 								}
 							]
 						}
@@ -872,7 +873,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "210"
+									"text": "£210"
 								}
 							]
 						}
@@ -902,7 +903,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "140"
+									"text": "£140"
 								}
 							]
 						}
@@ -932,7 +933,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "125"
+									"text": "£125"
 								}
 							]
 						}
@@ -999,7 +1000,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "165"
+									"text": "£165"
 								}
 							]
 						}
@@ -1029,7 +1030,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "210"
+									"text": "£210"
 								}
 							]
 						}
@@ -1059,7 +1060,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "140"
+									"text": "£140"
 								}
 							]
 						}
@@ -1089,13 +1090,14 @@
 							],
 							"col_rate": [
 								{
-									"text": "125"
+									"text": "£125"
 								}
 							]
 						}
 					}
 				]
-			}
+			},
+			"caption": "Example nightly rates"
 		}
 	},
 	"table-only": {
@@ -1103,7 +1105,7 @@
 			"eyebrow": "",
 			"heading": "",
 			"lead": "",
-			"caption": "Rooms at Alder House",
+			"caption": "Example nightly rates",
 			"table": {
 				"columns": [
 					{
@@ -1156,7 +1158,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "165"
+									"text": "£165"
 								}
 							]
 						}
@@ -1186,7 +1188,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "210"
+									"text": "£210"
 								}
 							]
 						}
@@ -1216,7 +1218,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "140"
+									"text": "£140"
 								}
 							]
 						}
@@ -1246,7 +1248,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "125"
+									"text": "£125"
 								}
 							]
 						}
@@ -1312,13 +1314,14 @@
 							],
 							"col_rate": [
 								{
-									"text": "165"
+									"text": "£165"
 								}
 							]
 						}
 					}
 				]
-			}
+			},
+			"caption": "Example nightly rates"
 		}
 	},
 	"no-rows": {
@@ -1449,5 +1452,718 @@
 				]
 			}
 		}
+	},
+	"above": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "The homes at a glance",
+			"lead": "Sizes come from the architect's drawings and may change.",
+			"caption": "Homes at Stonewater Residences",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "Home"
+					},
+					{
+						"id": "c1",
+						"label": "Bedrooms",
+						"align": "end"
+					},
+					{
+						"id": "c2",
+						"label": "Bathrooms",
+						"align": "end"
+					},
+					{
+						"id": "c3",
+						"label": "Floor"
+					},
+					{
+						"id": "c4",
+						"label": "Internal",
+						"align": "end"
+					},
+					{
+						"id": "c5",
+						"label": "Outside space"
+					},
+					{
+						"id": "c6",
+						"label": "Aspect"
+					},
+					{
+						"id": "c7",
+						"label": "Parking"
+					},
+					{
+						"id": "c8",
+						"label": "Status"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Quay One"
+								}
+							],
+							"c1": [
+								{
+									"text": "1"
+								}
+							],
+							"c2": [
+								{
+									"text": "1"
+								}
+							],
+							"c3": [
+								{
+									"text": "First"
+								}
+							],
+							"c4": [
+								{
+									"text": "54 m²"
+								}
+							],
+							"c5": [
+								{
+									"text": "Balcony, 3.0 × 1.5 m"
+								}
+							],
+							"c6": [
+								{
+									"text": "South"
+								}
+							],
+							"c7": [
+								{
+									"text": "Not included"
+								}
+							],
+							"c8": [
+								{
+									"text": "Illustrative"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Quay Two"
+								}
+							],
+							"c1": [
+								{
+									"text": "2"
+								}
+							],
+							"c2": [
+								{
+									"text": "2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Second"
+								}
+							],
+							"c4": [
+								{
+									"text": "71 m²"
+								}
+							],
+							"c5": [
+								{
+									"text": "Balcony, 4.2 × 1.6 m"
+								}
+							],
+							"c6": [
+								{
+									"text": "South and west"
+								}
+							],
+							"c7": [
+								{
+									"text": "One space"
+								}
+							],
+							"c8": [
+								{
+									"text": "Illustrative"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"c0": [
+								{
+									"text": "Roof Four"
+								}
+							],
+							"c1": [
+								{
+									"text": "3"
+								}
+							],
+							"c2": [
+								{
+									"text": "2"
+								}
+							],
+							"c3": [
+								{
+									"text": "Roof"
+								}
+							],
+							"c4": [
+								{
+									"text": "104 m²"
+								}
+							],
+							"c5": [
+								{
+									"text": "Terrace, 28 m²"
+								}
+							],
+							"c6": [
+								{
+									"text": "Four sides"
+								}
+							],
+							"c7": [
+								{
+									"text": "Two spaces"
+								}
+							],
+							"c8": [
+								{
+									"text": "Illustrative"
+								}
+							]
+						}
+					}
+				]
+			},
+			"note": "Areas are examples. Ask for the plan of an individual home for its dimensions."
+		},
+		"variants": {
+			"density": "compact",
+			"layout": "above",
+			"tone": "muted"
+		}
+	},
+	"blank": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"table": {
+				"columns": [],
+				"rows": []
+			}
+		}
+	},
+	"share-3": {
+		"props": {
+			"eyebrow": "Rooms",
+			"lead": "Beds, size and occupancy at a glance.",
+			"note": "Rates apply to stays of two nights or more."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"share-6": {
+		"props": {
+			"eyebrow": "Rooms",
+			"lead": "Beds, size and occupancy at a glance.",
+			"note": "Rates apply to stays of two nights or more."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
+	},
+	"groups": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_room",
+						"label": "Room"
+					},
+					{
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
+					},
+					{
+						"id": "col_bed",
+						"label": "Bed"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_rate",
+						"label": "From, per night",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "g1",
+						"groupColumnId": "col_room",
+						"cells": {
+							"col_room": [
+								{
+									"text": "First floor"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_1",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Valley Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King"
+								}
+							],
+							"col_size": [
+								{
+									"text": "28 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "£165"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Loft Suite"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "3"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King and a single"
+								}
+							],
+							"col_size": [
+								{
+									"text": "42 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "£245"
+								}
+							]
+						}
+					},
+					{
+						"id": "g2",
+						"groupColumnId": "col_room",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Ground floor"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Garden Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Twin or super-king"
+								}
+							],
+							"col_size": [
+								{
+									"text": "24 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "£145"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Gatehouse Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "22 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "£135"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"density": "roomy",
+			"tone": "inverse"
+		}
+	},
+	"groups-no-pins": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_room",
+						"label": "Room"
+					},
+					{
+						"id": "col_sleeps",
+						"label": "Sleeps",
+						"align": "end"
+					},
+					{
+						"id": "col_bed",
+						"label": "Bed"
+					},
+					{
+						"id": "col_size",
+						"label": "Size",
+						"align": "end"
+					},
+					{
+						"id": "col_rate",
+						"label": "From, per night",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "g1",
+						"groupColumnId": "col_room",
+						"cells": {
+							"col_room": [
+								{
+									"text": "First floor"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_1",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Valley Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King"
+								}
+							],
+							"col_size": [
+								{
+									"text": "28 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "£165"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Loft Suite"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "3"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "King and a single"
+								}
+							],
+							"col_size": [
+								{
+									"text": "42 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "£245"
+								}
+							]
+						}
+					},
+					{
+						"id": "g2",
+						"groupColumnId": "col_room",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Ground floor"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Garden Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Twin or super-king"
+								}
+							],
+							"col_size": [
+								{
+									"text": "24 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "£145"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_room": [
+								{
+									"text": "Gatehouse Room"
+								}
+							],
+							"col_sleeps": [
+								{
+									"text": "2"
+								}
+							],
+							"col_bed": [
+								{
+									"text": "Double"
+								}
+							],
+							"col_size": [
+								{
+									"text": "22 m²"
+								}
+							],
+							"col_rate": [
+								{
+									"text": "£135"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": false,
+			"caption": "A long title with a place name like TheOldWatermillByTheMillstreamAndOrchard"
+		},
+		"variants": {
+			"density": "compact"
+		}
+	},
+	"linked-rtl": {
+		"props": {
+			"eyebrow": "الغرف والأسعار",
+			"heading": "قارن بين الغرف",
+			"lead": "الأسعار توضيحية.",
+			"caption": "الغرف المتاحة",
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "الغرفة"
+					},
+					{
+						"id": "b",
+						"label": "تتسع لـ",
+						"align": "end"
+					},
+					{
+						"id": "c",
+						"label": "السرير"
+					},
+					{
+						"id": "d",
+						"label": "المساحة",
+						"align": "end"
+					},
+					{
+						"id": "link",
+						"label": "التفاصيل"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"a": [
+								{
+									"text": "غرفة الوادي"
+								}
+							],
+							"b": [
+								{
+									"text": "2"
+								}
+							],
+							"c": [
+								{
+									"text": "كبير"
+								}
+							],
+							"d": [
+								{
+									"text": "38 م²"
+								}
+							],
+							"link": [
+								{
+									"text": "تفاصيل الغرفة",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/room1"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"a": [
+								{
+									"text": "جناح العلّية"
+								}
+							],
+							"b": [
+								{
+									"text": "3"
+								}
+							],
+							"c": [
+								{
+									"text": "كبير وأريكة سرير"
+								}
+							],
+							"d": [
+								{
+									"text": "52 م²"
+								}
+							],
+							"link": [
+								{
+									"text": "تفاصيل الغرفة",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/room2"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"lang": "ar"
 	}
 }

@@ -253,7 +253,9 @@
 				"type": "url",
 				"target": "https://example.com/directions"
 			},
-			"mapNote": "The map opens in your maps app. This page does not need it."
+			"mapNote": "The map opens in your maps app. This page does not need it.",
+			"showWhole": false,
+			"enlarge": false
 		},
 		"variants": {
 			"layout": "map"
@@ -304,7 +306,9 @@
 				"assetId": "@media:alder-garden",
 				"alt": ""
 			},
-			"caption": "The walled garden, which you can see from the courtyard on arrival, with the house behind it."
+			"caption": "The walled garden, which you can see from the courtyard on arrival, with the house behind it.",
+			"showWhole": false,
+			"enlarge": false
 		},
 		"variants": {
 			"layout": "map"
@@ -414,7 +418,9 @@
 				"type": "url",
 				"target": "https://example.com/directions"
 			},
-			"mapNote": "The map opens in your maps app. This page does not need it."
+			"mapNote": "The map opens in your maps app. This page does not need it.",
+			"showWhole": false,
+			"enlarge": false
 		},
 		"variants": {
 			"layout": "map"
@@ -439,7 +445,9 @@
 				"type": "url",
 				"target": "https://example.com/directions"
 			},
-			"mapNote": "The map opens in your maps app. This page does not need it."
+			"mapNote": "The map opens in your maps app. This page does not need it.",
+			"showWhole": false,
+			"enlarge": false
 		},
 		"variants": {
 			"layout": "map"
@@ -526,9 +534,7 @@
 						}
 					},
 					"container": {
-						"base": {
-							"var:mapWidthScale": 120
-						}
+						"base": {}
 					},
 					"mapList": {
 						"base": {
@@ -573,5 +579,377 @@
 				}
 			}
 		]
+	},
+	"drawing": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "The church and market in the village, with River Lane leading to Alder House by the bridge"
+			},
+			"caption": "Follow River Lane from the church to the bridge.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "By road",
+					"text": "Follow River Lane past the church and turn in just before the bridge.",
+					"linkLabel": "See the driving route",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/road"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "By rail",
+					"text": "The nearest station is in the market town. We can suggest local taxi firms when you ask for directions."
+				},
+				{
+					"id": "item-3",
+					"label": "On foot",
+					"text": "A signed footpath follows the river to the house from the village."
+				},
+				{
+					"id": "item-4",
+					"label": "Step-free access",
+					"text": "The ground floor and the dining room can be reached without steps from the courtyard."
+				}
+			],
+			"mapNote": "The drawing is a guide. Follow the signs for the bridge.",
+			"address": "Alder House\nRiver Lane\nThe Valley"
+		},
+		"variants": {
+			"layout": "map"
+		}
+	},
+	"drawing-dark": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "The church and market in the village, with River Lane leading to Alder House by the bridge"
+			},
+			"caption": "Follow River Lane from the church to the bridge.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "By road",
+					"text": "Follow River Lane past the church and turn in just before the bridge.",
+					"linkLabel": "See the driving route",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/road"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "By rail",
+					"text": "The nearest station is in the market town. We can suggest local taxi firms when you ask for directions."
+				},
+				{
+					"id": "item-3",
+					"label": "On foot",
+					"text": "A signed footpath follows the river to the house from the village."
+				},
+				{
+					"id": "item-4",
+					"label": "Step-free access",
+					"text": "The ground floor and the dining room can be reached without steps from the courtyard."
+				}
+			],
+			"mapNote": "The drawing is a guide. Follow the signs for the bridge.",
+			"address": "Alder House\nRiver Lane\nThe Valley"
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "inverse"
+		}
+	},
+	"drawing-wide": {
+		"props": {
+			"image": {
+				"assetId": "@media:sr-masterplan",
+				"alt": "The buildings between the road and the waterfront"
+			},
+			"caption": "Illustrative masterplan",
+			"items": [
+				{
+					"id": "s",
+					"label": "By rail",
+					"text": "Follow the high street from the station to the promenade."
+				}
+			],
+			"mapNote": "",
+			"heading": "The waterside promenade",
+			"lead": "Walk from the station or follow the road into the town.",
+			"address": "Stonewater Residences\nThe Promenade"
+		},
+		"variants": {
+			"layout": "map",
+			"tone": "muted"
+		}
+	},
+	"full-directions": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "The church and market in the village, with River Lane leading to Alder House by the bridge"
+			},
+			"caption": "Follow River Lane from the church to the bridge.",
+			"items": [
+				{
+					"id": "r0",
+					"label": "By road",
+					"text": "Follow the valley road to the river bridge and turn in at the gate on River Lane. Parking is in the walled courtyard."
+				},
+				{
+					"id": "r1",
+					"label": "By rail",
+					"text": "The nearest station is in the market town. We can suggest local taxi firms when you ask for directions."
+				},
+				{
+					"id": "r2",
+					"label": "On foot",
+					"text": "A signed footpath follows the river to the house from the village."
+				},
+				{
+					"id": "r3",
+					"label": "Step-free access",
+					"text": "The ground floor and the dining room can be reached without steps from the courtyard."
+				},
+				{
+					"id": "r4",
+					"label": "By road",
+					"text": "Follow the valley road to the river bridge and turn in at the gate on River Lane. Parking is in the walled courtyard."
+				},
+				{
+					"id": "r5",
+					"label": "By rail",
+					"text": "The nearest station is in the market town. We can suggest local taxi firms when you ask for directions."
+				},
+				{
+					"id": "r6",
+					"label": "On foot",
+					"text": "A signed footpath follows the river to the house from the village."
+				},
+				{
+					"id": "r7",
+					"label": "Step-free access",
+					"text": "The ground floor and the dining room can be reached without steps from the courtyard."
+				}
+			],
+			"mapNote": "The drawing is a guide. Follow the signs for the bridge.",
+			"address": "Alder House\nRiver Lane\nThe Valley"
+		},
+		"variants": {
+			"layout": "map"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "The church and market in the village, with River Lane leading to Alder House by the bridge"
+			},
+			"caption": "Follow River Lane from the church to the bridge.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "By road",
+					"text": "Follow River Lane past the church and turn in just before the bridge.",
+					"linkLabel": "See the driving route",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/road"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "By rail",
+					"text": "The nearest station is in the market town. We can suggest local taxi firms when you ask for directions."
+				},
+				{
+					"id": "item-3",
+					"label": "On foot",
+					"text": "A signed footpath follows the river to the house from the village."
+				},
+				{
+					"id": "item-4",
+					"label": "Step-free access",
+					"text": "The ground floor and the dining room can be reached without steps from the courtyard."
+				}
+			],
+			"mapNote": "The drawing is a guide. Follow the signs for the bridge.",
+			"heading": "",
+			"lead": "",
+			"address": "Alder House\nRiver Lane\nThe Valley"
+		},
+		"variants": {
+			"layout": "map"
+		}
+	},
+	"no-name": {
+		"props": {
+			"address": "",
+			"items": [
+				{
+					"id": "one",
+					"label": "",
+					"text": "Meet on the bridge just below the village.",
+					"linkLabel": "Print directions",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-tab": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"caption": "Follow the path from the village and cross the footbridge at the bend. This is the entrance to the old orchard, just before the house.",
+			"enlarge": true
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"standalone": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"items": [],
+			"address": "",
+			"heading": "",
+			"lead": "",
+			"enlarge": true
+		}
+	},
+	"map-by-itself": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "The church and market in the village, with River Lane leading to Alder House by the bridge"
+			},
+			"showWhole": true,
+			"items": [],
+			"address": "Alder House\nRiver Lane\nThe Valley",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "map"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [],
+			"address": "",
+			"directionsLabel": "Get directions",
+			"directionsLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"height": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"matchHeight": false
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"aspectRatio": "16/9"
+				}
+			}
+		}
+	},
+	"whole-stacked": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "The church and market in the village, with River Lane leading to Alder House by the bridge"
+			},
+			"caption": "Follow River Lane from the church to the bridge.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "By road",
+					"text": "Follow River Lane past the church and turn in just before the bridge.",
+					"linkLabel": "See the driving route",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/road"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "By rail",
+					"text": "The nearest station is in the market town. We can suggest local taxi firms when you ask for directions."
+				},
+				{
+					"id": "item-3",
+					"label": "On foot",
+					"text": "A signed footpath follows the river to the house from the village."
+				},
+				{
+					"id": "item-4",
+					"label": "Step-free access",
+					"text": "The ground floor and the dining room can be reached without steps from the courtyard."
+				}
+			],
+			"mapNote": "The drawing is a guide. Follow the signs for the bridge.",
+			"showWhole": true,
+			"address": "Alder House\nRiver Lane\nThe Valley"
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"address-0": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"caption": "From the gate"
+		},
+		"variants": {
+			"layout": "stacked"
+		},
+		"overrides": {
+			"address": {
+				"base": {
+					"var:addressLift": 0
+				}
+			}
+		}
+	},
+	"address-125": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"caption": "From the gate"
+		},
+		"variants": {
+			"layout": "stacked"
+		},
+		"overrides": {
+			"address": {
+				"base": {
+					"var:addressLift": 125
+				}
+			}
+		}
 	}
 }

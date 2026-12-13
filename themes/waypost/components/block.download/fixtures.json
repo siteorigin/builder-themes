@@ -86,5 +86,286 @@
 				}
 			}
 		}
+	},
+	"linked": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "Room guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Sizes, beds and steps for each room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-1.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Arrival directions",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "By road, by train and on foot, with the lane marked.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-2.pdf"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Access information",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "Doors, steps and the step-free room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-3.pdf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "plain"
+		}
+	},
+	"full-list": {
+		"props": {
+			"files": [
+				{
+					"id": "g0",
+					"title": "Walk 1 · Room guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Sizes, beds and steps for each room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-1.pdf"
+					}
+				},
+				{
+					"id": "g1",
+					"title": "Walk 2 · Arrival directions",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "By road, by train and on foot, with the lane marked.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-2.pdf"
+					}
+				},
+				{
+					"id": "g2",
+					"title": "Walk 3 · Access information",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "Doors, steps and the step-free room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-3.pdf"
+					}
+				},
+				{
+					"id": "g3",
+					"title": "Walk 4 · Room guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Sizes, beds and steps for each room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-1.pdf"
+					}
+				},
+				{
+					"id": "g4",
+					"title": "Walk 5 · Arrival directions",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "By road, by train and on foot, with the lane marked.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-2.pdf"
+					}
+				},
+				{
+					"id": "g5",
+					"title": "Walk 6 · Access information",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "Doors, steps and the step-free room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-3.pdf"
+					}
+				},
+				{
+					"id": "g6",
+					"title": "Walk 7 · Room guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Sizes, beds and steps for each room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-1.pdf"
+					}
+				},
+				{
+					"id": "g7",
+					"title": "Walk 8 · Arrival directions",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "By road, by train and on foot, with the lane marked.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-2.pdf"
+					}
+				},
+				{
+					"id": "g8",
+					"title": "Walk 9 · Access information",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "Doors, steps and the step-free room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-3.pdf"
+					}
+				},
+				{
+					"id": "g9",
+					"title": "Walk 10 · Room guide",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Sizes, beds and steps for each room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-1.pdf"
+					}
+				},
+				{
+					"id": "g10",
+					"title": "Walk 11 · Arrival directions",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "By road, by train and on foot, with the lane marked.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-2.pdf"
+					}
+				},
+				{
+					"id": "g11",
+					"title": "Walk 12 · Access information",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "Doors, steps and the step-free room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-3.pdf"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"long-words": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "DirectionsFromTheRailwayStationToTheHouse",
+					"format": "WordProcessingDocument",
+					"size": "ThreeAndAHalfMegabytes",
+					"description": "Sizes, beds and steps for each room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-1.pdf"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Arrival directions",
+					"format": "DOCX",
+					"size": "64 KB",
+					"description": "By road, by train and on foot, with the lane marked.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Access information",
+					"format": "PDF",
+					"size": "2.4 MB",
+					"description": "Doors, steps and the step-free room.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"unfinished": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Sizes, beds and steps for each room.",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/item-1.pdf"
+					}
+				},
+				{
+					"id": "g2",
+					"title": "Date sheet"
+				},
+				{
+					"id": "g3",
+					"title": "Room information",
+					"size": "1 MB",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "أدلة للتحميل",
+			"files": [
+				{
+					"id": "g1",
+					"title": "خريطة القرية",
+					"size": "240 KB",
+					"format": "PDF",
+					"description": "المسار من المحطة إلى الحديقة",
+					"file": {
+						"type": "url",
+						"target": "https://example.com/map.pdf"
+					}
+				}
+			]
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

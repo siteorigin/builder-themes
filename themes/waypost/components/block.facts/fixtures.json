@@ -97,5 +97,351 @@
 				}
 			}
 		}
+	},
+	"with-links": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"label": "Check-in",
+					"value": "14:00–17:00"
+				},
+				{
+					"id": "r2",
+					"label": "Find us",
+					"value": "Map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "plain"
+		}
+	},
+	"partial": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"label": "AccessibilityAndMobilityEnquiries",
+					"value": "accessibility@rooms.example.com",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Dogs",
+					"value": ""
+				},
+				{
+					"id": "r3",
+					"label": "",
+					"value": "No label"
+				},
+				{
+					"id": "r4",
+					"label": "",
+					"value": ""
+				}
+			],
+			"emptyValue": "On request"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-grid": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"label": "AccessibilityAndMobilityEnquiries",
+					"value": "accessibility@rooms.example.com",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Dogs",
+					"value": ""
+				},
+				{
+					"id": "r3",
+					"label": "",
+					"value": "No label"
+				},
+				{
+					"id": "r4",
+					"label": "",
+					"value": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "plain"
+		}
+	},
+	"full-list": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"label": "Room 1",
+					"value": "Two single beds"
+				},
+				{
+					"id": "r2",
+					"label": "Room 2",
+					"value": "Two single beds"
+				},
+				{
+					"id": "r3",
+					"label": "Room 3",
+					"value": "One chair by the window"
+				},
+				{
+					"id": "r4",
+					"label": "Room 4",
+					"value": "Two single beds"
+				},
+				{
+					"id": "r5",
+					"label": "Room 5",
+					"value": "Two single beds"
+				},
+				{
+					"id": "r6",
+					"label": "Room 6",
+					"value": "One chair by the window"
+				},
+				{
+					"id": "r7",
+					"label": "Room 7",
+					"value": "Two single beds"
+				},
+				{
+					"id": "r8",
+					"label": "Room 8",
+					"value": "Two single beds"
+				},
+				{
+					"id": "r9",
+					"label": "Room 9",
+					"value": "One chair by the window"
+				},
+				{
+					"id": "r10",
+					"label": "Room 10",
+					"value": "Two single beds"
+				},
+				{
+					"id": "r11",
+					"label": "Room 11",
+					"value": "Two single beds"
+				},
+				{
+					"id": "r12",
+					"label": "Room 12",
+					"value": "One chair by the window"
+				},
+				{
+					"id": "r13",
+					"label": "Room 13",
+					"value": "Two single beds"
+				},
+				{
+					"id": "r14",
+					"label": "Room 14",
+					"value": "Two single beds"
+				},
+				{
+					"id": "r15",
+					"label": "Room 15",
+					"value": "One chair by the window"
+				},
+				{
+					"id": "r16",
+					"label": "Room 16",
+					"value": "Two single beds"
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"stacked": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"label": "Check-in",
+					"value": "14:00–17:00"
+				},
+				{
+					"id": "r2",
+					"label": "Find us",
+					"value": "Map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"no-label": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"label": "",
+					"value": "Value alone"
+				}
+			]
+		}
+	},
+	"short-labels": {
+		"props": {
+			"items": [
+				{
+					"id": "r1",
+					"label": "Check-in",
+					"value": "14:00–17:00"
+				},
+				{
+					"id": "r2",
+					"label": "Find us",
+					"value": "Map",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:labelWidth": 22
+				}
+			}
+		}
+	},
+	"long-labels": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Check-out",
+					"value": "By 11am",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Breakfast",
+					"value": "Included in the rate, cooked to order from half past seven",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Parking",
+					"value": "Free, beside the house",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r1",
+					"label": "AccessibilityAndMobilityEnquiries",
+					"value": "accessibility@rooms.example.com",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Dogs",
+					"value": ""
+				},
+				{
+					"id": "r3",
+					"label": "",
+					"value": "No label"
+				},
+				{
+					"id": "r4",
+					"label": "",
+					"value": ""
+				}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:labelWidth": 56
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "قبل الوصول",
+			"items": [
+				{
+					"id": "r1",
+					"label": "وقت المغادرة",
+					"value": "08:00–11:00"
+				},
+				{
+					"id": "r2",
+					"label": "موقف السيارات",
+					"value": "أمام المنزل"
+				},
+				{
+					"id": "r3",
+					"label": "الاتجاهات",
+					"value": "هنا",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

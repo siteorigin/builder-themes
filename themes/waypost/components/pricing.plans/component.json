@@ -2,7 +2,7 @@
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
 	"name": "Rate sheet",
-	"description": "Rates as a ruled sheet: each plan (a room, a tour option, a package) is one row, with its name and description at the start, what it includes in the middle, and its price and action at the end. A price can carry a word before it (From), a period (a night) and a note (Illustrative rate). Mark one plan with a badge to give it the heavier rule and the primary button. Nothing is taken: an action is a link to your booking page or an enquiry.",
+	"description": "A ruled sheet of rooms, tours or packages with inclusions, terms and a link for each rate. Show one per row or place them side by side.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -65,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Illustrative rates for a stay at Alder House.",
+			"default": "Illustrative rates for two guests, including breakfast.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -84,13 +84,13 @@
 					"type": "string",
 					"label": "Before the price",
 					"default": "",
-					"description": "A word before the amount, such as From, for a price that starts there."
+					"description": "A word before the amount, such as From, for a price that starts there.",
+					"maxLength": 45
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": "£120",
-					"sampleDefault": true
+					"default": ""
 				},
 				"period": {
 					"type": "string",
@@ -112,34 +112,24 @@
 				},
 				"badge": {
 					"type": "string",
-					"label": "Badge",
+					"label": "Rate label",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is marked and gets the primary button: give it to one plan, and only where it is true."
+					"description": "A short distinction such as “Step-free” or “Whole house”. It adds a heavier rule and a solid button.",
+					"maxLength": 70
 				},
 				"features": {
 					"type": "richtext",
 					"label": "Features",
-					"default": [
-						{
-							"type": "check",
-							"items": [
-								[
-									{
-										"text": "A feature"
-									}
-								]
-							]
-						}
-					],
+					"default": [],
 					"plainAs": "check",
-					"codeForm": "blocks",
-					"sampleDefault": true
+					"codeForm": "blocks"
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
 					"default": "",
-					"description": "A button for this rate, such as Request availability. Shown only with its label; choose where it goes in the link."
+					"description": "Name the next step, for example “Ask about this room”. Choose its link below.",
+					"maxLength": 90
 				},
 				"actionLink": {
 					"type": "link",
@@ -266,6 +256,29 @@
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below the rates",
+			"default": "",
+			"group": "Terms",
+			"multiline": true
+		},
+		"termsLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"maxLength": 90,
+			"group": "Terms"
+		},
+		"termsLink": {
+			"type": "link",
+			"label": "Terms link",
+			"group": "Terms",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		}
 	},
 	"copyFields": [
@@ -279,7 +292,10 @@
 		"plans.priceNote",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"plans.badge",
+		"note",
+		"termsLabel"
 	],
 	"outline": {
 		"root": {
@@ -357,6 +373,13 @@
 											}
 										},
 										{
+											"kind": "rich",
+											"id": "md-features",
+											"text": {
+												"$item": "features"
+											}
+										},
+										{
 											"kind": "element",
 											"id": "md-price",
 											"tag": "p",
@@ -408,19 +431,37 @@
 											"when": {
 												"$item": "actionLabel"
 											}
-										},
-										{
-											"kind": "rich",
-											"id": "md-features",
-											"text": {
-												"$item": "features"
-											}
 										}
 									]
 								}
 							]
 						}
 					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "terms",
+					"label": {
+						"$prop": "termsLabel"
+					},
+					"link": {
+						"$prop": "termsLink"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "termsLabel"
+					}
 				}
 			]
 		}
@@ -474,7 +515,33 @@
 			"label": "Rate list",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"priceShare": {
+					"css": "--pricing-share",
+					"kind": "number",
+					"label": "Price column",
+					"description": "Columns of twelve for prices in the wide rate sheet.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"label": "More room for details",
+							"value": 3
+						},
+						{
+							"label": "One third",
+							"value": 4
+						},
+						{
+							"label": "Wide prices",
+							"value": 5
+						}
+					]
+				}
+			}
 		},
 		"plan": {
 			"nodeId": "plan",
@@ -522,16 +589,90 @@
 			"styleControls": [
 				"rowGap"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Rate name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Rate label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note below the rates",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"terms": {
+			"nodeId": "terms",
+			"label": "Terms link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rows",
+			"options": {
+				"rows": {
+					"label": "Rate sheet"
+				},
+				"columns": {
+					"label": "Side by side"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -707,5 +848,62 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"termsLabel": {
+			"has": [
+				"termsLink",
+				"plans"
+			]
+		},
+		"note": {
+			"has": [
+				"plans"
+			]
+		},
+		"plans.actionLabel": {
+			"has": [
+				"plans.name",
+				"plans.actionLink"
+			]
+		},
+		"plans.pricePrefix": {
+			"has": [
+				"plans.name",
+				"plans.price"
+			]
+		},
+		"plans.period": {
+			"has": [
+				"plans.name",
+				"plans.price"
+			]
+		},
+		"plans.priceNote": {
+			"has": [
+				"plans.name",
+				"plans.price"
+			]
+		},
+		"plans.price": {
+			"has": [
+				"plans.name"
+			]
+		},
+		"plans.description": {
+			"has": [
+				"plans.name"
+			]
+		},
+		"plans.badge": {
+			"has": [
+				"plans.name"
+			]
+		},
+		"plans.features": {
+			"has": [
+				"plans.name"
+			]
+		}
+	}
 }

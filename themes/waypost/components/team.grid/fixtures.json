@@ -780,14 +780,14 @@
 					"var:portraitWidthScale": 85
 				}
 			},
-			"portrait": {
-				"base": {
-					"width": "80%"
-				}
-			},
 			"bio": {
 				"base": {
 					"maxWidth": "20ch"
+				}
+			},
+			"portraitFrame": {
+				"base": {
+					"width": "80%"
 				}
 			}
 		}
@@ -1116,6 +1116,775 @@
 					}
 				}
 			]
+		}
+	},
+	"sixteen-people": {
+		"props": {
+			"people": [
+				{
+					"id": "agent-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt 1",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane 2",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-3",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": "Portrait of Sam Okafor"
+					},
+					"name": "Sam Okafor 3",
+					"role": "Sales negotiator",
+					"bio": "Sam shows the harbour and village homes and can arrange a second viewing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-4",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": "Portrait of Lena Fischer"
+					},
+					"name": "Lena Fischer 4",
+					"role": "Lettings manager",
+					"bio": "Lena looks after lettings and long-term rentals across the hill and the harbour.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rhys Pryce 5",
+					"role": "Boat handler",
+					"bio": "Rhys sets up the boats and the safety briefing at each paddle.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Nadia Khalil 6",
+					"role": "Walk leader",
+					"bio": "Nadia leads the marsh dawn walks.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joss Wren 7",
+					"role": "Cycle guide",
+					"bio": "Joss leads the lanes and hills rides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-8",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt 8",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-9",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane 9",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-10",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": "Portrait of Sam Okafor"
+					},
+					"name": "Sam Okafor 10",
+					"role": "Sales negotiator",
+					"bio": "Sam shows the harbour and village homes and can arrange a second viewing.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-11",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": "Portrait of Lena Fischer"
+					},
+					"name": "Lena Fischer 11",
+					"role": "Lettings manager",
+					"bio": "Lena looks after lettings and long-term rentals across the hill and the harbour.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-12",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rhys Pryce 12",
+					"role": "Boat handler",
+					"bio": "Rhys sets up the boats and the safety briefing at each paddle.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-13",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Nadia Khalil 13",
+					"role": "Walk leader",
+					"bio": "Nadia leads the marsh dawn walks.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-14",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Joss Wren 14",
+					"role": "Cycle guide",
+					"bio": "Joss leads the lanes and hills rides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-15",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt 15",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "agent-16",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane 16",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "inverse"
+		}
+	},
+	"directory": {
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Imogen",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					},
+					"contactLabel": "Ask Callum",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					}
+				},
+				{
+					"id": "p3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third Person",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "directory",
+			"tone": "muted"
+		}
+	},
+	"direct": {
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Imogen",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Callum",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ask"
+		}
+	},
+	"letters": {
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Imogen",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Callum",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					}
+				}
+			],
+			"showPortraits": false
+		},
+		"variants": {
+			"layout": "roster",
+			"tone": "muted"
+		}
+	},
+	"whole-portraits": {
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Imogen",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Callum",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					}
+				}
+			],
+			"showWhole": true
+		},
+		"variants": {
+			"layout": "roster"
+		}
+	},
+	"crop": {
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Imogen",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Callum",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ask"
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"scale": 1.12,
+					"objectPosition": "50% 30%"
+				}
+			}
+		}
+	},
+	"partial": {
+		"props": {
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Imogen",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"contactLabel": "Ask Callum",
+					"contact": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "name",
+					"name": "Edith",
+					"role": "",
+					"bio": "",
+					"contactLabel": "Write",
+					"contact": {
+						"type": "url",
+						"target": "https://example.com/ed"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ask",
+			"tone": "inverse"
+		}
+	},
+	"blank": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"people": [
+				{
+					"id": "partial",
+					"name": "",
+					"role": "Host",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"directory-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ألدر هاوس",
+			"heading": "من يعتني بالبيت",
+			"lead": "بضع كلمات عن الأشخاص الذين ستقابلهم.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "إيلين مارش",
+					"role": "المالكة والمضيفة",
+					"bio": "ترحب إيلين بالضيوف في معظم فترات بعد الظهر.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "توماس ريد",
+					"role": "كبير الطهاة",
+					"bio": "يطهو توماس من الحديقة ومن سوق القرية.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showWhole": true
+		},
+		"variants": {
+			"layout": "directory"
+		}
+	},
+	"portraitWidthScale-min": {
+		"variants": {
+			"layout": "ask"
+		},
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third Person",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitWidthScale": 80
+				}
+			}
+		}
+	},
+	"portraitWidthScale-max": {
+		"variants": {
+			"layout": "ask"
+		},
+		"props": {
+			"heading": "Where is the home?",
+			"headingLevel": "h1",
+			"lead": "You deal with the same person from the first viewing to completion.",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:hh-agent-1",
+						"alt": ""
+					},
+					"name": "Imogen Raine",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:hh-agent-2",
+						"alt": ""
+					},
+					"name": "Callum Ashdown",
+					"role": "Agent and valuer",
+					"line": "In the village, ask Callum.",
+					"bio": "He values new homes, and measures and draws the floorplans.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Third Person",
+					"role": "Senior agent",
+					"line": "On the quay or up the hill, ask Imogen.",
+					"bio": "She shows most of those homes herself, and explains leases and shared repairs.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:portraitWidthScale": 120
+				}
+			}
 		}
 	}
 }

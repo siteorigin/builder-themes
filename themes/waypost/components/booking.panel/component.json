@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"description": "A short line above the heading, such as Direct bookings."
+			"description": "A short line above the heading, such as Direct bookings.",
+			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Ask about your dates",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -60,19 +62,23 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
 		},
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us when you would like to stay and we will reply within one working day.",
+			"default": "Send your dates and the number of people staying. We will reply with the rooms available and the rate for your stay.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Text"
 		},
 		"primaryLabel": {
 			"type": "string",
 			"label": "Primary button label",
-			"default": ""
+			"default": "",
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"primaryLink": {
 			"type": "link",
@@ -80,12 +86,15 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"group": "Actions"
 		},
 		"secondaryLabel": {
 			"type": "string",
 			"label": "Secondary button label",
-			"default": ""
+			"default": "",
+			"group": "Actions",
+			"maxLength": 90
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -93,7 +102,14 @@
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"group": "Actions"
+		},
+		"stackButtons": {
+			"type": "boolean",
+			"label": "Stack the buttons at full width",
+			"default": false,
+			"group": "Actions"
 		},
 		"details": {
 			"type": "list",
@@ -103,17 +119,27 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Label",
+					"default": "Arrival",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 72
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "Value",
+					"default": "From 3pm",
 					"required": true,
 					"sampleDefault": true,
 					"description": "As supplied by the owner. A detail with no label or no value is left out."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link for the value",
+					"description": "Optional. For example, link a check-in time to the arrival page.",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
@@ -133,23 +159,47 @@
 			"titleField": "label",
 			"sampleDefault": true
 		},
+		"contactInCopy": {
+			"type": "boolean",
+			"label": "Put direct contact with the request",
+			"default": false,
+			"group": "Direct contact",
+			"description": "Keep phone and email beside the actions, above the other details."
+		},
+		"phoneLabel": {
+			"type": "string",
+			"label": "Telephone label",
+			"default": "Telephone",
+			"maxLength": 60,
+			"group": "Direct contact"
+		},
 		"phone": {
 			"type": "string",
 			"label": "Telephone",
 			"default": "",
-			"description": "Shown as a link people can tap to call, and kept when the booking button has no destination."
+			"description": "A telephone number to call, including the country code. Keep opening hours in a separate detail.",
+			"group": "Direct contact"
+		},
+		"emailLabel": {
+			"type": "string",
+			"label": "Email label",
+			"default": "Email",
+			"maxLength": 60,
+			"group": "Direct contact"
 		},
 		"email": {
 			"type": "string",
 			"label": "Email",
 			"default": "",
-			"description": "Shown as a link that opens a message, and kept when the booking button has no destination."
+			"description": "Shown as a link that opens a message, and kept when the booking button has no destination.",
+			"group": "Direct contact"
 		},
 		"note": {
 			"type": "string",
 			"label": "Honest note",
 			"default": "",
-			"description": "What the button does and does not do, such as: A request is not a confirmed booking. Bookings are made on our booking provider's site."
+			"description": "What the button does and does not do, such as: A request is not a confirmed booking. Bookings are made on our booking provider's site.",
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
@@ -162,7 +212,9 @@
 		"details.value",
 		"phone",
 		"email",
-		"note"
+		"note",
+		"phoneLabel",
+		"emailLabel"
 	],
 	"outline": {
 		"root": {
@@ -273,6 +325,17 @@
 											"children": [
 												{
 													"kind": "text",
+													"id": "phoneLabel",
+													"tag": "span",
+													"text": {
+														"$prop": "phoneLabel"
+													},
+													"when": {
+														"$prop": "phoneLabel"
+													}
+												},
+												{
+													"kind": "text",
 													"id": "phone",
 													"tag": "span",
 													"text": {
@@ -289,6 +352,17 @@
 											"id": "md-email",
 											"tag": "li",
 											"children": [
+												{
+													"kind": "text",
+													"id": "emailLabel",
+													"tag": "span",
+													"text": {
+														"$prop": "emailLabel"
+													},
+													"when": {
+														"$prop": "emailLabel"
+													}
+												},
 												{
 													"kind": "text",
 													"id": "email",
@@ -340,6 +414,23 @@
 															"tag": "dd",
 															"text": {
 																"$item": "value"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "factLink",
+															"label": {
+																"$item": "value"
+															},
+															"link": {
+																"$item": "link"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
 															}
 														}
 													]
@@ -451,7 +542,33 @@
 			"label": "Details",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"detailWidth": {
+					"css": "--booking-detail",
+					"kind": "number",
+					"label": "Detail width",
+					"description": "Minimum width of a wrapping detail in rem, before it moves onto its own line.",
+					"min": 10,
+					"max": 24,
+					"step": 1,
+					"default": 18,
+					"presets": [
+						{
+							"label": "Short",
+							"value": 11
+						},
+						{
+							"label": "Standard",
+							"value": 18
+						},
+						{
+							"label": "Long",
+							"value": 22
+						}
+					]
+				}
+			}
 		},
 		"detail": {
 			"nodeId": "detail",
@@ -555,7 +672,7 @@
 					"label": "Dark"
 				},
 				"default": {
-					"label": "Stone"
+					"label": "Page background"
 				},
 				"sand": {
 					"label": "Sand"
@@ -615,5 +732,37 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"details.value": {
+			"has": [
+				"details.label"
+			]
+		},
+		"details.label": {
+			"has": [
+				"details.value"
+			]
+		},
+		"phoneLabel": {
+			"has": [
+				"phone"
+			]
+		},
+		"emailLabel": {
+			"has": [
+				"email"
+			]
+		}
+	}
 }

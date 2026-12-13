@@ -118,5 +118,410 @@
 			],
 			"secondary": []
 		}
+	},
+	"reserved": {
+		"variants": {
+			"side": "end",
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Before you arrive"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A short walk from the station brings you to the square. Take the path to the left of the church."
+				},
+				{
+					"kind": "link",
+					"label": "Travel details",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"secondary": []
+		},
+		"props": {
+			"reserveSpace": true
+		}
+	},
+	"support-only": {
+		"variants": {
+			"divider": "line",
+			"tone": "muted"
+		},
+		"slots": {
+			"primary": [],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Bring with you"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Comfortable shoes, a light raincoat and a bottle of water."
+				}
+			]
+		}
+	},
+	"support-reserved": {
+		"variants": {
+			"divider": "line",
+			"spacing": "compact"
+		},
+		"slots": {
+			"primary": [],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Bring with you"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Comfortable shoes, a light raincoat and a bottle of water."
+				}
+			]
+		},
+		"props": {
+			"reserveSpace": true
+		}
+	},
+	"both-empty": {
+		"slots": {
+			"primary": [],
+			"secondary": []
+		}
+	},
+	"rtl": {
+		"variants": {
+			"divider": "line",
+			"side": "end",
+			"tone": "inverse"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "قبل وصولك"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "تقع الساحة على مسافة قصيرة سيراً على الأقدام من المحطة."
+				},
+				{
+					"kind": "link",
+					"label": "دليل الوصول",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "موقع اللقاء"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "انتظر أمام باب الحديقة."
+				}
+			]
+		},
+		"lang": "ar",
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 5
+				}
+			}
+		}
+	},
+	"pinned-primary": {
+		"variants": {
+			"divider": "line",
+			"sticky": "pin-primary",
+			"side": "end",
+			"spacing": "spacious"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Before you arrive"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A short walk from the station brings you to the square. Take the path to the left of the church."
+				},
+				{
+					"kind": "link",
+					"label": "Travel details",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				}
+			]
+		}
+	},
+	"narrow": {
+		"variants": {
+			"divider": "line",
+			"spacing": "none",
+			"tone": "brand"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Before you arrive"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A short walk from the station brings you to the square. Take the path to the left of the church."
+				},
+				{
+					"kind": "link",
+					"label": "Travel details",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.facts"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "27rem"
+				}
+			}
+		}
+	},
+	"light-on-dark": {
+		"variants": {
+			"divider": "line",
+			"tone": "inverse"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Before you arrive"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A short walk from the station brings you to the square. Take the path to the left of the church."
+				},
+				{
+					"kind": "link",
+					"label": "Travel details",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.map",
+					"props": {
+						"provider": "openstreetmap",
+						"latitude": "51.5",
+						"longitude": "-2.6",
+						"address": "Alder House, River Lane",
+						"title": "Where Alder House is",
+						"caption": "Alder House sits at the end of River Lane, a short walk from the village."
+					}
+				}
+			]
+		}
+	},
+	"wide-note": {
+		"variants": {
+			"divider": "line",
+			"side": "end",
+			"tone": "muted"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Before you arrive"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A short walk from the station brings you to the square. Take the path to the left of the church."
+				},
+				{
+					"kind": "link",
+					"label": "Travel details",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Bring with you"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Comfortable shoes, a light raincoat and a bottle of water."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 3
+				}
+			}
+		}
+	},
+	"narrow-note": {
+		"variants": {
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Before you arrive"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A short walk from the station brings you to the square. Take the path to the left of the church."
+				},
+				{
+					"kind": "link",
+					"label": "Travel details",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"component": "block.facts"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:primaryShare": 9
+				}
+			}
+		}
+	},
+	"very-long": {
+		"variants": {
+			"divider": "line"
+		},
+		"slots": {
+			"primary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "WhereToMeetYourGuideOnTheWaterfront"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Meet us by the boathouse before the tide comes in."
+				},
+				{
+					"kind": "link",
+					"label": "SeeAllTheAvailableDepartureTimes",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			],
+			"secondary": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Bring with you"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Comfortable shoes, a light raincoat and a bottle of water."
+				}
+			]
+		}
 	}
 }

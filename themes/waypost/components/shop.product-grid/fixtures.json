@@ -40,5 +40,776 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"manual": {
+		"props": {
+			"source": "manual",
+			"products": [
+				{
+					"id": "item-1",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/1",
+						"handle": "sample-1",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-2",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/2",
+						"handle": "sample-2",
+						"connectionId": "sample"
+					}
+				}
+			],
+			"fitPictures": true,
+			"shape": "square",
+			"showBadge": false
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "two-columns"
+		}
+	},
+	"manual-single": {
+		"props": {
+			"source": "manual",
+			"products": [
+				{
+					"id": "item-1",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/1",
+						"handle": "sample-1",
+						"connectionId": "sample"
+					}
+				}
+			],
+			"quickAdd": true,
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "four-columns"
+		}
+	},
+	"manual-empty": {
+		"props": {
+			"source": "manual",
+			"products": []
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"full-list": {
+		"props": {
+			"source": "manual",
+			"products": [
+				{
+					"id": "item-1",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/1",
+						"handle": "sample-1",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-2",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/2",
+						"handle": "sample-2",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-3",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/3",
+						"handle": "sample-3",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-4",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/4",
+						"handle": "sample-4",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-5",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/5",
+						"handle": "sample-5",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-6",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/6",
+						"handle": "sample-6",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-7",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/7",
+						"handle": "sample-7",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-8",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/8",
+						"handle": "sample-8",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-9",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/9",
+						"handle": "sample-9",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-10",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/10",
+						"handle": "sample-10",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-11",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/11",
+						"handle": "sample-11",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-12",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/12",
+						"handle": "sample-12",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-13",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/13",
+						"handle": "sample-13",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-14",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/14",
+						"handle": "sample-14",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-15",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/15",
+						"handle": "sample-15",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-16",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/16",
+						"handle": "sample-16",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-17",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/17",
+						"handle": "sample-17",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-18",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/18",
+						"handle": "sample-18",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-19",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/19",
+						"handle": "sample-19",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-20",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/20",
+						"handle": "sample-20",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-21",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/21",
+						"handle": "sample-21",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-22",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/22",
+						"handle": "sample-22",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-23",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/23",
+						"handle": "sample-23",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-24",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/24",
+						"handle": "sample-24",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-25",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/25",
+						"handle": "sample-25",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-26",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/26",
+						"handle": "sample-26",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-27",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/27",
+						"handle": "sample-27",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-28",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/28",
+						"handle": "sample-28",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-29",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/29",
+						"handle": "sample-29",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-30",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/30",
+						"handle": "sample-30",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-31",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/31",
+						"handle": "sample-31",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-32",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/32",
+						"handle": "sample-32",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-33",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/33",
+						"handle": "sample-33",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-34",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/34",
+						"handle": "sample-34",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-35",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/35",
+						"handle": "sample-35",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-36",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/36",
+						"handle": "sample-36",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-37",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/37",
+						"handle": "sample-37",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-38",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/38",
+						"handle": "sample-38",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-39",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/39",
+						"handle": "sample-39",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-40",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/40",
+						"handle": "sample-40",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-41",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/41",
+						"handle": "sample-41",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-42",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/42",
+						"handle": "sample-42",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-43",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/43",
+						"handle": "sample-43",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-44",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/44",
+						"handle": "sample-44",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-45",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/45",
+						"handle": "sample-45",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-46",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/46",
+						"handle": "sample-46",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-47",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/47",
+						"handle": "sample-47",
+						"connectionId": "sample"
+					}
+				},
+				{
+					"id": "item-48",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/48",
+						"handle": "sample-48",
+						"connectionId": "sample"
+					}
+				}
+			],
+			"pageSize": 48
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "four-columns"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "متجر الهدايا",
+			"lead": "اختر من المجموعة",
+			"shape": "landscape",
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى السلة",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		},
+		"lang": "ar"
+	},
+	"long-action": {
+		"props": {
+			"showVendor": true,
+			"quickAdd": true,
+			"quickAddLabel": "AddTheSelectedItemToMyBasketForCollection",
+			"fitPictures": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "four-columns"
+		}
+	},
+	"no-products": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"products": [],
+			"source": "manual"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		}
+	},
+	"sort-best-selling": {
+		"props": {
+			"sort": "best-selling",
+			"pageSize": 4,
+			"showVendor": true,
+			"quickAdd": true
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": true,
+						"showFilters": false
+					}
+				}
+			]
+		}
+	},
+	"sort-newest": {
+		"props": {
+			"sort": "newest",
+			"pageSize": 4,
+			"showVendor": true,
+			"quickAdd": false
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "four-columns"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": true,
+						"showFilters": true
+					}
+				}
+			]
+		}
+	},
+	"sort-price-up": {
+		"props": {
+			"sort": "price-up",
+			"pageSize": 4,
+			"showVendor": true,
+			"quickAdd": true
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": true,
+						"showFilters": false
+					}
+				}
+			]
+		}
+	},
+	"sort-price-down": {
+		"props": {
+			"sort": "price-down",
+			"pageSize": 4,
+			"showVendor": true,
+			"quickAdd": false
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": true,
+						"showFilters": true
+					}
+				}
+			]
+		}
+	},
+	"sort-title-up": {
+		"props": {
+			"sort": "title-up",
+			"pageSize": 4,
+			"showVendor": true,
+			"quickAdd": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "four-columns"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": true,
+						"showFilters": false
+					}
+				}
+			]
+		}
+	},
+	"sort-title-down": {
+		"props": {
+			"sort": "title-down",
+			"pageSize": 4,
+			"showVendor": true,
+			"quickAdd": false
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": true,
+						"showFilters": true
+					}
+				}
+			]
+		}
+	},
+	"filters-rtl": {
+		"props": {
+			"heading": "Shop",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {},
+					"variants": {
+						"layout": "row"
+					}
+				}
+			]
+		},
+		"lang": "ar"
+	},
+	"stacked-filters": {
+		"props": {
+			"heading": "Shop",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {},
+					"variants": {
+						"layout": "stack"
+					}
+				}
+			]
+		}
+	},
+	"only-filters": {
+		"props": {
+			"heading": "Shop",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": false
+					},
+					"variants": {
+						"layout": "row"
+					}
+				}
+			]
+		}
+	},
+	"filters-off": {
+		"props": {
+			"heading": "Shop",
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "default"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": false,
+						"showFilters": false
+					},
+					"variants": {
+						"layout": "row"
+					}
+				}
+			]
+		}
 	}
 }

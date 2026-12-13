@@ -16,11 +16,103 @@
 	"with-address": {
 		"props": {
 			"provider": "openstreetmap",
-			"latitude": 51.5,
-			"longitude": -2.6,
+			"latitude": "51.5",
+			"longitude": "-2.6",
 			"address": "Alder House, River Lane",
 			"title": "Where Alder House is",
 			"caption": "Alder House sits at the end of River Lane, a short walk from the village."
+		}
+	},
+	"only-address": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "",
+			"longitude": "",
+			"title": "The ferry landing",
+			"caption": "Meet on the quay, just below the ticket office."
+		}
+	},
+	"one-coordinate": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "",
+			"title": "The ferry landing",
+			"caption": "Meet on the quay, just below the ticket office."
+		}
+	},
+	"coordinates": {
+		"props": {
+			"address": "",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "",
+			"caption": "Meet on the quay, just below the ticket office."
+		}
+	},
+	"google-coordinates": {
+		"props": {
+			"address": "",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "The ferry landing",
+			"caption": "Meet on the quay, just below the ticket office.",
+			"provider": "google"
+		}
+	},
+	"out-of-range": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "87.2",
+			"longitude": "-181.3",
+			"title": "The ferry landing",
+			"caption": "Meet on the quay, just below the ticket office."
+		}
+	},
+	"empty": {
+		"props": {}
+	},
+	"long-words": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "FieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDusk",
+			"caption": "Meet on the quay, just below the ticket office."
+		}
+	},
+	"rtl": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "دليل الزيارة قبل الوصول",
+			"caption": "الطريق إلى المرفأ يبدأ عند نهاية الشارع."
+		},
+		"lang": "ar"
+	},
+	"on-card": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "The ferry landing",
+			"caption": "Meet on the quay, just below the ticket office."
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"address": "North Quay, Bristol",
+			"latitude": "51.449",
+			"longitude": "-2.599",
+			"title": "The ferry landing",
+			"caption": "Meet on the quay, just below the ticket office."
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

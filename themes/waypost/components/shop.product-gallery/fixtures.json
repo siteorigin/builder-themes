@@ -11,5 +11,30 @@
 		"variants": {
 			"thumbnails": "beside"
 		}
+	},
+	"below": {
+		"variants": {
+			"thumbnails": "below"
+		}
+	},
+	"beside": {
+		"variants": {
+			"thumbnails": "beside"
+		},
+		"props": {
+			"shape": "portrait",
+			"fitPictures": false
+		}
+	},
+	"wide": {
+		"props": {
+			"shape": "landscape"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"thumbnails": "beside"
+		}
 	}
 }

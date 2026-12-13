@@ -2,7 +2,7 @@
 	"componentId": "media.carousel",
 	"contractVersion": 1,
 	"name": "Carousel",
-	"description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+	"description": "A numbered strip of photographs and captions. Show one, two or three at a time on a wide screen. Visitors can swipe, use the arrow keys, follow a link or open a photograph full size.",
 	"category": "media",
 	"tags": [
 		"carousel",
@@ -23,7 +23,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -92,16 +93,78 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "A link takes priority over the viewer. Use a caption or image description to name the destination."
 				}
 			},
 			"default": [],
 			"max": 24,
 			"titleField": "caption"
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Match the layout"
+				},
+				{
+					"value": "wide",
+					"label": "Wide"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				}
+			],
+			"group": "Photographs"
+		},
+		"fitPictures": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"group": "Photographs",
+			"description": "Keep every edge of a map, plan or tall photograph in the frame."
+		},
+		"openPhotos": {
+			"type": "boolean",
+			"label": "Open unlinked pictures full size",
+			"default": false,
+			"group": "Photographs"
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the captions",
+			"default": true
+		},
+		"peek": {
+			"type": "boolean",
+			"label": "Show a hint of the next picture on phones",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "one-column"
+					},
+					"value": false
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
+		"heading",
 		"lead"
 	],
 	"outline": {
@@ -229,6 +292,14 @@
 				}
 			}
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -263,7 +334,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"list": "slides"
 		},
 		"image": {
 			"nodeId": "image",
@@ -284,7 +356,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "slides"
 		},
 		"figure": {
 			"nodeId": "figure",
@@ -312,7 +385,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -352,5 +425,8 @@
 			"of": 12,
 			"sizing": "space"
 		}
+	],
+	"clippedPictures": [
+		"image"
 	]
 }

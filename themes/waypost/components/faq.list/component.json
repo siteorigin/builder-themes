@@ -2,7 +2,7 @@
 	"componentId": "faq.list",
 	"contractVersion": 1,
 	"name": "FAQ",
-	"description": "Questions in a wide ruled list beside a heading rail. Each row opens to its answer, with a plus that turns to a minus at the end. For arrival, rooms, meals, policies, tour logistics or viewing questions, or any list that opens row by row.",
+	"description": "A ruled list of questions with a link for further enquiries. Let visitors open one or more answers, or show everything in pairs or side by side.",
 	"category": "conversion",
 	"tags": [
 		"accordion",
@@ -24,13 +24,14 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Before you arrive",
-			"sampleDefault": true
+			"default": "Questions",
+			"sampleDefault": true,
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Practical questions, answered plainly",
+			"default": "Before your stay",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -68,9 +69,24 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Arrival, rooms, meals and the small things guests ask us before a stay.",
+			"default": "When to arrive, what to bring and how to ask about a room.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Follow-up link label",
+			"default": "",
+			"maxLength": 56,
+			"description": "For a question that is still open, such as “Ask about access”. Pair the label with a link."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Follow-up link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
 		},
 		"items": {
 			"type": "list",
@@ -79,14 +95,14 @@
 			"fields": {
 				"question": {
 					"type": "string",
-					"label": "Heading",
+					"label": "Question or heading",
 					"default": "A question guests ask?",
 					"required": true,
 					"sampleDefault": true
 				},
 				"answer": {
 					"type": "richtext",
-					"label": "Content",
+					"label": "Answer",
 					"default": [
 						{
 							"type": "p",
@@ -111,7 +127,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Check-in is from 3pm and check-out is by 11am. If you arrive earlier, we will keep your bags and show you the garden."
+									"text": "Your room is ready from 3pm. If you arrive earlier, leave your bags with us and take a walk in the garden."
 								}
 							]
 						}
@@ -139,7 +155,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Most rooms sleep two. The gatehouse sleeps four and has a second bedroom with its own door."
+									"text": "Most rooms sleep two. Tell us how many people are coming and whether you need a cot or an extra bed."
 								}
 							]
 						}
@@ -153,7 +169,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Dinner is served in the dining room on most evenings and needs to be reserved in advance. Breakfast is included."
+									"text": "Please reserve a table when you ask about a room. We serve breakfast in the dining room each morning."
 								}
 							]
 						}
@@ -183,12 +199,57 @@
 			"label": "Include in FAQ structured data",
 			"default": true,
 			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+		},
+		"openFirst": {
+			"type": "boolean",
+			"label": "Start with the first answer open",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			]
+		},
+		"singleOpen": {
+			"type": "boolean",
+			"label": "Open one at a time",
+			"default": false,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			],
+			"description": "Opening another answer closes the previous one. Visitors can still close every answer."
+		},
+		"stickyIntro": {
+			"type": "boolean",
+			"label": "Keep heading in view",
+			"default": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "beside"
+					}
+				}
+			],
+			"description": "Keep the heading and follow-up link beside long lists on wide screens."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
 		"lead",
+		"actionLabel",
 		"items.question",
 		"items.answer"
 	],
@@ -225,6 +286,20 @@
 					"tag": "p",
 					"text": {
 						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLabel"
 					}
 				},
 				{
@@ -324,6 +399,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -340,6 +423,14 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Follow-up link",
+			"styleControls": [
+				"color",
+				"textStyle"
 			]
 		},
 		"list": {
@@ -430,7 +521,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

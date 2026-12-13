@@ -3,5 +3,22 @@
 		"props": {
 			"showCompareAt": false
 		}
+	},
+	"per-set": {
+		"props": {
+			"note": "Set of four"
+		}
+	},
+	"long-note": {
+		"props": {
+			"showCompareAt": false,
+			"note": "Includes a folded walking map, a field guide and a waterproof sleeve for both."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"note": "أربع قطع"
+		}
 	}
 }

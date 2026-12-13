@@ -237,7 +237,9 @@
 			"image": {
 				"assetId": "@media:sr-masterplan",
 				"alt": "An illustrative masterplan"
-			}
+			},
+			"pictureFit": "natural",
+			"openFullSize": true
 		}
 	},
 	"heading-only": {
@@ -313,6 +315,233 @@
 					"paddingInline": "2rem"
 				}
 			}
+		}
+	},
+	"unfinished-actions": {
+		"props": {
+			"primaryLabel": "Ask about dates",
+			"secondaryLabel": "Check the rooms"
+		}
+	},
+	"secondary-only": {
+		"props": {
+			"primaryLabel": "Ask about dates",
+			"secondaryLabel": "View the rooms and compare the nightly rates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"word-entrance": {
+		"props": {
+			"headingEntrance": "words",
+			"primaryLabel": "Find a room",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		}
+	},
+	"only-copy": {
+		"props": {
+			"headingEntrance": "words",
+			"primaryLabel": "Find a room",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			},
+			"heading": "",
+			"eyebrow": ""
+		}
+	},
+	"blank": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"frameTitle": "",
+			"caption": ""
+		}
+	},
+	"no-contours": {
+		"props": {
+			"showContours": false,
+			"lead": "Choose a room with a view of the garden."
+		}
+	},
+	"only-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"frameTitle": "",
+			"caption": "",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		}
+	},
+	"narrow-container": {
+		"props": {
+			"headingEntrance": "words",
+			"primaryLabel": "Find a room",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "40rem"
+				}
+			}
+		}
+	},
+	"wider-container": {
+		"props": {
+			"headingEntrance": "words",
+			"primaryLabel": "Find a room",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "112rem"
+				}
+			}
+		}
+	},
+	"fitted": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "The masterplan",
+			"lead": "Four buildings around a shared courtyard.",
+			"frameTitle": "Illustrative masterplan",
+			"caption": "Illustrative rendering. Layouts may change.",
+			"image": {
+				"assetId": "@media:sr-masterplan",
+				"alt": "An illustrative masterplan"
+			},
+			"pictureFit": "contain",
+			"openFullSize": false
+		}
+	},
+	"wide-photo": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			},
+			"pictureFit": "crop",
+			"openFullSize": false,
+			"frameTitle": "The garden front",
+			"caption": "View from the south meadow."
+		}
+	},
+	"enlarged": {
+		"props": {
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Request availability",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House at dusk"
+			},
+			"pictureFit": "crop"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"scale": 1.3,
+					"aspectRatio": "16/9"
+				}
+			}
+		}
+	},
+	"portrait": {
+		"props": {
+			"heading": "How to find us",
+			"lead": "Follow the lane to the water.",
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "The lane past the church, market and village to the house"
+			},
+			"frameTitle": "Arrival map",
+			"caption": "Leave the car at the entrance to the garden."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"plain-portrait": {
+		"props": {
+			"heading": "How to find us",
+			"lead": "Follow the lane to the water.",
+			"image": {
+				"assetId": "@media:alder-map",
+				"alt": "The lane past the church, market and village to the house"
+			},
+			"frameTitle": "Arrival map",
+			"caption": "Leave the car at the entrance to the garden."
+		},
+		"variants": {
+			"frame": "plain",
+			"tone": "inverse"
+		}
+	},
+	"wide-lead-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "A plan of the site, viewed from the west.",
+			"image": {
+				"assetId": "@media:sr-masterplan",
+				"alt": "An illustrative masterplan"
+			},
+			"showContours": false
 		}
 	}
 }

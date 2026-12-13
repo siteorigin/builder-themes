@@ -39,6 +39,12 @@ export const WAYPOST_TOKENS: TokenDef[] = [
   { id: 'color.panel-accent', label: 'Labels on the title panel', group: 'color', value: '#2c4a47' },
   { id: 'color.panel-action', label: 'Title panel button', group: 'color', value: '#2c4a47' },
   { id: 'color.panel-action-text', label: 'Title panel button text', group: 'color', value: '#ffffff' },
+  // A white-sky illustration takes its ground from the page. Dark sites keep the drawing on light paper.
+  { id: 'color.sky', label: 'Illustration paper', group: 'color', value: { token: 'color.surface-alt' }, description: 'A light ground for a town drawn against white. The white of the picture takes this colour.' },
+  { id: 'color.sky-light', label: 'Light illustration paper', group: 'color', value: { token: 'color.background' } },
+  { id: 'color.sky-text', label: 'Text over the town', group: 'color', value: { token: 'color.text' } },
+  { id: 'color.sky-action', label: 'Town buttons and price plates', group: 'color', value: { token: 'color.brand' } },
+  { id: 'color.sky-action-text', label: 'Text on the price plates', group: 'color', value: { token: 'color.on-brand' } },
   { id: 'color.intro', label: 'Page introduction', group: 'color', value: '#d9d4c7', description: 'The band that opens an inner page with its title.' },
   { id: 'color.intro-text', label: 'Text on the page introduction', group: 'color', value: '#22302f' },
   { id: 'color.key', label: 'Key column', group: 'color', value: '#2c4a47', description: 'The column of routes beside a panorama, such as the days on offer.' },

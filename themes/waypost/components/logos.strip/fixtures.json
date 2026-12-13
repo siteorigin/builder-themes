@@ -658,5 +658,586 @@
 				}
 			}
 		}
+	},
+	"colour-and-names": {
+		"props": {
+			"logos": [
+				{
+					"id": "two",
+					"name": "Two Dogs",
+					"logo": {
+						"assetId": "@media:sw-dogs",
+						"alt": "Two Dogs"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				},
+				{
+					"id": "boots",
+					"name": "Boots and Books",
+					"logo": {
+						"assetId": "@media:sw-bring",
+						"alt": "Boots and Books"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boots"
+					}
+				},
+				{
+					"id": "bakery",
+					"name": "Millstream Bakery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bakery"
+					}
+				},
+				{
+					"id": "the",
+					"name": "The Quilt Room",
+					"logo": {
+						"assetId": "@media:sw-bed-single",
+						"alt": "The Quilt Room"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/the"
+					}
+				},
+				{
+					"id": "four",
+					"name": "Four Bars",
+					"logo": {
+						"assetId": "@media:sw-signal",
+						"alt": "Four Bars"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/four"
+					}
+				}
+			],
+			"imageStyle": "original",
+			"showNames": true
+		}
+	},
+	"without-dividers": {
+		"props": {
+			"logos": [
+				{
+					"id": "two",
+					"name": "Two Dogs",
+					"logo": {
+						"assetId": "@media:sw-dogs",
+						"alt": "Two Dogs"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				},
+				{
+					"id": "boots",
+					"name": "Boots and Books",
+					"logo": {
+						"assetId": "@media:sw-bring",
+						"alt": "Boots and Books"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boots"
+					}
+				},
+				{
+					"id": "bakery",
+					"name": "Millstream Bakery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bakery"
+					}
+				},
+				{
+					"id": "the",
+					"name": "The Quilt Room",
+					"logo": {
+						"assetId": "@media:sw-bed-single",
+						"alt": "The Quilt Room"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/the"
+					}
+				},
+				{
+					"id": "four",
+					"name": "Four Bars",
+					"logo": {
+						"assetId": "@media:sw-signal",
+						"alt": "Four Bars"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/four"
+					}
+				}
+			],
+			"imageStyle": "paper",
+			"showRules": false,
+			"centered": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"dark-marks": {
+		"props": {
+			"logos": [
+				{
+					"id": "two",
+					"name": "Two Dogs",
+					"logo": {
+						"assetId": "@media:sw-dogs",
+						"alt": "Two Dogs"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				},
+				{
+					"id": "boots",
+					"name": "Boots and Books",
+					"logo": {
+						"assetId": "@media:sw-bring",
+						"alt": "Boots and Books"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boots"
+					}
+				},
+				{
+					"id": "bakery",
+					"name": "Millstream Bakery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bakery"
+					}
+				},
+				{
+					"id": "the",
+					"name": "The Quilt Room",
+					"logo": {
+						"assetId": "@media:sw-bed-single",
+						"alt": "The Quilt Room"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/the"
+					}
+				},
+				{
+					"id": "four",
+					"name": "Four Bars",
+					"logo": {
+						"assetId": "@media:sw-signal",
+						"alt": "Four Bars"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/four"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "row"
+		}
+	},
+	"row-rtl": {
+		"props": {
+			"heading": "شركاء محليون نوصي ضيوفنا بهم",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "مشي الوادي",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "دراجات هيرون",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "مخبز ميلستريم",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "سيارات ألدرمور",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/walk-3"
+					}
+				}
+			]
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "row",
+			"tone": "muted"
+		}
+	},
+	"one-link": {
+		"props": {
+			"logos": [
+				{
+					"id": "two",
+					"name": "Two Dogs",
+					"logo": {
+						"assetId": "@media:sw-dogs",
+						"alt": "Two Dogs"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				}
+			],
+			"heading": "The local dog walker"
+		},
+		"variants": {
+			"layout": "row"
+		}
+	},
+	"large-marks": {
+		"props": {
+			"logos": [
+				{
+					"id": "two",
+					"name": "Two Dogs",
+					"logo": {
+						"assetId": "@media:sw-dogs",
+						"alt": "Two Dogs"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				},
+				{
+					"id": "boots",
+					"name": "Boots and Books",
+					"logo": {
+						"assetId": "@media:sw-bring",
+						"alt": "Boots and Books"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boots"
+					}
+				},
+				{
+					"id": "bakery",
+					"name": "Millstream Bakery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bakery"
+					}
+				},
+				{
+					"id": "the",
+					"name": "The Quilt Room",
+					"logo": {
+						"assetId": "@media:sw-bed-single",
+						"alt": "The Quilt Room"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/the"
+					}
+				},
+				{
+					"id": "four",
+					"name": "Four Bars",
+					"logo": {
+						"assetId": "@media:sw-signal",
+						"alt": "Four Bars"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/four"
+					}
+				}
+			],
+			"showNames": true,
+			"centered": false
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:markHeight": 5,
+					"var:measure": 16
+				}
+			}
+		}
+	},
+	"small-marks": {
+		"props": {
+			"logos": [
+				{
+					"id": "two",
+					"name": "Two Dogs",
+					"logo": {
+						"assetId": "@media:sw-dogs",
+						"alt": "Two Dogs"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				},
+				{
+					"id": "boots",
+					"name": "Boots and Books",
+					"logo": {
+						"assetId": "@media:sw-bring",
+						"alt": "Boots and Books"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boots"
+					}
+				},
+				{
+					"id": "bakery",
+					"name": "Millstream Bakery",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/bakery"
+					}
+				},
+				{
+					"id": "the",
+					"name": "The Quilt Room",
+					"logo": {
+						"assetId": "@media:sw-bed-single",
+						"alt": "The Quilt Room"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/the"
+					}
+				},
+				{
+					"id": "four",
+					"name": "Four Bars",
+					"logo": {
+						"assetId": "@media:sw-signal",
+						"alt": "Four Bars"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/four"
+					}
+				}
+			],
+			"imageStyle": "original"
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:markHeight": 1.5,
+					"var:measure": 8
+				}
+			}
+		}
+	},
+	"fallback-name": {
+		"props": {
+			"logos": [
+				{
+					"id": "two",
+					"name": "Two Dogs",
+					"logo": {
+						"assetId": "@media:sw-dogs",
+						"alt": "",
+						"decorative": true
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				},
+				{
+					"id": "boots",
+					"name": "",
+					"logo": {
+						"assetId": "@media:sw-bring",
+						"alt": "Boots and Books"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/boots"
+					}
+				},
+				{
+					"id": "four",
+					"name": "",
+					"logo": {
+						"assetId": "@media:sw-signal",
+						"alt": "",
+						"decorative": true
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/four"
+					}
+				},
+				{
+					"id": "empty",
+					"name": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"row-of-twelve": {
+		"props": {
+			"heading": "",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Valley Walks",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Heron Cycles",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Millstream Bakery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Aldermoor Taxis",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Stonebridge Kitchen",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Riverside Cafe",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"name": "Chapel Gallery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"name": "Mill Pottery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"name": "Orchard Farm Shop",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"name": "Hillside Stables",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"name": "Weir Pool Fishing",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"name": "Old Forge Brewery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "row"
+		}
 	}
 }

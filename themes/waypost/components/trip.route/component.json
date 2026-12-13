@@ -2,7 +2,7 @@
 	"componentId": "trip.route",
 	"contractVersion": 1,
 	"name": "Tour route",
-	"description": "An illustrated day out. Follow the stops from the opening view to the pace, access, price and enquiry, then see what to pack.",
+	"description": "Illustrate a day out with a line through the stops, a numbered list or your own route map. Follow it with pace, access, price and enquiry details, then the packing list and photographs.",
 	"category": "content",
 	"tags": [
 		"tour",
@@ -67,17 +67,48 @@
 				"alt": ""
 			}
 		},
+		"imageCaption": {
+			"type": "string",
+			"label": "Opening photograph caption",
+			"default": "",
+			"maxLength": 180,
+			"description": "A short caption or credit beside the introduction."
+		},
+		"showBrief": {
+			"type": "boolean",
+			"label": "Show duration and pace",
+			"default": true,
+			"description": "Include the price in the introduction when there is a map, duration or pace."
+		},
 		"length": {
 			"type": "string",
 			"label": "Length",
 			"default": "",
-			"description": "Beside the price under the opening lines when there is a map, such as: 6 hours."
+			"description": "Duration in the opening summary, such as “6 hours”.",
+			"rules": [
+				{
+					"when": {
+						"prop": "showBrief",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"pace": {
 			"type": "string",
 			"label": "Pace",
 			"default": "",
-			"description": "Such as: Moderate, 11 km."
+			"description": "Distance or difficulty, such as “Moderate, 11 km”.",
+			"rules": [
+				{
+					"when": {
+						"prop": "showBrief",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"map": {
 			"type": "image",
@@ -86,12 +117,58 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A drawing of this route (about 5 to 4) with its stops numbered in the order of the itinerary. The stops are then numbered to match. Without one, a line is drawn through the day."
+			"description": "A map of the route. Include the stop numbers in itinerary order. The entire map stays in view."
+		},
+		"openMap": {
+			"type": "boolean",
+			"label": "Open map in a viewer",
+			"default": true
+		},
+		"customLine": {
+			"type": "boolean",
+			"label": "Choose a route line colour",
+			"default": false,
+			"description": "Applies to the drawn line when no map is shown.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "line"
+					}
+				}
+			]
+		},
+		"lineColour": {
+			"type": "token",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.brand"
+			},
+			"label": "Route line colour",
+			"description": "Pick a colour that stands out against the introduction. Stop markers always follow the text colour.",
+			"rules": [
+				{
+					"when": {
+						"prop": "customLine",
+						"equals": true
+					},
+					"effect": "show"
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "numbered"
+					}
+				}
+			]
 		},
 		"jumpLabel": {
 			"type": "string",
 			"label": "Link to practical details",
-			"default": ""
+			"default": "",
+			"description": "Scroll to the facts and price when there are stops below the introduction."
 		},
 		"itinerary": {
 			"type": "list",
@@ -226,31 +303,31 @@
 		},
 		"statusKind": {
 			"type": "enum",
-			"label": "Status means",
+			"label": "Availability mark",
 			"default": "auto",
 			"options": [
 				{
 					"value": "auto",
-					"label": "Read it from the words (no mark unless they say)"
+					"label": "Automatic (English)"
 				},
 				{
 					"value": "open",
-					"label": "Can be had (a solid mark)"
+					"label": "Available (solid square)"
 				},
 				{
 					"value": "pending",
-					"label": "Pending, such as under offer (a half mark)"
+					"label": "Pending (half square)"
 				},
 				{
 					"value": "closed",
-					"label": "Closed, such as sold or let (an outline, the line muted)"
+					"label": "Closed (outline)"
 				},
 				{
 					"value": "stage",
-					"label": "A stage, such as under construction (no mark)"
+					"label": "No mark"
 				}
 			],
-			"description": "The mark beside the availability text follows the listing cards."
+			"description": "Recognises common English phrases automatically. Only “Available”, “For sale” and “To let” get a solid mark. Choose a mark for other languages."
 		},
 		"price": {
 			"type": "string",
@@ -264,8 +341,9 @@
 		},
 		"actionLabel": {
 			"type": "string",
-			"label": "Button label",
-			"default": ""
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
 		},
 		"actionLink": {
 			"type": "link",
@@ -276,10 +354,27 @@
 			},
 			"group": "Actions"
 		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Second button label",
+			"default": "",
+			"group": "Actions",
+			"maxLength": 80
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Second button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
 		"note": {
 			"type": "string",
-			"label": "Note below the button",
-			"default": ""
+			"label": "Note below the buttons",
+			"default": "",
+			"group": "Actions"
 		},
 		"images": {
 			"type": "list",
@@ -303,7 +398,20 @@
 			"default": [],
 			"max": 24,
 			"titleField": "caption",
-			"description": "The first photograph sits by the packing list. The rest follow the guide’s account. If there is no opening photograph, the first one opens the page."
+			"description": "The first photograph can open the page when no cover is supplied. Then one sits beside the packing list. The rest follow the account."
+		},
+		"openPhotos": {
+			"type": "boolean",
+			"label": "Open photographs in a viewer",
+			"default": true,
+			"group": "Photographs"
+		},
+		"fitPhotos": {
+			"type": "boolean",
+			"label": "Show whole photographs",
+			"default": false,
+			"description": "Keep the full picture in view, including the edges of tall photographs.",
+			"group": "Photographs"
 		},
 		"items": {
 			"type": "list",
@@ -343,6 +451,7 @@
 		"heading",
 		"lead",
 		"image",
+		"imageCaption",
 		"length",
 		"pace",
 		"jumpLabel",
@@ -356,6 +465,7 @@
 		"price",
 		"priceNote",
 		"actionLabel",
+		"secondaryLabel",
 		"note",
 		"images.image",
 		"images.caption",
@@ -426,6 +536,17 @@
 									}
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "credit",
+							"tag": "p",
+							"text": {
+								"$prop": "imageCaption"
+							},
+							"when": {
+								"$prop": "image"
+							}
 						}
 					]
 				},
@@ -598,6 +719,20 @@
 									}
 								},
 								{
+									"kind": "link",
+									"id": "secondaryAction",
+									"link": {
+										"$prop": "secondaryLink"
+									},
+									"label": {
+										"$prop": "secondaryLabel"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$prop": "secondaryLabel"
+									}
+								},
+								{
 									"kind": "text",
 									"id": "note",
 									"tag": "p",
@@ -761,7 +896,20 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"radius"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Second button",
 			"styleControls": [
 				"textStyle",
 				"background",
@@ -824,7 +972,18 @@
 			"nodeId": "photo",
 			"label": "Detail photograph",
 			"styleControls": [
-				"aspectRatio"
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"gallery": {
+			"nodeId": "gallery",
+			"label": "Gallery",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"caption": {
@@ -901,6 +1060,14 @@
 				"objectPosition"
 			]
 		},
+		"credit": {
+			"nodeId": "credit",
+			"label": "Opening photograph caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"words": {
 			"nodeId": "words",
 			"label": "Stop details",
@@ -908,7 +1075,8 @@
 				"color",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "itinerary"
 		},
 		"time": {
 			"nodeId": "time",
@@ -934,7 +1102,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "itinerary"
 		},
 		"text": {
 			"nodeId": "text",
@@ -942,7 +1111,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "itinerary"
 		},
 		"timing": {
 			"nodeId": "timing",
@@ -1033,7 +1203,113 @@
 			"styleControls": [
 				"background",
 				"color"
+			],
+			"list": "itinerary"
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "line",
+			"options": {
+				"line": {
+					"label": "Route line or map"
+				},
+				"numbered": {
+					"label": "Numbered stops below"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"facts.label": {
+			"has": [
+				"facts.value"
+			]
+		},
+		"facts.value": {
+			"has": [
+				"facts.label"
+			]
+		},
+		"priceNote": {
+			"has": [
+				"price"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"note": [
+			{
+				"has": [
+					"actionLink",
+					"actionLabel"
+				]
+			},
+			{
+				"has": [
+					"secondaryLink",
+					"secondaryLabel"
+				]
+			}
+		],
+		"images.caption": {
+			"has": [
+				"images.image"
+			]
+		},
+		"items.description": {
+			"has": [
+				"items.title"
+			]
+		},
+		"itinerary.text": {
+			"has": [
+				"itinerary.title"
+			]
+		},
+		"itinerary.place": {
+			"has": [
+				"itinerary.title"
+			]
+		},
+		"itinerary.time": {
+			"has": [
+				"itinerary.title"
+			]
+		},
+		"imageCaption": {
+			"has": [
+				"image"
 			]
 		}
-	}
+	},
+	"clippedPictures": [
+		"photo"
+	]
 }

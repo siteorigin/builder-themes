@@ -324,7 +324,7 @@
 				},
 				"variants": {
 					"layout": "overlap",
-					"tone": "default"
+					"tone": "panel"
 				}
 			}
 		]
@@ -1018,7 +1018,7 @@
 				},
 				"variants": {
 					"layout": "overlap",
-					"tone": "default"
+					"tone": "panel"
 				}
 			}
 		]
@@ -2202,6 +2202,1267 @@
 		},
 		"variants": {
 			"layout": "map"
+		}
+	},
+	"map-with-thumbnails": {
+		"variants": {
+			"layout": "map"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Guided days on the coast",
+			"lead": "A local guide, a small group and a written plan for the day.",
+			"primaryLabel": "See the tours",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"secondaryLabel": "Ask about dates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "An enquiry is not a booking.",
+			"image": {
+				"assetId": "@media:ot-map",
+				"alt": "Map of the coast with five numbered routes"
+			},
+			"facts": [],
+			"routesLabel": "",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "Headland Walk",
+					"text": "Coast walk · 6 hours · moderate",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/headland"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Estuary Paddle",
+					"text": "Sea kayak · 4 hours · easy",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/estuary"
+					},
+					"image": {
+						"assetId": "@media:ot-paddle-1",
+						"alt": "Two kayaks on a pebble beach in the estuary"
+					}
+				},
+				{
+					"id": "r3",
+					"label": "Ridge Day",
+					"text": "Hill walk · 7 hours · brisk",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/coast"
+					},
+					"image": {
+						"assetId": "@media:ot-ridge-1",
+						"alt": "A stone ruin on the ridge"
+					}
+				},
+				{
+					"id": "r4",
+					"label": "Marsh Birds",
+					"text": "Wildlife walk · 3 hours · gentle",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/marsh"
+					}
+				},
+				{
+					"id": "r5",
+					"label": "Valley Cycle",
+					"text": "Cycle · 5 hours · easy",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/valley"
+					}
+				}
+			]
+		}
+	},
+	"map-clear": {
+		"variants": {
+			"layout": "map"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Guided days on the coast",
+			"lead": "A local guide, a small group and a written plan for the day.",
+			"primaryLabel": "See the tours",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"secondaryLabel": "Ask about dates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "An enquiry is not a booking.",
+			"image": {
+				"assetId": "@media:ot-map",
+				"alt": "Map of the coast with five numbered routes"
+			},
+			"facts": [],
+			"routesLabel": "",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "Headland Walk",
+					"text": "Coast walk · 6 hours · moderate",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Estuary Paddle",
+					"text": "Sea kayak · 4 hours · easy",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"label": "Ridge Day",
+					"text": "Hill walk · 7 hours · brisk",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"clearMap": true,
+			"caption": "The routes, in order"
+		}
+	},
+	"map-wide": {
+		"variants": {
+			"layout": "map"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Life on the promenade",
+			"lead": "Follow the walk from the water to the garden.",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "",
+			"image": {
+				"assetId": "@media:sr-masterplan",
+				"alt": "Illustrative plan of the courtyard and the buildings beside the promenade"
+			},
+			"facts": [],
+			"routesLabel": "",
+			"routes": [
+				{
+					"id": "1",
+					"label": "The promenade",
+					"text": "Walking by the water"
+				},
+				{
+					"id": "2",
+					"label": "Courtyard garden",
+					"text": "Between Blocks A and B"
+				}
+			],
+			"clearMap": true
+		}
+	},
+	"index-at-capacity": {
+		"variants": {
+			"layout": "index"
+		},
+		"props": {
+			"eyebrow": "Walks, paddles and rides in small groups",
+			"heading": "Guided days on the coast",
+			"lead": "A local guide, a small group and a written plan for the day.",
+			"primaryLabel": "See the tours",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"secondaryLabel": "Ask about dates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "An enquiry is not a booking.",
+			"image": {
+				"assetId": "@media:ot-hero",
+				"alt": "Walkers on a cliff path above the sea"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Group size",
+					"value": "10 or fewer"
+				},
+				{
+					"id": "f2",
+					"label": "Length",
+					"value": "3 to 7 hours"
+				}
+			],
+			"routesLabel": "Seven days out",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "Headland Walk",
+					"text": "Coast walk · 6 hours · moderate",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/headland"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Estuary Paddle",
+					"text": "Sea kayak · 4 hours · easy",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/estuary"
+					}
+				},
+				{
+					"id": "r3",
+					"label": "Ridge Day",
+					"text": "Hill walk · 7 hours · brisk",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/ridge"
+					}
+				},
+				{
+					"id": "r4",
+					"label": "Marsh Birds",
+					"text": "Wildlife walk · 3 hours · gentle",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/marsh"
+					}
+				},
+				{
+					"id": "r5",
+					"label": "Valley Cycle",
+					"text": "Cycle · 5 hours · easy",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/valley"
+					}
+				},
+				{
+					"id": "r6",
+					"label": "Island Crossing",
+					"text": "Boat and walk · 6 hours · moderate",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/island"
+					}
+				}
+			]
+		}
+	},
+	"one-fact": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			},
+			"facts": [
+				{
+					"id": "1",
+					"label": "Rooms",
+					"value": "14"
+				}
+			]
+		}
+	},
+	"five-facts": {
+		"variants": {
+			"layout": "panel-beside"
+		},
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			},
+			"facts": [
+				{
+					"id": "1",
+					"label": "Rooms",
+					"value": "14"
+				},
+				{
+					"id": "2",
+					"label": "Check-in",
+					"value": "From 3 pm"
+				},
+				{
+					"id": "3",
+					"label": "Dinner",
+					"value": "Tuesday to Saturday"
+				},
+				{
+					"id": "4",
+					"label": "Dogs",
+					"value": "Two in a garden room"
+				},
+				{
+					"id": "5",
+					"label": "Closest station",
+					"value": "Lower Ford on the valley line"
+				}
+			]
+		}
+	},
+	"one-home": {
+		"variants": {
+			"layout": "homes"
+		},
+		"props": {
+			"eyebrow": "Estate agents for the harbour, the hill and the village",
+			"heading": "Homes by the harbour and hill",
+			"lead": "We sell a few homes at a time, and know the street each one stands on.",
+			"primaryLabel": "See the properties",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/properties"
+			},
+			"secondaryLabel": "Ask for a valuation",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/sell"
+			},
+			"image": {
+				"assetId": "@media:hh-hero",
+				"alt": "A cobbled street running down to a harbour"
+			},
+			"routesLabel": "",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "Quay Cottage",
+					"text": "Harbour · 2 bedrooms",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": "Quay Cottage from the quay"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quay-cottage"
+					}
+				}
+			]
+		}
+	},
+	"second-only": {
+		"variants": {
+			"layout": "sequence"
+		},
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"image2": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden at Alder House with clipped hedges and a stone path"
+			},
+			"caption": "The walled garden in spring"
+		}
+	},
+	"long-caption": {
+		"variants": {
+			"layout": "panel-beside"
+		},
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			},
+			"caption": "Illustrative rendering of the grounds from the riverbank. The new wing and the layout of the garden may change."
+		}
+	},
+	"map-rtl": {
+		"variants": {
+			"layout": "map"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "رحلات مع مرشد على الساحل",
+			"lead": "اختر مسارك من الخريطة",
+			"primaryLabel": "الرحلات",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"secondaryLabel": "التواريخ",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "",
+			"image": {
+				"assetId": "@media:ot-map",
+				"alt": "Map of the coast with five numbered routes"
+			},
+			"facts": [],
+			"routesLabel": "",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "المسار 1",
+					"text": "جولة على طول الساحل",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide0"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "المسار 2",
+					"text": "جولة على طول الساحل",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide1"
+					}
+				},
+				{
+					"id": "r3",
+					"label": "المسار 3",
+					"text": "جولة على طول الساحل",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/guide2"
+					}
+				}
+			],
+			"clearMap": true
+		},
+		"lang": "ar"
+	},
+	"unlinked": {
+		"props": {
+			"primaryLabel": "View the rooms",
+			"secondaryLabel": "Ask for dates"
+		}
+	},
+	"homes-crop-control": {
+		"props": {
+			"eyebrow": "Estate agents for the harbour, the hill and the village",
+			"heading": "Homes by the harbour and hill",
+			"image": {
+				"assetId": "@media:hh-hero",
+				"alt": "A cobbled street running down to a harbour"
+			},
+			"routesLabel": "",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "Quay Cottage",
+					"text": "Harbour · 2 bedrooms",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": "Quay Cottage from the quay"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/quay-cottage"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Hillside Villa with the long garden",
+					"text": "Hill · 4 bedrooms",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": "Hillside Villa from the drive"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hillside-villa"
+					}
+				},
+				{
+					"id": "r3",
+					"label": "Mill House",
+					"text": "Village · 5 bedrooms",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/mill-house"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "homes"
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"scale": 1.04
+				}
+			}
+		}
+	},
+	"sheet-sand-crop-square": {
+		"props": {
+			"eyebrow": "A waterfront development of four home types",
+			"heading": "Limestone homes by the water",
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Illustrative rendering of three limestone blocks above a promenade"
+			},
+			"caption": "Illustrative rendering",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Stage",
+					"value": "Under construction"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "1 to 3"
+				},
+				{
+					"id": "f3",
+					"label": "Sizes",
+					"value": "54 to 117 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Prices",
+					"value": "On request"
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "sand"
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			}
+		}
+	},
+	"joined-with-actions": {
+		"props": {
+			"eyebrow": "First floor, valley side",
+			"heading": "Valley Room",
+			"lead": "A calm double on the valley side, with a window seat over the alders and the river beyond.",
+			"primaryLabel": "View the rooms",
+			"secondaryLabel": "",
+			"note": "",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			},
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Rooms",
+					"value": "Four"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-overlap",
+			"tone": "muted"
+		},
+		"after": [
+			{
+				"component": "facts.band",
+				"props": {
+					"label": "At a glance",
+					"note": "",
+					"items": [
+						{
+							"id": "i1",
+							"label": "Sleeps",
+							"value": "2 adults",
+							"icon": ""
+						},
+						{
+							"id": "i2",
+							"label": "Bed",
+							"value": "King, 180 cm",
+							"icon": ""
+						},
+						{
+							"id": "i3",
+							"label": "Size",
+							"value": "28 m²",
+							"icon": ""
+						},
+						{
+							"id": "i4",
+							"label": "Outlook",
+							"value": "River valley",
+							"icon": ""
+						}
+					]
+				},
+				"variants": {
+					"layout": "overlap",
+					"tone": "muted"
+				}
+			}
+		]
+	},
+	"overlapDepth-min": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			}
+		},
+		"variants": {
+			"layout": "panel-below"
+		},
+		"after": [
+			{
+				"component": "facts.band",
+				"props": {
+					"items": [
+						{
+							"id": "i1",
+							"label": "Rooms",
+							"value": "14",
+							"icon": ""
+						},
+						{
+							"id": "i2",
+							"label": "Check-in",
+							"value": "From 3pm",
+							"icon": ""
+						},
+						{
+							"id": "i3",
+							"label": "Setting",
+							"value": "River valley",
+							"icon": ""
+						},
+						{
+							"id": "i4",
+							"label": "Arrival",
+							"value": "By road or rail",
+							"icon": ""
+						}
+					]
+				},
+				"variants": {
+					"layout": "overlap",
+					"tone": "panel"
+				}
+			}
+		],
+		"overrides": {
+			"root": {
+				"base": {
+					"var:overlapDepth": 0
+				}
+			}
+		}
+	},
+	"overlapDepth-max": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			}
+		},
+		"variants": {
+			"layout": "panel-below"
+		},
+		"after": [
+			{
+				"component": "facts.band",
+				"props": {
+					"items": [
+						{
+							"id": "i1",
+							"label": "Rooms",
+							"value": "14",
+							"icon": ""
+						},
+						{
+							"id": "i2",
+							"label": "Check-in",
+							"value": "From 3pm",
+							"icon": ""
+						},
+						{
+							"id": "i3",
+							"label": "Setting",
+							"value": "River valley",
+							"icon": ""
+						},
+						{
+							"id": "i4",
+							"label": "Arrival",
+							"value": "By road or rail",
+							"icon": ""
+						}
+					]
+				},
+				"variants": {
+					"layout": "overlap",
+					"tone": "panel"
+				}
+			}
+		],
+		"overrides": {
+			"root": {
+				"base": {
+					"var:overlapDepth": 150
+				}
+			}
+		}
+	},
+	"besidePictureWidth-min": {
+		"props": {
+			"eyebrow": "A holiday cottage above a pebble bay",
+			"heading": "Wake to the sound of the sea",
+			"lead": "A whitewashed stone cottage for up to five, a short walk from the beach.",
+			"primaryLabel": "Ask about dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See the rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "An enquiry is not a reservation.",
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": "A whitewashed cottage with a teal door above a pebble bay"
+			},
+			"factsLabel": "The cottage at a glance",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-beside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:besidePictureWidth": 11
+				}
+			}
+		}
+	},
+	"besidePictureWidth-max": {
+		"props": {
+			"eyebrow": "A holiday cottage above a pebble bay",
+			"heading": "Wake to the sound of the sea",
+			"lead": "A whitewashed stone cottage for up to five, a short walk from the beach.",
+			"primaryLabel": "Ask about dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See the rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "An enquiry is not a reservation.",
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": "A whitewashed cottage with a teal door above a pebble bay"
+			},
+			"factsLabel": "The cottage at a glance",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-beside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:besidePictureWidth": 15
+				}
+			}
+		}
+	},
+	"panelStep-min": {
+		"props": {
+			"eyebrow": "A holiday cottage above a pebble bay",
+			"heading": "Wake to the sound of the sea",
+			"lead": "A whitewashed stone cottage for up to five, a short walk from the beach.",
+			"primaryLabel": "Ask about dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See the rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "An enquiry is not a reservation.",
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": "A whitewashed cottage with a teal door above a pebble bay"
+			},
+			"factsLabel": "The cottage at a glance",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-beside"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:panelStep": 0
+				}
+			}
+		}
+	},
+	"panelStep-max": {
+		"props": {
+			"eyebrow": "A holiday cottage above a pebble bay",
+			"heading": "Wake to the sound of the sea",
+			"lead": "A whitewashed stone cottage for up to five, a short walk from the beach.",
+			"primaryLabel": "Ask about dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See the rooms",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "An enquiry is not a reservation.",
+			"image": {
+				"assetId": "@media:sw-hero",
+				"alt": "A whitewashed cottage with a teal door above a pebble bay"
+			},
+			"factsLabel": "The cottage at a glance",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Sleeps",
+					"value": "5"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "3"
+				},
+				{
+					"id": "f3",
+					"label": "Bathrooms",
+					"value": "1"
+				},
+				{
+					"id": "f4",
+					"label": "Dogs",
+					"value": "Up to two"
+				}
+			]
+		},
+		"variants": {
+			"layout": "panel-beside"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:panelStep": 125
+				}
+			}
+		}
+	},
+	"flush-strip": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley. Arrive by road or rail, and stay as long as you like.",
+			"primaryLabel": "Explore the rooms",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "Plan your arrival",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "Request availability on the next page. A request is not a confirmed booking.",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			}
+		},
+		"variants": {
+			"shape": "strip",
+			"layout": "panel-flush"
+		}
+	},
+	"short-opening": {
+		"props": {
+			"eyebrow": "A country house hotel in the river valley",
+			"heading": "A quiet base beside the river",
+			"lead": "",
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/arrival"
+			},
+			"note": "",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a gabled stone country house across a lawn at dusk"
+			}
+		},
+		"variants": {
+			"tone": "sand",
+			"layout": "panel-below",
+			"shape": "strip"
+		}
+	},
+	"landscape-sheet": {
+		"props": {
+			"eyebrow": "Watercolour weekends in the West Country",
+			"heading": "Sketch the harbour",
+			"lead": "Paint with the tide from a sail loft above the quay. Two days of drawing boats and buildings, with a room by the water.",
+			"image": {
+				"assetId": "@media:tq-quay",
+				"alt": "A sketchbook on the harbour wall showing the red boat and boathouse behind it"
+			},
+			"primaryLabel": "See the weekend",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"secondaryLabel": "Rooms and meals",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Group",
+					"value": "Up to six"
+				},
+				{
+					"id": "f2",
+					"label": "Level",
+					"value": "Beginners welcome"
+				},
+				{
+					"id": "f3",
+					"label": "Stay",
+					"value": "Two nights"
+				}
+			]
+		},
+		"variants": {
+			"shape": "landscape",
+			"layout": "sheet"
+		}
+	},
+	"landscape": {
+		"props": {
+			"eyebrow": "Watercolour weekends in the West Country",
+			"heading": "Sketch the harbour",
+			"lead": "Paint with the tide from a sail loft above the quay. Two days of drawing boats and buildings, with a room by the water.",
+			"image": {
+				"assetId": "@media:tq-quay",
+				"alt": "A sketchbook on the harbour wall showing the red boat and boathouse behind it"
+			},
+			"primaryLabel": "See the weekend",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"secondaryLabel": "Rooms and meals",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"facts": []
+		},
+		"variants": {
+			"shape": "landscape",
+			"layout": "panel-flush"
+		}
+	},
+	"landscape-index": {
+		"props": {
+			"eyebrow": "Watercolour weekends in the West Country",
+			"heading": "Sketch the harbour",
+			"lead": "Paint with the tide from a sail loft above the quay. Two days of drawing boats and buildings, with a room by the water.",
+			"image": {
+				"assetId": "@media:tq-quay",
+				"alt": "A sketchbook on the harbour wall showing the red boat and boathouse behind it"
+			},
+			"primaryLabel": "See the weekend",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"secondaryLabel": "Rooms and meals",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"facts": [],
+			"routes": [
+				{
+					"id": "r1",
+					"label": "In the studio",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "On the quay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "landscape",
+			"layout": "index",
+			"tone": "inverse"
+		}
+	},
+	"landscape-beside": {
+		"props": {
+			"eyebrow": "Watercolour weekends in the West Country",
+			"heading": "Sketch the harbour",
+			"lead": "Paint with the tide from a sail loft above the quay. Two days of drawing boats and buildings, with a room by the water.",
+			"image": {
+				"assetId": "@media:tq-quay",
+				"alt": "A sketchbook on the harbour wall showing the red boat and boathouse behind it"
+			},
+			"primaryLabel": "See the weekend",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"secondaryLabel": "Rooms and meals",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"facts": []
+		},
+		"variants": {
+			"shape": "landscape",
+			"layout": "panel-beside",
+			"tone": "muted"
 		}
 	}
 }

@@ -53,5 +53,267 @@
 				}
 			}
 		}
+	},
+	"file": {
+		"props": {
+			"url": {
+				"url": "https://example.com/garden.mp4"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": null,
+				"alt": ""
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open."
+		}
+	},
+	"loop": {
+		"props": {
+			"url": {
+				"url": "https://example.com/garden.webm"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open.",
+			"playback": "loop"
+		}
+	},
+	"vimeo": {
+		"props": {
+			"url": {
+				"url": "https://vimeo.com/123456789"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open."
+		}
+	},
+	"no-poster": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": null,
+				"alt": ""
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open."
+		}
+	},
+	"unsupported": {
+		"props": {
+			"url": {
+				"url": "https://example.com/tide.pdf"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open."
+		}
+	},
+	"transcript": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open.",
+			"transcriptLabel": "Read the commentary",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "At first light, the gate opens onto a terrace. We follow the path through the herbs and turn left for the orchard. A blackbird sings from the top of the wall."
+						}
+					]
+				}
+			]
+		}
+	},
+	"open": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open.",
+			"transcriptLabel": "",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "At first light, the gate opens onto a terrace. We follow the path through the herbs and turn left for the orchard. A blackbird sings from the top of the wall."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"long-words": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "FieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDusk",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open."
+		}
+	},
+	"rtl": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "دليل الزيارة قبل الوصول",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "على الساحل",
+			"heading": "دليل الزيارة",
+			"lead": "يبدأ الطريق عند نهاية الشارع ويصل إلى الشاطئ."
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"on-muted": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"beside": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "An early walk",
+			"lead": "A few minutes in the walled garden before the gates open."
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"slots": {
+			"notes": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Ask the guide about step-free routes."
+				}
+			]
+		}
+	},
+	"without-intro": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "The garden from the terrace",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "The coast path",
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "beside"
+		}
 	}
 }

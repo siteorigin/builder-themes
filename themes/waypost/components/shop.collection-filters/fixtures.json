@@ -8,5 +8,27 @@
 		"props": {
 			"showSort": false
 		}
+	},
+	"row": {
+		"variants": {
+			"layout": "row"
+		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "stack"
+		}
+	},
+	"off": {
+		"props": {
+			"showSort": false,
+			"showFilters": false
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"layout": "row"
+		}
 	}
 }

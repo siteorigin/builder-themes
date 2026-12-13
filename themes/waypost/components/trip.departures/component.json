@@ -1,0 +1,1251 @@
+{
+	"componentId": "trip.departures",
+	"contractVersion": 1,
+	"name": "Departures board",
+	"description": "Compare start and finish times on a shared clock, with links to directions and individual tours. Filter by meeting point, trip or day. The board shows times you supply and takes no bookings.",
+	"category": "content",
+	"tags": [
+		"times",
+		"dates",
+		"departures",
+		"timetable",
+		"schedule",
+		"tours",
+		"groups",
+		"guides",
+		"walks",
+		"activities",
+		"meet",
+		"classes",
+		"shuttle",
+		"trips"
+	],
+	"icon": "calendar-clock",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 100,
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "This week’s walks and trips",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Check the meeting point for your trip. We’ll agree the day and time with you when you enquire.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"items": {
+			"type": "list",
+			"label": "Departures",
+			"itemLabel": "Departure",
+			"titleField": "name",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Trip",
+					"default": "Coast walk",
+					"sampleDefault": true,
+					"maxLength": 140,
+					"required": true
+				},
+				"date": {
+					"type": "string",
+					"label": "Date or day",
+					"default": "",
+					"maxLength": 80,
+					"description": "A specific date or a recurring day, such as Every Saturday."
+				},
+				"place": {
+					"type": "string",
+					"label": "Meeting point",
+					"default": "",
+					"maxLength": 140
+				},
+				"directions": {
+					"type": "link",
+					"label": "Directions",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Turns the meeting point into a link."
+				},
+				"start": {
+					"type": "string",
+					"label": "Meeting time",
+					"default": "",
+					"maxLength": 64,
+					"description": "Use a 24-hour time such as 09:30 for the time scale. Other words appear as written."
+				},
+				"end": {
+					"type": "string",
+					"label": "Finish time",
+					"default": "",
+					"maxLength": 64,
+					"description": "The scale compares trips that start and finish on the same day."
+				},
+				"details": {
+					"type": "string",
+					"label": "Trip notes",
+					"default": "",
+					"multiline": true
+				},
+				"status": {
+					"type": "string",
+					"label": "Arrangement or status",
+					"default": "",
+					"maxLength": 100,
+					"description": "For example, “Tide dependent”. Update this by hand when arrangements change."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Trip or enquiry link label",
+					"default": "",
+					"maxLength": 90
+				},
+				"link": {
+					"type": "link",
+					"label": "Trip or enquiry link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"max": 48,
+			"sampleDefault": true,
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Salt marsh walk",
+					"date": "Tuesday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "07:30",
+					"end": "10:00",
+					"details": "Bring binoculars if you have them.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Headland walk",
+					"date": "Thursday",
+					"place": "Harbour car park",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "09:30",
+					"end": "15:30",
+					"details": "A full day on the cliff path.",
+					"status": "By arrangement",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Evening on the water",
+					"date": "Friday",
+					"place": "Ferry landing",
+					"directions": {
+						"type": "none",
+						"target": ""
+					},
+					"start": "17:00",
+					"end": "19:30",
+					"details": "We confirm the precise time the day before.",
+					"status": "Tide dependent",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"startLabel": {
+			"type": "string",
+			"label": "Meeting time label",
+			"default": "Meet",
+			"group": "Text",
+			"maxLength": 48
+		},
+		"endLabel": {
+			"type": "string",
+			"label": "Finish time label",
+			"default": "Finish",
+			"group": "Text",
+			"maxLength": 48
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Times are local. The route and return time may change with the weather.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"filterBy": {
+			"type": "enum",
+			"label": "Filter by",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "No filters"
+				},
+				{
+					"value": "place",
+					"label": "Meeting point"
+				},
+				{
+					"value": "name",
+					"label": "Trip"
+				},
+				{
+					"value": "date",
+					"label": "Date or day"
+				}
+			],
+			"group": "Layout",
+			"description": "Visitors can filter a list with two or more different values. Unlabelled trips appear under All."
+		},
+		"showScale": {
+			"type": "boolean",
+			"label": "Label the ends of the scale",
+			"default": true,
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "clock"
+					}
+				}
+			]
+		},
+		"showDetails": {
+			"type": "boolean",
+			"label": "Show trip notes",
+			"default": true,
+			"group": "Layout",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "compact"
+					},
+					"value": false
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.details",
+		"items.status",
+		"startLabel",
+		"endLabel",
+		"note"
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "clock",
+			"options": {
+				"clock": {
+					"label": "On a shared time scale"
+				},
+				"rows": {
+					"label": "Timetable"
+				},
+				"compact": {
+					"label": "Compact timetable"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Board",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"timeShare": {
+					"css": "--departures-share",
+					"kind": "number",
+					"label": "Time column width",
+					"description": "How many of twelve columns to allow for both times on wide boards.",
+					"min": 4,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"label": "Narrow",
+							"value": 4
+						},
+						{
+							"label": "Balanced",
+							"value": 5
+						},
+						{
+							"label": "Half",
+							"value": 6
+						}
+					]
+				}
+			}
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Departure",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
+			],
+			"list": "items"
+		},
+		"trip": {
+			"nodeId": "trip",
+			"label": "Trip details",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date or day",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Trip",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Meeting point",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Trip notes",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"times": {
+			"nodeId": "times",
+			"label": "Time column",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Time labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"start": {
+			"nodeId": "start",
+			"label": "Meeting time",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"end": {
+			"nodeId": "end",
+			"label": "Finish time",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"ask": {
+			"nodeId": "ask",
+			"label": "Arrangement and link",
+			"styleControls": [
+				"gap"
+			],
+			"list": "items"
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Arrangement or status",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Trip or enquiry link",
+			"styleControls": [
+				"minHeight",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"shownWhen": {
+		"items.date": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.place": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.start": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.end": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.details": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.status": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.linkLabel": {
+			"has": [
+				"items.name",
+				"items.link"
+			]
+		}
+	},
+	"examples": [
+		{
+			"description": "A guide’s weekly programme with meeting points",
+			"props": {
+				"heading": "This week on the coast",
+				"filterBy": "place",
+				"items": [
+					{
+						"date": "Tuesday",
+						"name": "Salt marsh walk",
+						"place": "Ferry landing",
+						"start": "07:30",
+						"end": "10:00",
+						"status": "By arrangement",
+						"details": "Bring binoculars if you have them."
+					},
+					{
+						"date": "Thursday",
+						"name": "Headland walk",
+						"place": "Harbour car park",
+						"start": "09:30",
+						"end": "15:30",
+						"status": "By arrangement",
+						"details": "A full day on the cliff path."
+					},
+					{
+						"date": "Friday",
+						"name": "Evening on the water",
+						"place": "Ferry landing",
+						"start": "17:00",
+						"end": "19:30",
+						"status": "Tide dependent",
+						"details": "We confirm the precise time the day before."
+					}
+				]
+			}
+		},
+		{
+			"description": "Walks that depend on the tide",
+			"props": {
+				"heading": "Along the shore",
+				"lead": "Ask us for the tide times before coming down to the water.",
+				"items": [
+					{
+						"name": "Along the causeway",
+						"start": "One hour before low tide",
+						"place": "Top of the slipway",
+						"date": "Sunday",
+						"linkLabel": "Ask the guide",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/enquire"
+						}
+					}
+				],
+				"note": ""
+			}
+		}
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-trip",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "date",
+													"tag": "p",
+													"text": {
+														"$item": "date"
+													},
+													"when": {
+														"$item": "date"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "name",
+													"tag": "h3",
+													"text": {
+														"$item": "name"
+													},
+													"when": {
+														"$item": "name"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "link",
+													"id": "place",
+													"link": {
+														"$item": "directions"
+													},
+													"label": {
+														"$item": "place"
+													},
+													"appearance": "link",
+													"when": {
+														"$item": "place"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "details",
+													"tag": "p",
+													"text": {
+														"$item": "details"
+													},
+													"when": {
+														"$prop": "showDetails"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "md-start",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "startLabel",
+													"tag": "span",
+													"text": {
+														"$prop": "startLabel"
+													},
+													"when": {
+														"$prop": "startLabel"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "start",
+													"tag": "span",
+													"text": {
+														"$item": "start"
+													},
+													"when": {
+														"$item": "start"
+													}
+												}
+											],
+											"when": {
+												"$item": "start"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-end",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "endLabel",
+													"tag": "span",
+													"text": {
+														"$prop": "endLabel"
+													},
+													"when": {
+														"$prop": "endLabel"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "end",
+													"tag": "span",
+													"text": {
+														"$item": "end"
+													},
+													"when": {
+														"$item": "end"
+													}
+												}
+											],
+											"when": {
+												"$item": "end"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "status",
+											"tag": "p",
+											"text": {
+												"$item": "status"
+											},
+											"when": {
+												"$item": "status"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									],
+									"when": {
+										"$item": "name"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"departures",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"departures__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"departures__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"departures__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.brand"
+										},
+										"textStyle": "text.eyebrow"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"departures__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"departures__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"textStyle": "text.lead"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ol",
+						"classes": [
+							"departures__list"
+						],
+						"part": "list",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"departures__item"
+								],
+								"part": "item",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"departures__trip"
+										],
+										"part": "trip",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"departures__date"
+												],
+												"part": "date",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.brand"
+														},
+														"textStyle": "text.eyebrow"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "date"
+												}
+											},
+											{
+												"tag": "h3",
+												"classes": [
+													"departures__name"
+												],
+												"part": "name",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "name",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"departures__place"
+												],
+												"part": "place",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "place"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"departures__details"
+												],
+												"part": "details",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.muted"
+														},
+														"textStyle": "text.small"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "details"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"departures__times"
+										],
+										"part": "times",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"departures__time"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"departures__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.small"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "startLabel"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"departures__value"
+														],
+														"part": "start",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															},
+															"layout-compact": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "start"
+														}
+													}
+												]
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"departures__time"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"departures__label"
+														],
+														"part": "label",
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.muted"
+																},
+																"textStyle": "text.small"
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "endLabel"
+														}
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"departures__value"
+														],
+														"part": "end",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															},
+															"layout-compact": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "end"
+														}
+													}
+												]
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"departures__ask"
+										],
+										"part": "ask",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"departures__status"
+												],
+												"part": "status",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.muted"
+														},
+														"textStyle": "text.small"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "status"
+												}
+											}
+										]
+									}
+								],
+								"each": "items"
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"departures__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"color": {
+									"token": "color.muted"
+								},
+								"textStyle": "text.small"
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
+	}
+}

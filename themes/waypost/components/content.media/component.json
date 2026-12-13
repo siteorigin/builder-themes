@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -71,7 +72,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+							"text": "The house sits in a bend of the river. From the long breakfast table you can see past the kitchen garden to the fields on the far bank."
 						}
 					]
 				},
@@ -132,14 +133,93 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"group": "Media"
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "programme"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
 			"label": "Picture caption",
 			"default": "",
 			"group": "Media",
-			"description": "A small line under the picture. Label an architect's rendering here (\"Illustrative rendering\")."
+			"description": "A small line under the picture. Label an architect's rendering here (\"Illustrative rendering\").",
+			"maxLength": 300,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "programme"
+					}
+				}
+			]
+		},
+		"showWhole": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"default": false,
+			"group": "Media",
+			"description": "Keep every edge of a map or drawing within its frame.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "programme"
+					}
+				}
+			]
+		},
+		"enlarge": {
+			"type": "boolean",
+			"label": "Open picture in a viewer",
+			"default": false,
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "programme"
+					}
+				}
+			]
+		},
+		"showChecks": {
+			"type": "boolean",
+			"label": "Show check marks",
+			"default": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "programme"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "wording"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "portrait"
+					}
+				}
+			],
+			"group": "Points"
 		},
 		"actionLabel": {
 			"type": "string",
@@ -177,6 +257,7 @@
 		"heading",
 		"body",
 		"image",
+		"caption",
 		"points.text",
 		"points.detail",
 		"actionLabel",
@@ -243,6 +324,17 @@
 													"text": {
 														"$item": "text"
 													}
+												},
+												{
+													"kind": "text",
+													"id": "detail",
+													"tag": "span",
+													"text": {
+														"$item": "detail"
+													},
+													"when": {
+														"$item": "detail"
+													}
 												}
 											]
 										}
@@ -276,6 +368,27 @@
 							"appearance": "text",
 							"when": {
 								"$prop": "linkLabel"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "frame",
+					"tag": "figure",
+					"when": {
+						"$prop": "image"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "caption",
+							"tag": "figcaption",
+							"text": {
+								"$prop": "caption"
+							},
+							"when": {
+								"$prop": "caption"
 							}
 						}
 					]
@@ -424,7 +537,12 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"action": {
@@ -457,6 +575,40 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"pointText": {
+			"nodeId": "pointText",
+			"label": "Point title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "points"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Point detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "points"
 		}
 	},
 	"handles": [
@@ -480,7 +632,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -573,5 +725,25 @@
 				"caption": "Illustrative rendering"
 			}
 		}
+	],
+	"shownWhen": {
+		"caption": {
+			"has": [
+				"image"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
 	]
 }

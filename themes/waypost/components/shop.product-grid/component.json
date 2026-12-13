@@ -19,7 +19,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Shop our products"
+			"default": "From the shop"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -81,7 +81,16 @@
 			"bindingKind": "collection",
 			"default": null,
 			"group": "Products",
-			"description": "Empty: the collection the page’s address names."
+			"description": "Empty: the collection the page’s address names.",
+			"rules": [
+				{
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"products": {
 			"type": "list",
@@ -98,7 +107,16 @@
 			"default": [],
 			"max": 48,
 			"min": 0,
-			"group": "Products"
+			"group": "Products",
+			"rules": [
+				{
+					"when": {
+						"prop": "source",
+						"equals": "manual"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"pageSize": {
 			"type": "number",
@@ -143,14 +161,33 @@
 				}
 			],
 			"group": "Products",
-			"description": "The order visitors see first, for a collection."
+			"description": "The order visitors see first, for a collection.",
+			"rules": [
+				{
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"moreLabel": {
 			"type": "string",
 			"label": "Show more label",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 64,
+			"rules": [
+				{
+					"when": {
+						"prop": "source",
+						"equals": "collection"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"showVendor": {
 			"type": "boolean",
@@ -169,14 +206,51 @@
 			"label": "Quick add button",
 			"default": false,
 			"group": "Product cards",
-			"description": "Adds a product that has one variant to the cart; one with options opens its page."
+			"description": "Adds a product with one variant to the cart. Products with a choice of options open their own page."
 		},
 		"quickAddLabel": {
 			"type": "string",
 			"label": "Quick add label",
 			"default": "",
 			"group": "Product cards",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 56,
+			"rules": [
+				{
+					"when": {
+						"prop": "quickAdd",
+						"equals": false
+					},
+					"effect": "hide"
+				}
+			]
+		},
+		"shape": {
+			"type": "enum",
+			"label": "Picture shape",
+			"default": "portrait",
+			"options": [
+				{
+					"value": "portrait",
+					"label": "Portrait"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape"
+				}
+			],
+			"group": "Pictures"
+		},
+		"fitPictures": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"description": "Keep the edges in view when the frame and the photograph are different shapes.",
+			"group": "Pictures"
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -204,7 +278,8 @@
 			"label": "Try again button",
 			"default": "",
 			"group": "Messages",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 56
 		}
 	},
 	"copyFields": [
@@ -256,7 +331,7 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"gap"
+				"rowGap"
 			]
 		},
 		"card": {
@@ -360,7 +435,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"

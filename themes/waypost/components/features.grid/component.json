@@ -31,7 +31,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "What is here, and what is not",
+			"default": "What to expect at the house",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -69,7 +69,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A plain list of what you can expect, kept by the owners and changed when the house changes.",
+			"default": "A room for reading, breakfast in the dining room and a path to the river from the gate.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -78,6 +78,39 @@
 			"label": "Show icons",
 			"default": true,
 			"description": "Off, each entry is its words alone."
+		},
+		"pictures": {
+			"type": "enum",
+			"label": "Row pictures",
+			"default": "beside",
+			"options": [
+				{
+					"value": "beside",
+					"label": "Beside the words"
+				},
+				{
+					"value": "above",
+					"label": "Above the words"
+				},
+				{
+					"value": "none",
+					"label": "Hide pictures"
+				}
+			]
+		},
+		"openFirst": {
+			"type": "boolean",
+			"label": "Open the first named group",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "disclosures"
+					}
+				}
+			]
 		},
 		"items": {
 			"type": "list",
@@ -103,7 +136,8 @@
 					"type": "string",
 					"label": "Group",
 					"default": "",
-					"description": "Rows with the same group name are listed together under it, in the order the names first appear. Leave empty for one list."
+					"description": "Rows with the same group name are listed together under it, in the order the names first appear. Leave empty for one list.",
+					"maxLength": 90
 				},
 				"title": {
 					"type": "string",
@@ -114,14 +148,15 @@
 				"description": {
 					"type": "string",
 					"label": "Detail",
-					"default": "A line of detail, such as where it is or when it is available.",
+					"default": "Open to guests every morning until eleven.",
 					"multiline": true,
 					"sampleDefault": true
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 90
 				},
 				"link": {
 					"type": "link",
@@ -398,11 +433,17 @@
 				"minHeight"
 			]
 		},
-		"container": {
-			"nodeId": "container",
+		"wrap": {
+			"nodeId": "wrap",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
+				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [
 				"rowGap"
 			],
 			"variables": {
@@ -522,7 +563,12 @@
 			"nodeId": "cardImage",
 			"label": "Row picture",
 			"styleControls": [
-				"height"
+				"aspectRatio",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"cardIcon": {
@@ -544,6 +590,14 @@
 			"label": "Card copy",
 			"styleControls": [
 				"rowGap"
+			]
+		},
+		"groupTitle": {
+			"nodeId": "groupTitle",
+			"label": "Group title",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -568,7 +622,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -595,6 +649,9 @@
 				"sticky-split": {
 					"label": "Heading pinned beside the sheet",
 					"fullListingOnly": true
+				},
+				"disclosures": {
+					"label": "Expandable groups"
 				}
 			}
 		}
@@ -643,5 +700,15 @@
 				]
 			}
 		}
-	]
+	],
+	"clippedPictures": [
+		"cardImage"
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	}
 }

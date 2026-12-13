@@ -1,27 +1,24 @@
 <script>
-	/**
-	 * A type-led opening with no picture: a rule across the top, the label and a display-size title beneath it, then a
-	 * second ruled row with the lead at the start and the actions and their note at the end. Everything starts at the
-	 * start edge, on any tone. Single column stacks the lead, the actions and the note under the title instead, for a
-	 * narrower, quieter page opening.
-	 */
+	/* A full-width title over a ruled pair when there is a lead and a next step.
+	   A single column can also sit on the centre line of the page. */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Alder House',
+		eyebrow = 'A country house hotel',
 		heading = 'A quiet base beside the river',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A country house hotel with fourteen rooms, a walled garden and a kitchen that cooks from the valley.',
+		lead = 'Fourteen rooms above the water, a walled garden and a kitchen supplied by the farms along the valley.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'A request is not a confirmed booking.',
+		note = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_editing = false,
 		so_o = undefined,
 		so_px = undefined,
 		so_id = undefined,
@@ -30,45 +27,53 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	// Edit keeps an unfinished button selectable. A visitor gets no empty action row.
+	const primaryShown = $derived(has(primaryLabel) && (has(primaryLink) || so_editing));
+	const secondaryShown = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const hasActions = $derived(primaryShown || secondaryShown);
+	const paired = $derived(variant_layout === 'default' && has(lead) && (hasActions || has(note)));
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
 </script>
 
-<section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-	<div class={['hero__container', so_o?.container]}>
-		{#if hasContent}
-			<div class={['hero__content', so_o?.content]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<div class="hero__heading-cell">
-						<svelte:element
-							this={headingLevel}
-							data-so-text={so_text?.('heading')}
-							data-appear={headingEntrance === 'words' ? 'words' : undefined}
-							class={['hero__heading', so_o?.heading]}
-						>{heading}</svelte:element>
-					</div>
-				{/if}
-				{#if has(lead)}<div class="hero__lead-cell"><p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p></div>{/if}
-				{#if hasActions}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-				{#if has(note)}<div class="hero__note-cell"><p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p></div>{/if}
-			</div>
-		{/if}
-	</div>
-</section>
+{#if hasContent || so_editing}
+	<section
+		class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, paired && 'hero--paired', so_px?.root && 'so-px', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+		<div class={['hero__container', so_o?.container]}>
+			{#if hasContent}
+				<div class={['hero__content', so_o?.content]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<div class="hero__heading-cell">
+							<svelte:element
+								this={headingLevel}
+								data-so-text={so_text?.('heading')}
+								data-appear={headingEntrance === 'words' ? 'words' : undefined}
+								class={['hero__heading', so_o?.heading]}
+							>{heading}</svelte:element>
+						</div>
+					{/if}
+					{#if has(lead)}<div class="hero__lead-cell"><p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p></div>{/if}
+					{#if hasActions}
+						<div class={['hero__actions', so_o?.actions]}>
+							{#if primaryShown}
+								<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+							{/if}
+							{#if secondaryShown}
+								<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={primaryShown ? 'secondary' : 'primary'} class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+							{/if}
+						</div>
+					{/if}
+					{#if has(note)}<div class="hero__note-cell"><p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p></div>{/if}
+				</div>
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	.hero {
@@ -174,6 +179,13 @@
 		color: var(--hero-muted);
 	}
 
+	:where(.hero--layout-center) .hero__content {
+		align-items: center;
+		text-align: center;
+	}
+	:where(.hero--layout-center) .hero__actions {
+		justify-content: center;
+	}
 	@media (min-width: 768px) {
 		.hero {
 			padding-block: var(--so-space-3xl);
@@ -184,7 +196,7 @@
 	 * actions with their note at the end, on the site's grid.
 	 */
 	@media (min-width: 1024px) {
-		:where(.hero--layout-default) .hero__content {
+		:where(.hero--paired) .hero__content {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-actions: max(1, round(down, var(--hero-columns) * 5 / 12, 1));
 			display: grid;
@@ -193,33 +205,31 @@
 			row-gap: var(--so-space-md);
 			align-items: start;
 		}
-		:where(.hero--layout-default) .hero__eyebrow { grid-column: 1 / -1; }
-		:where(.hero--layout-default) :is(.hero__heading-cell, .hero__lead-cell, .hero__note-cell) {
+		:where(.hero--paired) .hero__eyebrow { grid-column: 1 / -1; }
+		:where(.hero--paired) :is(.hero__heading-cell, .hero__lead-cell, .hero__note-cell) {
 			display: flow-root;
 			min-inline-size: 0;
 		}
-		:where(.hero--layout-default) .hero__heading-cell { grid-column: 1 / -1; }
-		:where(.hero--layout-default) .hero__heading { margin-block-end: var(--so-space-xl); }
-		:where(.hero--layout-default) .hero__lead-cell {
+		:where(.hero--paired) .hero__heading-cell { grid-column: 1 / -1; }
+		:where(.hero--paired) .hero__heading { margin-block-end: var(--so-space-xl); }
+		:where(.hero--paired) .hero__lead-cell {
 			grid-column: 1 / span round(down, var(--hero-columns) * 6 / 12, 1);
-			grid-row: 3 / span 2;
+			grid-row: auto / span 2;
 		}
-		:where(.hero--layout-default) .hero__lead {
+		:where(.hero--paired) .hero__lead {
 			padding-block-start: var(--so-space-md);
 			border-block-start: 1px solid var(--hero-hair);
 			max-width: none;
 		}
-		:where(.hero--layout-default) .hero__actions {
+		:where(.hero--paired) .hero__actions {
 			grid-column: calc(var(--hero-columns) - var(--hero-actions) + 1) / -1;
-			grid-row: 3;
 			margin-block-start: 0;
 			padding-block-start: var(--so-space-md);
 			border-block-start: 1px solid var(--hero-hair);
-			align-self: stretch;
+			align-self: start;
 		}
-		:where(.hero--layout-default) .hero__note-cell {
+		:where(.hero--paired) .hero__note-cell {
 			grid-column: calc(var(--hero-columns) - var(--hero-actions) + 1) / -1;
-			grid-row: 4;
 		}
 	}
 </style>

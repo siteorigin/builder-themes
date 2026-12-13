@@ -2,7 +2,7 @@
 	"componentId": "block.download",
 	"contractVersion": 1,
 	"name": "Downloads",
-	"description": "Files to download, such as a menu, a price list or a form, each a row with the file’s format, name and size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A ruled list of documents with space for the file format, size and description. Attach a file to make the whole row a download link.",
 	"category": "content",
 	"tags": [
 		"download",
@@ -70,13 +70,15 @@
 					"type": "string",
 					"label": "Format",
 					"default": "PDF",
-					"description": "The file’s format, such as PDF, DOCX or ZIP."
+					"description": "The file’s format, such as PDF, DOCX or ZIP.",
+					"maxLength": 24
 				},
 				"size": {
 					"type": "string",
 					"label": "Size",
 					"default": "",
-					"description": "As it should read, such as 240 KB or 2.4 MB."
+					"description": "As it should read, such as 240 KB or 2.4 MB.",
+					"maxLength": 40
 				},
 				"description": {
 					"type": "string",
@@ -225,7 +227,10 @@
 												}
 											]
 										}
-									]
+									],
+									"when": {
+										"$item": "title"
+									}
 								}
 							]
 						}
@@ -272,20 +277,10 @@
 		},
 		"tile": {
 			"nodeId": "tile",
-			"label": "File tile",
+			"label": "Format",
 			"styleControls": [
-				"background",
-				"border",
-				"radius",
-				"shadow",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing",
-				"width",
-				"height"
+				"textStyle",
+				"color"
 			]
 		},
 		"title": {
@@ -304,6 +299,22 @@
 				"minHeight"
 			],
 			"list": "files"
+		},
+		"size": {
+			"nodeId": "size",
+			"label": "Size",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -320,9 +331,42 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"plain": {
+					"label": "On the surrounding background"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rows",
+			"options": {
+				"rows": {
+					"label": "List"
+				},
+				"grid": {
+					"label": "Columns"
 				}
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"files.size": {
+			"has": [
+				"files.title"
+			]
+		},
+		"files.format": {
+			"has": [
+				"files.title"
+			]
+		},
+		"files.description": {
+			"has": [
+				"files.title"
+			]
+		}
+	}
 }

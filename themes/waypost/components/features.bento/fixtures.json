@@ -1,6 +1,17 @@
 {
 	"long-copy": {
 		"props": {
+			"featureTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"featureText": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"featureImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featureLabel": "A text link",
+			"featureLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"items": [
@@ -116,20 +127,7 @@
 						"target": "https://example.com/link"
 					}
 				}
-			],
-			"featured": {
-				"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-				"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "A text link",
-				"link": {
-					"type": "url",
-					"target": "https://example.com/link"
-				}
-			}
+			]
 		}
 	},
 	"one-item": {
@@ -160,18 +158,16 @@
 	},
 	"copy-width-min": {
 		"props": {
-			"featured": {
-				"title": "The walled garden",
-				"description": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
-				"image": {
-					"assetId": "@media:alder-garden",
-					"alt": "The walled garden"
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+			"featureTitle": "The walled garden",
+			"featureText": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
+			"featureImage": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"featureLabel": "",
+			"featureLink": {
+				"type": "none",
+				"target": ""
 			},
 			"items": [
 				{
@@ -231,18 +227,16 @@
 	},
 	"copy-width-max": {
 		"props": {
-			"featured": {
-				"title": "The walled garden",
-				"description": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
-				"image": {
-					"assetId": "@media:alder-garden",
-					"alt": "The walled garden"
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+			"featureTitle": "The walled garden",
+			"featureText": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
+			"featureImage": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"featureLabel": "",
+			"featureLink": {
+				"type": "none",
+				"target": ""
 			},
 			"items": [
 				{
@@ -302,18 +296,16 @@
 	},
 	"end-copy-width-min": {
 		"props": {
-			"featured": {
-				"title": "The walled garden",
-				"description": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
-				"image": {
-					"assetId": "@media:alder-garden",
-					"alt": "The walled garden"
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+			"featureTitle": "The walled garden",
+			"featureText": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
+			"featureImage": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"featureLabel": "",
+			"featureLink": {
+				"type": "none",
+				"target": ""
 			},
 			"items": [
 				{
@@ -373,18 +365,16 @@
 	},
 	"end-copy-width-max": {
 		"props": {
-			"featured": {
-				"title": "The walled garden",
-				"description": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
-				"image": {
-					"assetId": "@media:alder-garden",
-					"alt": "The walled garden"
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+			"featureTitle": "The walled garden",
+			"featureText": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
+			"featureImage": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"featureLabel": "",
+			"featureLink": {
+				"type": "none",
+				"target": ""
 			},
 			"items": [
 				{
@@ -444,18 +434,16 @@
 	},
 	"all-handles": {
 		"props": {
-			"featured": {
-				"title": "The walled garden",
-				"description": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
-				"image": {
-					"assetId": "@media:alder-garden",
-					"alt": "The walled garden"
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
+			"featureTitle": "The walled garden",
+			"featureText": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
+			"featureImage": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"featureLabel": "",
+			"featureLink": {
+				"type": "none",
+				"target": ""
 			},
 			"items": [
 				{
@@ -532,6 +520,396 @@
 					"rowGap": "22px"
 				}
 			}
+		}
+	},
+	"in-the-garden": {
+		"props": {
+			"featureTitle": "The walled garden",
+			"featureText": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
+			"featureImage": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"featureLabel": "Walk from the garden",
+			"featureLink": {
+				"type": "url",
+				"target": "https://example.com/walk"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "The lounge",
+					"description": "A wood stove, deep chairs and a shelf of walking maps to borrow.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The library lounge"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "The breakfast room",
+					"description": "One long oak table, with breakfast cooked to order from half past seven.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The oak table laid for breakfast"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The river path",
+					"description": "A flat path under the alders that starts at the garden gate.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "A path along the river in dappled light"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"enlarge": true
+		}
+	},
+	"one-more": {
+		"props": {
+			"featureTitle": "The walled garden",
+			"featureText": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
+			"featureImage": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"featureLabel": "Walk from the garden",
+			"featureLink": {
+				"type": "url",
+				"target": "https://example.com/walk"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "The lounge",
+					"description": "A wood stove, deep chairs and a shelf of walking maps to borrow.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The library lounge"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"enlarge": true
+		}
+	},
+	"gallery-only": {
+		"props": {
+			"featureTitle": "",
+			"featureText": "",
+			"featureImage": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"featureLabel": "",
+			"featureLink": {
+				"type": "url",
+				"target": "https://example.com/walk"
+			},
+			"items": [],
+			"enlarge": true,
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"two-rooms": {
+		"props": {
+			"featureTitle": "",
+			"featureText": "",
+			"featureImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featureLabel": "",
+			"featureLink": {
+				"type": "url",
+				"target": "https://example.com/walk"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"title": "The lounge",
+					"description": "A wood stove, deep chairs and a shelf of walking maps to borrow.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The library lounge"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "The breakfast room",
+					"description": "One long oak table, with breakfast cooked to order from half past seven.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The oak table laid for breakfast"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"enlarge": true,
+			"showWhole": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"open-all": {
+		"props": {
+			"featureTitle": "The walled garden",
+			"featureText": "Gravel paths, clipped hedges and a bench that catches the last of the sun. The gate to the river path is in the far corner.",
+			"featureImage": {
+				"assetId": "@media:alder-map",
+				"alt": "River and road to the garden"
+			},
+			"featureLabel": "Walk from the garden",
+			"featureLink": {
+				"type": "url",
+				"target": "https://example.com/walk"
+			},
+			"items": [
+				{
+					"id": "p-1",
+					"title": "The lounge",
+					"description": "A wood stove, deep chairs and a shelf of walking maps to borrow.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The library lounge"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-2",
+					"title": "The breakfast room",
+					"description": "One long oak table, with breakfast cooked to order from half past seven.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The oak table laid for breakfast"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-3",
+					"title": "The river path",
+					"description": "A flat path under the alders that starts at the garden gate.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "A path along the river in dappled light"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-4",
+					"title": "The lounge",
+					"description": "A wood stove, deep chairs and a shelf of walking maps to borrow.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The library lounge"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-5",
+					"title": "The breakfast room",
+					"description": "One long oak table, with breakfast cooked to order from half past seven.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The oak table laid for breakfast"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-6",
+					"title": "The river path",
+					"description": "A flat path under the alders that starts at the garden gate.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "A path along the river in dappled light"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-7",
+					"title": "The lounge",
+					"description": "A wood stove, deep chairs and a shelf of walking maps to borrow.",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The library lounge"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p-8",
+					"title": "The breakfast room",
+					"description": "One long oak table, with breakfast cooked to order from half past seven.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The oak table laid for breakfast"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"enlarge": true,
+			"showWhole": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "featured-end"
+		}
+	},
+	"partial": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"featureLabel": "Unlinked",
+			"items": [
+				{
+					"id": "item-2",
+					"title": "The breakfast room",
+					"description": "One long oak table, with breakfast cooked to order from half past seven.",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The oak table laid for breakfast"
+					},
+					"linkLabel": "Walk",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "plain",
+					"title": "",
+					"description": "The gates open at 09:30–10:30 on Fridays."
+				},
+				{
+					"id": "alone",
+					"title": "",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "A table at the market"
+					}
+				},
+				{
+					"id": "unlinked",
+					"title": "",
+					"description": "",
+					"linkLabel": "Later"
+				}
+			]
+		}
+	},
+	"blank": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"featureTitle": "",
+			"featureText": "",
+			"items": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "داخل الجدران",
+			"heading": "من الصباح إلى المساء",
+			"lead": "",
+			"featureTitle": "الحديقة",
+			"featureText": "يفتح الباب من ١٦:٣٠–١٧:٣٠ ويؤدي المسار نحو النهر.",
+			"featureImage": {
+				"assetId": "@media:alder-garden",
+				"alt": "The walled garden"
+			},
+			"enlarge": true,
+			"items": [
+				{
+					"id": "salon",
+					"title": "غرفة الجلوس",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The library lounge"
+					},
+					"description": "طاولة واحدة بجوار النافذة.",
+					"linkLabel": "أوقات العمل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hours"
+					}
+				},
+				{
+					"id": "dine",
+					"title": "غرفة الإفطار",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The oak table laid for breakfast"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse"
 		}
 	}
 }

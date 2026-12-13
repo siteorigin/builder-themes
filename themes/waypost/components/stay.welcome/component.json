@@ -18,7 +18,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Name",
-			"default": "Seaward Cottage",
+			"default": "The cottage",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -108,7 +108,35 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Stands there when there is no cut-out picture."
+			"description": "Used when there is no cut-out picture, or when you choose to show the photograph."
+		},
+		"preferPhoto": {
+			"type": "boolean",
+			"label": "Prefer the photograph",
+			"default": false,
+			"description": "Keep both pictures and choose which one to show. A single picture always appears."
+		},
+		"fitPhoto": {
+			"type": "boolean",
+			"label": "Show the whole photograph",
+			"default": false,
+			"description": "Keep all four edges in view in the landscape frame."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"maxLength": 80,
+			"group": "Actions"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
@@ -118,7 +146,8 @@
 		"facts.label",
 		"facts.value",
 		"image",
-		"photo"
+		"photo",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -195,6 +224,20 @@
 									]
 								}
 							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
 						}
 					]
 				}
@@ -229,6 +272,10 @@
 					"default": 6,
 					"presets": [
 						{
+							"label": "Wide picture",
+							"value": 5
+						},
+						{
 							"value": 6,
 							"label": "Equal"
 						},
@@ -245,6 +292,19 @@
 			"label": "Words",
 			"styleControls": [
 				"rowGap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"radius"
 			]
 		},
 		"heading": {
@@ -318,5 +378,217 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {}
+	"variantAxes": {
+		"emphasis": {
+			"label": "Emphasis",
+			"prop": "variant_emphasis",
+			"default": "rule",
+			"options": {
+				"rule": {
+					"label": "House rule"
+				},
+				"name": {
+					"label": "Name"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"facts.label": {
+			"has": [
+				"facts.value"
+			]
+		},
+		"facts.value": {
+			"has": [
+				"facts.label"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"welcome",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"welcome__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"welcome__words"
+						],
+						"part": "words",
+						"children": [
+							{
+								"tag": "h1",
+								"classes": [
+									"welcome__name"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.brand"
+										},
+										"textStyle": "text.h3"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"emphasis-name": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"welcome__line"
+								],
+								"part": "line",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									},
+									"emphasis-name": {
+										"textStyle": "text.h3"
+									}
+								},
+								"text": {
+									"prop": "line"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"welcome__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "dl",
+								"classes": [
+									"welcome__facts"
+								],
+								"part": "facts",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"welcome__fact"
+										],
+										"part": "fact",
+										"children": [
+											{
+												"tag": "dt",
+												"classes": [
+													"welcome__label"
+												],
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "label"
+												}
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"welcome__value"
+												],
+												"text": {
+													"field": "value"
+												}
+											}
+										],
+										"each": "facts"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

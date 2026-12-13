@@ -1,0 +1,812 @@
+{
+	"componentId": "trip.checklist",
+	"contractVersion": 1,
+	"name": "Visitor checklist",
+	"description": "Give guests a printable packing list, viewing guide or set of tasks. Visitors can tick off each row while the page is open. Their choices stay on the page and are never sent.",
+	"category": "content",
+	"tags": [
+		"checklist",
+		"preparation",
+		"packing",
+		"arrival",
+		"tour",
+		"supplies",
+		"departure",
+		"visitor",
+		"gear",
+		"equipment",
+		"checkboxes",
+		"tasks",
+		"viewing",
+		"travel",
+		"what to bring"
+	],
+	"icon": "list-checks",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"maxLength": 100,
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Before the walk",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Tick things off as you go, or print the list to take with you.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Optional photograph of the equipment or the destination."
+		},
+		"items": {
+			"type": "list",
+			"label": "Checklist",
+			"itemLabel": "Item",
+			"titleField": "name",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Item",
+					"default": "Walking shoes",
+					"sampleDefault": true,
+					"maxLength": 160,
+					"required": true
+				},
+				"group": {
+					"type": "string",
+					"label": "Group",
+					"default": "",
+					"maxLength": 80,
+					"description": "Start a group with a heading. Neighbours with the same heading share it."
+				},
+				"detail": {
+					"type": "string",
+					"label": "Extra detail",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"max": 32,
+			"sampleDefault": true,
+			"default": [
+				{
+					"id": "item-1",
+					"name": "Check the meeting point",
+					"group": "The evening before",
+					"detail": "Save a copy of the map to use offline."
+				},
+				{
+					"id": "item-2",
+					"name": "Lay out walking shoes",
+					"group": "The evening before",
+					"detail": "Choose a pair you’ve already worn."
+				},
+				{
+					"id": "item-3",
+					"name": "Fill a water bottle",
+					"group": "Before you leave",
+					"detail": ""
+				},
+				{
+					"id": "item-4",
+					"name": "Pack a jacket",
+					"group": "Before you leave",
+					"detail": "The wind picks up on the headland."
+				}
+			]
+		},
+		"showCount": {
+			"type": "boolean",
+			"label": "Show progress",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "compact"
+					},
+					"value": false
+				}
+			],
+			"group": "Layout",
+			"description": "Show a count, a mark for each item and an optional reset button when scripts are enabled."
+		},
+		"countLabel": {
+			"type": "string",
+			"label": "Progress label",
+			"default": "Checked",
+			"maxLength": 60,
+			"group": "Text",
+			"rules": [
+				{
+					"when": {
+						"prop": "showCount",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"doneLabel": {
+			"type": "string",
+			"label": "When every item is ticked",
+			"default": "All done",
+			"maxLength": 60,
+			"group": "Text",
+			"rules": [
+				{
+					"when": {
+						"prop": "showCount",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"resetLabel": {
+			"type": "string",
+			"label": "Reset button",
+			"default": "Clear ticks",
+			"maxLength": 60,
+			"group": "Text",
+			"rules": [
+				{
+					"when": {
+						"prop": "showCount",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			],
+			"description": "Leave this blank to omit the button."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.group",
+		"items.name",
+		"items.detail"
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Beside the introduction"
+				},
+				"sheet": {
+					"label": "Below the introduction"
+				},
+				"compact": {
+					"label": "Compact list"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"slots": {
+		"notes": {
+			"label": "After the list",
+			"description": "Add a printable guide, a contact link or a note about equipment.",
+			"primitives": [
+				"text",
+				"link",
+				"image",
+				"icon",
+				"divider"
+			],
+			"componentIds": [
+				"block.download",
+				"block.facts",
+				"block.callout"
+			],
+			"max": 5
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Introduction and list",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--packing-share",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How much of the width the introduction takes next to the list on larger screens, in twelfths.",
+					"min": 4,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"label": "Narrow",
+							"value": 4
+						},
+						{
+							"label": "Standard",
+							"value": 5
+						},
+						{
+							"label": "Equal",
+							"value": 6
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"opening": {
+			"nodeId": "opening",
+			"label": "Introduction column",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			]
+		},
+		"sheet": {
+			"nodeId": "sheet",
+			"label": "Checklist column",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"count": {
+			"nodeId": "count",
+			"label": "Count",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Count label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Item",
+			"styleControls": [
+				"color"
+			],
+			"list": "items"
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Checkbox and text",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
+			],
+			"list": "items"
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Item name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Extra detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "After the list",
+			"styleControls": [
+				"gap"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and list",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"opening",
+				"sheet"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"shownWhen": {
+		"items.detail": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.group": {
+			"has": [
+				"items.name"
+			]
+		}
+	},
+	"examples": [
+		{
+			"description": "A packing checklist for a day walk",
+			"props": {
+				"heading": "Before the walk",
+				"items": [
+					{
+						"name": "Check the meeting point",
+						"group": "The evening before",
+						"detail": "Save a copy of the map to use offline."
+					},
+					{
+						"name": "Lay out walking shoes",
+						"group": "The evening before",
+						"detail": "Choose a pair you’ve already worn."
+					},
+					{
+						"name": "Fill a water bottle",
+						"group": "Before you leave"
+					},
+					{
+						"name": "Pack a jacket",
+						"group": "Before you leave",
+						"detail": "The wind picks up on the headland."
+					}
+				]
+			}
+		},
+		{
+			"description": "Things to check at a viewing",
+			"props": {
+				"heading": "At the viewing",
+				"lead": "Take this list with you to the house.",
+				"countLabel": "Checked",
+				"doneLabel": "All checked",
+				"items": [
+					{
+						"name": "Measure the main doorway"
+					},
+					{
+						"name": "Check which rooms catch the afternoon sun"
+					},
+					{
+						"name": "Ask about the neighbours"
+					}
+				]
+			}
+		}
+	],
+	"clippedPictures": [
+		"image"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"packing",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"packing__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"packing__opening"
+						],
+						"part": "opening",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"packing__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"packing__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.brand"
+												},
+												"textStyle": "text.eyebrow"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"packing__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"packing__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												},
+												"textStyle": "text.lead"
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"packing__sheet"
+						],
+						"part": "sheet",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"packing__progress"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"packing__count"
+										],
+										"part": "count",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"packing__caption"
+												],
+												"part": "caption",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.brand"
+														},
+														"textStyle": "text.eyebrow"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"prop": "countLabel"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "ul",
+								"classes": [
+									"packing__list"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"packing__item"
+										],
+										"part": "item",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"packing__group"
+												],
+												"part": "group",
+												"rules": {
+													"base": {
+														"color": {
+															"token": "color.brand"
+														},
+														"textStyle": "text.eyebrow"
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "group",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "label",
+												"classes": [
+													"packing__row"
+												],
+												"part": "row",
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"packing__text"
+														],
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"packing__name"
+																],
+																"part": "name",
+																"rules": {
+																	"base": {
+																		"textStyle": "text.body"
+																	}
+																},
+																"text": {
+																	"field": "name"
+																}
+															},
+															{
+																"tag": "span",
+																"classes": [
+																	"packing__detail"
+																],
+																"part": "detail",
+																"rules": {
+																	"base": {
+																		"color": {
+																			"token": "color.muted"
+																		},
+																		"textStyle": "text.small"
+																	},
+																	"tone-inverse": {
+																		"color": {
+																			"token": "color.on-inverse"
+																		}
+																	}
+																},
+																"text": {
+																	"field": "detail"
+																}
+															}
+														]
+													}
+												]
+											}
+										],
+										"each": "items"
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"packing__notes"
+								],
+								"part": "notes",
+								"slot": "notes"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Rate comparison",
-	"description": "Two to four plans (room types, tours, packages) compared in a ruled table: each column has its name, price and period, each row a feature with a check, a dash or a short note, all aligned to the start. Optionally mark one column with a heavier bar and a label. Actions sit under each column. On a narrow screen the table scrolls sideways and the feature names stay in view. Prices are as you write them: label any sample figure as illustrative.",
+	"description": "Compare up to four rooms, tours or stays in a ruled table. Give each plan a name, a price with its basis, and an optional link. Mark one column and show inclusions as symbols or words. On phones, scroll between plans while the feature names stay in view.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -68,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "What each room includes, side by side. Illustrative rates for Alder House.",
+			"default": "Compare beds, breakfast and outside space. Prices are examples for two guests.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -87,18 +87,21 @@
 					"type": "string",
 					"label": "Price",
 					"default": "From £145",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
-					"label": "Period",
+					"label": "Price basis",
 					"default": "a night, illustrative",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "For example, “a night for two people”. Appears with a price."
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"actionLink": {
 					"type": "link",
@@ -119,7 +122,7 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Give this plan a name to show its column. Clear the name to leave it out.",
 			"group": "Plans"
 		},
 		"planTwo": {
@@ -136,18 +139,21 @@
 					"type": "string",
 					"label": "Price",
 					"default": "From £245",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
-					"label": "Period",
+					"label": "Price basis",
 					"default": "a night, illustrative",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "For example, “a night for two people”. Appears with a price."
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"actionLink": {
 					"type": "link",
@@ -168,7 +174,7 @@
 					"target": ""
 				}
 			},
-			"description": "Always shown.",
+			"description": "Give this plan a name to show its column. Clear the name to leave it out.",
 			"group": "Plans"
 		},
 		"planThree": {
@@ -185,18 +191,21 @@
 					"type": "string",
 					"label": "Price",
 					"default": "From £390",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
-					"label": "Period",
+					"label": "Price basis",
 					"default": "a night, illustrative",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "For example, “a night for two people”. Appears with a price."
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"actionLink": {
 					"type": "link",
@@ -217,7 +226,7 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Give this plan a name to show its column. Clear the name to leave it out.",
 			"group": "Plans"
 		},
 		"planFour": {
@@ -232,17 +241,20 @@
 				"price": {
 					"type": "string",
 					"label": "Price",
-					"default": ""
+					"default": "",
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
-					"label": "Period",
-					"default": ""
+					"label": "Price basis",
+					"default": "",
+					"description": "For example, “a night for two people”. Appears with a price."
 				},
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 80
 				},
 				"actionLink": {
 					"type": "link",
@@ -263,15 +275,25 @@
 					"target": ""
 				}
 			},
-			"description": "Shown while it has a name. Enter a name to show this plan; clear it to hide the plan.",
+			"description": "Give this plan a name to show its column. Clear the name to leave it out.",
 			"group": "Plans"
 		},
 		"highlightLabel": {
 			"type": "string",
-			"label": "Recommended label",
+			"label": "Marked plan label",
 			"default": "Recommended",
-			"description": "Shown above the recommended plan’s name. Choose the plan in the Recommended plan option. Keep it factual: not a popularity claim you cannot support.",
-			"group": "Plans"
+			"description": "Appears above the name of the marked plan.",
+			"group": "Plans",
+			"maxLength": 60,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "highlight",
+						"equals": "none"
+					}
+				}
+			]
 		},
 		"features": {
 			"type": "list",
@@ -293,7 +315,7 @@
 				"one": {
 					"type": "enum",
 					"label": "First plan",
-					"default": "included",
+					"default": "text",
 					"options": [
 						{
 							"value": "included",
@@ -305,7 +327,7 @@
 						},
 						{
 							"value": "text",
-							"label": "Note only"
+							"label": "Note or blank"
 						}
 					]
 				},
@@ -317,7 +339,7 @@
 				"two": {
 					"type": "enum",
 					"label": "Second plan",
-					"default": "included",
+					"default": "text",
 					"options": [
 						{
 							"value": "included",
@@ -329,7 +351,7 @@
 						},
 						{
 							"value": "text",
-							"label": "Note only"
+							"label": "Note or blank"
 						}
 					]
 				},
@@ -341,7 +363,7 @@
 				"three": {
 					"type": "enum",
 					"label": "Third plan",
-					"default": "included",
+					"default": "text",
 					"options": [
 						{
 							"value": "included",
@@ -353,7 +375,7 @@
 						},
 						{
 							"value": "text",
-							"label": "Note only"
+							"label": "Note or blank"
 						}
 					]
 				},
@@ -377,7 +399,7 @@
 						},
 						{
 							"value": "text",
-							"label": "Note only"
+							"label": "Note or blank"
 						}
 					]
 				},
@@ -458,24 +480,33 @@
 			"titleField": "feature",
 			"sampleDefault": true
 		},
+		"showWords": {
+			"type": "boolean",
+			"label": "Show labels beside the symbols",
+			"default": false,
+			"group": "Labels",
+			"description": "Print the words for included and excluded in the table. Screen readers always announce them."
+		},
 		"includedLabel": {
 			"type": "string",
-			"label": "Included, for screen readers",
+			"label": "Included label",
 			"default": "Included",
-			"description": "What screen readers say for a check.",
-			"group": "Labels"
+			"description": "Words for the tick.",
+			"group": "Labels",
+			"maxLength": 64
 		},
 		"excludedLabel": {
 			"type": "string",
-			"label": "Not included, for screen readers",
+			"label": "Excluded label",
 			"default": "Not included",
-			"description": "What screen readers say for a dash.",
-			"group": "Labels"
+			"description": "Words for the dash.",
+			"group": "Labels",
+			"maxLength": 64
 		},
 		"note": {
 			"type": "string",
 			"label": "Note under the comparison",
-			"default": "Rates are illustrative and leave out local taxes.",
+			"default": "Ask about extra beds and the rate for your dates.",
 			"multiline": true,
 			"description": "A short line under the comparison, such as what the prices include.",
 			"group": "Labels",
@@ -522,7 +553,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planOne",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -546,7 +581,11 @@
 										"field": "actionLabel"
 									}
 								}
-							]
+							],
+							"when": {
+								"$prop": "planTwo",
+								"field": "name"
+							}
 						},
 						{
 							"kind": "element",
@@ -635,6 +674,14 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -668,9 +715,26 @@
 				"paddingInline"
 			]
 		},
+		"planName": {
+			"nodeId": "planName",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"feature": {
 			"nodeId": "feature",
-			"label": "Feature name",
+			"label": "Feature",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "features"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Feature detail",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -687,7 +751,7 @@
 		},
 		"price": {
 			"nodeId": "price",
-			"label": "Prices",
+			"label": "Plan price",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -728,7 +792,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -767,7 +831,7 @@
 			"description": "Three tour options compared for a day out",
 			"props": {
 				"eyebrow": "Open Trail Experiences",
-				"heading": "Which day suits you",
+				"heading": "Which day suits you?",
 				"lead": "What each day includes. Illustrative prices per person.",
 				"planOne": {
 					"name": "Headland walk",
@@ -866,5 +930,22 @@
 				]
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"highlightLabel": {
+			"variant": {
+				"highlight": [
+					"one",
+					"two",
+					"three",
+					"four"
+				]
+			}
+		},
+		"features.detail": {
+			"has": [
+				"features.feature"
+			]
+		}
+	}
 }

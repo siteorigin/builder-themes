@@ -150,5 +150,168 @@
 				}
 			}
 		]
+	},
+	"garden-strip": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "A gravel path between clipped box hedges with a stone house beyond"
+			},
+			"caption": "The path to the rooms on the garden side",
+			"showBreadcrumbs": true
+		}
+	},
+	"garden-key": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "A gravel path between clipped box hedges with a stone house beyond"
+			},
+			"caption": "The path to the rooms on the garden side",
+			"showBreadcrumbs": true,
+			"imageShape": "landscape"
+		},
+		"variants": {
+			"layout": "key",
+			"tone": "muted"
+		}
+	},
+	"drawing-sheet": {
+		"props": {
+			"heading": "The courtyard",
+			"eyebrow": "On the promenade",
+			"lead": "The two buildings share a garden with a path down to the water.",
+			"image": {
+				"assetId": "@media:sr-masterplan",
+				"alt": "Illustrative plan showing the two blocks between the promenade and the access road"
+			},
+			"caption": "Illustrative plan, subject to change"
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "default"
+		}
+	},
+	"whole-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-loft-2",
+				"alt": "A reading chair beneath the sloping ceiling of the loft"
+			},
+			"caption": "Reading corner, west end of the loft",
+			"showBreadcrumbs": true,
+			"imageShape": "whole"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "A gravel path between clipped box hedges with a stone house beyond"
+			},
+			"imageShape": "landscape"
+		},
+		"variants": {
+			"layout": "key"
+		}
+	},
+	"key-title-only": {
+		"props": {
+			"lead": ""
+		},
+		"variants": {
+			"layout": "key"
+		}
+	},
+	"key-summary-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": ""
+		},
+		"variants": {
+			"layout": "key"
+		}
+	},
+	"sheet-summary": {
+		"props": {
+			"eyebrow": "",
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"layout": "sheet"
+		}
+	},
+	"sheet-title-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Rooms",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "sheet"
+		}
+	},
+	"key-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "نزل ألدر هاوس",
+			"heading": "غرف النزل وأجنحته",
+			"lead": "أربع عشرة غرفة في بيت ريفي يطل على النهر، لكل منها إطلالة على الحديقة أو الوادي.",
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "A gravel path between clipped box hedges with a stone house beyond"
+			},
+			"caption": "الطريق عبر الحديقة",
+			"showBreadcrumbs": true
+		},
+		"variants": {
+			"layout": "key",
+			"tone": "inverse"
+		}
+	},
+	"no-picture": {
+		"props": {
+			"caption": "Hidden when the photograph is removed",
+			"imageShape": "whole"
+		}
+	},
+	"long-place-name": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "A gravel path between clipped box hedges with a stone house beyond"
+			},
+			"caption": "A view of the garden after the summer rain, with the path to the rooms on the left and the entrance to the old kitchen across the lawn.",
+			"showBreadcrumbs": true,
+			"heading": "Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch"
+		},
+		"variants": {
+			"layout": "key"
+		}
+	},
+	"custom-frame": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": "A gravel path between clipped box hedges with a stone house beyond"
+			},
+			"caption": "The path to the rooms on the garden side",
+			"showBreadcrumbs": true
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"aspectRatio": "16/9",
+					"objectPosition": "50% 65%",
+					"scale": 1.04
+				}
+			}
+		}
 	}
 }

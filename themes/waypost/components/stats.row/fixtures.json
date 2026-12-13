@@ -260,7 +260,7 @@
 		"overrides": {
 			"grid": {
 				"base": {
-					"rowGap": "42px"
+					"columnGap": "42px"
 				}
 			},
 			"figure": {
@@ -271,6 +271,291 @@
 			"context": {
 				"base": {
 					"maxWidth": "13ch"
+				}
+			}
+		}
+	},
+	"six-figures": {
+		"props": {
+			"items": [
+				{
+					"id": "e0",
+					"value": "2",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "A short line"
+				},
+				{
+					"id": "e1",
+					"value": "5",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "A short line"
+				},
+				{
+					"id": "e2",
+					"value": "8",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "A short line"
+				},
+				{
+					"id": "e3",
+					"value": "11",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "A short line"
+				},
+				{
+					"id": "e4",
+					"value": "14",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "A short line"
+				},
+				{
+					"id": "e5",
+					"value": "17",
+					"unit": "",
+					"label": "Figure 6",
+					"context": "A short line"
+				}
+			],
+			"sourceLabel": "Read the particulars",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/particulars"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"long-prices": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"value": "£1,250,000",
+					"unit": "guide",
+					"label": "A long label that wraps onto a second line to see the rule",
+					"context": "A longer line on when or how the figure was measured, to show wrapping"
+				},
+				{
+					"id": "b",
+					"value": "4.5",
+					"unit": "hectares",
+					"label": "Land",
+					"context": ""
+				}
+			],
+			"note": "",
+			"sourceLabel": "View floor plans",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"size": "compact",
+			"tone": "inverse"
+		}
+	},
+	"blank": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"incomplete": {
+		"props": {
+			"items": [
+				{
+					"id": "value",
+					"value": "",
+					"label": "Route",
+					"unit": "km"
+				},
+				{
+					"id": "a",
+					"value": "£1,250,000",
+					"unit": "guide",
+					"label": "A long label that wraps onto a second line to see the rule",
+					"context": "A longer line on when or how the figure was measured, to show wrapping"
+				},
+				{
+					"id": "b",
+					"value": "4.5",
+					"unit": "hectares",
+					"label": "Land",
+					"context": ""
+				},
+				{
+					"id": "label",
+					"value": "7",
+					"label": "",
+					"context": "Arrival"
+				}
+			],
+			"sourceLabel": "Source"
+		}
+	},
+	"thirds": {
+		"props": {
+			"items": [
+				{
+					"id": "e0",
+					"value": "2",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "A short line"
+				},
+				{
+					"id": "e1",
+					"value": "5",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "A short line"
+				},
+				{
+					"id": "e2",
+					"value": "8",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "A short line"
+				},
+				{
+					"id": "e3",
+					"value": "11",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "A short line"
+				},
+				{
+					"id": "e4",
+					"value": "14",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "A short line"
+				},
+				{
+					"id": "e5",
+					"value": "17",
+					"unit": "",
+					"label": "Figure 6",
+					"context": "A short line"
+				}
+			]
+		},
+		"variants": {
+			"layout": "three-columns",
+			"tone": "inverse"
+		}
+	},
+	"split-narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"value": "£1,250,000",
+					"unit": "guide",
+					"label": "A long label that wraps onto a second line to see the rule",
+					"context": "A longer line on when or how the figure was measured, to show wrapping"
+				},
+				{
+					"id": "b",
+					"value": "4.5",
+					"unit": "hectares",
+					"label": "Land",
+					"context": ""
+				},
+				{
+					"id": "c",
+					"value": "12 to 14",
+					"unit": "",
+					"label": "Range",
+					"context": ""
+				}
+			],
+			"note": "",
+			"sourceLabel": "View the plans",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"split-wide": {
+		"props": {
+			"items": [
+				{
+					"id": "e0",
+					"value": "2",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "A short line"
+				},
+				{
+					"id": "e1",
+					"value": "5",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "A short line"
+				},
+				{
+					"id": "e2",
+					"value": "8",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "A short line"
+				},
+				{
+					"id": "e3",
+					"value": "11",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "A short line"
+				},
+				{
+					"id": "e4",
+					"value": "14",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "A short line"
+				},
+				{
+					"id": "e5",
+					"value": "17",
+					"unit": "",
+					"label": "Figure 6",
+					"context": "A short line"
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"size": "compact"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
 				}
 			}
 		}

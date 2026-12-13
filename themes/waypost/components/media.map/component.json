@@ -2,7 +2,7 @@
 	"componentId": "media.map",
 	"contractVersion": 1,
 	"name": "Map",
-	"description": "One place on an OpenStreetMap or Google Maps map, under an optional heading, with its address and a Get directions link. Visitors see a drawn placeholder with a Show map button naming the place and the provider; the map loads from the provider only when they press it. Use for a shop, clinic, restaurant or venue’s location.",
+	"description": "Set a meeting point on a map with a directions link. Visitors can read the address and arrival notes before choosing to load a map from OpenStreetMap or Google Maps.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -24,7 +24,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -173,6 +174,14 @@
 				"maxWidth"
 			]
 		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Notes",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Map frame",
@@ -182,13 +191,26 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "stack",
+			"options": {
+				"stack": {
+					"label": "Introduction above"
+				},
+				"beside": {
+					"label": "Introduction beside"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -199,5 +221,145 @@
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"slots": {
+		"notes": {
+			"label": "Below the introduction",
+			"description": "Walking directions, a station or a link to a printable map.",
+			"primitives": [
+				"text",
+				"link",
+				"image",
+				"icon",
+				"divider"
+			],
+			"componentIds": [
+				"block.facts",
+				"block.download",
+				"block.callout"
+			],
+			"max": 5
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"map-section",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"map-section__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"map-section__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"map-section__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.brand"
+										},
+										"textStyle": "text.eyebrow"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"map-section__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"map-section__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										},
+										"textStyle": "text.lead"
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"map-section__notes"
+								],
+								"part": "notes",
+								"slot": "notes"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

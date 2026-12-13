@@ -414,5 +414,406 @@
 			"layout": "overlap",
 			"tone": "inverse"
 		}
+	},
+	"on-muted": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "How to get here",
+					"icon": "calendar",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-panel": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "How to get here",
+					"icon": "calendar",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "panel"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "How to get here",
+					"icon": "calendar",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"on-sand": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "How to get here",
+					"icon": "calendar",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "sand"
+		}
+	},
+	"ledger": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Distance from the nearest railway station",
+					"value": "A twenty-five minute drive, or a taxi we can book for you",
+					"icon": ""
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm, earlier by arrangement when the room is ready",
+					"icon": ""
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "A river valley with no mobile signal in the lower garden",
+					"icon": ""
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": ""
+				}
+			],
+			"note": "These details are supplied by the owner and are checked each season; ask us about anything that matters to your stay."
+		},
+		"variants": {
+			"layout": "ledger"
+		}
+	},
+	"ledger-icons": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "How to get here",
+					"icon": "calendar",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "inverse"
+		}
+	},
+	"mixed-icons": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": ""
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "How to get here",
+					"icon": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		}
+	},
+	"without-icons": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "How to get here",
+					"icon": "calendar",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			],
+			"showIcons": false
+		}
+	},
+	"small-values": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "How to get here",
+					"icon": "calendar",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:valueSize": 85
+				}
+			}
+		}
+	},
+	"large-values": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Rooms",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "How to get here",
+					"icon": "calendar",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:valueSize": 135
+				}
+			}
+		}
+	},
+	"long-label": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "ArrivingByTrainFromTheNearestCity",
+					"value": "14",
+					"icon": "key"
+				},
+				{
+					"id": "i2",
+					"label": "Check-in",
+					"value": "From 3pm",
+					"icon": "clock"
+				},
+				{
+					"id": "i3",
+					"label": "Setting",
+					"value": "River valley",
+					"icon": "map-pin"
+				},
+				{
+					"id": "i4",
+					"label": "Arrival",
+					"value": "By road or rail",
+					"icon": "calendar"
+				}
+			]
+		}
 	}
 }

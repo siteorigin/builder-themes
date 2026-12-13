@@ -166,7 +166,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Around Alder House",
+			"default": "Around the village",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -218,19 +218,22 @@
 					"label": "Name",
 					"default": "Place name",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 140
 				},
 				"kind": {
 					"type": "string",
 					"label": "Kind",
 					"default": "",
-					"description": "A short label such as “Beach”, “Food” or “Walk”."
+					"description": "A short label such as “Beach”, “Food” or “Walk”.",
+					"maxLength": 64
 				},
 				"distance": {
 					"type": "string",
 					"label": "Distance",
 					"default": "",
-					"description": "Shown exactly as written, for example “10 min walk” or “2 miles”. Leave it empty for no distance."
+					"description": "Shown exactly as written, for example “10 min walk” or “2 miles”. Leave it empty for no distance.",
+					"maxLength": 100
 				},
 				"text": {
 					"type": "string",
@@ -268,7 +271,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"across": 35
 				},
 				{
 					"id": "item-2",
@@ -279,7 +283,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"across": 50
 				},
 				{
 					"id": "item-3",
@@ -290,7 +295,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"across": 55
 				},
 				{
 					"id": "item-4",
@@ -301,7 +307,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"across": 80
 				},
 				{
 					"id": "item-5",
@@ -312,7 +319,8 @@
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"across": 100
 				}
 			],
 			"max": 12,
@@ -322,9 +330,46 @@
 		"note": {
 			"type": "string",
 			"label": "Note",
-			"default": "Distances are supplied by the owner and are approximate.",
+			"default": "Allow a little longer on the paths after rain. All times are approximate.",
 			"sampleDefault": true,
 			"description": "A small line under the list. Say where the distances come from."
+		},
+		"stickyIntro": {
+			"type": "boolean",
+			"label": "Keep the introduction in view",
+			"default": true,
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			]
+		},
+		"showKinds": {
+			"type": "boolean",
+			"label": "Show the kind of place in each row",
+			"default": true,
+			"group": "Layout",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "across"
+					},
+					"value": false
+				}
+			]
+		},
+		"filterByKind": {
+			"type": "boolean",
+			"label": "Let visitors filter by kind",
+			"default": false,
+			"description": "Adds a row of choices once the list includes two or more kinds of place.",
+			"group": "Layout"
 		}
 	},
 	"parts": {
@@ -335,6 +380,13 @@
 				"paddingBlock",
 				"background",
 				"minHeight"
+			]
+		},
+		"wrap": {
+			"nodeId": "wrap",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"intro": {
@@ -397,6 +449,30 @@
 							"label": "Wide distance"
 						}
 					]
+				},
+				"extent": {
+					"css": "--guide-extent",
+					"kind": "number",
+					"label": "Longest line",
+					"description": "The share of a wide list taken by the longest line in Across, as a percentage. A narrow list keeps room for names.",
+					"min": 25,
+					"max": 65,
+					"step": 1,
+					"default": 56,
+					"presets": [
+						{
+							"label": "Short",
+							"value": 35
+						},
+						{
+							"label": "Standard",
+							"value": 56
+						},
+						{
+							"label": "Long",
+							"value": 65
+						}
+					]
 				}
 			}
 		},
@@ -415,7 +491,8 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"list": "items"
 		},
 		"name": {
 			"nodeId": "name",
@@ -442,7 +519,8 @@
 				"textStyle",
 				"color",
 				"maxWidth"
-			]
+			],
+			"list": "items"
 		},
 		"note": {
 			"nodeId": "note",
@@ -455,9 +533,8 @@
 		},
 		"container": {
 			"nodeId": "container",
-			"label": "Container",
+			"label": "Columns",
 			"styleControls": [
-				"maxWidth",
 				"rowGap"
 			],
 			"variables": {
@@ -534,7 +611,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -628,5 +705,22 @@
 			"of": 12,
 			"sizing": "space"
 		}
-	]
+	],
+	"shownWhen": {
+		"items.text": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.kind": {
+			"has": [
+				"items.name"
+			]
+		},
+		"items.distance": {
+			"has": [
+				"items.name"
+			]
+		}
+	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "Rooms, spaces or services shown as a spread: a large picture and, anchored to its lower edge, a ruled block of copy with a numeral, an eyebrow, a title, text and an optional link. Each row says which side its picture takes; on a phone the picture always comes first. A row without a picture becomes a ruled text row. As tall pictures side by side, the rows become columns running edge to edge, their ground deepening from the first to the last; on a phone they become one ribbon of pictures down the side. Use it for the rooms of a hotel, the parts of a property or the stages of a tour.",
+	"description": "Alternate pictures and ruled notes, or follow the light across photographs from morning to evening. A missing picture gives its space to the words.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -20,7 +20,9 @@
 		"property",
 		"amenities",
 		"spread",
-		"places"
+		"places",
+		"daylight",
+		"experiences"
 	],
 	"icon": "arrow-left-right",
 	"properties": {
@@ -73,7 +75,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A few of the places guests spend most of their time at Alder House.",
+			"default": "Look out over the river from the window seat or take the gravel path through the garden.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -92,15 +94,13 @@
 					"type": "string",
 					"label": "Title",
 					"default": "Feature",
-					"required": true,
 					"sampleDefault": true
 				},
 				"text": {
 					"type": "string",
 					"label": "Text",
-					"default": "Say what this is and why it matters, in two or three sentences.",
-					"multiline": true,
-					"sampleDefault": true
+					"default": "",
+					"multiline": true
 				},
 				"image": {
 					"type": "image",
@@ -124,12 +124,13 @@
 							"label": "Before the text"
 						}
 					],
-					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always comes first."
+					"description": "Used in the Rows layout when each row sets its own side. On a phone the picture comes first."
 				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 90
 				},
 				"link": {
 					"type": "link",
@@ -194,6 +195,87 @@
 			"titleField": "title",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"sequence": {
+			"type": "enum",
+			"label": "Picture order",
+			"default": "manual",
+			"options": [
+				{
+					"value": "manual",
+					"label": "Use each row’s setting"
+				},
+				{
+					"value": "start",
+					"label": "Alternate, picture first"
+				},
+				{
+					"value": "end",
+					"label": "Alternate, text first"
+				}
+			],
+			"group": "Rows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			]
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the rows",
+			"default": true,
+			"group": "Rows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			]
+		},
+		"showWhole": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"group": "Rows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				}
+			]
+		},
+		"stackPictures": {
+			"type": "boolean",
+			"label": "Place pictures above the text on small screens",
+			"default": false,
+			"group": "Daylight",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "daylight"
+					}
+				}
+			],
+			"description": "Use a full-width picture in place of the narrow ribbon."
+		},
+		"enlarge": {
+			"type": "boolean",
+			"label": "Open pictures in a gallery",
+			"default": false,
+			"group": "Pictures"
 		}
 	},
 	"copyFields": [
@@ -478,7 +560,37 @@
 			"label": "Row image",
 			"styleControls": [
 				"objectPosition",
+				"aspectRatio",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"daylightImage": {
+			"nodeId": "daylightImage",
+			"label": "Daylight picture",
+			"styleControls": [
+				"objectPosition",
 				"aspectRatio"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"rowEyebrow": {
+			"nodeId": "rowEyebrow",
+			"label": "Row eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			],
 			"list": "items"
 		}
@@ -490,7 +602,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -501,7 +613,7 @@
 			}
 		},
 		"shape": {
-			"label": "Picture shape",
+			"label": "Picture shape in rows",
 			"prop": "variant_shape",
 			"default": "default",
 			"options": {
@@ -571,5 +683,15 @@
 				]
 			}
 		}
+	],
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"rowImage"
 	]
 }

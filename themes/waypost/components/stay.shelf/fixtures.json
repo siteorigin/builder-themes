@@ -154,5 +154,138 @@
 				}
 			}
 		}
+	},
+	"on-default": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			}
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"whole": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			},
+			"phoneShelf": "whole",
+			"actionLabel": "Read the packing list",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/packing"
+			}
+		}
+	},
+	"two-boards": {
+		"props": {
+			"heading": "Bring beach towels",
+			"lead": "And boots, if you mean to walk: the coast path starts at the gate. The rest is here.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			},
+			"phoneShelf": "split",
+			"actionLabel": "Read the packing list",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/packing"
+			}
+		},
+		"overrides": {
+			"run": {
+				"base": {
+					"opacity": 0.65
+				}
+			}
+		}
+	},
+	"photograph": {
+		"props": {
+			"heading": "Leave room in the car",
+			"lead": "There are six places at the table.",
+			"shelf": {
+				"assetId": "@media:sw-dining",
+				"alt": "A long dining table by the window"
+			},
+			"actionLabel": "Read the packing list",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/packing"
+			}
+		}
+	},
+	"shelf-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Read the packing list"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "أحضر مناشف الشاطئ",
+			"lead": "ستجد كل شيء آخر هنا.",
+			"image": {
+				"assetId": "@media:sw-bring",
+				"alt": "Two rolled beach towels, walking boots and a book"
+			},
+			"shelf": {
+				"assetId": "@media:sw-shelf",
+				"alt": "A kettle, a cafetière, a toaster, six plates, six mugs, pans, a hairdryer, towels, bed linen and a basket of logs on a shelf"
+			},
+			"actionLabel": "قائمة الأمتعة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/packing"
+			}
+		},
+		"lang": "ar"
 	}
 }

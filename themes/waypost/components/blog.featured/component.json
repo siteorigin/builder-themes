@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large: a wide picture beside its words or above them, with the date in tabular numerals, category, title as one link, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry. Drafts are left out; on a post's own page that post is left out, so it works as related posts.",
+	"description": "Give one update a large picture above or beside its title. Pin a published entry or show the latest from a collection, category or tag. Choose which details to show. Drafts and the current page stay out of the list.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -159,12 +159,77 @@
 			"titleField": "title",
 			"min": 0,
 			"feed": "entries"
+		},
+		"fitPictures": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"group": "Layout options",
+			"description": "Keep the edges visible, including drawings and diagrams.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
+		},
+		"showExcerpt": {
+			"type": "boolean",
+			"label": "Excerpt",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showDate": {
+			"type": "boolean",
+			"label": "Date",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"label": "Author",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showCategories": {
+			"type": "boolean",
+			"label": "Categories",
+			"default": true,
+			"group": "Each entry shows"
+		},
+		"showReadMore": {
+			"type": "boolean",
+			"label": "Read more",
+			"default": false,
+			"description": "A “Read more” link under each entry, to the same page as its title.",
+			"group": "Each entry shows"
+		},
+		"readMoreLabel": {
+			"type": "string",
+			"label": "Read more wording",
+			"default": "Read more",
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			],
+			"maxLength": 84,
+			"description": "A short cue below the entry. The whole article links to the same page."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"readMoreLabel"
 	],
 	"outline": {
 		"root": {
@@ -220,6 +285,9 @@
 									"tag": "p",
 									"text": {
 										"$item": "category"
+									},
+									"when": {
+										"$prop": "showCategories"
 									}
 								},
 								{
@@ -231,7 +299,8 @@
 									"label": {
 										"$item": "title"
 									},
-									"appearance": "plain"
+									"appearance": "plain",
+									"itemHeading": true
 								},
 								{
 									"kind": "element",
@@ -244,6 +313,9 @@
 											"tag": "span",
 											"text": {
 												"$item": "dateLabel"
+											},
+											"when": {
+												"$prop": "showDate"
 											}
 										},
 										{
@@ -252,6 +324,9 @@
 											"tag": "span",
 											"text": {
 												"$item": "byline"
+											},
+											"when": {
+												"$prop": "showAuthor"
 											}
 										}
 									]
@@ -262,6 +337,9 @@
 									"tag": "p",
 									"text": {
 										"$item": "excerpt"
+									},
+									"when": {
+										"$prop": "showExcerpt"
 									}
 								}
 							]
@@ -322,7 +400,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in the image-left layout, from tablet up; the text takes the rest.",
+					"description": "Number of columns for a picture beside the entry.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -344,12 +422,21 @@
 				}
 			}
 		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture column",
+			"styleControls": []
+		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Featured image",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"cardBody": {
@@ -401,6 +488,22 @@
 				"maxWidth",
 				"rowGap"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"cardReadMore": {
+			"nodeId": "cardReadMore",
+			"label": "Read more cue",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -410,7 +513,7 @@
 			"part": "card",
 			"variable": "pictureShare",
 			"between": [
-				"cardImage",
+				"frame",
 				"cardBody"
 			],
 			"of": 12,
@@ -424,7 +527,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -440,10 +543,16 @@
 			"default": "image-left",
 			"options": {
 				"image-left": {
-					"label": "Picture beside the words"
+					"label": "Picture at the start"
+				},
+				"image-right": {
+					"label": "Picture at the end"
 				},
 				"standard": {
-					"label": "Picture above the words"
+					"label": "Picture above"
+				},
+				"text": {
+					"label": "Text only"
 				}
 			}
 		}
@@ -464,5 +573,8 @@
 				"heading": "This month at the house"
 			}
 		}
+	],
+	"clippedPictures": [
+		"cardImage"
 	]
 }

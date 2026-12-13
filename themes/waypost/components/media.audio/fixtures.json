@@ -115,5 +115,204 @@
 				}
 			}
 		}
+	},
+	"unlabelled": {
+		"props": {
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": "https://example.com/shore.mp3"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "Sounds of the shore",
+			"lead": "A field guide to the birds that gather along the water at low tide.",
+			"showDownload": true
+		}
+	},
+	"unavailable": {
+		"props": {
+			"title": "A walk by the tide line",
+			"artist": "A field recording from North Bay",
+			"audio": {
+				"url": ""
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "Sounds of the shore",
+			"lead": "A field guide to the birds that gather along the water at low tide."
+		}
+	},
+	"artist": {
+		"props": {
+			"title": "",
+			"artist": "A field recording from North Bay",
+			"audio": {
+				"url": "https://example.com/shore.mp3"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "Sounds of the shore",
+			"lead": "A field guide to the birds that gather along the water at low tide."
+		}
+	},
+	"transcript": {
+		"props": {
+			"title": "A walk by the tide line",
+			"artist": "A field recording from North Bay",
+			"audio": {
+				"url": "https://example.com/shore.mp3"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "Sounds of the shore",
+			"lead": "A field guide to the birds that gather along the water at low tide.",
+			"transcriptLabel": "Read the commentary",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The tide is going out. Follow the line of rock pools from the slipway as far as the old lifeboat house. Listen for the curlews calling to one another over the sand."
+						}
+					]
+				}
+			]
+		}
+	},
+	"open": {
+		"props": {
+			"title": "A walk by the tide line",
+			"artist": "A field recording from North Bay",
+			"audio": {
+				"url": "https://example.com/shore.mp3"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "Sounds of the shore",
+			"lead": "A field guide to the birds that gather along the water at low tide.",
+			"transcriptLabel": "",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The tide is going out. Follow the line of rock pools from the slipway as far as the old lifeboat house. Listen for the curlews calling to one another over the sand."
+						}
+					]
+				}
+			],
+			"openTranscript": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": ""
+		}
+	},
+	"long-words": {
+		"props": {
+			"title": "FieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDuskFieldNotesFromTheNorthernEndOfThePathAtLowTideAndDusk",
+			"artist": "A field recording from North Bay",
+			"audio": {
+				"url": "https://example.com/shore.mp3"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "Sounds of the shore",
+			"lead": "A field guide to the birds that gather along the water at low tide."
+		}
+	},
+	"rtl": {
+		"props": {
+			"title": "دليل الزيارة قبل الوصول",
+			"artist": "صوت الموج",
+			"audio": {
+				"url": "https://example.com/shore.mp3"
+			},
+			"eyebrow": "على الساحل",
+			"heading": "دليل الزيارة",
+			"lead": "يبدأ الطريق عند نهاية الشارع ويصل إلى الشاطئ."
+		},
+		"lang": "ar",
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"on-muted": {
+		"props": {
+			"title": "A walk by the tide line",
+			"artist": "A field recording from North Bay",
+			"audio": {
+				"url": "https://example.com/shore.mp3"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "Sounds of the shore",
+			"lead": "A field guide to the birds that gather along the water at low tide."
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"on-inverse": {
+		"props": {
+			"title": "A walk by the tide line",
+			"artist": "A field recording from North Bay",
+			"audio": {
+				"url": "https://example.com/shore.mp3"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "Sounds of the shore",
+			"lead": "A field guide to the birds that gather along the water at low tide."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"beside": {
+		"props": {
+			"title": "A walk by the tide line",
+			"artist": "A field recording from North Bay",
+			"audio": {
+				"url": "https://example.com/shore.mp3"
+			},
+			"eyebrow": "Visitor guide",
+			"heading": "Sounds of the shore",
+			"lead": "A field guide to the birds that gather along the water at low tide."
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"slots": {
+			"notes": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Ask the guide about step-free routes."
+				}
+			]
+		}
+	},
+	"without-intro": {
+		"props": {
+			"title": "A walk by the tide line",
+			"artist": "A field recording from North Bay",
+			"audio": {
+				"url": "https://example.com/shore.mp3"
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "beside"
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "The coast path",
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "beside"
+		}
 	}
 }

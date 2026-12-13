@@ -49,16 +49,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -66,16 +66,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -83,16 +83,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -100,7 +100,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -127,16 +127,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -144,16 +144,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -161,16 +161,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -178,7 +178,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -206,16 +206,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -223,16 +223,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -240,16 +240,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -257,7 +257,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -285,16 +285,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -302,16 +302,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -319,16 +319,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -336,7 +336,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -364,16 +364,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -381,16 +381,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -398,16 +398,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -415,7 +415,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -443,16 +443,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -460,16 +460,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -477,16 +477,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -494,7 +494,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -522,16 +522,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -539,16 +539,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -556,16 +556,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -573,7 +573,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -601,16 +601,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -618,16 +618,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -635,16 +635,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -652,7 +652,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -684,16 +684,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -701,16 +701,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -718,16 +718,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -735,7 +735,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -764,16 +764,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -781,16 +781,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -798,16 +798,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -815,7 +815,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -840,16 +840,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				}
@@ -865,7 +865,7 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
 					"title": "A much longer entry title that runs over two or three lines to show how the row and its picture hold",
 					"date": "2026-11-24",
@@ -873,8 +873,8 @@
 					"byline": "A contributor with a rather long name",
 					"excerpt": "A longer excerpt that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones all wrap as they should.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -882,16 +882,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -899,16 +899,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				}
@@ -922,16 +922,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -939,16 +939,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -956,16 +956,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -973,7 +973,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -1003,7 +1003,7 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
 					"title": "اكتمل هيكل السقف في المبنى أ",
 					"date": "2026-11-24",
@@ -1020,13 +1020,13 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
 						"alt": ""
@@ -1037,13 +1037,13 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
 						"assetId": "@media:sr-progress-3",
 						"alt": ""
@@ -1063,16 +1063,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -1080,16 +1080,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -1097,16 +1097,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -1114,7 +1114,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -1149,16 +1149,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -1166,16 +1166,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -1183,16 +1183,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -1200,7 +1200,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -1236,16 +1236,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -1253,16 +1253,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -1270,16 +1270,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -1287,7 +1287,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -1334,16 +1334,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -1351,16 +1351,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -1368,16 +1368,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -1385,7 +1385,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -1414,7 +1414,7 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
 					"title": "A much longer entry title that runs over two or three lines to show how the row and its picture hold",
 					"date": "2026-11-24",
@@ -1422,8 +1422,8 @@
 					"byline": "A contributor with a rather long name",
 					"excerpt": "A longer excerpt that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones all wrap as they should.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -1431,16 +1431,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -1448,16 +1448,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				}
@@ -1477,16 +1477,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -1494,16 +1494,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -1511,16 +1511,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -1528,7 +1528,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -1567,16 +1567,16 @@
 					"id": "e1",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/1"
 					},
-					"title": "Roof structure complete on Block A",
+					"title": "Cladding begins on the lower floors",
 					"date": "2026-11-24",
 					"dateLabel": "24 Nov 2026",
 					"byline": "Site team",
-					"excerpt": "The last of the roof trusses went on this month, and the building is now weathertight ahead of the winter.",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
 					"image": {
-						"assetId": "@media:sr-progress-1",
-						"alt": ""
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
 					},
 					"category": "Progress"
 				},
@@ -1584,16 +1584,16 @@
 					"id": "e2",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/2"
 					},
-					"title": "Brickwork reaches the third floor",
+					"title": "The frame reaches the roof",
 					"date": "2026-10-30",
 					"dateLabel": "30 Oct 2026",
 					"byline": "Site team",
-					"excerpt": "Facing brick on the courtyard side is now to the third floor. The mill's old chimney stays as a landmark.",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
 					"image": {
 						"assetId": "@media:sr-progress-2",
-						"alt": ""
+						"alt": "Concrete frames and a tower crane on the quay"
 					},
 					"category": "Progress"
 				},
@@ -1601,16 +1601,16 @@
 					"id": "e3",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/3"
 					},
-					"title": "Show apartment: the kitchen layout",
+					"title": "Groundworks have started",
 					"date": "2026-10-02",
 					"dateLabel": "2 Oct 2026",
 					"byline": "Sales office",
-					"excerpt": "A look at the kitchen plan for the two-bedroom homes, with the changes made after visitor comments.",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
 					"image": {
-						"assetId": "@media:sr-progress-3",
-						"alt": ""
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
 					},
 					"category": "Design"
 				},
@@ -1618,7 +1618,7 @@
 					"id": "e4",
 					"pageLink": {
 						"type": "url",
-						"target": "https://example.com/update"
+						"target": "https://example.com/update/4"
 					},
 					"title": "Planning condition discharged",
 					"date": "2026-09-12",
@@ -1646,5 +1646,1065 @@
 				}
 			}
 		}
+	},
+	"feed-log": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/2"
+					},
+					"title": "The frame reaches the roof",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/3"
+					},
+					"title": "Groundworks have started",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/4"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"imageShape": "3/2"
+		},
+		"variants": {
+			"layout": "log",
+			"tone": "muted"
+		}
+	},
+	"whole": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/2"
+					},
+					"title": "The frame reaches the roof",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/3"
+					},
+					"title": "Groundworks have started",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/4"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"fitPictures": true,
+			"imageShape": "16/9"
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "muted"
+		}
+	},
+	"classic": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/2"
+					},
+					"title": "The frame reaches the roof",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/3"
+					},
+					"title": "Groundworks have started",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/4"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"imageShape": "4/3"
+		},
+		"variants": {
+			"layout": "alternating",
+			"tone": "default"
+		}
+	},
+	"empty-list": {
+		"props": {
+			"items": []
+		}
+	},
+	"unpublished": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": " ",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "none",
+						"target": ""
+					},
+					"title": "The frame reaches the roof",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				}
+			]
+		}
+	},
+	"no-titles": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/3"
+					},
+					"title": "Groundworks have started",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				}
+			],
+			"count": 4
+		},
+		"variants": {
+			"layout": "latest",
+			"tone": "default"
+		}
+	},
+	"narrow-storeys": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/2"
+					},
+					"title": "The frame reaches the roof",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/3"
+					},
+					"title": "Groundworks have started",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/4"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "storeys",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "480px"
+				}
+			}
+		}
+	},
+	"two-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/2"
+					},
+					"title": "The frame reaches the roof",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				}
+			],
+			"count": 4,
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "muted"
+		}
+	},
+	"twenty-four": {
+		"props": {
+			"items": [
+				{
+					"id": "news-0",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Site diary, week 24",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/2"
+					},
+					"title": "Site diary, week 23",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/3"
+					},
+					"title": "Site diary, week 22",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "news-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/4"
+					},
+					"title": "Site diary, week 21",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				},
+				{
+					"id": "news-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/5"
+					},
+					"title": "Site diary, week 20",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/6"
+					},
+					"title": "Site diary, week 19",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/7"
+					},
+					"title": "Site diary, week 18",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "news-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/8"
+					},
+					"title": "Site diary, week 17",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				},
+				{
+					"id": "news-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/9"
+					},
+					"title": "Site diary, week 16",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/10"
+					},
+					"title": "Site diary, week 15",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/11"
+					},
+					"title": "Site diary, week 14",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "news-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/12"
+					},
+					"title": "Site diary, week 13",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				},
+				{
+					"id": "news-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/13"
+					},
+					"title": "Site diary, week 12",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/14"
+					},
+					"title": "Site diary, week 11",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/15"
+					},
+					"title": "Site diary, week 10",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "news-15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/16"
+					},
+					"title": "Site diary, week 9",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				},
+				{
+					"id": "news-16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/17"
+					},
+					"title": "Site diary, week 8",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/18"
+					},
+					"title": "Site diary, week 7",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/19"
+					},
+					"title": "Site diary, week 6",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "news-19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/20"
+					},
+					"title": "Site diary, week 5",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				},
+				{
+					"id": "news-20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/21"
+					},
+					"title": "Site diary, week 4",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/22"
+					},
+					"title": "Site diary, week 3",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "news-22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/23"
+					},
+					"title": "Site diary, week 2",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "news-23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/24"
+					},
+					"title": "Site diary, week 1",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 24
+		},
+		"variants": {
+			"layout": "latest",
+			"tone": "default"
+		}
+	},
+	"one-grid": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				}
+			],
+			"count": 4
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		}
+	},
+	"titles-only": {
+		"props": {
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "Cladding begins on the lower floors",
+					"date": "2026-11-24",
+					"dateLabel": "24 Nov 2026",
+					"byline": "Site team",
+					"excerpt": "Limestone panels are going up on the lower floors. The timber details follow.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": "Stone cladding being fitted behind scaffolding"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/2"
+					},
+					"title": "The frame reaches the roof",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": "Concrete frames and a tower crane on the quay"
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/3"
+					},
+					"title": "Groundworks have started",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": "An excavator digging foundation trenches on the quay"
+					},
+					"category": "Design"
+				},
+				{
+					"id": "e4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/4"
+					},
+					"title": "Planning condition discharged",
+					"date": "2026-09-12",
+					"dateLabel": "12 Sep 2026",
+					"byline": "Site team",
+					"excerpt": "The condition on materials has been discharged, so external works can continue as planned.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Planning"
+				}
+			],
+			"count": 4,
+			"showExcerpt": false,
+			"showAuthor": false,
+			"showDate": false,
+			"showCategories": false,
+			"showReadMore": true,
+			"readMoreLabel": ""
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "default"
+		}
+	},
+	"latest-rtl": {
+		"props": {
+			"eyebrow": "ستونووتر",
+			"heading": "سير العمل في الموقع",
+			"items": [
+				{
+					"id": "e1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/1"
+					},
+					"title": "اكتمل هيكل السقف في المبنى أ",
+					"date": "2026-11-24",
+					"dateLabel": "24 نوفمبر 2026",
+					"byline": "فريق الموقع",
+					"excerpt": "وضعت آخر عوارض السقف هذا الشهر.",
+					"image": {
+						"assetId": "@media:sr-progress-1",
+						"alt": ""
+					},
+					"category": "التقدم"
+				},
+				{
+					"id": "e2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/2"
+					},
+					"title": "The frame reaches the roof",
+					"date": "2026-10-30",
+					"dateLabel": "30 Oct 2026",
+					"byline": "Site team",
+					"excerpt": "All four buildings are up to their gables. The crane stays until the roofs are on.",
+					"image": {
+						"assetId": "@media:sr-progress-2",
+						"alt": ""
+					},
+					"category": "Progress"
+				},
+				{
+					"id": "e3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/update/3"
+					},
+					"title": "Groundworks have started",
+					"date": "2026-10-02",
+					"dateLabel": "2 Oct 2026",
+					"byline": "Sales office",
+					"excerpt": "After clearing the quay we started to dig the foundation trenches.",
+					"image": {
+						"assetId": "@media:sr-progress-3",
+						"alt": ""
+					},
+					"category": "Design"
+				}
+			]
+		},
+		"variants": {
+			"layout": "latest",
+			"tone": "inverse"
+		},
+		"lang": "ar"
 	}
 }

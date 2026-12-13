@@ -2,7 +2,7 @@
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
 	"name": "Guest words",
-	"description": "Words from people who really said them: guest-book entries, reviews or letters, used with permission. The heading hangs in a rail at the start and the quotes sit beside it as hairline-ruled passages, no cards, in two columns; one quote can be set large in the display face. Each is signed with a name, a role, where and when it was given and, optionally, a square portrait. Leave it out until there are real quotes to show.",
+	"description": "Ruled guest book entries with optional portraits and sources. Set one passage large, or give longer letters a reading column. Only use words you have permission to share.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
@@ -97,6 +97,15 @@
 					"default": "",
 					"description": "Where and when the quote was given, such as \"Guest book, May 2026\", so readers can tell a real quote from marketing copy."
 				},
+				"sourceLink": {
+					"type": "link",
+					"label": "Source link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Link the source to the original review, article or letter if public."
+				},
 				"portrait": {
 					"type": "image",
 					"label": "Portrait",
@@ -153,6 +162,12 @@
 			"max": 12,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"showPortraits": {
+			"type": "boolean",
+			"label": "Show portraits",
+			"default": true,
+			"group": "Signatures"
 		}
 	},
 	"copyFields": [
@@ -241,7 +256,7 @@
 												{
 													"kind": "text",
 													"id": "featuredCard-name",
-													"tag": "cite",
+													"tag": "span",
 													"text": {
 														"$item": "name"
 													}
@@ -260,6 +275,23 @@
 													"tag": "span",
 													"text": {
 														"$item": "source"
+													},
+													"unless": {
+														"$item": "sourceLink"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "featuredCard-source-link",
+													"link": {
+														"$item": "sourceLink"
+													},
+													"label": {
+														"$item": "source"
+													},
+													"appearance": "link",
+													"when": {
+														"$item": "sourceLink"
 													}
 												}
 											]
@@ -297,7 +329,7 @@
 												{
 													"kind": "text",
 													"id": "card-name",
-													"tag": "cite",
+													"tag": "span",
 													"text": {
 														"$item": "name"
 													}
@@ -316,6 +348,23 @@
 													"tag": "span",
 													"text": {
 														"$item": "source"
+													},
+													"unless": {
+														"$item": "sourceLink"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "card-source-link",
+													"link": {
+														"$item": "sourceLink"
+													},
+													"label": {
+														"$item": "source"
+													},
+													"appearance": "link",
+													"when": {
+														"$item": "sourceLink"
 													}
 												}
 											]
@@ -339,11 +388,17 @@
 				"minHeight"
 			]
 		},
-		"container": {
-			"nodeId": "container",
+		"wrap": {
+			"nodeId": "wrap",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
+				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Introduction and passages",
+			"styleControls": [
 				"rowGap"
 			],
 			"variables": {
@@ -471,8 +526,12 @@
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": [
-				"width",
-				"aspectRatio"
+				"aspectRatio",
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
 		},
@@ -483,6 +542,41 @@
 			"styleControls": [
 				"columnGap"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"portraitFrame": {
+			"nodeId": "portraitFrame",
+			"label": "Portrait frame",
+			"styleControls": [
+				"width",
+				"radius"
+			],
+			"list": "items"
 		}
 	},
 	"examples": [
@@ -558,13 +652,29 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Introduction beside passages"
+				},
+				"above": {
+					"label": "Introduction above passages"
+				},
+				"letters": {
+					"label": "Letters in a single column"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "muted",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -574,5 +684,25 @@
 				}
 			}
 		}
-	}
+	},
+	"shownWhen": {
+		"items.name": {
+			"has": [
+				"items.quote"
+			]
+		},
+		"items.role": {
+			"has": [
+				"items.quote"
+			]
+		},
+		"items.source": {
+			"has": [
+				"items.quote"
+			]
+		}
+	},
+	"clippedPictures": [
+		"portrait"
+	]
 }

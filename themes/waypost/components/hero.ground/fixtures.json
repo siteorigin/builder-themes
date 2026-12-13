@@ -192,5 +192,152 @@
 				}
 			}
 		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "خطّط لمنزلك الجديد",
+			"lead": "يمكنك أن تتجوّل بين الغرف قبل أن تبدأ أعمال البناء.",
+			"primaryLabel": "خطّط لزيارة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "كل المنازل",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "",
+			"image": {
+				"assetId": "@media:sr-chalk",
+				"alt": "A floor plan chalked on paving"
+			}
+		},
+		"lang": "ar"
+	},
+	"whole-plan": {
+		"props": {
+			"imageFit": "whole",
+			"image": {
+				"assetId": "@media:sr-home-d",
+				"alt": "Plan of Roof Four"
+			},
+			"heading": "A third bedroom by the terrace",
+			"lead": "The living room opens onto a wide terrace.",
+			"primaryLabel": "Ask to see the drawing",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/plan"
+			}
+		}
+	},
+	"portrait": {
+		"props": {
+			"image": {
+				"assetId": "@media:hh-agent-1",
+				"alt": "Imogen, the agent for Harbour and Hill"
+			},
+			"heading": "Meet the agent on the quay"
+		}
+	},
+	"only-secondary": {
+		"props": {
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"primaryLabel": "Walk round a home"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"primaryLabel": "Walk round a home"
+		}
+	},
+	"on-brand": {
+		"props": {
+			"heading": "A home on the quay",
+			"lead": "Step out onto the promenade. The harbour is a short walk to the west.",
+			"primaryLabel": "Walk round a home",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Illustrative rendering of the building from the water.",
+			"image": {
+				"assetId": "@media:sr-close",
+				"alt": "An illustrative rendering of the apartments from the water"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"on-default": {
+		"props": {
+			"heading": "A home on the quay",
+			"lead": "Step out onto the promenade. The harbour is a short walk to the west.",
+			"primaryLabel": "Walk round a home",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Illustrative rendering of the building from the water.",
+			"image": {
+				"assetId": "@media:sr-close",
+				"alt": "An illustrative rendering of the apartments from the water"
+			}
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"on-muted": {
+		"props": {
+			"heading": "A home on the quay",
+			"lead": "Step out onto the promenade. The harbour is a short walk to the west.",
+			"primaryLabel": "Walk round a home",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"secondaryLabel": "See the homes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			},
+			"note": "Illustrative rendering of the building from the water.",
+			"image": {
+				"assetId": "@media:sr-close",
+				"alt": "An illustrative rendering of the apartments from the water"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"fade-on-brand": {
+		"variants": {
+			"tone": "brand"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:sr-chalk",
+				"alt": "A floor plan chalked on paving"
+			},
+			"imageFit": "fade"
+		}
 	}
 }

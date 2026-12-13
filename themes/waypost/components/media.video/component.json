@@ -2,7 +2,7 @@
 	"componentId": "media.video",
 	"contractVersion": 1,
 	"name": "Video",
-	"description": "One video in a widescreen frame that fits every screen, under an optional heading: a YouTube or Vimeo video, whose player loads only when a visitor presses Play, or an MP4 or WebM file from Assets or the web. Use for a studio tour, a product demo or a talk.",
+	"description": "Set a short film beside its introduction or let it fill the page width. Add a poster, a transcript and a link to the place in the film.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -26,7 +26,8 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -111,12 +112,31 @@
 				}
 			],
 			"description": "How a video file plays. With controls, visitors start it and use the browser’s own controls. A muted loop plays silently on repeat by itself, for a short product or interface clip, with a button to pause it; it waits to be played for visitors who ask their device for reduced motion. A YouTube or Vimeo video always plays in its host’s player."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "A written version of the dialogue and important sounds, with descriptions of the scenes where needed."
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript button",
+			"default": "Transcript",
+			"maxLength": 60
+		},
+		"openTranscript": {
+			"type": "boolean",
+			"label": "Start with the transcript open",
+			"default": false
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -172,6 +192,14 @@
 				"maxWidth"
 			]
 		},
+		"notes": {
+			"nodeId": "notes",
+			"label": "Notes",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
 		"player": {
 			"nodeId": "player",
 			"label": "Player",
@@ -179,16 +207,46 @@
 				"maxWidth",
 				"minHeight"
 			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "stack",
+			"options": {
+				"stack": {
+					"label": "Introduction above"
+				},
+				"beside": {
+					"label": "Introduction beside"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -197,6 +255,32 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
+		}
+	},
+	"slots": {
+		"notes": {
+			"label": "Below the introduction",
+			"description": "Production credits, a photograph or a link to the place in the film.",
+			"primitives": [
+				"text",
+				"link",
+				"image",
+				"icon",
+				"divider"
+			],
+			"componentIds": [
+				"block.facts",
+				"block.download",
+				"block.callout"
+			],
+			"max": 5
 		}
 	}
 }

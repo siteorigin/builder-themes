@@ -10,7 +10,13 @@
 					"name": "A much longer item name that runs over two lines on a phone, to show how the row holds it",
 					"price": "From £1,250 for the whole week",
 					"description": "A longer passage that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones, and a second clause, all wrap as they should.",
-					"tags": "A first label, A much longer second label that wraps, Third"
+					"tags": "A first label, A much longer second label that wraps, Third",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -18,7 +24,13 @@
 					"name": "Short",
 					"price": "£8",
 					"description": "",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -32,7 +44,13 @@
 					"name": "Early check-in",
 					"price": "£20",
 					"description": "From noon, if the room is ready.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -40,7 +58,13 @@
 					"name": "Late check-out",
 					"price": "£20",
 					"description": "Until two in the afternoon, if the room is free.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -48,7 +72,13 @@
 					"name": "Bike hire",
 					"price": "£15 a day",
 					"description": "A town bike with a basket and a lock.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -62,7 +92,13 @@
 					"name": "Bike hire",
 					"price": "£15 a day",
 					"description": "A town bike with a basket and a lock.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -82,7 +118,13 @@
 					"name": "Item number 1",
 					"price": "£11",
 					"description": "A short line about this item.",
-					"tags": "1 hour"
+					"tags": "1 hour",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -90,7 +132,13 @@
 					"name": "Item number 2",
 					"price": "£12",
 					"description": "A short line about this item.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -98,7 +146,13 @@
 					"name": "Item number 3",
 					"price": "£13",
 					"description": "A short line about this item.",
-					"tags": "1 hour"
+					"tags": "1 hour",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
@@ -106,7 +160,13 @@
 					"name": "Item number 4",
 					"price": "£14",
 					"description": "A short line about this item.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-5",
@@ -114,7 +174,13 @@
 					"name": "Item number 5",
 					"price": "£15",
 					"description": "A short line about this item.",
-					"tags": "1 hour"
+					"tags": "1 hour",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-6",
@@ -122,7 +188,13 @@
 					"name": "Item number 6",
 					"price": "£16",
 					"description": "A short line about this item.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-7",
@@ -130,7 +202,13 @@
 					"name": "Item number 7",
 					"price": "£17",
 					"description": "A short line about this item.",
-					"tags": "1 hour"
+					"tags": "1 hour",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-8",
@@ -138,7 +216,13 @@
 					"name": "Item number 8",
 					"price": "£18",
 					"description": "A short line about this item.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-9",
@@ -146,7 +230,13 @@
 					"name": "Item number 9",
 					"price": "£19",
 					"description": "A short line about this item.",
-					"tags": "1 hour"
+					"tags": "1 hour",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-10",
@@ -154,7 +244,13 @@
 					"name": "Item number 10",
 					"price": "£20",
 					"description": "A short line about this item.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-11",
@@ -162,7 +258,13 @@
 					"name": "Item number 11",
 					"price": "£21",
 					"description": "A short line about this item.",
-					"tags": "1 hour"
+					"tags": "1 hour",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-12",
@@ -170,7 +272,13 @@
 					"name": "Item number 12",
 					"price": "£22",
 					"description": "A short line about this item.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		},
@@ -187,7 +295,13 @@
 					"name": "Garden access",
 					"price": "",
 					"description": "Open from breakfast until dusk.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -195,7 +309,13 @@
 					"name": "Bike storage",
 					"price": "",
 					"description": "A locked shed beside the stables.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -220,7 +340,13 @@
 					"name": "جولة مع مرشد على النهر",
 					"price": "ابتداءً من ٢٤ £",
 					"description": "ساعتان مع مرشد محلي.",
-					"tags": "ساعتان, مجموعة صغيرة"
+					"tags": "ساعتان, مجموعة صغيرة",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -228,7 +354,13 @@
 					"name": "صباح الفخار",
 					"price": "ابتداءً من ٥٥ £",
 					"description": "جرّب العجلة في استوديو حقيقي.",
-					"tags": "نصف يوم"
+					"tags": "نصف يوم",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -236,7 +368,13 @@
 					"name": "سلة نزهة",
 					"price": "٣٢ £ لشخصين",
 					"description": "خبز وجبن وفاكهة.",
-					"tags": "نباتي"
+					"tags": "نباتي",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -255,7 +393,13 @@
 					"name": "جولة مع مرشد",
 					"price": "٢٤ £",
 					"description": "ساعتان مع مرشد محلي.",
-					"tags": "ساعتان"
+					"tags": "ساعتان",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -263,7 +407,13 @@
 					"name": "صباح الفخار",
 					"price": "٥٥ £",
 					"description": "جرّب العجلة.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -271,7 +421,13 @@
 					"name": "سلة نزهة",
 					"price": "٣٢ £",
 					"description": "خبز وجبن.",
-					"tags": ""
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			]
 		}
@@ -321,6 +477,1797 @@
 					"paddingInline": "22px"
 				}
 			}
+		}
+	},
+	"indexed": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Experiences",
+					"name": "A guided walk along the river",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Experiences",
+					"name": "A pottery morning",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Dining",
+					"name": "A picnic hamper",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Dining",
+					"name": "Dinner in the garden room",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-3"
+					}
+				},
+				{
+					"id": "item-5",
+					"category": "Extras",
+					"name": "Bike hire",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-4"
+					}
+				},
+				{
+					"id": "item-6",
+					"category": "Extras",
+					"name": "Early check-in",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-5"
+					}
+				}
+			],
+			"showIndex": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"indexed-dark": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Experiences",
+					"name": "A guided walk along the river",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-0"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Experiences",
+					"name": "A pottery morning",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-1"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Dining",
+					"name": "A picnic hamper",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-2"
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Dining",
+					"name": "Dinner in the garden room",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-3"
+					}
+				},
+				{
+					"id": "item-5",
+					"category": "Extras",
+					"name": "Bike hire",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-4"
+					}
+				},
+				{
+					"id": "item-6",
+					"category": "Extras",
+					"name": "Early check-in",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "See details",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/day-5"
+					}
+				}
+			],
+			"showIndex": true
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse"
+		}
+	},
+	"indexed-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "إضافات وتجارب",
+			"lead": "أسعار توضيحية لما يضيفه الضيوف إلى إقامتهم.",
+			"note": "الأسعار توضيحية.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "تجارب",
+					"name": "جولة مع مرشد على النهر",
+					"price": "ابتداءً من ٢٤ £",
+					"description": "ساعتان مع مرشد محلي.",
+					"tags": "ساعتان, مجموعة صغيرة",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "تجارب",
+					"name": "صباح الفخار",
+					"price": "ابتداءً من ٥٥ £",
+					"description": "جرّب العجلة في استوديو حقيقي.",
+					"tags": "نصف يوم",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "طعام",
+					"name": "سلة نزهة",
+					"price": "٣٢ £ لشخصين",
+					"description": "خبز وجبن وفاكهة.",
+					"tags": "نباتي",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showIndex": true
+		}
+	},
+	"mixed": {
+		"props": {
+			"showIndex": true,
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Ignored",
+					"name": "",
+					"price": "£800",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "A pottery morning",
+					"price": "",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "Details",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Dining",
+					"name": "A picnic hamper",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Dining",
+					"name": "Dinner in the garden room",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"category": "Extras",
+					"name": "Bike hire",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"category": "Extras",
+					"name": "Early check-in",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "more",
+					"category": "  eXTras ",
+					"name": "A guided walk along the river",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "For a party of eight or more, including the walk back through the orchard",
+					"linkLabel": "SeeDirectionsFromTheRailwayStationAndTheBusStop",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "above"
+		}
+	},
+	"maximum": {
+		"props": {
+			"showIndex": true,
+			"items": [
+				{
+					"id": "extra-0",
+					"category": "Day 1",
+					"name": "Stop 1",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-1",
+					"category": "Day 1",
+					"name": "Stop 2",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-2",
+					"category": "Day 1",
+					"name": "Stop 3",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-3",
+					"category": "Day 1",
+					"name": "Stop 4",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-4",
+					"category": "Day 1",
+					"name": "Stop 5",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-5",
+					"category": "Day 1",
+					"name": "Stop 6",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-6",
+					"category": "Day 1",
+					"name": "Stop 7",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-7",
+					"category": "Day 1",
+					"name": "Stop 8",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-8",
+					"category": "Day 1",
+					"name": "Stop 9",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-9",
+					"category": "Day 1",
+					"name": "Stop 10",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-10",
+					"category": "Day 2",
+					"name": "Stop 11",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-11",
+					"category": "Day 2",
+					"name": "Stop 12",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-12",
+					"category": "Day 2",
+					"name": "Stop 13",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-13",
+					"category": "Day 2",
+					"name": "Stop 14",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-14",
+					"category": "Day 2",
+					"name": "Stop 15",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-15",
+					"category": "Day 2",
+					"name": "Stop 16",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-16",
+					"category": "Day 2",
+					"name": "Stop 17",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-17",
+					"category": "Day 2",
+					"name": "Stop 18",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-18",
+					"category": "Day 2",
+					"name": "Stop 19",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-19",
+					"category": "Day 2",
+					"name": "Stop 20",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-20",
+					"category": "Day 3",
+					"name": "Stop 21",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-21",
+					"category": "Day 3",
+					"name": "Stop 22",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-22",
+					"category": "Day 3",
+					"name": "Stop 23",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-23",
+					"category": "Day 3",
+					"name": "Stop 24",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-24",
+					"category": "Day 3",
+					"name": "Stop 25",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-25",
+					"category": "Day 3",
+					"name": "Stop 26",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-26",
+					"category": "Day 3",
+					"name": "Stop 27",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-27",
+					"category": "Day 3",
+					"name": "Stop 28",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-28",
+					"category": "Day 3",
+					"name": "Stop 29",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-29",
+					"category": "Day 3",
+					"name": "Stop 30",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-30",
+					"category": "Day 4",
+					"name": "Stop 31",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-31",
+					"category": "Day 4",
+					"name": "Stop 32",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-32",
+					"category": "Day 4",
+					"name": "Stop 33",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-33",
+					"category": "Day 4",
+					"name": "Stop 34",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-34",
+					"category": "Day 4",
+					"name": "Stop 35",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-35",
+					"category": "Day 4",
+					"name": "Stop 36",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-36",
+					"category": "Day 4",
+					"name": "Stop 37",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-37",
+					"category": "Day 4",
+					"name": "Stop 38",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-38",
+					"category": "Day 4",
+					"name": "Stop 39",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-39",
+					"category": "Day 4",
+					"name": "Stop 40",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-40",
+					"category": "Day 5",
+					"name": "Stop 41",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-41",
+					"category": "Day 5",
+					"name": "Stop 42",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-42",
+					"category": "Day 5",
+					"name": "Stop 43",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-43",
+					"category": "Day 5",
+					"name": "Stop 44",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-44",
+					"category": "Day 5",
+					"name": "Stop 45",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-45",
+					"category": "Day 5",
+					"name": "Stop 46",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-46",
+					"category": "Day 5",
+					"name": "Stop 47",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-47",
+					"category": "Day 5",
+					"name": "Stop 48",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-48",
+					"category": "Day 5",
+					"name": "Stop 49",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-49",
+					"category": "Day 5",
+					"name": "Stop 50",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-50",
+					"category": "Day 6",
+					"name": "Stop 51",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-51",
+					"category": "Day 6",
+					"name": "Stop 52",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-52",
+					"category": "Day 6",
+					"name": "Stop 53",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-53",
+					"category": "Day 6",
+					"name": "Stop 54",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-54",
+					"category": "Day 6",
+					"name": "Stop 55",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-55",
+					"category": "Day 6",
+					"name": "Stop 56",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-56",
+					"category": "Day 6",
+					"name": "Stop 57",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-57",
+					"category": "Day 6",
+					"name": "Stop 58",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-58",
+					"category": "Day 6",
+					"name": "Stop 59",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-59",
+					"category": "Day 6",
+					"name": "Stop 60",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-60",
+					"category": "Day 7",
+					"name": "Stop 61",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-61",
+					"category": "Day 7",
+					"name": "Stop 62",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-62",
+					"category": "Day 7",
+					"name": "Stop 63",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-63",
+					"category": "Day 7",
+					"name": "Stop 64",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-64",
+					"category": "Day 7",
+					"name": "Stop 65",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-65",
+					"category": "Day 7",
+					"name": "Stop 66",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-66",
+					"category": "Day 7",
+					"name": "Stop 67",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-67",
+					"category": "Day 7",
+					"name": "Stop 68",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-68",
+					"category": "Day 7",
+					"name": "Stop 69",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-69",
+					"category": "Day 7",
+					"name": "Stop 70",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-70",
+					"category": "Day 8",
+					"name": "Stop 71",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-71",
+					"category": "Day 8",
+					"name": "Stop 72",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-72",
+					"category": "Day 8",
+					"name": "Stop 73",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-73",
+					"category": "Day 8",
+					"name": "Stop 74",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-74",
+					"category": "Day 8",
+					"name": "Stop 75",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-75",
+					"category": "Day 8",
+					"name": "Stop 76",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-76",
+					"category": "Day 8",
+					"name": "Stop 77",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-77",
+					"category": "Day 8",
+					"name": "Stop 78",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-78",
+					"category": "Day 8",
+					"name": "Stop 79",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-79",
+					"category": "Day 8",
+					"name": "Stop 80",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-80",
+					"category": "Day 9",
+					"name": "Stop 81",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-81",
+					"category": "Day 9",
+					"name": "Stop 82",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-82",
+					"category": "Day 9",
+					"name": "Stop 83",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-83",
+					"category": "Day 9",
+					"name": "Stop 84",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-84",
+					"category": "Day 9",
+					"name": "Stop 85",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-85",
+					"category": "Day 9",
+					"name": "Stop 86",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-86",
+					"category": "Day 9",
+					"name": "Stop 87",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-87",
+					"category": "Day 9",
+					"name": "Stop 88",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-88",
+					"category": "Day 9",
+					"name": "Stop 89",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-89",
+					"category": "Day 9",
+					"name": "Stop 90",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-90",
+					"category": "Day 10",
+					"name": "Stop 91",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-91",
+					"category": "Day 10",
+					"name": "Stop 92",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-92",
+					"category": "Day 10",
+					"name": "Stop 93",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-93",
+					"category": "Day 10",
+					"name": "Stop 94",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-94",
+					"category": "Day 10",
+					"name": "Stop 95",
+					"price": "£15",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "per day",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-95",
+					"category": "Day 10",
+					"name": "Stop 96",
+					"price": "£20",
+					"description": "From noon, if the room is ready.",
+					"tags": "",
+					"priceNote": "per stay",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-96",
+					"category": "Day 10",
+					"name": "Stop 97",
+					"price": "From £24",
+					"description": "Two hours with a local guide, ending at the village market.",
+					"tags": "2 hours, Small group",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-97",
+					"category": "Day 10",
+					"name": "Stop 98",
+					"price": "From £55",
+					"description": "Try the wheel in a working studio, with tea and cake.",
+					"tags": "Half day, Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-98",
+					"category": "Day 10",
+					"name": "Stop 99",
+					"price": "£32",
+					"description": "Bread, cheese, fruit and a bottle of something cold, packed for the riverbank.",
+					"tags": "Vegetarian option",
+					"priceNote": "for two",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "extra-99",
+					"category": "Day 10",
+					"name": "Stop 100",
+					"price": "£45",
+					"description": "Three courses from the kitchen garden, served at seven.",
+					"tags": "Booking needed",
+					"priceNote": "per person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"blank": {
+		"props": {
+			"items": [],
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"one-column-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Extras",
+					"name": "Bike hire",
+					"price": "£15 a day",
+					"description": "A town bike with a basket and a lock.",
+					"tags": "",
+					"priceNote": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showIndex": true
+		},
+		"variants": {
+			"layout": "columns"
 		}
 	}
 }

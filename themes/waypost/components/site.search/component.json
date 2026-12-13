@@ -2,7 +2,7 @@
 	"componentId": "site.search",
 	"contractVersion": 1,
 	"name": "Site search",
-	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as links with a passage of each page. Works in the exported website on any static host. Pages set to Hide from site search are never listed.",
+	"description": "A search box for the pages on this site. Offer common searches, then show matching titles with an optional passage from each page. Pages hidden from search stay out of the results.",
 	"category": "content",
 	"tags": [
 		"search",
@@ -14,7 +14,10 @@
 		"portfolio",
 		"projects",
 		"directory",
-		"pages"
+		"pages",
+		"directions",
+		"help",
+		"suggestions"
 	],
 	"icon": "search",
 	"properties": {
@@ -22,7 +25,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
@@ -66,7 +70,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Find a page by its title, or by words you remember from it.",
+			"default": "Look for a page by name or search for a few words from it.",
 			"multiline": true,
 			"group": "Text"
 		},
@@ -75,27 +79,70 @@
 			"label": "Search box label",
 			"default": "",
 			"description": "Empty: the search box label of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 100
 		},
 		"placeholder": {
 			"type": "string",
 			"label": "Placeholder",
 			"default": "",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 96
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
 			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 48
 		},
 		"clearLabel": {
 			"type": "string",
 			"label": "Clear button name",
 			"default": "",
 			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 72
+		},
+		"suggestions": {
+			"type": "list",
+			"label": "Suggested searches",
+			"itemLabel": "Search",
+			"group": "Search box",
+			"description": "Offer up to six words or phrases that visitors can search for in one click.",
+			"fields": {
+				"terms": {
+					"type": "string",
+					"label": "Words to find",
+					"default": "",
+					"maxLength": 72
+				}
+			},
+			"max": 6,
+			"default": [],
+			"titleField": "terms"
+		},
+		"showExcerpts": {
+			"type": "boolean",
+			"label": "Show a passage from each page",
+			"default": true,
+			"group": "Results"
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the results",
+			"default": false,
+			"group": "Results",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rail"
+					},
+					"value": true
+				}
+			]
 		},
 		"emptyMessage": {
 			"type": "string",
@@ -166,12 +213,26 @@
 				"minHeight"
 			]
 		},
-		"container": {
-			"nodeId": "container",
+		"wrap": {
+			"nodeId": "wrap",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap",
+				"maxWidth"
 			]
 		},
 		"eyebrow": {
@@ -232,6 +293,15 @@
 				"minHeight"
 			]
 		},
+		"suggestion": {
+			"nodeId": "suggestion",
+			"label": "Suggested search",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "suggestions"
+		},
 		"submit": {
 			"nodeId": "submit",
 			"label": "Search button",
@@ -259,7 +329,18 @@
 			"label": "Result link",
 			"styleControls": [
 				"paddingBlock",
-				"minHeight"
+				"minHeight",
+				"textStyle",
+				"color"
+			]
+		},
+		"excerpt": {
+			"nodeId": "excerpt",
+			"label": "Matching words",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -270,13 +351,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "stack",
+			"options": {
+				"stack": {
+					"label": "Heading above"
+				},
+				"rail": {
+					"label": "Heading beside the search"
 				}
 			}
 		}

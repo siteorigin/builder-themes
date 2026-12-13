@@ -37,10 +37,14 @@
 		}
 	},
 	"muted": {
-		"variants": { "tone": "muted" }
+		"variants": {
+			"tone": "muted"
+		}
 	},
 	"inverse": {
-		"variants": { "tone": "inverse" }
+		"variants": {
+			"tone": "inverse"
+		}
 	},
 	"all-handles": {
 		"props": {
@@ -74,5 +78,169 @@
 				}
 			}
 		}
+	},
+	"suggested": {
+		"props": {
+			"eyebrow": "Visitor guide",
+			"heading": "Find your way around",
+			"lead": "Search for a room or check a detail before you set off.",
+			"placeholder": "What are you looking for?",
+			"suggestions": [
+				{
+					"id": "w0",
+					"terms": "Rooms"
+				},
+				{
+					"id": "w1",
+					"terms": "Dogs"
+				},
+				{
+					"id": "w2",
+					"terms": "Breakfast"
+				}
+			]
+		}
+	},
+	"rail": {
+		"props": {
+			"eyebrow": "Visitor guide",
+			"heading": "Find your way around",
+			"lead": "Search for a room or check a detail before you set off.",
+			"placeholder": "What are you looking for?",
+			"suggestions": [
+				{
+					"id": "w0",
+					"terms": "Rooms"
+				},
+				{
+					"id": "w1",
+					"terms": "Dogs"
+				},
+				{
+					"id": "w2",
+					"terms": "Breakfast"
+				}
+			]
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		}
+	},
+	"rail-without-heading": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"suggestions": []
+		},
+		"variants": {
+			"layout": "rail"
+		}
+	},
+	"long-terms": {
+		"props": {
+			"eyebrow": "A longer label that runs on past a few words",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"label": "A longer label for the search box that names what the visitor can type into it",
+			"placeholder": "A longer placeholder that may not fit the box on a phone",
+			"buttonLabel": "A longer button label",
+			"showNumbers": true,
+			"showExcerpts": false,
+			"suggestions": [
+				{
+					"id": "w0",
+					"terms": "Breaks"
+				},
+				{
+					"id": "w1",
+					"terms": "Spring"
+				},
+				{
+					"id": "w2",
+					"terms": "WhereToLeaveYourLuggageWhenYouArriveEarly"
+				},
+				{
+					"id": "w3",
+					"terms": "Travel by train"
+				},
+				{
+					"id": "w4",
+					"terms": "Bus times and directions from the station"
+				},
+				{
+					"id": "w5",
+					"terms": "Breakfast"
+				}
+			]
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "muted"
+		}
+	},
+	"whitespace": {
+		"props": {
+			"heading": " ",
+			"lead": " ",
+			"label": " ",
+			"buttonLabel": " ",
+			"clearLabel": " ",
+			"suggestions": [
+				{
+					"id": "w0",
+					"terms": "   "
+				},
+				{
+					"id": "w1",
+					"terms": "Dogs"
+				},
+				{
+					"id": "w2",
+					"terms": ""
+				}
+			]
+		}
+	},
+	"one-query": {
+		"props": {
+			"heading": "Search the guide",
+			"lead": "",
+			"suggestions": [
+				{
+					"id": "w0",
+					"terms": "The walled garden"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "ابحث في الدليل",
+			"lead": "اعثر على غرفة أو تحقّق من موعد الوصول.",
+			"label": "بحث",
+			"placeholder": "كلمة أو عبارة",
+			"buttonLabel": "ابحث",
+			"clearLabel": "مسح البحث",
+			"suggestions": [
+				{
+					"id": "w0",
+					"terms": "الغرف"
+				},
+				{
+					"id": "w1",
+					"terms": "الإفطار"
+				},
+				{
+					"id": "w2",
+					"terms": "الحديقة"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "rail"
+		},
+		"lang": "ar"
 	}
 }

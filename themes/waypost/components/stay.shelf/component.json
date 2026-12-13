@@ -2,7 +2,7 @@
 	"componentId": "stay.shelf",
 	"contractVersion": 1,
 	"name": "What to bring",
-	"description": "The one thing guests must remember to pack, set large beside a cut-out picture of it, over a shelf of everything that is already there. The shelf runs the whole width of the window, and on a phone it is put up in two halves, one over the other. For a holiday cottage, a hut, a boat or a campsite.",
+	"description": "One instruction beside a drawing of what to pack, over a shelf of everything already there. Very wide shelves split into two rows on phones. For a holiday cottage, a hut, a boat or a campsite.",
 	"category": "content",
 	"tags": [
 		"stay",
@@ -78,14 +78,51 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A very wide picture, about ten times as wide as it is tall, cut out on a transparent ground and running to both of its ends. Leave a gap at its middle: a phone shows it in two halves."
+			"description": "A wide picture on a transparent ground. Leave a gap in the middle if you want to show the two halves on separate rows."
+		},
+		"phoneShelf": {
+			"type": "enum",
+			"label": "Shelf on phones",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Split very wide pictures"
+				},
+				{
+					"value": "whole",
+					"label": "One row"
+				},
+				{
+					"value": "split",
+					"label": "Two rows"
+				}
+			],
+			"description": "By default a phone divides pictures at least five times as wide as they are tall. Keep one row for a photograph or drawing with detail in the middle."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"maxLength": 80,
+			"group": "Actions"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
 		}
 	},
 	"copyFields": [
 		"heading",
 		"lead",
 		"image",
-		"shelf"
+		"shelf",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -120,6 +157,20 @@
 							},
 							"when": {
 								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
 							}
 						}
 					]
@@ -156,6 +207,10 @@
 					"default": 6,
 					"presets": [
 						{
+							"label": "Wide picture",
+							"value": 5
+						},
+						{
 							"value": 6,
 							"label": "Equal"
 						},
@@ -172,6 +227,19 @@
 			"label": "Words",
 			"styleControls": [
 				"rowGap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"radius"
 			]
 		},
 		"heading": {
@@ -231,5 +299,111 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {}
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"shelf",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"shelf__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"shelf__words"
+						],
+						"part": "words",
+						"children": [
+							{
+								"tag": "h1",
+								"classes": [
+									"shelf__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"shelf__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

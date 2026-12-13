@@ -24,11 +24,18 @@
 		priceNote = '',
 		actionLabel = '',
 		actionLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
 		note = '',
 		image = { src: null, alt: '' },
 		body = [],
 		items = [],
+		variant_layout = 'walk',
+		openPhotos = true,
+		fitPhotos = false,
+		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_eager = false,
 		so_o = undefined,
 		so_oi = undefined,
@@ -39,8 +46,12 @@
 	const uid = $props.id();
 	// A site without sample media can still have rows here. Only actual pictures claim space.
 	const rooms = $derived((images ?? []).filter((item) => has(item.image)));
+	const walkThrough = $derived(variant_layout !== 'gallery');
+	const galleryStart = $derived(walkThrough ? 2 : 0);
 	const factList = $derived((facts ?? []).filter((fact) => has(fact.label) && has(fact.value)));
-	const action = $derived(has(actionLabel) && has(actionLink));
+	const primary = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const secondary = $derived(has(secondaryLabel) && (has(secondaryLink) || so_editing));
+	const action = $derived(primary || secondary);
 	const title = $derived(has(heading) || has(location) || has(price) || has(status));
 	const summary = $derived(has(lead) || factList.length > 0 || action);
 	const groupOf = (item) => item.group?.trim() || '';
@@ -51,12 +62,13 @@
 	const groupHeading = $derived(has(heading) ? `h${Math.min(6, Number(headingLevel.slice(1)) + 1)}` : headingLevel);
 
 	// The status marks used on the listing cards, including a status the owner sets explicitly.
+	const CLOSED = /^(?:(?:sold|withdrawn|fully booked|unavailable|not available|no availability)\b|let$)/i;
+	const PENDING = /^(?:(?:under offer|sold subject to contract|sold stc|sstc|let agreed)\b|(?:reserved|pending)$)/i;
+	const OPEN = /^(available|for sale|to let)$/i;
 	const availability = $derived.by(() => {
-		if (statusKind !== 'auto') return statusKind;
+		if (['open', 'pending', 'closed', 'stage'].includes(statusKind)) return statusKind;
 		const words = String(status ?? '').trim();
-		if (/^(under offer|sold subject to contract|sold stc|sstc|let agreed|reserved)\b/i.test(words)) return 'pending';
-		if (/^(sold|withdrawn|fully booked|unavailable|not available|no availability|let$)\b/i.test(words)) return 'closed';
-		return /^(available|for sale|to let)$/i.test(words) ? 'open' : 'stage';
+		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	});
 </script>
 
@@ -65,20 +77,22 @@
 	{#each images ?? [] as item (item.id)}
 		{@const place = rooms.indexOf(item)}
 		{#if place >= from && place < to}
-			<figure class="house__figure">
-				<SoAction mode="image" image={item.image} group={[uid, 'rooms']}>
-					<SoImage image={item.image} {sizes} class={['house__photo', so_o?.photo, so_oi?.[item.id]?.photo]} />
-				</SoAction>
-				{#if has(item.caption)}
-					<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['house__caption', so_o?.caption]}>{item.caption}</figcaption>
-				{/if}
-			</figure>
+			<SoAction mode={openPhotos ? 'image' : 'none'} image={item.image} group={[uid, 'rooms']}>
+				<figure class="house__figure">
+					<div class="house__frame">
+						<SoImage image={item.image} eager={place === 0 && !has(image) && so_eager} {sizes} class={['house__photo', so_o?.photo]} />
+					</div>
+					{#if has(item.caption)}
+						<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['house__caption', so_o?.caption]}>{item.caption}</figcaption>
+					{/if}
+				</figure>
+			</SoAction>
 		{/if}
 	{/each}
 {/snippet}
 
-{#if title || summary || has(image) || rooms.length || account}
-	<section class={['house', 'so-section', 'house--tone-default', so_o?.root, className]} id={so_id}>
+{#if title || summary || has(image) || rooms.length || account || so_editing}
+	<section class={['house', 'so-section', `house--tone-${variant_tone}`, fitPhotos && 'house--fit', so_o?.root, className]} id={so_id}>
 		{#if title}
 			<div class={['house__title', long && 'house__title--long', so_o?.title]}>
 				{#if has(heading)}
@@ -99,8 +113,10 @@
 			<div class={['house__opening', so_o?.opening]}>
 				{#if has(image)}
 					<div class={['house__view', so_o?.view]}>
-						<SoAction mode="image" {image} group={[uid, 'rooms']}>
-							<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 780px, (min-width: 900px) 62vw, 100vw" class={['house__outside', so_o?.image]} />
+						<SoAction mode={openPhotos ? 'image' : 'none'} {image} group={[uid, 'rooms']}>
+							<div class="house__frame">
+								<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 780px, (min-width: 900px) 62vw, 100vw" class={['house__outside', so_o?.image]} />
+							</div>
 						</SoAction>
 					</div>
 				{/if}
@@ -121,7 +137,14 @@
 						{/if}
 						{#if action}
 							<div class="house__ask">
-								<SoLink link={actionLink} appearance="primary" class={['house__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+								<div class="house__actions">
+									{#if primary}
+										<SoLink link={actionLink} appearance="primary" class={['house__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
+									{/if}
+									{#if secondary}
+										<SoLink link={secondaryLink} appearance={primary ? 'secondary' : 'primary'} class={['house__action', so_o?.secondaryAction]} data-so-text={so_text?.('secondaryLabel')}>{secondaryLabel}</SoLink>
+									{/if}
+								</div>
 								{#if has(note)}<p class={['house__note', so_o?.note]} data-so-text={so_text?.('note')}>{note}</p>{/if}
 							</div>
 						{/if}
@@ -130,11 +153,11 @@
 			</div>
 		{/if}
 
-		{#if rooms.length}
+		{#if walkThrough && rooms.length}
 			<div class="house__inside">{@render walk(0, 1, '(min-width: 600px) 100vw, 135vw')}</div>
 		{/if}
 
-		{#if account || rooms.length > 1}
+		{#if account || (walkThrough && rooms.length > 1)}
 			<div class={['house__details', so_o?.details]}>
 				<div class={['house__detail-layout', so_o?.detailLayout]}>
 					{#if account}
@@ -149,7 +172,7 @@
 												{#each items as item (item.id)}
 													{#if has(item.title) && groupOf(item) === name}
 														<li>
-															<p class={['house__item', so_o?.itemTitle, so_oi?.[item.id]?.itemTitle]} data-so-text={so_text?.('items.title', item.id)}>{item.title}</p>
+															<p class={['house__item', so_o?.itemTitle]} data-so-text={so_text?.('items.title', item.id)}>{item.title}</p>
 															{#if has(item.description)}<p class={['house__description', so_o?.description]} data-so-text={so_text?.('items.description', item.id)}>{item.description}</p>{/if}
 														</li>
 													{/if}
@@ -161,17 +184,19 @@
 							{/if}
 						</div>
 					{/if}
-					{#if rooms.length > 1}
+					{#if walkThrough && rooms.length > 1}
 						<div class={['house__second', so_o?.secondView]}>{@render walk(1, 2, '(min-width: 1280px) 780px, (min-width: 900px) 62vw, 85vw')}</div>
 					{/if}
 				</div>
 			</div>
 		{/if}
 
-		{#if rooms.length > 2}
-			<div class={['house__gallery', so_o?.gallery]}>{@render walk(2, rooms.length, '(min-width: 1280px) 580px, (min-width: 600px) 47vw, 100vw')}</div>
+		{#if rooms.length > galleryStart}
+			<div class={['house__gallery', so_o?.gallery]}>{@render walk(galleryStart, rooms.length, 'auto, 100vw')}</div>
 		{/if}
 	</section>
+{:else if so_id}
+	<span id={so_id}></span>
 {/if}
 
 <style>
@@ -184,6 +209,14 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		overflow-wrap: anywhere;
+	}
+	.house:where(.house--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.house:where(.house--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--house-muted: var(--so-color-on-inverse);
 	}
 	:is(.house__title, .house__opening, .house__details, .house__gallery) {
 		inline-size: calc(100% - 2 * var(--so-container-gutter));
@@ -214,6 +247,9 @@
 		color: var(--so-color-brand);
 		text-wrap: balance;
 	}
+	:where(.house--tone-inverse) .house__price {
+		color: var(--so-color-accent);
+	}
 	.house__terms {
 		display: flex;
 		flex-wrap: wrap;
@@ -226,7 +262,7 @@
 		font-weight: var(--so-text-body-weight);
 		line-height: var(--so-text-body-line-height);
 		letter-spacing: var(--so-text-body-tracking);
-		color: var(--so-color-muted);
+		color: var(--house-muted, var(--so-color-muted));
 	}
 	:is(.house__basis, .house__note, .house__description) {
 		font-size: var(--so-text-small-size);
@@ -254,11 +290,12 @@
 		background: linear-gradient(currentColor 50%, transparent 50%);
 	}
 	.house__status:where(.house__status--closed) {
-		color: var(--so-color-muted);
+		color: var(--house-muted, var(--so-color-muted));
 	}
 
 	/* The outside and what a buyer decides by. */
 	.house__opening {
+		container-type: inline-size;
 		--house-split: 8;
 		display: flex;
 		flex-direction: column;
@@ -292,9 +329,10 @@
 	}
 	/* The facts read as lines of a sentence: the label, then its value on one edge. */
 	.house__facts {
+		container-type: inline-size;
 		display: grid;
 		grid-template-columns: fit-content(50%) minmax(0, 1fr);
-		gap: var(--so-space-2xs) var(--so-space-lg);
+		gap: var(--so-space-xs) var(--so-space-lg);
 	}
 	.house__fact {
 		display: grid;
@@ -302,11 +340,17 @@
 		grid-template-columns: subgrid;
 		align-items: baseline;
 	}
+	@container (max-width: 13rem) {
+		.house__fact {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
 	.house__value {
 		font-variant-numeric: tabular-nums;
 	}
 	.house__ask {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		justify-items: start;
 		gap: var(--so-space-xs);
 	}
@@ -316,7 +360,7 @@
 		.house {
 			padding-block-start: var(--so-space-lg);
 		}
-		.house__title {
+		.house__title:where(:not(:last-child)) {
 			margin-block-end: calc(var(--so-space-md) - var(--so-space-xl));
 		}
 		.house__opening,
@@ -342,7 +386,7 @@
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
-		color: var(--so-color-muted);
+		color: var(--house-muted, var(--so-color-muted));
 	}
 	.house__caption:where(.house__inside *) {
 		inline-size: calc(100% - 2 * var(--so-container-gutter));
@@ -354,7 +398,7 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
-		color: var(--so-color-text);
+		color: inherit;
 		text-wrap: balance;
 	}
 
@@ -391,7 +435,7 @@
 		gap: var(--so-space-lg);
 	}
 	.house__group {
-		margin-block-end: var(--so-space-sm);
+		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		font-weight: var(--so-text-h3-weight);
@@ -400,7 +444,7 @@
 	}
 	.house__list {
 		display: grid;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -417,13 +461,16 @@
 			column-gap: var(--so-space-xl);
 			align-items: baseline;
 		}
-		.house__price:where(:not(.house__title--long *)),
-		.house__terms {
+		.house__price:where(.house__title:not(.house__title--long) .house__heading + *),
+		.house__terms:where(.house__title:not(.house__title--long):has(.house__heading) *) {
+			grid-column: 2;
 			justify-content: flex-end;
 			text-align: end;
 		}
-		.house__price:where(.house__title--long *),
-		.house__heading:where(:last-child, :has(+ .house__location), .house__title--long *) {
+		.house__title:where(.house__title--long, :not(:has(.house__heading)), :not(:has(.house__price, .house__terms))) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.house__location:where(:last-child) {
 			grid-column: 1 / -1;
 		}
 		:where(.house__inside) :global(.house__photo) {
@@ -432,32 +479,36 @@
 	}
 	@media (min-width: 600px) and (max-width: 899px) {
 		/* Under the picture: the opening words and the request on one side, the facts on the other. */
-		.house__summary:where(:has(.house__facts):has(.house__lead)) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			grid-template-rows: auto 1fr;
-			column-gap: var(--so-space-xl);
-		}
-		.house__facts:where(.house__lead-cell + *) {
-			grid-row: 1 / span 2;
-			grid-column: 2;
-			align-content: start;
+		@container (min-width: 33rem) {
+			.house__summary:where(:has(.house__facts):has(.house__lead)) {
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+				grid-template-rows: auto 1fr;
+				column-gap: var(--so-space-xl);
+			}
+			.house__facts:where(.house__lead-cell + *) {
+				grid-row: 1 / span 2;
+				grid-column: 2;
+				align-content: start;
+			}
 		}
 	}
 	@media (min-width: 900px) {
 		.house {
 			gap: var(--so-space-2xl);
 		}
-		.house__title {
+		.house__title:where(:not(:last-child)) {
 			margin-block-end: calc(var(--so-space-lg) - var(--so-space-2xl));
 		}
 		.house__opening {
 			flex-direction: row;
+			align-items: end;
 			gap: var(--so-space-xl);
 		}
 		.house__view {
 			flex: var(--house-split) 1 0;
 		}
 		.house__summary {
+			min-inline-size: min(16rem, 44%);
 			flex: calc(12 - var(--house-split)) 1 0;
 		}
 		/* With no picture of the outside, the opening words take its place and the facts stand beside them. */
@@ -492,5 +543,21 @@
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 			gap: var(--so-space-2xl);
 		}
+	}
+	.house__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-xs);
+		max-inline-size: 100%;
+	}
+	.house__frame {
+		overflow: clip;
+	}
+	:where(.house--fit) :global(.house__photo),
+	:where(.house--fit) :global(.house__outside) {
+		aspect-ratio: auto;
+		max-block-size: 60rem;
+		object-fit: contain;
 	}
 </style>

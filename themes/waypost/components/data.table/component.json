@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A ruled specification table for comparing rooms, units, tours or times: the first column names each row in the display face, figures line up in tabular numerals, and a wide table scrolls sideways inside its own region with the row names held in view. The intro sits in a rail beside it from desktop up.",
+	"description": "Compare rooms, tours, homes or times in a ruled table. Name each group of rows, align figures and link to individual pages. Put a short introduction beside the table or give the table the full width. The first column can stay in view on smaller screens.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -68,9 +68,10 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "Rooms at Alder House. Rates are illustrative.",
+			"default": "Room sizes and example rates for two guests",
 			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Table"
 		},
 		"table": {
 			"type": "table",
@@ -128,7 +129,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "165"
+									"text": "£165"
 								}
 							]
 						}
@@ -158,7 +159,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "245"
+									"text": "£245"
 								}
 							]
 						}
@@ -188,7 +189,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "145"
+									"text": "£145"
 								}
 							]
 						}
@@ -218,7 +219,7 @@
 							],
 							"col_rate": [
 								{
-									"text": "135"
+									"text": "£135"
 								}
 							]
 						}
@@ -226,13 +227,23 @@
 				]
 			},
 			"sampleDefault": true,
-			"description": "Rooms, units, tours or times down the side and their facts across. Mark a column as figures to align it at the end."
+			"description": "Rooms, units, tours or times down the side and their facts across. Mark a column as figures to align it at the end.",
+			"group": "Table"
 		},
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
 			"default": true,
-			"description": "Reads the first column as the name of each row, which keeps it in view while a wide table scrolls. Leave it on when the first column names the row."
+			"description": "Reads the first column as the name of each row, which keeps it in view while a wide table scrolls. Leave it on when the first column names the row.",
+			"group": "Table"
+		},
+		"note": {
+			"type": "string",
+			"label": "Footnote",
+			"default": "",
+			"multiline": true,
+			"description": "For an exception, the date these figures apply from or the basis for a price.",
+			"group": "Table"
 		}
 	},
 	"parts": {
@@ -247,13 +258,50 @@
 				"minHeight"
 			]
 		},
-		"container": {
-			"nodeId": "container",
+		"wrap": {
+			"nodeId": "wrap",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"rowGap"
+				"maxWidth"
 			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--data-table-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "Number of columns for the introduction when it sits beside the table.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"label": "Narrow introduction",
+							"value": 3
+						},
+						{
+							"label": "One third",
+							"value": 4
+						},
+						{
+							"label": "Equal",
+							"value": 6
+						}
+					]
+				}
+			}
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Introduction column",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -261,6 +309,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -281,9 +337,33 @@
 				"maxWidth"
 			]
 		},
+		"sheet": {
+			"nodeId": "sheet",
+			"label": "Table and footnote",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Footnote",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"columnHead": {
 			"nodeId": "columnHead",
 			"label": "Column heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Row group heading",
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
@@ -307,19 +387,48 @@
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Introduction beside the table"
+				},
+				"above": {
+					"label": "Introduction above the table"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"density": {
+			"label": "Density",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				},
+				"roomy": {
+					"label": "Spacious"
 				}
 			}
 		}
@@ -383,7 +492,7 @@
 								],
 								"col_rate": [
 									{
-										"text": "165"
+										"text": "£165"
 									}
 								]
 							}
@@ -413,7 +522,7 @@
 								],
 								"col_rate": [
 									{
-										"text": "245"
+										"text": "£245"
 									}
 								]
 							}
@@ -443,7 +552,7 @@
 								],
 								"col_rate": [
 									{
-										"text": "145"
+										"text": "£145"
 									}
 								]
 							}
@@ -473,7 +582,7 @@
 								],
 								"col_rate": [
 									{
-										"text": "135"
+										"text": "£135"
 									}
 								]
 							}
@@ -671,6 +780,20 @@
 					]
 				}
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and table",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"rail",
+				"sheet"
+			],
+			"of": 12,
+			"sizing": "tracks"
 		}
 	]
 }

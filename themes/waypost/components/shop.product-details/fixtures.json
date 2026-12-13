@@ -104,5 +104,201 @@
 				}
 			}
 		}
+	},
+	"portrait": {
+		"props": {
+			"shape": "portrait",
+			"fitPictures": false,
+			"showVendor": true,
+			"optionStyle": "swatches",
+			"thumbs": "beside"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"wide": {
+		"props": {
+			"shape": "landscape",
+			"buttonLabel": "AddToMyBasketForCollectionAtTheHouse",
+			"showVendor": true,
+			"showCompareAt": false,
+			"quantityLabel": "Sets of four"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		}
+	},
+	"blocks-empty": {
+		"variants": {
+			"content": "blocks"
+		}
+	},
+	"gallery-empty": {
+		"variants": {
+			"content": "own-gallery"
+		}
+	},
+	"blocks-buttons": {
+		"variants": {
+			"content": "blocks",
+			"tone": "inverse"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"props": {
+						"shape": "portrait"
+					},
+					"variants": {
+						"thumbnails": "beside"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"note": "Set of four"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "buttons"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"note": "Collect from the front desk.",
+						"buttonLabel": "Add to basket"
+					}
+				}
+			]
+		}
+	},
+	"blocks-swatches": {
+		"variants": {
+			"content": "blocks",
+			"tone": "muted"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"props": {
+						"shape": "portrait"
+					},
+					"variants": {
+						"thumbnails": "beside"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"note": "Set of four"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "swatches"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"note": "Collect from the front desk.",
+						"buttonLabel": "Add to basket"
+					}
+				}
+			]
+		}
+	},
+	"blocks-rtl": {
+		"variants": {
+			"content": "blocks",
+			"tone": "inverse"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"props": {
+						"shape": "portrait"
+					},
+					"variants": {
+						"thumbnails": "beside"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"note": "Set of four"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "dropdowns"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"note": "Collect from the front desk.",
+						"buttonLabel": "Add to basket"
+					}
+				}
+			]
+		},
+		"lang": "ar"
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"buttonLabel": "أضف إلى السلة",
+			"quantityLabel": "الكمية",
+			"optionStyle": "swatches",
+			"thumbs": "beside"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"galleryShare-min": {
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 4
+				}
+			}
+		},
+		"props": {
+			"thumbs": "beside",
+			"buttonLabel": "Add to my basket",
+			"optionStyle": "dropdowns"
+		}
+	},
+	"galleryShare-max": {
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 8
+				}
+			}
+		},
+		"props": {
+			"thumbs": "beside",
+			"buttonLabel": "Add to my basket",
+			"optionStyle": "dropdowns"
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "block.feature",
 	"contractVersion": 1,
 	"name": "Feature card",
-	"description": "One card with an icon or a picture, a title with an optional badge, a short description and an optional link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "Introduce a room or amenity with a photograph or icon, a short label and a link. Set the picture above or beside the description.",
 	"category": "content",
 	"tags": [
 		"feature",
@@ -20,7 +20,8 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "door-open"
+			"default": "door-open",
+			"description": "Shown when the card has no picture."
 		},
 		"image": {
 			"type": "image",
@@ -29,6 +30,12 @@
 				"assetId": null,
 				"alt": ""
 			}
+		},
+		"showWhole": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"default": false,
+			"description": "Keep all four edges of a plan or illustration visible."
 		},
 		"title": {
 			"type": "string",
@@ -72,19 +79,21 @@
 			"type": "string",
 			"label": "Badge",
 			"default": "Step-free",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 58
 		},
 		"description": {
 			"type": "string",
 			"label": "Description",
-			"default": "The Garden Room opens onto the walled garden, level from the car park to the bed.",
+			"default": "Follow the level path from the car park to the terrace. The room has its own door onto the garden.",
 			"multiline": true,
 			"sampleDefault": true
 		},
 		"linkLabel": {
 			"type": "string",
 			"label": "Link label",
-			"default": ""
+			"default": "",
+			"maxLength": 80
 		},
 		"link": {
 			"type": "link",
@@ -244,7 +253,18 @@
 		},
 		"link": {
 			"nodeId": "link",
-			"label": "Link"
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Text",
+			"styleControls": [
+				"gap"
+			]
 		}
 	},
 	"variantAxes": {
@@ -261,9 +281,35 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"plain": {
+					"label": "On the surrounding background"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "above",
+			"options": {
+				"above": {
+					"label": "Picture above"
+				},
+				"beside": {
+					"label": "Picture beside"
 				}
 			}
 		}
 	},
-	"insertAs": "element"
+	"insertAs": "element",
+	"shownWhen": {
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }
