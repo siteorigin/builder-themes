@@ -163,6 +163,10 @@
 		--callout-quiet: color-mix(in srgb, currentColor 90%, transparent);
 		--callout-rule: color-mix(in srgb, currentColor 34%, transparent);
 		--so-surface-ink: var(--so-color-on-brand);
+		--so-surface-ink-text: var(--so-color-brand-strong);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 		--so-eyebrow-mark: var(--so-color-brand-mark, currentColor);
 	}
 	.callout__line {
