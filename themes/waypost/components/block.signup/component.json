@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
@@ -66,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A monthly letter about the garden, the kitchen and the dates of the house walks.",
+			"default": "A monthly note on the garden, the kitchen and walks from the door.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -199,6 +200,14 @@
 			"max": 12,
 			"titleField": "label"
 		},
+		"formLabel": {
+			"type": "string",
+			"label": "Accessible form name",
+			"default": "",
+			"group": "Text",
+			"maxLength": 100,
+			"description": "Names the form when it has no heading. Otherwise the button label is used."
+		},
 		"provider": {
 			"type": "enum",
 			"label": "Form service",
@@ -206,7 +215,7 @@
 			"options": [
 				{
 					"value": "endpoint",
-					"label": "Form endpoint (Formspree, Basin, Getform…)"
+					"label": "HTTPS endpoint (Formspree, Basin…)"
 				},
 				{
 					"value": "web3forms",
@@ -224,14 +233,32 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -246,14 +273,24 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "Sign up",
 			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 48
 		},
 		"successMessage": {
 			"type": "string",
@@ -274,10 +311,20 @@
 		"privacyNotice": {
 			"type": "richtext",
 			"label": "Privacy notice",
-			"default": [],
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your email address to send you these letters."
+						}
+					]
+				}
+			],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
-			"group": "Messages"
+			"description": "Say what happens to the answers and link to your policy if you have one. Review these words with your form service before publishing.",
+			"group": "Messages",
+			"sampleDefault": true
 		},
 		"redirect": {
 			"type": "link",
@@ -391,6 +438,15 @@
 			"styleControls": [
 				"rowGap"
 			]
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"color",
+				"fontSize",
+				"lineHeight"
+			]
 		}
 	},
 	"variantAxes": {
@@ -407,6 +463,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "stack",
+			"options": {
+				"stack": {
+					"label": "Stacked"
+				},
+				"beside": {
+					"label": "Heading beside form"
 				}
 			}
 		}

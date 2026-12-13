@@ -21,9 +21,10 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Alder House",
+			"default": "Get in touch",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 60
 		},
 		"heading": {
 			"type": "string",
@@ -67,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us when you would like to stay and who is travelling. This sends an enquiry, not a booking: we reply to say what is available and agree the details with you.",
+			"default": "Tell us what you have in mind and the best way to reach you. We will reply to agree the details.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -77,7 +78,16 @@
 			"label": "Routes label",
 			"default": "",
 			"description": "The small label over the direct ways to reach the place. Shown in every layout except Heading beside the form.",
-			"group": "Reach us"
+			"group": "Reach us",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				}
+			]
 		},
 		"routes": {
 			"type": "list",
@@ -113,14 +123,32 @@
 			"max": 4,
 			"titleField": "label",
 			"group": "Reach us",
-			"description": "A call, an email or an address that works whether or not the form is connected. Shown in every layout except Heading beside the form."
+			"description": "A call, an email or an address that works whether or not the form is connected. Shown in every layout except Heading beside the form.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				}
+			]
 		},
 		"nextHeading": {
 			"type": "string",
 			"label": "Next steps label",
 			"default": "",
 			"description": "The small label over what happens after the form is sent. Shown in every layout except Heading beside the form.",
-			"group": "Reach us"
+			"group": "Reach us",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				}
+			]
 		},
 		"next": {
 			"type": "list",
@@ -143,21 +171,40 @@
 			"max": 4,
 			"titleField": "title",
 			"group": "Reach us",
-			"description": "A few numbered lines on what follows the enquiry. Shown in every layout except Heading beside the form."
+			"description": "A few numbered lines on what follows the enquiry. Shown in every layout except Heading beside the form.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				}
+			]
 		},
 		"optionalLabel": {
 			"type": "string",
-			"label": "Optional word",
-			"default": "",
-			"description": "The word shown after the label of a question that need not be answered, as (optional), on every question except a checkbox, a group of choices and a hidden value. Empty: nothing is added.",
-			"group": "Messages"
+			"label": "Optional field label",
+			"default": "optional",
+			"description": "The word in brackets after each optional question. Leave empty to omit it.",
+			"group": "Messages",
+			"maxLength": 28
 		},
 		"setupNote": {
 			"type": "string",
 			"label": "Not connected note",
 			"default": "",
 			"description": "A short line added after the 'not connected' notice at the top of the form panel, such as pointing to the phone and email beside it. Shown in every layout except Heading beside the form.",
-			"group": "Messages"
+			"group": "Messages",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				}
+			]
 		},
 		"formLabel": {
 			"type": "string",
@@ -355,11 +402,18 @@
 					"name": "message",
 					"type": "textarea",
 					"required": true,
-					"placeholder": "Your dates, who is travelling and anything we should know."
+					"placeholder": "How can we help?"
 				}
 			],
 			"max": 12,
 			"titleField": "label"
+		},
+		"pairFields": {
+			"type": "boolean",
+			"label": "Pair short answers",
+			"default": true,
+			"group": "Fields",
+			"description": "Set short answers side by side where the form has room. Turn off for one question per line."
 		},
 		"provider": {
 			"type": "enum",
@@ -368,7 +422,7 @@
 			"options": [
 				{
 					"value": "endpoint",
-					"label": "Form endpoint (Formspree, Basin, Getform…)"
+					"label": "HTTPS endpoint (Formspree, Basin…)"
 				},
 				{
 					"value": "web3forms",
@@ -386,14 +440,32 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					},
+					"effect": "show"
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -408,19 +480,29 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "Send enquiry",
 			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 48
 		},
 		"successMessage": {
 			"type": "string",
 			"label": "Sent message",
-			"default": "Your enquiry has been sent. It is not a booking: we will reply to say what is available and agree the details with you.",
+			"default": "Thank you. We have your enquiry and will reply to agree the details.",
 			"multiline": true,
 			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
 			"group": "Messages",
@@ -429,7 +511,7 @@
 		"errorMessage": {
 			"type": "string",
 			"label": "Error message",
-			"default": "Your enquiry was not sent, so nothing has been requested. Please try again, or telephone reception.",
+			"default": "We could not send your enquiry. Please try again.",
 			"multiline": true,
 			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
 			"group": "Messages",
@@ -438,10 +520,20 @@
 		"privacyNotice": {
 			"type": "richtext",
 			"label": "Privacy notice",
-			"default": [],
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use the details you give us to answer your enquiry."
+						}
+					]
+				}
+			],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
-			"group": "Messages"
+			"description": "Say what happens to the answers and link to your policy if you have one. Review these words with your form service before publishing.",
+			"group": "Messages",
+			"sampleDefault": true
 		},
 		"redirect": {
 			"type": "link",
@@ -747,6 +839,15 @@
 			"nodeId": "leadColumn",
 			"label": "Supporting text column",
 			"styleControls": []
+		},
+		"privacy": {
+			"nodeId": "privacy",
+			"label": "Privacy notice",
+			"styleControls": [
+				"color",
+				"fontSize",
+				"lineHeight"
+			]
 		}
 	},
 	"examples": [
@@ -814,7 +915,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page background"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -830,19 +931,19 @@
 			"default": "ledger",
 			"options": {
 				"ledger": {
-					"label": "Heading beside the form"
+					"label": "Heading beside form"
 				},
 				"desk": {
-					"label": "Enquiry desk: routes, form panel, next steps"
+					"label": "Enquiry desk"
 				},
 				"panel": {
-					"label": "Panel of colour beside the form"
+					"label": "Coloured information panel"
 				},
 				"key": {
-					"label": "Form first, with a column of colour"
+					"label": "Form with a coloured side rail"
 				},
 				"direct": {
-					"label": "Telephone and office first, form below"
+					"label": "Contact details above form"
 				},
 				"sheet": {
 					"label": "Three ruled columns"
