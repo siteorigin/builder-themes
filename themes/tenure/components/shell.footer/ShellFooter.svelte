@@ -625,20 +625,17 @@
 	/* Open book: the pages of links on paper, parted by the fold. */
 	.footer__spread {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		border-radius: var(--so-radius-sm);
 		background-color: var(--footer-paper);
 		color: var(--footer-print);
 	}
 	.footer__column:where(.footer__spread .footer__column) {
-		padding: var(--so-space-xl) var(--so-space-lg);
-	}
-	:where(.footer__spread .footer__column + .footer__column) {
-		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		padding: var(--so-space-lg) var(--so-space-md);
 	}
 	.footer__heading:where(.footer__spread .footer__heading) {
 		margin-block-end: var(--so-space-md);
-		font-size: var(--so-text-h2-size);
+		font-size: var(--so-text-h3-size);
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 	}
@@ -649,26 +646,29 @@
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
 	}
-	@media (min-width: 768px) {
-		.footer__spread {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+	/* The fold: a soft shade on each side of one line. */
+	:where(.footer__spread .footer__column:nth-child(odd):not(:last-child)) {
+		border-inline-end: 1px solid color-mix(in srgb, currentColor 26%, transparent);
+		background-image: linear-gradient(to left, color-mix(in srgb, currentColor 12%, transparent), transparent 3rem);
+	}
+	:where(.footer__spread .footer__column:nth-child(even)) {
+		background-image: linear-gradient(to right, color-mix(in srgb, currentColor 9%, transparent), transparent 3rem);
+	}
+	.footer__column:where(.footer__spread .footer__column:last-child:nth-child(odd)) {
+		grid-column: 1 / -1;
+	}
+	@media (max-width: 767.98px) {
+		:where(.footer__spread .footer__page:first-child) :global(.footer__link) {
+			font-size: var(--so-text-lead-size);
+			line-height: 1.2;
 		}
+	}
+	@media (min-width: 768px) {
 		.footer__column:where(.footer__spread .footer__column) {
 			padding: var(--so-space-2xl);
 		}
-		:where(.footer__spread .footer__column + .footer__column) {
-			border-block-start: 0;
-		}
-		/* The fold: a soft shade on each side of one line. */
-		:where(.footer__spread .footer__column:nth-child(odd):not(:last-child)) {
-			border-inline-end: 1px solid color-mix(in srgb, currentColor 26%, transparent);
-			background-image: linear-gradient(to left, color-mix(in srgb, currentColor 12%, transparent), transparent 3rem);
-		}
-		:where(.footer__spread .footer__column:nth-child(even)) {
-			background-image: linear-gradient(to right, color-mix(in srgb, currentColor 9%, transparent), transparent 3rem);
-		}
-		.footer__column:where(.footer__spread .footer__column:last-child:nth-child(odd)) {
-			grid-column: 1 / -1;
+		.footer__heading:where(.footer__spread .footer__heading) {
+			font-size: var(--so-text-h2-size);
 		}
 	}
 

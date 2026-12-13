@@ -124,7 +124,7 @@
 		grid-template-columns: minmax(0, 1fr);
 		align-items: center;
 	}
-	.testimonial__attribution:where(:has(> .testimonial__initials, > :global(.testimonial__portrait))) {
+	.testimonial__attribution:where(:has(> .testimonial__initials, :global(.testimonial__portrait))) {
 		grid-template-columns: auto minmax(0, 1fr);
 		column-gap: var(--so-space-sm);
 	}

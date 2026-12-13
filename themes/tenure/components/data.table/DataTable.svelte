@@ -976,7 +976,7 @@
 		.data-table__value:where(.data-table--brief .data-table__value) {
 			display: inline;
 		}
-		:where(.data-table--brief .data-table__pair + .data-table__pair:not(:has(.data-table__level)))::before {
+		:where(.data-table--brief .data-table__pair:not(:has(.data-table__level)) ~ .data-table__pair:not(:has(.data-table__level)))::before {
 			content: ' · ';
 		}
 		.data-table__key:where(.data-table--brief .data-table__key) {

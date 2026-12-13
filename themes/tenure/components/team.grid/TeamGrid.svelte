@@ -540,8 +540,7 @@
 			max-width: none;
 		}
 	}
-	/* With a portrait for every principal, each stands large at every width with its nameplate, over the words: one under another on a phone,
-	   three across from a tablet up. */
+	/* With a portrait for every principal, each stands large at every width with its nameplate, over the words, three across from a tablet up. */
 	.team__grid:where(.team__grid--pictured) {
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -591,6 +590,47 @@
 	@media (max-width: 767.98px) {
 		:where(.team__grid--pictured .team__member) :global(.team__portrait) {
 			aspect-ratio: 1;
+		}
+	}
+	/* On a phone the portraits of several principals run down the screen's edge as one strip, each with its words beside
+	   it, so everyone is met in a screen or so. The nameplate has no portrait to stand on there, so it is plain. */
+	@media (max-width: 599.98px) {
+		.team__grid:where(.team__grid--pictured:not(.team__grid--one)) {
+			row-gap: var(--so-space-2xs);
+			margin-inline-start: calc(-1 * var(--so-container-gutter));
+		}
+		.team__member:where(.team__grid--pictured:not(.team__grid--one) .team__member) {
+			grid-row: auto;
+			grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+			grid-template-rows: auto auto 1fr;
+			grid-template-areas:
+				'plate head'
+				'plate bio'
+				'plate motto';
+			row-gap: var(--so-space-2xs);
+		}
+		:where(.team__grid--pictured:not(.team__grid--one) .team__member) :global(.team__portrait) {
+			aspect-ratio: 4 / 5;
+			border-radius: 0;
+		}
+		.team__head:where(.team__grid--pictured:not(.team__grid--one) .team__head) {
+			--team-mark: inherit;
+			grid-area: head;
+			align-self: start;
+			width: 100%;
+			padding: var(--so-space-xs) 0 0;
+			background-color: transparent;
+			color: inherit;
+			outline: 0;
+		}
+		.team__bio:where(.team__grid--pictured:not(.team__grid--one) .team__bio) {
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+		}
+		.team__motto:where(.team__grid--pictured:not(.team__grid--one) .team__motto) {
+			padding-block-end: var(--so-space-sm);
+			font-size: var(--so-text-body-size);
+			line-height: 1.35;
 		}
 	}
 	@media (min-width: 768px) {
