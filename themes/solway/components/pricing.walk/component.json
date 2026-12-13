@@ -2,7 +2,7 @@
 	"componentId": "pricing.walk",
 	"contractVersion": 1,
 	"name": "Fees, walked to their length",
-	"description": "A fee list that shows the time each fee buys: someone walks across the opening, and each fee stands on a line as long as the appointment. Use for a physiotherapist, a dog walker, a tutor, a guide or anyone who charges by the length of a visit.",
+	"description": "Open a fees page with a headline and three walking figures. A line under each appointment shows its length relative to the others. Use it for visits, lessons or guided walks.",
 	"category": "pricing",
 	"tags": [
 		"pricing",
@@ -19,7 +19,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "£00 for your first 45 minutes.",
+			"default": "£65 for your first 45 minutes.",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -81,14 +81,13 @@
 					"type": "string",
 					"label": "Minutes",
 					"default": "30",
-					"description": "A number. The line is drawn to this length.",
+					"description": "Enter a number to draw the length of the appointment. Add your own unit here to use it instead of the shared label.",
 					"sampleDefault": true
 				},
 				"price": {
 					"type": "string",
 					"label": "Fee",
-					"default": "£00",
-					"sampleDefault": true
+					"default": ""
 				},
 				"description": {
 					"type": "string",
@@ -108,7 +107,7 @@
 					"id": "fee-1",
 					"name": "First appointment",
 					"minutes": "45",
-					"price": "£00",
+					"price": "£65",
 					"description": "",
 					"tag": ""
 				},
@@ -116,7 +115,7 @@
 					"id": "fee-2",
 					"name": "Follow-up appointment",
 					"minutes": "30",
-					"price": "£00",
+					"price": "£50",
 					"description": "",
 					"tag": ""
 				}
@@ -128,6 +127,21 @@
 			"label": "Note under the list",
 			"default": "",
 			"multiline": true
+		},
+		"lineColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Duration line colour",
+			"default": {
+				"token": "color.brand"
+			},
+			"description": "Choose a colour that stands out against the page. The times are also written out."
+		},
+		"showDrawing": {
+			"type": "boolean",
+			"label": "Show walking figures",
+			"default": true,
+			"description": "The figures sit below the heading and supporting text. Clear both to show the fees on their own."
 		}
 	},
 	"copyFields": [
@@ -311,7 +325,33 @@
 			"styleControls": [
 				"background"
 			],
-			"list": "fees"
+			"list": "fees",
+			"variables": {
+				"lineWeight": {
+					"kind": "number",
+					"css": "--walk-weight",
+					"label": "Line thickness",
+					"description": "The height of the duration line in pixels.",
+					"min": 4,
+					"max": 16,
+					"step": 2,
+					"default": 10,
+					"presets": [
+						{
+							"label": "Fine",
+							"value": 4
+						},
+						{
+							"label": "Standard",
+							"value": 10
+						},
+						{
+							"label": "Bold",
+							"value": 16
+						}
+					]
+				}
+			}
 		},
 		"name": {
 			"nodeId": "name",
@@ -339,6 +379,33 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"duration": {
+			"nodeId": "duration",
+			"label": "Length",
+			"list": "fees",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Appointment details",
+			"list": "fees",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"tag": {
+			"nodeId": "tag",
+			"label": "Format",
+			"list": "fees",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -348,10 +415,16 @@
 			"default": "opening",
 			"options": {
 				"opening": {
-					"label": "Opening colour"
+					"label": "Opening ground"
 				},
 				"default": {
 					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
 				}
 			}
 		}

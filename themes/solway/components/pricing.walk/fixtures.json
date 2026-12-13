@@ -76,5 +76,252 @@
 				}
 			}
 		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"minutesLabel": "",
+			"fees": [],
+			"note": ""
+		}
+	},
+	"note-only": {
+		"props": {
+			"heading": "",
+			"fees": [],
+			"note": "We take cash and cards."
+		}
+	},
+	"single": {
+		"props": {
+			"heading": "",
+			"fees": [
+				{
+					"id": "fee-1",
+					"name": "Initial assessment",
+					"minutes": "45",
+					"price": "£65",
+					"description": "We talk through what has been happening and look at how you move.",
+					"tag": ""
+				}
+			]
+		}
+	},
+	"inverse": {
+		"props": {
+			"lead": "Choose a first visit or a shorter follow-up."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"showDrawing": false
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"light": {
+		"props": {
+			"lineColor": {
+				"token": "color.text"
+			}
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "الزيارة الأولى تستغرق ٤٥ دقيقة",
+			"lead": "اختر الوقت المناسب لك.",
+			"minutesLabel": "دقيقة",
+			"fees": [
+				{
+					"id": "fee-1",
+					"name": "الزيارة الأولى",
+					"minutes": "٤٥",
+					"price": "٦٥ ج.م.",
+					"description": "نضع خطة معًا.",
+					"tag": ""
+				},
+				{
+					"id": "fee-2",
+					"name": "زيارة متابعة",
+					"minutes": "٢٠",
+					"price": "٣٠ ج.م.",
+					"description": "",
+					"tag": ""
+				}
+			],
+			"note": "الدفع بعد الزيارة."
+		},
+		"lang": "ar"
+	},
+	"long-tag": {
+		"props": {
+			"fees": [
+				{
+					"id": "fee-1",
+					"name": "Initial assessment",
+					"minutes": "45",
+					"price": "From £120 per family, including travel",
+					"description": "We talk through what has been happening and look at how you move.",
+					"tag": "At your home or at our studio on the other side of town"
+				},
+				{
+					"id": "fee-2",
+					"name": "Follow-up",
+					"minutes": "30 min",
+					"price": "",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-3",
+					"name": "",
+					"minutes": "By agreement",
+					"price": "£35",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "empty",
+					"name": "",
+					"minutes": "45",
+					"price": "",
+					"description": "We talk through what has been happening and look at how you move.",
+					"tag": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"many": {
+		"props": {
+			"fees": [
+				{
+					"id": "fee-1",
+					"name": "Studio visit 1",
+					"minutes": "10",
+					"price": "£8",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-2",
+					"name": "Studio visit 2",
+					"minutes": "20",
+					"price": "£16",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-3",
+					"name": "Studio visit 3",
+					"minutes": "30",
+					"price": "£24",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-4",
+					"name": "Studio visit 4",
+					"minutes": "40",
+					"price": "£32",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-5",
+					"name": "Studio visit 5",
+					"minutes": "50",
+					"price": "£40",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-6",
+					"name": "Studio visit 6",
+					"minutes": "60",
+					"price": "£48",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-7",
+					"name": "Studio visit 7",
+					"minutes": "70",
+					"price": "£56",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-8",
+					"name": "Studio visit 8",
+					"minutes": "80",
+					"price": "£64",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-9",
+					"name": "Studio visit 9",
+					"minutes": "90",
+					"price": "£72",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-10",
+					"name": "Studio visit 10",
+					"minutes": "100",
+					"price": "£80",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-11",
+					"name": "Studio visit 11",
+					"minutes": "110",
+					"price": "£88",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-12",
+					"name": "Studio visit 12",
+					"minutes": "120",
+					"price": "£96",
+					"description": "",
+					"tag": ""
+				}
+			]
+		}
+	},
+	"fine": {
+		"props": {},
+		"overrides": {
+			"line": {
+				"base": {
+					"var:lineWeight": 4
+				}
+			}
+		}
+	},
+	"bold": {
+		"props": {},
+		"overrides": {
+			"line": {
+				"base": {
+					"var:lineWeight": 16
+				}
+			}
+		}
 	}
 }
