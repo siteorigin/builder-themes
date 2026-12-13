@@ -316,9 +316,6 @@
 		:where(.steps--layout-default) .steps__inner {
 			container: process / inline-size;
 		}
-		:where(.steps--layout-default) .steps__list:where([data-flight='1']) {
-			grid-template-columns: minmax(0, 1fr);
-		}
 		:where(.steps__list[data-flight='1']) .steps__track {
 			max-width: 20rem;
 		}
@@ -364,6 +361,21 @@
 		}
 		.steps__step:where(:not([data-place='0']))::before {
 			display: block;
+		}
+	}
+	/* One stage is a single tread with room for its picture beside the words. */
+	@container process (min-width: 34rem) {
+		.steps__list:where([data-flight='1']) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.steps__list[data-flight='1']) .steps__step {
+			flex-direction: row;
+			gap: var(--so-space-lg);
+			padding-inline-end: 0;
+		}
+		:where(.steps__list[data-flight='1']) .steps__track {
+			width: 34%;
+			flex-shrink: 0;
 		}
 	}
 	@container process (54rem <= width < 66rem) {
