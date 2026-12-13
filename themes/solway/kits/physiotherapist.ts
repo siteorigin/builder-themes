@@ -1,7 +1,7 @@
 /**
  * The Move Well Practice kit (solway-physiotherapist): a small independent physiotherapy clinic. Home follows the
  * visitor's questions in order (what is offered, who they will see, what the first appointment is like, where it is,
- * what it costs, the common worries, how to ask), with a tour of the practice, first visit guide, fees, questions and booking behind it.
+ * what it costs, the common worries, how to ask), with a practice tour, first visit guide, fees, questions and an appointment request.ing behind it.
  *
  * Two collections hold what the other pages link to: Practitioners (3) and Services (5, each naming its practitioner
  * through a reference field, so Practitioners is declared first). The practice's facts (address, hours, phone, the
@@ -215,7 +215,7 @@ const SERVICES = [
     icon: 'footprints',
     title: 'Rehabilitation after surgery or illness',
     who: ID.meera,
-    image: 'physio-reception',
+    image: 'physio-plan',
     suits: 'Adults who are getting moving again after an operation, a hospital stay or a long spell of being unwell.',
     duration: '45 min first visit, 30 or 45 min follow-ups',
     followUps: [1, 2],
@@ -771,13 +771,26 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           actionLink: REQUEST_LINK,
           image: sampleImage('physio-mill')
         }, { variant: { layout: 'media-start', facts: 'plain' } }),
+        b.place('contact.form', {
+          privacyNotice: 'We use these details to reply and arrange your appointment with the right person.',
+          offlinePhone: PHONE,
+          offlineEmail: EMAIL,
+          offlineMessage: 'Please call or email reception to arrange a time while the form is unavailable.',
+          eyebrow: 'Reception',
+          heading: 'Ask for an appointment',
+          lead: 'Tell us when you’re free and how to reach you. You can ask for someone by name. We’ll reply by the next working day to agree a time.',
+          fields: FORM_FIELDS,
+          submitLabel: 'Send request',
+          successMessage: 'Thank you. We’ll get back to you by the next working day to agree a time.',
+          note: 'Please leave out your medical history. Your physiotherapist will ask about it when you meet.'
+        }, { anchor: 'request', variant: { layout: 'card' } }),
         b.place('contact.details', {
-          eyebrow: 'Contact',
-          heading: 'Phone, email and opening hours',
+          eyebrow: 'Opening hours',
+          heading: 'At the Mill Yard',
           lead: 'Reception answers the phone during opening hours. Outside them, leave a message or send an email.',
           items: CONTACT,
           hours: HOURS
-        }, { variant: { layout: 'columns' }, anchor: 'contact' }),
+        }, { variant: { layout: 'columns', tone: 'muted' }, anchor: 'contact' }),
         b.place('content.media', {
           eyebrow: 'Getting here',
           heading: 'Step-free, with parking close by',
@@ -787,21 +800,10 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             '**Inside.** The entrance is at street level through the side gate, with no steps. All treatment rooms, the exercise corner and an accessible toilet are on the ground floor. Reception has a bench, and there is somewhere to leave a coat and bag.'
           ],
           points: [],
-          image: sampleImage('physio-reception')
-        }, { variant: { tone: 'muted', layout: 'media-end' }, anchor: 'arrival' }),
-        b.place('contact.form', {
-          privacyNotice: 'We use these details to reply and arrange your appointment with the right person.',
-          offlinePhone: PHONE,
-          offlineEmail: EMAIL,
-          offlineMessage: 'Please call or email reception to arrange a time while the form is unavailable.',
-          eyebrow: 'Reception',
-          heading: 'Ask for an appointment',
-          lead: 'Tell us who you would like to see, or what you need help with, and how to reach you. We reply by the next working day to agree a time.',
-          fields: FORM_FIELDS,
-          submitLabel: 'Send request',
-          successMessage: 'Thank you. We’ll get back to you by the next working day to agree a time.',
-          note: 'Please leave out your medical history. Your physiotherapist will ask about it when you meet.'
-        }, { anchor: 'request' })
+          image: sampleImage('physio-reception'),
+          actionLabel: 'What to bring on your first visit',
+          actionLink: { ...pageLink('faqs'), anchor: 'checklist' }
+        }, { variant: { layout: 'media-end' }, anchor: 'arrival' })
       ])
     ],
     collections: [practitioners, services]
