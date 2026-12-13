@@ -819,8 +819,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             ],
             directionsLabel: '',
             directionsLink: NO_LINK,
-            actionLabel: '',
-            actionLink: NO_LINK
+            actionLabel: 'Request a consultation',
+            actionLink: { ...pageLink('contact'), anchor: 'request' },
+            actionStyle: 'primary',
+            actionOn: 'phone'
           },
           { variant: { tone: 'opening', layout: 'large' } }
         ),
@@ -852,7 +854,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           ],
           submitLabel: 'Send enquiry',
           note: 'Please do not include health history or other sensitive details here. We can talk about them on the call.'
-        }),
+        }, { anchor: 'request' }),
         b.place(
           'content.visit',
           {

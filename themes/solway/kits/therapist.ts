@@ -441,6 +441,9 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             { icon: 'banknote', label: 'It is free' },
             { icon: 'mail', label: 'I reply within two working days' }
           ],
+          actionLabel: 'Write to me',
+          actionLink: { ...pageLink('contact'), anchor: 'request' },
+          actionOn: 'phone',
           image: sampleImage('therapist-room-detail')
         }),
         // Crisis signposting before the form, not under it: someone who needs help now should not have to scroll past an
@@ -489,7 +492,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           errorMessage: 'Your enquiry could not be sent. Please try again, or call or email me using the details below.',
           note: 'Please do not include medical history or other sensitive details here. We can talk about what you want to share when we speak.',
           privacyNotice: 'I use your details only to reply to your enquiry. I do not add you to any mailing list.'
-        }),
+        }, { anchor: 'request' }),
         // The conventional route stays on the page, beside the form's own, for anyone who would rather ring.
         b.place(
           'contact.details',

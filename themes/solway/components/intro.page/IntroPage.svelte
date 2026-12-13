@@ -32,6 +32,7 @@
 		facts = [],
 		actionLabel = '',
 		actionLink = null,
+		actionOn = 'always',
 		image = { src: null, alt: '' },
 		showBreadcrumbs = false,
 		variant_tone = 'opening',
@@ -56,13 +57,14 @@
 	// A fact needs its words: an icon alone says nothing, so a fact without text is left out.
 	const shownFacts = $derived((Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.label)));
 	// The next step needs both its words and somewhere to go: a label whose link is not set yet is not a next step.
-	const acts = $derived(has(actionLabel) && has(actionLink));
+	const acts = $derived(has(actionLabel) && has(actionLink) && actionOn !== 'phone');
+	const phones = $derived(has(actionLabel) && has(actionLink) && actionOn === 'phone');
 	// The card gathers facts with somewhere to go: two or more facts, or one with the next step. A lone fact with no
 	// next step is a note under the sentence; a card around it would be a box for one line. Set plainly, the facts are always notes.
 	const carded = $derived(variant_facts === 'card' && (shownFacts.length > 1 || (shownFacts.length === 1 && acts)));
 	const noted = $derived(shownFacts.length > 0 && !carded);
 	const hasTitle = $derived(has(eyebrow) || has(heading));
-	const hasCopy = $derived(has(lead) || noted || (!carded && acts));
+	const hasCopy = $derived(has(lead) || noted || (!carded && acts) || phones);
 	const pictured = $derived(has(image));
 	// Words on the card needs a picture to lie over; without one the title keeps the ground.
 	const plated = $derived(variant_layout === 'plate' && pictured);
@@ -107,6 +109,7 @@
 	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 {/snippet}
 {#snippet step()}
+	{#if phones}<div class="intro__phone"><SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink></div>{/if}
 	{#if !carded && acts}
 		<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink>
 	{/if}
@@ -865,6 +868,12 @@
 		}
 		.intro__words:where(.intro--plated .intro__words) {
 			padding: 0;
+		}
+	}
+	/* A button only a phone shows: its form is further down there than on a wide page. */
+	@media (min-width: 768px) {
+		.intro__phone {
+			display: none;
 		}
 	}
 </style>

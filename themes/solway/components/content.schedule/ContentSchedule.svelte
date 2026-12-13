@@ -132,6 +132,8 @@
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
+				<!-- On a phone the classes run on for more than a screen, so the way to ask is here, not at their end. -->
+				{#if variant_layout === 'classes' && has(actionLabel)}<div class="schedule__phone"><SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={so_o?.action}>{actionLabel}</SoLink></div>{/if}
 			</div>
 		{/if}
 		{#if variant_layout === 'classes' && classes.length}
@@ -207,7 +209,7 @@
 			</div>
 		{/if}
 		{#if has(note) || has(actionLabel)}
-			<div class="schedule__footer">
+			<div class={['schedule__footer', variant_layout === 'classes' && hasIntro && !has(note) && 'schedule__footer--wide']}>
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['schedule__note', so_o?.note]}>{note}</p>{/if}
 				{#if has(actionLabel)}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
@@ -734,6 +736,19 @@
 		:where(.schedule--layout-week) .schedule__day-heading {
 			padding-block-end: var(--so-space-xs);
 			border-block-end: 2px solid var(--schedule-time);
+		}
+	}
+	.schedule__phone {
+		margin-block-start: var(--so-space-sm);
+	}
+	@media (min-width: 768px) {
+		.schedule__phone {
+			display: none;
+		}
+	}
+	@media (max-width: 767.98px) {
+		.schedule__footer:where(.schedule__footer--wide) {
+			display: none;
 		}
 	}
 </style>

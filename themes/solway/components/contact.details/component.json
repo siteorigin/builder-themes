@@ -233,6 +233,23 @@
 			"description": "Filled for the page's appointment or enquiry action; outlined for a way to read more, so the filled button always means the next step.",
 			"group": "Action"
 		},
+		"actionOn": {
+			"type": "enum",
+			"label": "Button shows",
+			"default": "always",
+			"options": [
+				{
+					"value": "always",
+					"label": "On every screen"
+				},
+				{
+					"value": "phone",
+					"label": "On a phone only"
+				}
+			],
+			"description": "On a phone only suits a page whose form is in view on a wide screen and further down on a phone.",
+			"group": "Action"
+		},
 		"image": {
 			"type": "image",
 			"label": "Image",

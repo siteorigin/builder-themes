@@ -664,8 +664,10 @@ export const DENTAL_KIT: SiteKit = siteKit(
             hours: rows('hours', HOURS),
             directionsLabel: '',
             directionsLink: NO_LINK,
-            actionLabel: '',
-            actionLink: NO_LINK,
+            actionLabel: REQUEST,
+            actionLink: { ...pageLink('location'), anchor: 'request' },
+            actionStyle: 'primary',
+            actionOn: 'phone',
             image: sampleImage('dental-reception')
           },
           { variant: { layout: 'panel' }, anchor: 'contact' }
@@ -725,7 +727,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           ],
           submitLabel: REQUEST,
           note: 'Please do not include symptoms or medical history in this form. The team will ask for what they need when they reply.'
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'muted' }, anchor: 'request' }),
         b.place('layout.split', {}, {
           variant: { divider: 'none' },
           slots: { primary: [b.place(

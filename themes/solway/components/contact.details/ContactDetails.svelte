@@ -29,6 +29,7 @@
 		actionLabel = '',
 		actionLink = null,
 		actionStyle = 'secondary',
+		actionOn = 'always',
 		image = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -94,7 +95,9 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if has(actionLabel)}
+				{#if has(actionLabel) && actionOn === 'phone'}
+					<div class="contact__phone"><SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={so_o?.action}>{actionLabel}</SoLink></div>
+				{:else if has(actionLabel)}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
@@ -510,6 +513,12 @@
 			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-items: start;
+		}
+	}
+	/* A button only a phone shows: its form is further down there than on a wide page. */
+	@media (min-width: 768px) {
+		.contact__phone {
+			display: none;
 		}
 	}
 </style>
