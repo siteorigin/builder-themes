@@ -13,7 +13,7 @@
 					},
 					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
 					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
-					"linkLabel": "A text link",
+					"linkLabel": "More about retirement planning",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
@@ -28,7 +28,7 @@
 					},
 					"title": "Second card",
 					"description": "A sentence or two about the second card.",
-					"linkLabel": "A text link",
+					"linkLabel": "More about pensions from past employers",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
@@ -43,7 +43,7 @@
 					},
 					"title": "Third card",
 					"description": "A sentence or two about the third card.",
-					"linkLabel": "A text link",
+					"linkLabel": "More about investment management",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
@@ -58,7 +58,7 @@
 					},
 					"title": "Fourth card",
 					"description": "A sentence or two about the fourth card.",
-					"linkLabel": "A text link",
+					"linkLabel": "More about protection",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
@@ -73,7 +73,7 @@
 					},
 					"title": "Fifth card",
 					"description": "A sentence or two about the fifth card.",
-					"linkLabel": "A text link",
+					"linkLabel": "More about estate and inheritance planning",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
@@ -88,7 +88,7 @@
 					},
 					"title": "Sixth card",
 					"description": "A sentence or two about the sixth card.",
-					"linkLabel": "A text link",
+					"linkLabel": "More about planning for business owners",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
@@ -103,7 +103,7 @@
 					},
 					"title": "Seventh card",
 					"description": "A sentence or two about the first card.",
-					"linkLabel": "A text link",
+					"linkLabel": "More about retirement planning",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
@@ -118,13 +118,17 @@
 					},
 					"title": "Eighth card",
 					"description": "A sentence or two about the second card.",
-					"linkLabel": "A text link",
+					"linkLabel": "More about pensions from past employers",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/link"
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "sheet",
+			"layout": "default"
 		}
 	},
 	"one-item": {
@@ -132,21 +136,34 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "calendar-days",
 					"image": {
-						"assetId": null,
-						"alt": ""
+						"assetId": "@media:garden-bench",
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
 					},
-					"title": "First card",
-					"description": "A sentence or two about the first card.",
-					"linkLabel": "",
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow",
+					"linkLabel": "Retirement planning",
 					"link": {
-						"type": "none",
-						"target": ""
+						"type": "url",
+						"target": "https://example.com/services/0"
+					},
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
 					}
 				}
 			],
 			"showIcons": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
 		}
 	},
 	"empty": {
@@ -160,15 +177,15 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "sparkles",
+					"icon": "calendar-days",
 					"image": {
 						"assetId": "@media:kitchen-table",
-						"alt": ""
+						"alt": "Two people at a kitchen table reading through papers over cups of tea"
 					},
 					"title": "Retirement planning",
 					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
 					"advisers": "Eleanor Harrow and Samuel Lane",
-					"linkLabel": "About this service",
+					"linkLabel": "About retirement planning",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/item-1"
@@ -176,15 +193,15 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "sparkles",
+					"icon": "clock",
 					"image": {
 						"assetId": "@media:coastal-path",
-						"alt": ""
+						"alt": "A wooden boardwalk winding through golden dune grasses towards the sea at dusk"
 					},
 					"title": "Pensions and retirement income",
 					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
 					"advisers": "Samuel Lane",
-					"linkLabel": "",
+					"linkLabel": "About pensions and retirement income",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/item-2"
@@ -192,15 +209,15 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "sparkles",
+					"icon": "chart-line",
 					"image": {
 						"assetId": "@media:records-room",
-						"alt": ""
+						"alt": "Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers"
 					},
 					"title": "Investment management",
 					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
 					"advisers": "Eleanor Harrow and Owen Price",
-					"linkLabel": "About this service",
+					"linkLabel": "About investment management",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/item-3"
@@ -208,15 +225,15 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "sparkles",
+					"icon": "shield-check",
 					"image": {
 						"assetId": "@media:family-porch",
-						"alt": ""
+						"alt": "The front porch of a family home with potted plants and children’s bicycles on the path"
 					},
 					"title": "Protection",
 					"description": "Life, income and illness cover sized to what your family would actually need.",
 					"advisers": "Grace Adeyemi",
-					"linkLabel": "",
+					"linkLabel": "About protection",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/item-4"
@@ -224,15 +241,15 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "sparkles",
+					"icon": "pen-tool",
 					"image": {
 						"assetId": "@media:garden-bench",
-						"alt": ""
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
 					},
 					"title": "Estate and inheritance planning",
 					"description": "Gifts, trusts and wills arranged with your solicitor, so more of what you built is passed on.",
 					"advisers": "Mira Desai",
-					"linkLabel": "About this service",
+					"linkLabel": "About estate and inheritance planning",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/item-5"
@@ -240,21 +257,25 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "sparkles",
+					"icon": "hammer",
 					"image": {
 						"assetId": "@media:joinery-workshop",
-						"alt": ""
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
 					},
 					"title": "Planning for business owners",
 					"description": "Paying yourself from your company, and selling it or handing it on when the time comes.",
 					"advisers": "Owen Price and Samuel Lane",
-					"linkLabel": "",
+					"linkLabel": "About planning for business owners",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/services/item-6"
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
 		}
 	},
 	"pinned-linked": {
@@ -359,6 +380,7 @@
 			]
 		},
 		"variants": {
+			"tone": "muted",
 			"layout": "sticky-split"
 		}
 	},
@@ -435,6 +457,1621 @@
 					"description": "Life, income and illness cover sized to what your family would actually need.",
 					"advisers": "Grace Adeyemi",
 					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "ledger"
+		}
+	},
+	"ledger-portraits": {
+		"variants": {
+			"tone": "muted",
+			"layout": "ledger"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					},
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pensions from past employers",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "chart-line",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Owen Price",
+					"linkLabel": "Investment management",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "shield-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"advisers": "Grace Adeyemi",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "pen-tool",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Estate and inheritance planning",
+					"description": "Put your wishes in writing and review gifts, trusts and wills with your solicitor.",
+					"advisers": "Mira Desai",
+					"linkLabel": "Estate and inheritance planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "hammer",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Planning for business owners",
+					"description": "Paying yourself from your company, and selling it or handing it on when the time comes.",
+					"advisers": "Owen Price",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				}
+			],
+			"lead": "These are the people you will meet."
+		}
+	},
+	"face-and-place": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "ledger"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"title": "Pensions from past employers",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "chart-line",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Owen Price",
+					"linkLabel": "Investment management",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "shield-check",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"advisers": "Grace Adeyemi",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				}
+			],
+			"showIcons": true
+		}
+	},
+	"portrait-columns": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					},
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"title": "Pensions from past employers",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "chart-line",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Owen Price",
+					"linkLabel": "Investment management",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "shield-check",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"advisers": "Grace Adeyemi",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "pen-tool",
+					"image": {
+						"assetId": "@media:family-photographs",
+						"alt": "A mother and her grown-up daughter looking through a box of family photographs at an oak table"
+					},
+					"title": "Estate and inheritance planning",
+					"description": "Put your wishes in writing and review gifts, trusts and wills with your solicitor.",
+					"advisers": "Mira Desai",
+					"linkLabel": "Estate and inheritance planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "hammer",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"title": "Planning for business owners",
+					"description": "Paying yourself from your company, and selling it or handing it on when the time comes.",
+					"advisers": "Owen Price",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				}
+			],
+			"portraits": "always"
+		}
+	},
+	"all-twelve": {
+		"variants": {
+			"tone": "sheet",
+			"layout": "four-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					},
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"title": "Pensions from past employers",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "chart-line",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Owen Price",
+					"linkLabel": "Investment management",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "shield-check",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"advisers": "Grace Adeyemi",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "pen-tool",
+					"image": {
+						"assetId": "@media:family-photographs",
+						"alt": "A mother and her grown-up daughter looking through a box of family photographs at an oak table"
+					},
+					"title": "Estate and inheritance planning",
+					"description": "Put your wishes in writing and review gifts, trusts and wills with your solicitor.",
+					"advisers": "Mira Desai",
+					"linkLabel": "Estate and inheritance planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "hammer",
+					"image": {
+						"assetId": "@media:meeting-table",
+						"alt": "A round oak table with two chairs, a notebook and a carafe of water by a window onto trees"
+					},
+					"title": "Planning for business owners",
+					"description": "Paying yourself from your company, and selling it or handing it on when the time comes.",
+					"advisers": "Owen Price",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/5"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "area-0",
+					"title": "School fees",
+					"description": "How to make room in the household budget for fees and extras.",
+					"advisers": "Mira Desai",
+					"icon": "calendar-range",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/7"
+					}
+				},
+				{
+					"id": "area-1",
+					"title": "A first home",
+					"description": "Agreeing what you can give your children towards a deposit.",
+					"advisers": "Eleanor Harrow",
+					"icon": "footprints",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/8"
+					}
+				},
+				{
+					"id": "area-2",
+					"title": "Selling the business",
+					"description": "Working out what you need from the sale before you agree a price.",
+					"advisers": "Owen Price",
+					"icon": "hammer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/9"
+					}
+				},
+				{
+					"id": "area-3",
+					"title": "A death in the family",
+					"description": "Collecting the information the executors need.",
+					"advisers": "Grace Adeyemi",
+					"icon": "list-checks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/10"
+					}
+				},
+				{
+					"id": "area-4",
+					"title": "A second marriage",
+					"description": "Deciding who to name on each policy and pension.",
+					"advisers": "Samuel Lane",
+					"icon": "pen-tool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/11"
+					}
+				},
+				{
+					"id": "area-5",
+					"title": "Starting a company",
+					"description": "What to do about the benefits that came with your last job.",
+					"advisers": "Owen Price",
+					"icon": "badge-check",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/12"
+					}
+				}
+			],
+			"showPictures": false,
+			"showIcons": true,
+			"portraits": "always",
+			"advisersLink": {
+				"type": "url",
+				"target": "https://example.com/people"
+			}
+		}
+	},
+	"names-alone": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					},
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"title": "Pensions from past employers",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "chart-line",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Owen Price",
+					"linkLabel": "Investment management",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "shield-check",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"advisers": "Grace Adeyemi",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "pen-tool",
+					"image": {
+						"assetId": "@media:family-photographs",
+						"alt": "A mother and her grown-up daughter looking through a box of family photographs at an oak table"
+					},
+					"title": "Estate and inheritance planning",
+					"description": "Put your wishes in writing and review gifts, trusts and wills with your solicitor.",
+					"advisers": "Mira Desai",
+					"linkLabel": "Estate and inheritance planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				}
+			],
+			"showPictures": false,
+			"advisedByLabel": "",
+			"portraits": "never"
+		}
+	},
+	"services-only": {
+		"variants": {
+			"tone": "sheet",
+			"layout": "ledger"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					},
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"title": "Pensions from past employers",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "chart-line",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Owen Price",
+					"linkLabel": "Investment management",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "shield-check",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"advisers": "Grace Adeyemi",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				}
+			],
+			"showAdvisers": false,
+			"lead": "",
+			"heading": "How we help"
+		}
+	},
+	"pinned-no-intro": {
+		"variants": {
+			"tone": "default",
+			"layout": "sticky-split"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "area-0",
+					"title": "School fees",
+					"description": "How to make room in the household budget for fees and extras.",
+					"advisers": "Mira Desai",
+					"icon": "calendar-range",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/7"
+					}
+				},
+				{
+					"id": "area-1",
+					"title": "A first home",
+					"description": "Agreeing what you can give your children towards a deposit.",
+					"advisers": "Eleanor Harrow",
+					"icon": "footprints",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/8"
+					}
+				},
+				{
+					"id": "area-2",
+					"title": "Selling the business",
+					"description": "Working out what you need from the sale before you agree a price.",
+					"advisers": "Owen Price",
+					"icon": "hammer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/9"
+					}
+				}
+			]
+		}
+	},
+	"pinned-wide": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "sticky-split"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					},
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"title": "Pensions from past employers",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "chart-line",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Owen Price",
+					"linkLabel": "Investment management",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "shield-check",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"advisers": "Grace Adeyemi",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				}
+			],
+			"portraits": "always"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"pinned-narrow": {
+		"variants": {
+			"tone": "default",
+			"layout": "sticky-split"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "area-0",
+					"title": "School fees",
+					"description": "How to make room in the household budget for fees and extras.",
+					"advisers": "Mira Desai",
+					"icon": "calendar-range",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/7"
+					}
+				},
+				{
+					"id": "area-1",
+					"title": "A first home",
+					"description": "Agreeing what you can give your children towards a deposit.",
+					"advisers": "Eleanor Harrow",
+					"icon": "footprints",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/8"
+					}
+				},
+				{
+					"id": "area-2",
+					"title": "Selling the business",
+					"description": "Working out what you need from the sale before you agree a price.",
+					"advisers": "Owen Price",
+					"icon": "hammer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/9"
+					}
+				},
+				{
+					"id": "area-3",
+					"title": "A death in the family",
+					"description": "Collecting the information the executors need.",
+					"advisers": "Grace Adeyemi",
+					"icon": "list-checks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/10"
+					}
+				},
+				{
+					"id": "area-4",
+					"title": "A second marriage",
+					"description": "Deciding who to name on each policy and pension.",
+					"advisers": "Samuel Lane",
+					"icon": "pen-tool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/11"
+					}
+				},
+				{
+					"id": "area-5",
+					"title": "Starting a company",
+					"description": "What to do about the benefits that came with your last job.",
+					"advisers": "Owen Price",
+					"icon": "badge-check",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/12"
+					}
+				}
+			],
+			"heading": "Who can help?",
+			"lead": "",
+			"advisersLink": {
+				"type": "url",
+				"target": "https://example.com/people"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"partial-pictures": {
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					},
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "area-2",
+					"title": "Selling the business",
+					"description": "Working out what you need from the sale before you agree a price.",
+					"advisers": "Owen Price",
+					"icon": "hammer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/9"
+					}
+				},
+				{
+					"id": "area-4",
+					"title": "A second marriage",
+					"description": "Deciding who to name on each policy and pension.",
+					"advisers": "Samuel Lane",
+					"icon": "pen-tool",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service/11"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"title": "Pensions from past employers",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "chart-line",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Owen Price",
+					"linkLabel": "Investment management",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				}
+			],
+			"portraits": "always",
+			"showIcons": true
+		}
+	},
+	"wide-picture": {
+		"variants": {
+			"tone": "muted",
+			"layout": "four-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					},
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/eleanor-harrow"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"image": {
+						"assetId": "@media:shoes-path",
+						"alt": "Four empty pairs of shoes along a stone path that runs into the distance: a child’s buckled shoes nearest, then work boots, walking boots and, farthest off, a pair of felt slippers"
+					},
+					"title": "Pensions from past employers",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/samuel-lane"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "chart-line",
+					"image": {
+						"assetId": "@media:principal-at-window",
+						"alt": "A red-haired woman in a tan jacket standing with folded arms by a tall office window"
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Owen Price",
+					"linkLabel": "Investment management",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/owen-price"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "shield-check",
+					"image": {
+						"assetId": "@media:harbour-dawn",
+						"alt": "Wooden boats moored in a still harbour under an orange dawn sky"
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"advisers": "Grace Adeyemi",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/3"
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/grace-adeyemi"
+					}
+				}
+			],
+			"showAdvisers": false
+		}
+	},
+	"unfinished": {
+		"variants": {
+			"tone": "default",
+			"layout": "ledger"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "",
+					"description": "Ask your adviser about the papers you need to bring.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "",
+					"description": "",
+					"advisers": "",
+					"linkLabel": "Pending",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "A first visit",
+					"description": "",
+					"linkLabel": "Call us",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "",
+					"description": "",
+					"advisers": "Mira Desai",
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/mira"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "pen-tool",
+					"image": {
+						"assetId": "@media:family-photographs",
+						"alt": "A mother and her grown-up daughter looking through a box of family photographs at an oak table"
+					},
+					"title": "Estate and inheritance planning",
+					"description": "Put your wishes in writing and review gifts, trusts and wills with your solicitor.",
+					"advisers": "Mira Desai",
+					"linkLabel": "Estate and inheritance planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/4"
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "Portrait of Mira Desai"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/people/mira-desai"
+					}
+				}
+			]
+		}
+	},
+	"without-destinations": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "four-columns"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": "A weathered bench under an apple tree in a walled garden in late afternoon light"
+					},
+					"title": "Retirement planning",
+					"description": "When you can stop work, what you can spend each year, and how to make it last as long as you do.",
+					"advisers": "Eleanor Harrow",
+					"linkLabel": "Read the full explanation",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": "Portrait of Eleanor Harrow"
+					},
+					"advisersLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"image": {
+						"assetId": "@media:joinery-workshop",
+						"alt": "A family joinery workshop with stacked timber, a workbench and a half-finished chair"
+					},
+					"title": "Pensions from past employers",
+					"description": "Bringing old pensions together and drawing an income from them in a sensible order.",
+					"advisers": "Samuel Lane",
+					"linkLabel": "Read the full explanation",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-samuel-lane",
+						"alt": "Portrait of Samuel Lane"
+					},
+					"advisersLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "chart-line",
+					"image": {
+						"assetId": "@media:quarterly-letter",
+						"alt": "An open bound report, a letter, glasses and a pen in the light of a brass lamp on a dark stone table"
+					},
+					"title": "Investment management",
+					"description": "A portfolio built around your plan, reviewed with you each year, its costs set out in writing.",
+					"advisers": "Owen Price",
+					"linkLabel": "Read the full explanation",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-owen-price",
+						"alt": "Portrait of Owen Price"
+					},
+					"advisersLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "shield-check",
+					"image": {
+						"assetId": "@media:shoes-school",
+						"alt": "A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead"
+					},
+					"title": "Protection",
+					"description": "Life, income and illness cover sized to what your family would actually need.",
+					"advisers": "Grace Adeyemi",
+					"linkLabel": "Read the full explanation",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": "@media:p-grace-adeyemi",
+						"alt": "Portrait of Grace Adeyemi"
+					},
+					"advisersLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-names": {
+		"lang": "de",
+		"variants": {
+			"tone": "sheet",
+			"layout": "ledger"
+		},
+		"props": {
+			"heading": "Wer berät Sie?",
+			"eyebrow": "Unsere Leistungen",
+			"advisedByLabel": "Beratung durch",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Berufsunfähigkeitsversicherung",
+					"advisers": "Elisabeth von Falkenstein-Hohenberg und Katharina Schreiber",
+					"description": "Wir besprechen Ihre Wünsche und prüfen gemeinsam, welche Unterlagen Sie für das Gespräch benötigen.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/versicherung"
+					},
+					"advisersLink": {
+						"type": "url",
+						"target": "https://example.com/team"
+					},
+					"portrait": {
+						"assetId": "@media:p-fiona-calder",
+						"alt": "Porträt der Beraterin"
+					}
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "ledger"
+		},
+		"props": {
+			"eyebrow": "مكتب استشارات عائلية",
+			"heading": "ما الذي تريد أن تبدأ به؟",
+			"lead": "نبدأ بلقاء قصير نتعرّف فيه على الأسرة وعلى ما يشغلكم في السنوات المقبلة.",
+			"showIcons": true,
+			"advisersLink": {
+				"type": "url",
+				"target": "https://example.com/people"
+			},
+			"advisedByLabel": "المستشار",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "التخطيط للتقاعد",
+					"description": "نراجع الخطة معاً في موعد بين ١٦:٣٠–١٧:٣٠ مساءً.",
+					"icon": "calendar-days",
+					"advisers": "مريم علي",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					},
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": "صورة المستشارة"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "ترتيب شؤون العائلة",
+					"description": "نبدأ بتسجيل ما تريدونه في السنوات المقبلة.",
+					"icon": "pen-tool",
+					"advisers": "سامي محمود",
+					"linkLabel": "اطّلع على التفاصيل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/family"
+					},
+					"image": {
+						"assetId": "@media:family-photographs",
+						"alt": "صور العائلة"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"eyebrow": "",
+			"items": [
+				{
+					"id": "item-1",
+					"title": " ",
+					"description": "",
+					"linkLabel": "Unfinished",
 					"link": {
 						"type": "none",
 						"target": ""
