@@ -35,14 +35,16 @@
 			"label": "Embed address",
 			"default": "",
 			"maxLength": 4096,
-			"description": "The HTTPS address of the content, or the embed code its service gives you with one <iframe> in it: a Cal.com, Calendly or Acuity booking page, an OpenTable reservation, a Spotify, Bandcamp or Apple Podcasts player, a newsletter form. Only the address is used; no script from the code reaches your site."
+			"description": "The HTTPS address of the content, or the embed code its service gives you with one <iframe> in it: a Cal.com, Calendly or Acuity booking page, an OpenTable reservation, a Spotify, Bandcamp or Apple Podcasts player, a newsletter form. Only the address is used; no script from the code reaches your site.",
+			"group": "Embed"
 		},
 		"title": {
 			"type": "string",
 			"label": "Embed title",
 			"default": "",
 			"maxLength": 200,
-			"description": "What the content is, such as “Book a consultation”. Screen readers announce it, and the Show button shows it."
+			"description": "Name what opens here, such as “Tables for two”. The load button and the frame use this name.",
+			"group": "Embed"
 		},
 		"size": {
 			"type": "enum",
@@ -66,7 +68,8 @@
 					"label": "Fixed height"
 				}
 			],
-			"description": "The frame is as wide as its column. A booking calendar or form usually needs a fixed height."
+			"description": "The frame is as wide as its column. A booking calendar or form usually needs a fixed height.",
+			"group": "Embed"
 		},
 		"height": {
 			"type": "number",
@@ -75,13 +78,50 @@
 			"min": 100,
 			"max": 1600,
 			"step": 10,
-			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380."
+			"description": "Used with Fixed height. Booking calendars usually need 600 to 700, audio players 150 to 380.",
+			"group": "Embed",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "size",
+						"equals": "fixed"
+					}
+				}
+			]
 		},
 		"clickToLoad": {
 			"type": "boolean",
 			"label": "Load only when visitors press Show",
 			"default": true,
-			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens."
+			"description": "Visitors’ browsers load nothing from the content’s site until they press Show, so it learns nothing about visitors who don’t. Turn off to load it as the page opens.",
+			"group": "Embed"
+		},
+		"prompt": {
+			"type": "enum",
+			"label": "Before loading",
+			"group": "Embed",
+			"default": "frame",
+			"options": [
+				{
+					"value": "frame",
+					"label": "Reserve the frame"
+				},
+				{
+					"value": "slip",
+					"label": "Compact slip"
+				}
+			],
+			"description": "The slip expands to the chosen height when a visitor opens it.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "clickToLoad",
+						"equals": true
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
@@ -110,10 +150,7 @@
 		},
 		"frame": {
 			"nodeId": "frame",
-			"label": "Frame",
-			"styleControls": [
-				"maxWidth"
-			]
+			"label": "Frame"
 		},
 		"caption": {
 			"nodeId": "caption",

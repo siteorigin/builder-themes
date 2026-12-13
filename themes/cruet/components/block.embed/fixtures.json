@@ -57,5 +57,69 @@
 				}
 			}
 		}
+	},
+	"booking-slip": {
+		"props": {
+			"url": "https://example.com/reservations",
+			"title": "Book the long table",
+			"size": "fixed",
+			"height": 680,
+			"prompt": "slip",
+			"caption": "For groups of six to ten."
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"longest-short": {
+		"props": {
+			"url": "https://bookings.the-long-table.example.org/book",
+			"title": "TableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwoTableForTwo",
+			"size": "fixed",
+			"height": 100
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"automatic": {
+		"props": {
+			"url": "https://example.com/reservations",
+			"title": "Tables for this week",
+			"clickToLoad": false,
+			"size": "4:3",
+			"caption": "Book a table."
+		},
+		"variants": {}
+	},
+	"open-rtl": {
+		"props": {
+			"url": "https://example.com/reservations",
+			"title": "طاولة لشخصين",
+			"size": "1:1",
+			"prompt": "slip",
+			"caption": "اختر اليوم والوقت"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-title": {
+		"props": {
+			"url": "https://example.com/reservations",
+			"title": ""
+		}
+	},
+	"unsupported": {
+		"props": {
+			"url": "A booking calendar",
+			"title": "Reserve a table"
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"url": ""
+		}
 	}
 }
