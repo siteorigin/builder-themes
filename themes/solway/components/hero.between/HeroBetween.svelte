@@ -63,6 +63,8 @@
 
 <style>
 	.between {
+		--between-figure: var(--so-color-brand);
+		--between-on-figure: var(--so-color-on-brand);
 		--between-space: 1;
 		container-type: inline-size;
 		position: relative;
@@ -70,6 +72,10 @@
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		overflow: clip;
+	}
+	.between:where(.between--tone-opening) {
+		--between-figure: var(--so-color-opening-figure, var(--so-color-brand));
+		--between-on-figure: var(--so-color-on-opening-figure, var(--so-color-on-brand));
 	}
 	.between:where(.between--tone-default) {
 		background: var(--so-color-background);
@@ -89,7 +95,7 @@
 		max-width: none;
 		height: 100%;
 		overflow: visible;
-		color: var(--so-color-brand);
+		color: var(--between-figure);
 	}
 	.between__words {
 		display: grid;
@@ -145,14 +151,14 @@
 	}
 	@container (max-width: 767.98px) {
 		.between__words {
-			--so-surface-ink: var(--so-color-on-brand);
-			--so-surface-ink-text: var(--so-color-brand);
-			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+			--so-surface-ink: var(--between-on-figure);
+			--so-surface-ink-text: var(--between-figure);
+			--so-surface-ink-hover: color-mix(in srgb, var(--between-on-figure) 88%, var(--between-figure));
 			--so-surface-ink-secondary: currentColor;
-			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 			margin-block-start: -1px;
-			background: var(--so-color-brand);
-			color: var(--so-color-on-brand);
+			background: var(--between-figure);
+			color: var(--between-on-figure);
 		}
 	}
 	@container (min-width: 768px) {

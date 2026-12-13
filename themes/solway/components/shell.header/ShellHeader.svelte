@@ -699,7 +699,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 		background: var(--so-color-inverse);
 	}
 	/* Pinned just far enough above the window's top edge that the notice scrolls away and the row stays. */

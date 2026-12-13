@@ -58,10 +58,16 @@
 <style>
 	/* The faces keep their sides in a right-to-left page, so the listener always looks into it. */
 	.quiet {
+		--quiet-figure: var(--so-color-brand);
+		--quiet-on-figure: var(--so-color-on-brand);
 		container-type: inline-size;
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		overflow: clip;
+	}
+	.quiet:where(.quiet--tone-opening) {
+		--quiet-figure: var(--so-color-opening-figure, var(--so-color-brand));
+		--quiet-on-figure: var(--so-color-on-opening-figure, var(--so-color-on-brand));
 	}
 	.quiet:where(.quiet--tone-default) {
 		background: var(--so-color-background);
@@ -101,7 +107,7 @@
 		margin-block-start: var(--so-space-lg);
 		margin-inline-end: calc(-1 * var(--so-container-gutter));
 		overflow: visible;
-		color: var(--so-color-brand);
+		color: var(--quiet-figure);
 	}
 	.quiet__face:where(.quiet--face-speaking *) {
 		margin-inline: calc(-1 * var(--so-container-gutter)) var(--so-space-sm);
@@ -132,22 +138,22 @@
 	}
 	@container (max-width: 767.98px) {
 		.quiet__foot {
-			--so-surface-ink: var(--so-color-on-brand);
-			--so-surface-ink-text: var(--so-color-brand);
-			--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+			--so-surface-ink: var(--quiet-on-figure);
+			--so-surface-ink-text: var(--quiet-figure);
+			--so-surface-ink-hover: color-mix(in srgb, var(--quiet-on-figure) 88%, var(--quiet-figure));
 			--so-surface-ink-secondary: currentColor;
-			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+			--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 			margin: -1px calc(-1 * var(--so-container-gutter)) 0;
 			padding: var(--so-space-md) var(--so-container-gutter) var(--so-space-xl);
-			background: var(--so-color-brand);
-			color: var(--so-color-on-brand);
+			background: var(--quiet-figure);
+			color: var(--quiet-on-figure);
 		}
 		.quiet__foot::after {
 			content: '';
 			position: absolute;
 			inset: auto calc(-1 * var(--so-container-gutter)) -100rem;
 			height: 100.0625rem;
-			background: var(--so-color-brand);
+			background: var(--quiet-figure);
 		}
 	}
 	@container (min-width: 768px) {

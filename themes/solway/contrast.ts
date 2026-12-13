@@ -21,6 +21,13 @@ const grounds: Array<[token: string, label: string]> = [
   ['color.surface-alt', 'alternate sections']
 ];
 
+/** A coloured band lends its ink to focus rings and the outlined button, including the phone menu. */
+const bands: Array<[id: string, label: string]> = [
+  ['inverse', 'dark sections'],
+  ['brand', 'brand panels'],
+  ['opening', 'the opening ground']
+];
+
 export const SOLWAY_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'button', use: 'Button text', fg: 'color.on-brand', bg: 'color.brand', state: 'rest', group: 'button' },
   { id: 'button-hover', use: 'Button text on hover', fg: 'color.on-brand', bg: 'color.brand-strong', state: 'hover', group: 'button' },
@@ -39,6 +46,11 @@ export const SOLWAY_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `focus-${bg.slice(6)}`, use: `Keyboard focus outline on ${label}`, fg: 'color.focus', bg, state: 'rest', group: 'focus', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-${bg.slice(6)}`, use: `Error messages on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error', fixable: false })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
+  ...bands.flatMap(([id, label]): ContrastPair[] => [
+    { id: `focus-${id}`, use: `Keyboard focus outline on ${label}`, fg: `color.on-${id}`, bg: `color.${id}`, state: 'rest', group: 'focus', fixable: false, min: 3 },
+    { id: `secondary-button-edge-${id}`, use: `Secondary button edges on ${label}`, fg: `color.on-${id}`, bg: `color.${id}`, opacity: 0.6, state: 'rest', group: 'secondary-button-edge', fixable: false, min: 3 },
+    { id: `secondary-button-hover-${id}`, use: `Secondary button text on hover on ${label}`, fg: `color.on-${id}`, bg: { mix: [`color.on-${id}`, 6, `color.${id}`] }, state: 'hover', group: `secondary-button-${id}`, fixable: false }
+  ]),
   { id: 'dark-error', use: 'Error messages in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error', fixable: false },
   { id: 'dark-error-edge', use: 'Edges of fields to put right in dark sections', fg: 'color.error-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-error-edge', fixable: false, min: 3 },
   { id: 'dark-text', use: 'Text in dark sections', fg: 'color.on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-text' },
@@ -60,11 +72,22 @@ export const SOLWAY_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'opening-text', use: 'Headings on the opening ground', fg: 'color.on-opening', bg: 'color.opening', state: 'rest', group: 'opening-text' },
   { id: 'opening-muted', use: 'Supporting text on the opening ground', fg: 'color.on-opening-muted', bg: 'color.opening', state: 'rest', group: 'opening-muted' },
   { id: 'opening-label', use: 'Labels on the opening ground', fg: 'color.opening-label', bg: 'color.opening', state: 'rest', group: 'opening-label' },
+  { id: 'opening-button', use: 'Button text on the opening ground', fg: 'color.opening', bg: 'color.on-opening', state: 'rest', group: 'opening-button', fixable: false, varyingGround: true },
+  { id: 'opening-button-hover', use: 'Button text on the opening ground on hover', fg: 'color.opening', bg: { mix: ['color.on-opening', 88, 'color.opening'] }, state: 'hover', group: 'opening-button', fixable: false, varyingGround: true },
+  // On a phone the drawn profiles continue below the faces. The primary button on that band reverses its ink.
+  { id: 'opening-figure', use: 'Drawings against the opening ground', fg: 'color.opening-figure', bg: 'color.opening', state: 'rest', group: 'opening-figure', min: 3 },
+  { id: 'opening-figure-text', use: 'Text on the band below the faces', fg: 'color.on-opening-figure', bg: 'color.opening-figure', state: 'rest', group: 'opening-figure-text' },
+  { id: 'opening-figure-button-hover', use: 'Button below the faces on hover', fg: 'color.opening-figure', bg: { mix: ['color.on-opening-figure', 88, 'color.opening-figure'] }, state: 'hover', group: 'opening-figure-button', fixable: false, varyingGround: true },
+  { id: 'opening-notice', use: 'Notice on an opening header', fg: 'color.on-opening', bg: { mix: ['color.on-opening', 10, 'color.opening'] }, state: 'rest', group: 'opening-text' },
+  { id: 'dark-notice', use: 'Notice on a dark header', fg: 'color.on-inverse', bg: { mix: ['color.on-inverse', 10, 'color.inverse'] }, state: 'rest', group: 'dark-text' },
+  { id: 'light-notice', use: 'Notice on a light header', fg: 'color.text', bg: { mix: ['color.brand', 12, 'color.surface-alt'] }, state: 'rest', group: 'text' },
+  { id: 'light-notice-link', use: 'Notice link on a light header', fg: 'color.brand-strong', bg: { mix: ['color.brand', 12, 'color.surface-alt'] }, state: 'rest', group: 'light-notice-link', fixable: false },
+  { id: 'card-action', use: 'Appointment link on the header card', fg: 'color.brand-strong', bg: 'color.card', state: 'rest', group: 'card-action', fixable: false },
   { id: 'card-text', use: 'Facts on the visit card', fg: 'color.text', bg: 'color.card', state: 'rest', group: 'text' },
   { id: 'card-muted', use: 'Quiet text on the visit card', fg: 'color.muted', bg: 'color.card', state: 'rest', group: 'muted' },
   { id: 'card-brand', use: 'Links and icons on the visit card', fg: 'color.brand', bg: 'color.card', state: 'rest', group: 'brand-text', fixable: false },
   { id: 'card-focus', use: 'Keyboard focus outline on the visit card', fg: 'color.focus', bg: 'color.card', state: 'rest', group: 'focus', fixable: false, min: 3 },
-  // A form field's edge: the text colour at 66% (components/contact.form), against the field's white and the grounds
+  // A form field's edge: the text colour at 66% (contact, signup and search), against the field's white and the grounds
   // the form sits on. An edge needs 3:1.
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `field-edge-${bg.slice(6)}`, use: `Form field edges on ${label}`, fg: 'color.text', bg, state: 'rest', group: 'field-edge', fixable: false, min: 3, opacity: 0.66 }))
 ];

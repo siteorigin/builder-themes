@@ -66,6 +66,9 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		color: var(--so-color-brand);
 	}
+	.growing__heading:where(.growing--tone-opening *) {
+		color: var(--so-color-opening-label, currentColor);
+	}
 	.growing__list {
 		display: grid;
 		gap: 0.1em;

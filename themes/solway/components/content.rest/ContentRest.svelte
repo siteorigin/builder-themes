@@ -34,6 +34,7 @@
 
 <style>
 	.rest {
+		--rest-figure: var(--so-color-brand);
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		background: var(--so-color-background);
@@ -41,6 +42,7 @@
 		overflow: clip;
 	}
 	.rest:where(.rest--tone-opening) {
+		--rest-figure: var(--so-color-opening-figure, var(--so-color-brand));
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
@@ -74,7 +76,7 @@
 		width: 100%;
 		height: auto;
 		overflow: visible;
-		color: var(--so-color-brand);
+		color: var(--rest-figure);
 		stroke: currentColor;
 		stroke-linecap: round;
 		stroke-width: 4.5;

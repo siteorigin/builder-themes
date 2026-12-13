@@ -93,12 +93,18 @@
 
 <style>
 	.hand {
+		--hand-figure: var(--so-color-brand);
+		--hand-on-figure: var(--so-color-on-brand);
 		container-type: inline-size;
 		align-content: center;
 		padding-block: var(--so-space-xl);
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		overflow: clip;
+	}
+	.hand:where(.hand--tone-opening) {
+		--hand-figure: var(--so-color-opening-figure, var(--so-color-brand));
+		--hand-on-figure: var(--so-color-on-opening-figure, var(--so-color-on-brand));
 	}
 	.hand:where(.hand--tone-default) {
 		background: var(--so-color-background);
@@ -139,10 +145,10 @@
 		height: auto;
 		margin-inline-end: -14cqi;
 		overflow: visible;
-		color: var(--so-color-brand);
+		color: var(--hand-figure);
 	}
 	.hand__crease {
-		stroke: var(--so-color-on-brand);
+		stroke: var(--hand-on-figure);
 	}
 	.hand__cuff {
 		fill: var(--so-color-on-brand);

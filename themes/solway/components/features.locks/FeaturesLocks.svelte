@@ -66,6 +66,7 @@
 
 <style>
 	.locks {
+		--locks-figure: var(--so-color-brand);
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		background: var(--so-color-background);
@@ -73,6 +74,7 @@
 		overflow: clip;
 	}
 	.locks:where(.locks--tone-opening) {
+		--locks-figure: var(--so-color-opening-figure, var(--so-color-brand));
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
@@ -116,10 +118,10 @@
 	.locks__lock {
 		width: 84cqi;
 		margin-inline-start: calc(-1 * var(--so-container-gutter) - 1.5cqi);
-		color: var(--so-color-brand);
+		color: var(--locks-figure);
 	}
 	.locks__lock:where(.locks__lock--coloured) {
-		color: color-mix(in oklab, var(--so-color-accent) 45%, var(--so-color-brand));
+		color: color-mix(in oklab, var(--so-color-accent) 45%, var(--locks-figure));
 	}
 	.locks__lock:where(:dir(rtl)) {
 		scale: -1 1;

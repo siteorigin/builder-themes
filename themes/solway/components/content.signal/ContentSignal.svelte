@@ -51,12 +51,16 @@
 
 <style>
 	.signal {
+		--signal-figure: var(--so-color-brand);
+		--signal-on-figure: var(--so-color-on-brand);
 		padding-block: var(--so-space-2xl);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 		overflow: clip;
 	}
 	.signal:where(.signal--tone-opening) {
+		--signal-figure: var(--so-color-opening-figure, var(--so-color-brand));
+		--signal-on-figure: var(--so-color-on-opening-figure, var(--so-color-on-brand));
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
@@ -95,10 +99,10 @@
 		max-width: 9rem;
 		height: auto;
 		overflow: visible;
-		color: var(--so-color-brand);
+		color: var(--signal-figure);
 	}
 	.signal__crease {
-		stroke: var(--so-color-on-brand);
+		stroke: var(--signal-on-figure);
 	}
 	.signal__cuff {
 		fill: var(--so-color-on-brand);

@@ -79,11 +79,17 @@
 
 <style>
 	.hands {
+		--hands-figure: var(--so-color-brand);
+		--hands-on-figure: var(--so-color-on-brand);
 		container-type: inline-size;
 		padding-block: var(--so-space-xl);
 		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		color: var(--so-color-on-opening, var(--so-color-text));
 		overflow: clip;
+	}
+	.hands:where(.hands--tone-opening) {
+		--hands-figure: var(--so-color-opening-figure, var(--so-color-brand));
+		--hands-on-figure: var(--so-color-on-opening-figure, var(--so-color-on-brand));
 	}
 	.hands:where(.hands--tone-default) {
 		background: var(--so-color-background);
@@ -135,13 +141,13 @@
 		max-width: 100%;
 		height: auto;
 		margin-block-start: var(--so-space-md);
-		color: var(--so-color-brand);
+		color: var(--hands-figure);
 	}
 	.hands__drawing:where(.hands__one--small *) {
 		width: 34cqi;
 	}
 	.hands__crease {
-		stroke: var(--so-color-on-brand);
+		stroke: var(--hands-on-figure);
 	}
 	.hands__label {
 		padding-block-start: var(--so-space-sm);
