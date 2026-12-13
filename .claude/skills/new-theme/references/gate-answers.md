@@ -140,20 +140,26 @@ tool use"`, and the turn ends. Nothing is recorded, the gate stays open, and the
 ## What #103 should rely on
 
 The hook can tell the author's answer from the one realistic slip, a run writing its own answer into the question, and
-can't tell it from an answer another process supplies: an SDK host, injected keystrokes, a hook the run added. That
-gives #103 two levels to choose between.
+can't tell it from an answer another process supplies: an SDK host, injected keystrokes, a hook the run added. #103
+agreed that "if a hook can't tell the author's answer from one the run supplies, the ledger proves nothing", so a
+hook's record alone doesn't meet that agreement as it stands. #103 has two levels to choose between.
 
 - **Against drift** (a run claiming an approval it never asked for, or answering its own question, as on Broadsheet):
   the hook recording below, with #103's guards. It catches every slip seen so far, and a run gets past it only by
-  deliberately reaching for another process, which the guards refuse where they can see it.
+  deliberately reaching for another process, which the guards refuse where they can see it. Adopting it is a change to
+  #103's agreement: the ledger then proves the author answered unless the run set out to fake it.
 - **Against a run that sets out to forge one:** no hook can provide it. The approval has to be an act no process the
   run can start or drive can perform. The nearest on one machine is a signature that needs the author's hand: the author
-  signs the gate's `GATES.json` commit with a key that asks for a physical touch (an `ed25519-sk` SSH key on a security
-  key, `git commit -S`), and the packet check accepts an entry only in a commit signed by that key. The run can prepare
-  the commit; only the author can sign it.
+  signs the commit that adds the gate's `GATES.json` entry with a security key that asks for a touch (an `ed25519-sk`
+  SSH key, `git commit -S` with `gpg.format=ssh`). The touch only counts if the verifier checks it: the key must be one
+  created without `no-touch-required`, pinned as the author's, and the verifier must check the signature's
+  user-presence flag rather than only that the key signed, since a plain allowed-signers check may accept a signature
+  made without a touch. And the author must see what they are signing (theme, gate, round, packet digest) somewhere the
+  run doesn't draw. This is a direction for #103 to design, not a checked recipe.
 
-The first is recommended for now: the failures #103 records are drift, and the second adds a step to every gate. The
-hook recording also leaves one rule to settle.
+The first is recommended for now, with the agreement changed to say so: the failures #103 records are drift, and the
+second adds a step and a security key to every gate. Until #103 decides, a hook's record is provisional. The hook
+recording also leaves one rule to settle.
 
 **A typed label.** Typed `Approve` can't be told from picked Approve, and every `AskUserQuestion` offers "Type something
 else", so no second question can force a pick either. Until #103 changes its rule ("typed text at a gate is kept as
@@ -168,16 +174,18 @@ With that rule changed, build the recording as:
    with `multiSelect: false`, exactly the three labels SKILL.md uses (Approve, Change, Stop here), and no `answers` or
    `annotations`, and unless the run state has that gate open, its packet passing, and no other gate call outstanding
    for the theme. It then records the call as asked: theme, gate, round, packet digest, `session_id`, `prompt_id`,
-   `tool_use_id`, the question's text.
+   `tool_use_id`, the question's text. The check and the record are made under the theme's lock (below), so two calls
+   can't both take the slot. A record already answered in the ledger, or left by a session that has ended, is cleared
+   before the slot counts as taken, so a crash or a closed terminal never blocks the gate.
 2. **`PostToolUse`** looks up that record by `session_id` and `tool_use_id`, and writes a `GATES.json` entry only when
    it matches, the run state still has the same gate, round and digest open, and `answers` holds one string under the
    question's exact text. Compare the whole value with the labels, never a prefix: `Approve, but thinner` is Change.
-   Under one lock per theme, it rechecks the state, appends the entry with its `tool_use_id` (write a temporary file,
-   then rename), and only then consumes the record; an entry whose `tool_use_id` is already in the ledger is not written
-   again, so a retry after a crash is safe.
+   Under the theme's lock, the one every step here takes, it rechecks the state, appends the entry with its
+   `tool_use_id` (write a temporary file, then rename), and only then consumes the record; an entry whose `tool_use_id`
+   is already in the ledger is not written again, so a retry after a crash is safe.
 3. **`Interrupt` with `reason: "permission_denied"`** in the same `session_id` and `prompt_id` as an outstanding record
-   writes nothing and drops the record; the gate stays open. `PermissionRequest` (no `tool_use_id`) and `Stop` are for
-   logs only.
+   writes nothing and drops the record, under the same lock; the gate stays open. `PermissionRequest` (no `tool_use_id`)
+   and `Stop` are for logs only.
 4. **Close the other ways in** with #103's guards: no edits during a run to the settings files, the hook scripts, any
    skill or agent that declares hooks, the run state or `GATES.json`; and a Bash guard that refuses starting another
    Claude session (`claude`, the Agent SDK) or sending keystrokes to a terminal (`tmux send-keys`, `screen -X stuff`,
@@ -224,7 +232,7 @@ reads its stdout line by line. To the line whose `type` is `control_request` and
   "response": {
     "subtype": "success",
     "request_id": "<the request's request_id>",
-    "response": { "behavior": "allow", "updatedInput": { "questions": ["<request.input.questions>"], "answers": { "<question text>": "Approve" } } }
+    "response": { "behavior": "allow", "updatedInput": { "questions": "<request.input.questions, copied as it is>", "answers": { "<question text>": "Approve" } } }
   }
 }
 ```
