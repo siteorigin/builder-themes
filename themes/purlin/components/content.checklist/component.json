@@ -2,7 +2,7 @@
 	"componentId": "content.checklist",
 	"contractVersion": 1,
 	"name": "Visit checklist",
-	"description": "Give customers a list to tick off in the browser or print before a visit. Checked items stay on the page and nothing is submitted. A numbered list works as a reference sheet.",
+	"description": "Give customers a checklist to tick online or print before a visit. Track progress with a bar, a window being cleaned, a dashboard dial or a comb. Ticks stay on this page. Use numbers for a reference sheet.",
 	"category": "content",
 	"tags": [
 		"checklist",
@@ -154,6 +154,47 @@
 					"when": {
 						"axis": "mode",
 						"equals": "tick"
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"progressStyle": {
+			"type": "enum",
+			"label": "Progress drawing",
+			"default": "bar",
+			"options": [
+				{
+					"value": "bar",
+					"label": "Plain bar"
+				},
+				{
+					"value": "window",
+					"label": "Cleaning a window"
+				},
+				{
+					"value": "gauge",
+					"label": "Dashboard dial"
+				},
+				{
+					"value": "comb",
+					"label": "Grooming comb"
+				}
+			],
+			"group": "Progress",
+			"description": "The picture fills as a visitor ticks the list. A printed copy keeps just the list.",
+			"rules": [
+				{
+					"when": {
+						"axis": "mode",
+						"equals": "tick"
+					},
+					"effect": "show"
+				},
+				{
+					"when": {
+						"prop": "showProgress",
+						"equals": true
 					},
 					"effect": "show"
 				}

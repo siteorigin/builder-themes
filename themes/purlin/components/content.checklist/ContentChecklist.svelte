@@ -10,6 +10,7 @@
 		lead = 'A little space and a few details help us get straight to work.',
 		items = [],
 		showProgress = true,
+		progressStyle = 'bar',
 		counterLabel = 'Completed',
 		doneLabel = 'All ready',
 		resetLabel = 'Start again',
@@ -40,6 +41,42 @@
 	const status = $derived(count === tasks.length && has(doneLabel) ? doneLabel : counterLabel);
 </script>
 
+{#snippet progressDrawing(share)}
+	{#if progressStyle === 'window'}
+		<div class="checklist__window" aria-hidden="true" style:--clean={share}>
+			<div class="checklist__foam"></div>
+			<svg class="checklist__blade" viewBox="0 0 110 108" fill="var(--so-color-accent)" focusable="false">
+				<path d="M103 1h6v106h-6z" fill="var(--so-color-text)" />
+				<path d="M93 4h10v100H93z" fill="var(--so-color-border)" />
+				<path d="M94 4h4v100h-4z" fill="var(--so-color-surface)" />
+				<path d="M98 32v44L76 66H52V42h24z" stroke="var(--so-color-text)" stroke-width="2" />
+				<path d="M96 36v6l-19 7H56v-4h20z" fill="var(--so-color-surface)" opacity=".48" />
+				<path d="M2 41h54v26H2z" fill="var(--so-color-inverse)" stroke="var(--so-color-on-inverse)" stroke-width="2" />
+				<path d="M14 45v18m8-18v18m8-18v18m8-18v18m8-18v18" stroke="var(--so-color-on-inverse)" stroke-width="2" opacity=".52" />
+				<circle cx="87" cy="54" r="4" fill="var(--so-color-text)" />
+			</svg>
+		</div>
+	{:else if progressStyle === 'gauge'}
+		<div class="checklist__dash" aria-hidden="true">
+			<svg class="checklist__gauge" viewBox="0 0 264 109" fill="none" stroke="currentColor" focusable="false">
+				<path d="M44 98a88 88 0 0 1 176 0" stroke-width="13" opacity=".24" />
+				<path class="checklist__fuel" d="M44 98a88 88 0 0 1 176 0" pathLength="100" stroke-width="13" stroke-dasharray="100" stroke-dashoffset={100 * (1 - share)} />
+				<path d="M57 98a75 75 0 0 1 150 0" pathLength="100" stroke-width="9" stroke-dasharray="1 4" stroke-dashoffset="0.5" />
+				<path d="M61 98a71 71 0 0 1 142 0" pathLength="100" stroke-width="17" stroke-dasharray="1.5 23.5" stroke-dashoffset="0.75" />
+				<path d="M7 88h20m211-1 7 7 12-15" stroke-width="4" />
+				<path class="checklist__needle" d="m68 98 64-7 12 7-12 7z" style:--needle={share * 180 + 'deg'} />
+				<circle cx="132" cy="98" r="9" fill="currentColor" />
+				<circle cx="132" cy="98" r="3" fill="var(--so-color-inverse)" stroke="none" />
+			</svg>
+		</div>
+	{:else if progressStyle === 'comb'}
+		<div class="checklist__comb" aria-hidden="true">
+			<div class="checklist__teeth"></div>
+			<div class="checklist__teeth checklist__teeth--done" style:--clean={share}></div>
+		</div>
+	{/if}
+{/snippet}
+
 {#if has(tasks) || so_editing}
 <section
 	class={['checklist', 'so-section', `checklist--tone-${variant_tone}`, `checklist--layout-${variant_layout}`, so_o?.root, className]}
@@ -69,6 +106,7 @@
 						<button class="checklist__reset" type="button" aria-disabled={count === 0} onclick={() => (checked = [])}>{resetLabel}</button>
 					{/if}
 					<progress class="checklist__meter" max={tasks.length} value={count} aria-hidden="true"></progress>
+					{@render progressDrawing(count / tasks.length)}
 				</div>
 			{/if}
 			{#if has(tasks)}
@@ -225,6 +263,73 @@
 	.checklist__meter::-webkit-progress-value { background: currentColor; }
 	.checklist__meter::-moz-progress-bar { background: currentColor; }
 	:where(:global(html:not(.so-js))) .checklist__progress { display: none; }
+	/* The count is the live status. Each optional illustration reads that same fraction. */
+	:where(.checklist__window, .checklist__dash, .checklist__comb) {
+		flex: 1 0 100%;
+		position: relative;
+		overflow: clip;
+		border-radius: var(--so-radius-sm);
+		pointer-events: none;
+		direction: ltr;
+	}
+	:where(.checklist__window, .checklist__dash, .checklist__comb):where(:dir(rtl)) { scale: -1 1; }
+	.checklist__window {
+		--blade-width: min(40cqi, 6.875rem);
+		--stroke: calc((100% - var(--blade-width)) * var(--clean));
+		--glint: color-mix(in srgb, var(--so-color-surface) 22%, transparent);
+		height: calc(var(--blade-width) * 108 / 110);
+		background:
+			linear-gradient(120deg, transparent 23%, var(--glint) 23% 35%, transparent 35% 38%, var(--glint) 38% 42%, transparent 42%),
+			var(--so-color-brand);
+	}
+	.checklist__foam {
+		--suds: color-mix(in srgb, var(--so-color-surface) 68%, transparent);
+		position: absolute;
+		inset: 0;
+		clip-path: inset(0 0 0 calc(var(--stroke) + var(--blade-width) - 3px));
+		background:
+			radial-gradient(circle, var(--suds) 10%, transparent 14% 23%, var(--suds) 25% 28%, transparent 31%) 0 0 / 2.8rem 2.1rem,
+			radial-gradient(circle, var(--glint) 30%, var(--so-color-surface) 31% 35%, transparent 37%) 0 0 / 5.7rem 4.2rem,
+			radial-gradient(circle, var(--suds) 21%, transparent 23% 31%, var(--suds) 33% 37%, transparent 39%) 0.5rem 0.3rem / 3.7rem 3.2rem,
+			radial-gradient(ellipse closest-side, var(--suds) 30%, transparent 100%) 0 0 / 6.5rem 3rem,
+			color-mix(in srgb, var(--so-color-brand) 36%, var(--so-color-surface));
+	}
+	.checklist__blade { position: absolute; inset-block: 0; inset-inline-start: var(--stroke); width: var(--blade-width); height: 100%; }
+
+	.checklist__dash { display: grid; place-items: center; background: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	.checklist__gauge { width: min(17rem, 90%); height: auto; margin-block: var(--so-space-sm); }
+	.checklist__fuel { stroke: var(--so-color-accent); }
+	.checklist__needle { transform-origin: 132px 98px; transform: rotate(var(--needle)); fill: var(--so-color-accent); }
+
+	/* A grooming comb has two pitches of teeth cut into the same spine. */
+	.checklist__comb { height: 4.5rem; }
+	.checklist__teeth {
+		position: absolute;
+		inset: 0;
+		color: var(--checklist-rule);
+		background:
+			linear-gradient(currentColor 0 0) 0 0 / 100% 26% no-repeat,
+			repeating-linear-gradient(90deg, currentColor 0 0.25rem, transparent 0.25rem 0.8rem) 0 0 / 56% 100% no-repeat,
+			repeating-linear-gradient(90deg, currentColor 0 0.2rem, transparent 0.2rem 0.4rem) 100% 0 / 44% 100% no-repeat;
+	}
+	.checklist__teeth--done {
+		color: var(--so-surface-ink, var(--so-color-brand));
+		clip-path: inset(0 calc(100% * (1 - var(--clean))) 0 0);
+	}
+	.checklist__teeth--done::before { content: ''; position: absolute; inset: 6% 0 auto; height: 6%; background: var(--so-color-accent); }
+	@media screen and (prefers-reduced-motion: no-preference) {
+		.checklist__foam, .checklist__teeth--done { transition: clip-path 240ms ease-out; }
+		.checklist__blade { transition: inset-inline-start 240ms ease-out; }
+		.checklist__needle { transition: transform 240ms ease-out; }
+		.checklist__fuel { transition: stroke-dashoffset 240ms ease-out; }
+	}
+	@media (forced-colors: none) {
+		.checklist__meter:where(:not(:last-child)) { display: none; }
+	}
+	@media (forced-colors: active) {
+		.checklist__window, .checklist__dash, .checklist__comb { display: none; }
+	}
+
 	.checklist__list { display: grid; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0; list-style: none; }
 	.checklist__item {
 		display: grid;
