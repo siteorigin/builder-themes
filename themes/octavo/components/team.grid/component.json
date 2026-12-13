@@ -447,6 +447,9 @@
 				},
 				"portraits": {
 					"label": "Large portraits"
+				},
+				"lines": {
+					"label": "A line for each"
 				}
 			}
 		}

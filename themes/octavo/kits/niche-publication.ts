@@ -34,9 +34,9 @@ const topics = [
 const person = (id: string, name: string, role: string, bio: string, picture: string, term: string) => ({ id, portrait: sampleImage(picture, `Portrait of ${name}`), name, role, bio, link: termLink('articles', 'tags', term) });
 
 const CONTRIBUTORS = [
-  person('p1', 'Nell Okafor', 'Contributing writer', 'Writes about streets and the details that change how a place feels.', 'portrait-nell', 'nell-okafor'),
-  person('p2', 'Tomas Reyes', 'Contributing writer', 'Tests ordinary objects the slow way and writes down what he finds.', 'portrait-tomas', 'tomas-reyes'),
-  person('p3', 'Dara Quill', 'Contributing writer', 'Writes short notes about rooms, drawers and the things households keep.', 'portrait-dara', 'dara-quill')
+  person('p1', 'Nell Okafor', 'walks the streets', 'Writes about streets and the details that change how a place feels.', 'portrait-nell', 'nell-okafor'),
+  person('p2', 'Tomas Reyes', 'tries the handles', 'Tests ordinary objects the slow way and writes down what he finds.', 'portrait-tomas', 'tomas-reyes'),
+  person('p3', 'Dara Quill', 'opens the drawers', 'Writes short notes about rooms, drawers and the things households keep.', 'portrait-dara', 'dara-quill')
 ];
 
 export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
@@ -58,7 +58,8 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         // with its picture right across the page.
         b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 3, heading: 'Streets', eyebrow: '', railLabel: 'Also in Streets', count: 6, hideWhenEmpty: true, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'feature', tone: 'muted' } }),
         b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: '', railLabel: 'Also in Rooms', count: 4, hideWhenEmpty: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'feature', side: 'across' } }),
-        b.place('team.grid', { eyebrow: 'Contributors', heading: 'Who writes here', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } }),
+        // One sentence for each writer, their face at the front of it. What each one writes is on their own page.
+        b.place('team.grid', { eyebrow: '', heading: 'Who writes here', lead: '', people: CONTRIBUTORS.map((p) => ({ ...p, bio: '' })) }, { variant: { tone: 'muted', layout: 'lines' } }),
         signupSection(b, { eyebrow: '', heading: 'Cut here for the next issue', lead: 'One email on the day each quarterly issue comes out.', endpoint: '', accessKey: '', privacyNotice: ['Your address is used only to announce new issues, and every email has a link to unsubscribe. To join by email instead, write to [subscribe@fieldnotes.example](mailto:subscribe@fieldnotes.example).'] }, 'cover-3', 'subscribe', 'coupon')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is and who writes it.' }, (b) => [

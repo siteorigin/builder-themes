@@ -1161,13 +1161,28 @@
 		text-transform: var(--so-text-display-transform);
 		text-wrap: balance;
 	}
-	/* What is written on it is written on a line. */
-	.so-form__control:where(.so-form--frame-card .so-form__control) {
+	/*
+	 * What is written on it is written on a line: a tinted strip over a solid rule, so it reads as a place to type on a
+	 * pale card and a dark one. In use the rule takes the card's red line, and the keyboard's ring stands clear of both.
+	 */
+	.so-form__control:where(.so-form--frame-card .so-form__control),
+	.so-form__control:where(.so-form--frame-card .so-form__inner:has(.so-form__status--setup:not(:empty)) .so-form__control) {
 		border-width: 0 0 2px;
+		border-style: solid;
+		border-color: currentColor;
 		border-radius: 0;
-		padding-inline: 0;
-		background-color: transparent;
+		padding-inline: var(--so-space-sm);
+		background-color: color-mix(in srgb, currentColor 10%, transparent);
 		color: var(--so-color-text);
+	}
+	.so-form__control:where(.so-form--frame-card .so-form__control:focus-visible) {
+		border-color: var(--so-color-brand);
+		background-color: color-mix(in srgb, currentColor 16%, transparent);
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 3px;
+	}
+	.so-form__control:where(.so-form--frame-card .so-form__control[aria-invalid='true']) {
+		border-color: var(--so-color-error);
 	}
 	.so-form__form:where(.so-form--frame-card .so-form__form, .so-form--frame-coupon .so-form__form) {
 		max-width: none;

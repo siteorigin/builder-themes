@@ -106,7 +106,7 @@ export const EPISODE_LAYOUT = collectionLayout(
           phone: { gridTemplate: 'minmax(0, 1fr)' }
         } }, [
           b.el('margin', 'aside', { name: 'Margin', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), position: 'sticky', top: 'calc(var(--so-header-offset, 0px) + 1.5rem)' }, phone: { position: 'static' } } }, [
-            b.image('art', { $entry: 'featuredImage' }, { name: 'Artwork', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', customCss: 'height: auto' }, phone: { customCss: 'height: auto; max-width: 15rem' } } }),
+            b.image('art', { $entry: 'featuredImage' }, { name: 'Artwork', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', customCss: 'height: auto' }, phone: { width: 'calc(100% + 2 * var(--so-container-gutter))', marginInline: 'calc(-1 * var(--so-container-gutter))', marginBlockStart: 'calc(-1 * var(--so-space-xl))', customCss: 'height: auto; max-width: none' } } }),
             b.el('facts', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.md') } } }, [
               marginFact(b, 'guest', 'Guest', 'tags.links', 'links'),
               marginFact(b, 'length', 'Length', 'field.length'),
@@ -178,7 +178,7 @@ export const EDITION_LAYOUT = collectionLayout(
         neighbours(b, 'reading', DATED)
       ])
     ]),
-    related(b, 'More editions', 'grid', 3, false)
+    related(b, 'More editions', 'grid', 3, false, 'square')
   ]
 );
 

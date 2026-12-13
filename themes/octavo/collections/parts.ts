@@ -283,7 +283,7 @@ export function related(b: ContentBuilder, heading: string, layout: 'rows' | 'le
   return b.place(
     'blog.posts',
     { heading, eyebrow: '', count: count + 2, limit: count, leaveOut: { $entry: 'prevEntry' }, leaveOutAlso: { $entry: 'nextEntry' }, hideWhenEmpty: true, collection: '', showAuthor },
-    { id: 'related', variant: { layout, tone: 'muted', ...(thumbnail === 'square' ? { thumbnail } : {}), ...(numbers ? { numbers: 'title' } : {}) } }
+    { id: 'related', variant: { layout, tone: 'muted', ...(thumbnail === 'square' ? { thumbnail } : {}), ...(numbers ? { numbers: 'title' } : {}) }, ...(layout === 'grid' ? { overrides: { cardImage: { base: { aspectRatio: '4 / 3' } } } } : {}) }
   );
 }
 

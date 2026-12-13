@@ -50,7 +50,7 @@
 				{#each people as person (person.id)}
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if portraits}
-							<SoImage image={person.portrait} sizes={variant_layout === 'portraits' ? '(min-width: 56rem) 33vw, (min-width: 34rem) 50vw, 100vw' : '7rem'} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+							<SoImage image={person.portrait} sizes={variant_layout === 'portraits' ? '(min-width: 56rem) 33vw, (min-width: 34rem) 50vw, 100vw' : variant_layout === 'lines' ? '9rem' : '7rem'} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 						{/if}
 						<div class="team__text">
 							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
@@ -338,6 +338,53 @@
 		}
 		:where(.team--layout-portraits .team__inner:has(> .team__intro)) > .team__grid {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/*
+	 * A line for each: the face, the name and what the person does run on as one sentence at the display size, down the
+	 * whole width. On a phone the name and the rest of it are two lines beside the face.
+	 */
+	.team__grid:where(.team--layout-lines .team__grid) {
+		grid-column: 1 / -1;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0;
+	}
+	.team__member:where(.team--layout-lines .team__member) {
+		padding-block: var(--so-space-sm);
+	}
+	.team__member:where(.team--layout-lines .team__grid--portraits > .team__member) {
+		grid-template-columns: clamp(5rem, 11cqi, 8.5rem) minmax(0, 1fr);
+		column-gap: clamp(var(--so-space-sm), 2.4cqi, var(--so-space-lg));
+		align-items: center;
+	}
+	.team__text:where(.team--layout-lines .team__text) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0.7rem;
+		row-gap: 0;
+	}
+	:where(.team--layout-lines) :is(.team__name, .team__role) {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.15), 7.4cqi);
+		line-height: 1.08;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	:where(.team--layout-lines) .team__role {
+		color: var(--team-kicker);
+	}
+	:where(.team--layout-lines) .team__bio {
+		flex-basis: 100%;
+		padding-block-start: var(--so-space-xs);
+	}
+	:where(.team--layout-lines .team__member) :global(.team__link) {
+		text-decoration-color: transparent;
+	}
+	@media (hover: hover) {
+		:where(.team--layout-lines .team__member:hover) :global(.team__link) {
+			text-decoration-color: currentColor;
 		}
 	}
 </style>

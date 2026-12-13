@@ -472,7 +472,7 @@ body section > section > .so-rich.so-article-body > p { text-wrap: pretty; }
 @media (min-width: 768px) { body section > section > .so-rich.so-article-body > p:last-child { text-wrap: balance; } }
 body section > section > .so-rich.so-article-body > p + p { margin-top: 0; text-indent: 1.6em; }
 body .so-rich.so-article-body > :is(p, blockquote):last-child::after,
-body .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; inline-size: 0.5em; block-size: 0.5em; margin-inline-start: 0.4em; background: currentColor; vertical-align: 0.02em; }
+body .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: '\\00a0\\00a0\\00a0\\00a0'; background: linear-gradient(currentColor, currentColor) 100% 66% / 0.5em 0.5em no-repeat; }
 body :is(article > div > section, aside) > .so-rich.so-article-body > :is(p, blockquote):last-child::after,
 body :is(article > div > section, aside) > .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: none; }
 /*
@@ -779,7 +779,7 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
 
 /*
  * People by what they say: records with a portrait at the row's start and two facts or more. The first fact is a sentence
- * of theirs, set as large as a headline beside the portrait; the name signs it, and the rest is small beneath. Its label
+ * of theirs, set as large as a headline beside the portrait; the name signs it, the next fact says what they do, and the rest is small beneath. Its label
  * is still there for screen readers.
  */
 .so-archive:has(.so-archive__list .so-archive__card--side .so-archive__facts > div:nth-child(2)):not(:has(:is(.so-archive__list--narrow, .so-archive__card--flip, .so-archive__facts time))) .so-archive__inner > .so-archive__header { grid-column: 1 / -1; padding-block-start: 0; border-block-start: 0; }
@@ -795,8 +795,8 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
 .so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts > div:first-child { order: -1; margin-block-end: var(--so-space-sm); }
 .so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts > div:first-child dd { font-family: var(--so-text-body-family); font-size: clamp(1.5rem, 0.55rem + 4vw, 4.5rem); font-weight: 400; line-height: 1.06; letter-spacing: -0.02em; color: var(--so-color-text); text-wrap: balance; }
 .so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__excerpt { order: 1; }
-.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts > div ~ div { order: 2; }
-.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts > div ~ div dd { color: var(--so-color-muted); }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts > div ~ div { order: 0; }
+.so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__facts > div ~ div dd { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); font-weight: var(--so-text-h4-weight); color: var(--so-color-brand); }
 @media (min-width: 768px) {
   .so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) { row-gap: var(--so-space-2xl); }
   .so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__card { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }

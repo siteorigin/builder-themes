@@ -1649,6 +1649,22 @@
 			padding-block-start: var(--so-space-md);
 		}
 	}
+	/* On a phone, square art in a grid stands beside its story instead of filling the screen three times over. */
+	@container posts (max-width: 39.99rem) {
+		.posts__card:where(.posts--layout-grid.posts--thumbnail-square .posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr) 38%;
+			column-gap: var(--so-space-md);
+			align-items: start;
+		}
+		:where(.posts--layout-grid.posts--thumbnail-square .posts__card--pictured) :global(.posts__image) {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		:where(.posts--layout-grid.posts--thumbnail-square .posts__card--pictured) .posts__body {
+			grid-column: 1;
+			grid-row: 1;
+		}
+	}
 	/*
 	 * The chequerboard: pictures and squares of cover ink in turn, with no gaps, down to the section's foot. Narrow, a
 	 * story is one row of it, its picture and its headline changing sides.

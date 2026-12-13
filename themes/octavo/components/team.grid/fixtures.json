@@ -887,5 +887,52 @@
 		"variants": {
 			"layout": "portraits"
 		}
+	},
+	"lines": {
+		"variants": {
+			"layout": "lines"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Who writes here",
+			"lead": "",
+			"people": [
+				{
+					"id": "p1",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Portrait of Nell Okafor"
+					},
+					"name": "Nell Okafor",
+					"role": "walks the streets",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "p2",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Portrait of Tomas Reyes"
+					},
+					"name": "Tomas Reyes",
+					"role": "tries the handles",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"lines-no-portraits": {
+		"variants": {
+			"layout": "lines",
+			"tone": "inverse"
+		},
+		"props": {}
 	}
 }
