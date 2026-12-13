@@ -485,6 +485,8 @@ describe('a new-theme run, held to its steps', () => {
     sh('git', ['reset', '-q', '--hard', findings]);
     expect(cli('next', T).code).toBe(0);
     expect(state().step).toBe('synthesis');
+    // The gates the findings named when trace ended hold, whatever a later edit does to their cells.
+    expect(state().roundGates).toEqual(['A2']);
     write(`.tmp/new-theme/${T}/synthesis.json`, JSON.stringify({ questions: [{ id: '1.1', round: 1, role: 'measure', decision: 'D1', range: '40 to 48ch', pages: [{ url: 'https://onepagelove.example/', widths: [1280, 390] }] }] }));
     expect(cli('next', T).out).toMatch(/not a values site of the pool/);
     const pages = pool().sites.slice(0, 5).map((s) => ({ url: s.url, widths: [1280, 390] }));
@@ -803,6 +805,23 @@ describe('a new-theme run, held to its steps', () => {
       let r = auditAndPacket();
       expect(r.code, r.out).toBe(0);
       gateAnswer('Approve', 'qB');
+      // A commit that lands while next checks the previews isn't what the author approved.
+      const lock = join(dir, '.git/new-theme/.lock');
+      mkdirSync(lock, { recursive: true });
+      writeFileSync(join(lock, 'owner'), `${process.pid} ${Date.now()} test`);
+      const child = spawn('node', ['scripts/run-state.ts', 'next', T], { cwd: dir, env: { ...process.env, CLAUDE_PROJECT_DIR: dir } });
+      let raced = '';
+      child.stdout.on('data', (d) => (raced += d));
+      child.stderr.on('data', (d) => (raced += d));
+      const exited = new Promise<number>((done) => child.on('close', (code) => done(code ?? 1)));
+      await new Promise((done) => setTimeout(done, 2500));
+      write(`themes/${T}/REVIEW.md`, `${readFileSync(join(dir, `themes/${T}/REVIEW.md`), 'utf8')}\nA late line.\n`);
+      commit('a late change');
+      rmSync(lock, { recursive: true, force: true });
+      expect(await exited, raced).not.toBe(0);
+      expect(raced).toMatch(/A commit landed after the packet was built/);
+      expect(state().step).toBe('gate-B');
+      sh('git', ['reset', '-q', '--hard', head]);
       r = cli('next', T);
       expect(r.code, r.out).toBe(0);
       expect(state().step).toBe('handover');

@@ -140,9 +140,6 @@ function writeProject(state: ProjectState, files: Map<string, string>, releases:
     if (!bytes) continue;
     put(join(out, a.file), bytes);
   }
-  // A regeneration under --watch keeps the files that didn't change, and removes what the site no longer has (a page
-  // deleted or renamed), so the server never serves a route the stamp's revision doesn't make.
-  if (SYNC) for (const dir of ['src', 'static']) removeUnwritten(join(out, dir), join(out, 'static', REVISION_FILE));
 }
 
 function removeUnwritten(dir: string, keep: string): void {
@@ -164,6 +161,13 @@ const state = STARTER
   ? createStarterState(STARTER, sampleSiteName(THEME, STARTER), true, THEME, VARIATION)
   : showcaseState({ site: THEME, packs: registered, fixture: (pack, id) => firstFixture(root, pack, id), opening: (pack, page) => openingFixture(root, pack, page), mix: MIX });
 writeProject(state, files, releases);
+// The favicon and home-screen icons, drawn from the site's monogram as every save in the app draws them.
+setSiteIconRenderer(async (data, mime, icons, opts) => ({ ok: true, icons: await renderSiteIcons(data, mime, icons, opts) }));
+const made = await new SiteIconMaker().make(out, state, 60_000);
+for (const [rel, bytes] of made.files ?? []) put(join(out, rel.startsWith('static/') ? rel : `static/${rel}`), bytes);
+// A regeneration under --watch keeps the files that didn't change, and removes what the site no longer has (a page
+// deleted or renamed), so the server never serves a route the stamp's revision doesn't make. The stamp comes last.
+if (SYNC) for (const dir of ['src', 'static']) removeUnwritten(join(out, dir), join(out, 'static', REVISION_FILE));
 // Which revision of the theme this site shows, for a new-theme gate packet: it refuses a preview serving another
 // (shared/run-state-tree.ts). Rewritten on every regeneration, so a --watch server keeps it current.
 const treeAfter = themeTreeDigest(root, THEME);
@@ -184,10 +188,6 @@ function rendererStamp(): string {
   const moved = builderHead(root) !== BUILDER_AT_START || rendererNewestChange(root, MIX ?? []) >= performance.timeOrigin;
   return moved ? 'changed while generating' : digest;
 }
-// The favicon and home-screen icons, drawn from the site's monogram as every save in the app draws them.
-setSiteIconRenderer(async (data, mime, icons, opts) => ({ ok: true, icons: await renderSiteIcons(data, mime, icons, opts) }));
-const made = await new SiteIconMaker().make(out, state, 60_000);
-for (const [rel, bytes] of made.files ?? []) put(join(out, rel.startsWith('static/') ? rel : `static/${rel}`), bytes);
 const pages = state.site.pageOrder.map((id) => state.pages[id]);
 console.log(`Generated ${pages.length} pages (${pages.map((p) => `${p.title}: ${p.rootIds.length}`).join(', ')}) in ${out}`);
 

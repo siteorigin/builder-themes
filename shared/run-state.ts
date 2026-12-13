@@ -137,6 +137,8 @@ export interface RunState {
   continuation?: Step;
   /** The gate or step a round of notes was opened from. */
   opened?: Step;
+  /** The gates the round's findings named when trace ended: a later edit can add to them, never take one away. */
+  roundGates?: Gate[];
   /** The step a Stop here left, and the commit it began at, for resuming. */
   stoppedAt?: Step;
   stoppedCommit?: string;

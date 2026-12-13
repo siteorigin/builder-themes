@@ -318,10 +318,11 @@ async function next(args: string[]): Promise<void> {
   const problems = before.step === 'stopped' ? [] : exitProblems(before, to);
   if (problems.length) refuse([`${before.step} can't move to ${to} yet:`, ...problems.map((p) => `- ${p}`)]);
   const state = updateState(root, theme, (s) => {
+    // The commit the next step starts from, read before the checks that hold it.
+    const checked = headOf(root);
     if (s.step !== before.step) refuse('The state changed while checking; run next again.');
     if (s.step !== 'stopped' && activeTheme(root) !== theme) refuse(`The run was released while checking: npm run run-state -- start ${theme} to resume.`);
-    // The exit checks run again under the lock, on the commit the next step will start from.
-    const checked = headOf(root);
+    // The exit checks run again under the lock, on that commit.
     if (s.step !== 'stopped') {
       const now = exitProblems(s, to);
       if (now.length) refuse([`${s.step} can't move to ${to} yet:`, ...now.map((p) => `- ${p}`)]);
@@ -337,9 +338,14 @@ async function next(args: string[]): Promise<void> {
       // A visible change found at handover goes back through Gate B.
       if (s.step === 'handover' && !s.outstanding.includes('B')) s.outstanding = GATES.filter((g) => g === 'B' || s.outstanding.includes(g));
     }
+    if (s.step === 'trace') {
+      const md = review(theme);
+      s.roundGates = md ? [...new Set((roundFindings(md, s.round).findings ?? []).flatMap((f) => f.gates))] : [];
+    }
     if (s.step === 'decide') {
       const md = review(theme);
       const gates = new Set<Gate>(md ? (roundFindings(md, s.round).findings ?? []).flatMap((f) => f.gates) : ['A1']);
+      for (const g of s.roundGates ?? []) gates.add(g);
       // A round opened from a gate takes that gate again, and one opened from handover takes B.
       const opened = s.opened && STEPS[s.opened].gate;
       if (opened) gates.add(opened);
@@ -386,6 +392,9 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
   }
   const poolFile = runPaths(root, theme).pool;
   const state = updateState(root, theme, (s) => {
+    // The commit the answer moves on from, read before the checks that hold it: the one the packet was built at.
+    const checked = headOf(root);
+    if (checked !== p.head) refuse('A commit landed after the packet was built; build the packet again and ask again.');
     const r = s.receipts.find((x) => x.toolUseId === receipt.toolUseId && x.sessionId === receipt.sessionId);
     const same = s.packet && s.packet.digest === p.digest && s.packet.inputs === p.inputs && s.audit?.report === before.audit?.report;
     if (!r || r.consumed || s.step !== before.step || s.round !== before.round || !same) refuse('The state changed while checking; run next again.');
@@ -401,7 +410,6 @@ async function nextFromGate(theme: string, gate: Gate, want: Step | undefined): 
     const moved = [...positionProblems(root, s), ...dirtyPaths(root).slice(0, 3).map((f) => `${f} has uncommitted changes`)];
     if (moved.length) refuse(['The checkout changed while checking:', ...moved.map((m) => `- ${m}`)]);
     if (activeTheme(root) !== theme) refuse(`The run was released while checking: npm run run-state -- start ${theme} to resume.`);
-    const checked = headOf(root);
     // The answer acted on settles this packet: an earlier answer to it can't be taken up later.
     for (const x of s.receipts) if (x.gate === gate && x.round === s.round && x.packet === p.digest) x.consumed = true;
     let to: Step;
