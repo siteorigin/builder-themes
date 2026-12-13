@@ -191,7 +191,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           image: sampleImage('draftwise-hero'),
           imagePhone: sampleImage('draftwise-hero-phone')
         }, { variant: { layout: 'above' } }),
-        b.place('blog.posts', { collection: USE_CASES, eyebrow: 'Use cases', heading: 'The documents it drafts', lead: 'Each has its own template, and a page on what the draft includes and what you still check.', count: 3, columns: '3', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'What the draft includes' }, { variant: { layout: 'grid', tone: 'muted' } }),
+        b.place('blog.posts', { collection: USE_CASES, eyebrow: 'Use cases', heading: 'The documents it drafts', lead: 'Each has its own template, and a page on what the draft includes and what you still check.', count: 3, columns: '3', phoneRow: true, showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'What the draft includes' }, { variant: { layout: 'grid', tone: 'muted' } }),
         b.place('demo.example', {
           eyebrow: 'A worked example',
           heading: 'What went in, what came back',

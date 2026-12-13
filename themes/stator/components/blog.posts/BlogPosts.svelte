@@ -32,6 +32,7 @@
 		showCategories = true,
 		showReadMore = false,
 		readMoreLabel = 'Read more',
+		phoneRow = false,
 		skipNewest = false,
 		items = [],
 		so_editing = false,
@@ -66,6 +67,7 @@
 		`posts--tone-${variant_tone}`,
 		`posts--layout-${variant_layout}`,
 		withMeta && 'posts--with-meta',
+		phoneRow && variant_layout === 'grid' && 'posts--phone-row',
 		`posts--columns-${columns}`,
 		`posts--shape-${String(imageShape).replace('/', '-')}`,
 		so_o?.root,
@@ -352,6 +354,49 @@
 		border-inline-end: 1px solid var(--posts-rule);
 	}
 
+	/* Grid, as one row on a phone: each entry a card nearly as wide as the screen, its picture from edge to edge so what
+	   it shows can be read, and the next one in sight. */
+	@media (max-width: 767.98px) {
+		.posts__list:where(.posts--phone-row *) {
+			grid-auto-flow: column;
+			grid-auto-columns: min(84vw, 24rem);
+			gap: var(--so-space-sm);
+			margin-inline: calc(var(--so-container-gutter) * -1);
+			/* Room for a focus ring inside the scrolling box. */
+			padding: var(--so-space-xs) var(--so-container-gutter);
+			border: 0;
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scroll-snap-type: x proximity;
+			scroll-padding-inline: var(--so-container-gutter);
+			scrollbar-width: thin;
+			scrollbar-color: color-mix(in srgb, currentColor 45%, transparent) transparent;
+		}
+		.posts__item:where(.posts--phone-row *) {
+			display: grid;
+			padding: 0;
+			border: 1px solid var(--posts-rule);
+			border-radius: var(--so-radius-lg);
+			overflow: clip;
+			scroll-snap-align: start;
+		}
+		.posts__body:where(.posts--phone-row *) {
+			padding: 0 var(--so-space-md) var(--so-space-md);
+		}
+		.posts__body:where(.posts--phone-row .posts__card--bare *) {
+			padding-block-start: var(--so-space-md);
+		}
+		:where(.posts--phone-row .posts__card) :global(.posts__image) {
+			border: 0;
+			border-block-end: 1px solid var(--posts-rule);
+			border-radius: 0;
+		}
+		.posts__text:where(.posts--phone-row *) {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+			letter-spacing: var(--so-text-body-tracking);
+		}
+	}
 	/* Masonry: columns of cards that keep each picture's own shape. */
 	:where(.posts--layout-masonry) .posts__list {
 		display: block;

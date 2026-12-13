@@ -217,6 +217,12 @@
 			"default": "Read more",
 			"group": "Each entry shows"
 		},
+		"phoneRow": {
+			"type": "boolean",
+			"label": "One row on phones",
+			"default": false,
+			"description": "In the Grid layout, entries on a phone sit in one row that scrolls sideways, with larger pictures, instead of one under another."
+		},
 		"items": {
 			"type": "list",
 			"label": "Entries",

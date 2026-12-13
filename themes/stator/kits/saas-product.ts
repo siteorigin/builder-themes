@@ -208,7 +208,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             { label: 'Summary', icon: 'chart-bar', heading: 'Where the week ends', copy: paragraphs('Finished, in progress and blocked, by project, ready to read or email.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-weekly-tab'), imagePhone: sampleImage('taskline-weekly-focus') }
           ]
         }, { variant: { tone: 'stage', layout: 'wide' } }),
-        b.place('blog.posts', { collection: FEATURES, heading: 'Each part in detail', eyebrow: '', count: 8, columns: '2', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read more' }, { variant: { layout: 'grid' } }),
+        b.place('blog.posts', { collection: FEATURES, heading: 'Each part in detail', eyebrow: '', count: 8, columns: '2', phoneRow: true, showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read more' }, { variant: { layout: 'grid' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Ready to look at the plans?', lead: 'Compare what each includes.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Plans for {siteName}, with a comparison of what each includes.' }, (b) => [

@@ -7,7 +7,8 @@
 	 * it stays, an empty frame to fill.
 	 *
 	 * Its arrangement is rows that wrap, one row that scrolls sideways, or a trail: every picture in view, each caption a
-	 * numbered stop on one line, for pictures that follow one another.
+	 * numbered stop on one line, for pictures that follow one another. On a phone the trail is one row, travelled
+	 * sideways along its line, so each screen stays large enough to read.
 	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
@@ -389,10 +390,31 @@
 	.gallery__grid:where(.gallery--arrangement-trail *) {
 		counter-reset: stop;
 		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		column-gap: var(--so-space-md);
-		row-gap: var(--so-space-xl);
 		align-items: stretch;
+	}
+	@media (max-width: 767.98px) {
+		/* One row along the line, the next stop always showing at the screen's edge. */
+		.gallery__grid:where(.gallery--arrangement-trail *) {
+			grid-template-columns: none;
+			grid-auto-flow: column;
+			grid-auto-columns: min(74vw, 20rem);
+			justify-content: start;
+			column-gap: var(--so-space-lg);
+			max-width: none;
+			margin-inline: calc(var(--so-container-gutter) * -1);
+			padding-inline: var(--so-container-gutter);
+			/* Room for a focus ring inside the scrolling box. */
+			padding-block: var(--so-space-xs);
+			overflow-x: auto;
+			overscroll-behavior-x: contain;
+			scroll-snap-type: x proximity;
+			scroll-padding-inline: var(--so-container-gutter);
+			scrollbar-width: thin;
+			scrollbar-color: color-mix(in srgb, currentColor 45%, transparent) transparent;
+		}
+		.gallery__item:where(.gallery--arrangement-trail *) {
+			scroll-snap-align: start;
+		}
 	}
 	.gallery__item:where(.gallery--arrangement-trail *) {
 		counter-increment: stop;
@@ -448,10 +470,6 @@
 		width: calc(100% + var(--so-space-lg));
 		border-block-start: 4px solid var(--so-color-accent);
 	}
-	/* A row's last stop sends the line out past the page. */
-	.gallery__caption:where(.gallery--arrangement-trail .gallery__item:nth-child(2n) *)::after {
-		width: calc(100% + 50vw);
-	}
 	.gallery__caption:where(.gallery--arrangement-trail .gallery__item:last-child *)::after {
 		content: none;
 	}
@@ -461,8 +479,9 @@
 			column-gap: var(--so-space-lg);
 			row-gap: var(--so-space-2xl);
 		}
-		.gallery__caption:where(.gallery--arrangement-trail .gallery__item:not(:nth-child(4n)) *)::after {
-			width: calc(100% + var(--so-space-lg));
+		/* A row's last stop sends the line out past the page. */
+		.gallery__caption:where(.gallery--arrangement-trail .gallery__item:nth-child(4n):not(:last-child) *)::after {
+			width: calc(100% + 50vw);
 		}
 	}
 </style>
