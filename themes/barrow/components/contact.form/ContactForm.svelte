@@ -44,7 +44,7 @@
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 	import { has, isDate } from '../runtime/util.js';
-	import { visitorText } from '../runtime/visitor-text.js';
+	import { fill, visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
 	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -54,7 +54,7 @@
 		eyebrow = '',
 		heading = 'Send us a message',
 		headingLevel = 'h2',
-		lead = 'A sentence on what to include in a message and how soon you reply.',
+		lead = 'For help with an order, include the order number and the item you’re asking about.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -117,15 +117,30 @@
 	// Turnstile's site key, while the form sends to a service that can verify its token. The check itself, once it is there.
 	const siteKey = $derived(connected && /^https:\/\//i.test(action ?? '') ? String(turnstileSiteKey ?? '').trim() : '');
 	let check = $state();
-	// Until the page is live a form with the check cannot send: the browser would post it without a token.
-	const unchecked = $derived(!!siteKey && !live);
+	// A multi-select group needs the script to require one answer across the group. A form with a
+	// verification widget also needs the script before it can post.
+	const unchecked = $derived(!live && (!!siteKey || (fields ?? []).some((field) => field?.type === 'checkboxes' && field.required)));
 	// The key each answer is sent under. Two answers under one key reach the service as one field twice.
 	// Netlify Forms keeps every answer to a group of checkboxes only under a list's name, which ends in [].
 	const names = $derived((fields ?? []).map((field, i) => fieldName(field, i) + (provider === 'netlify' && field?.type === 'checkboxes' ? '[]' : '')));
 	const ambiguous = $derived(new Set(names.map((name) => name.replace(/\[\]$/, ''))).size < names.length);
 	// A required question with no choices could not be answered, and an optional one asks nothing.
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
-	const ready = $derived(connected && !ambiguous && !unchoosable);
+	// A single checkbox asks for agreement. A guessed label cannot say what someone agrees to.
+	const unstated = $derived((fields ?? []).some((field) => field?.type === 'checkbox' && !has(field.label)));
+	const ready = $derived(connected && has(fields) && !ambiguous && !unchoosable && !unstated);
+	const buttonLabel = $derived(has(submitLabel) ? submitLabel.trim() : text().formSubmit);
+
+	// Keep an accessible name when the author clears a field label. Names sent to the service stay untouched.
+	const fieldTypes = { email: 'formTypeEmail', tel: 'formTypePhone', url: 'formTypeUrl', date: 'formTypeDate', time: 'formTypeTime', number: 'formTypeNumber', file: 'formTypeFile' };
+	function labelOf(field, i) {
+		if (has(field.label)) return field.label;
+		if (['choice', 'checkboxes', 'select'].includes(field.type)) return fill(text().formQuestion, { number: i + 1 });
+		if (Object.hasOwn(fieldTypes, field.type)) return text()[fieldTypes[field.type]];
+		if (has(field.placeholder)) return field.placeholder;
+		if (has(field.name)) return field.name.replace(/[-_]+/g, ' ');
+		return fill(text().formField, { number: i + 1 });
+	}
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
@@ -146,8 +161,18 @@
 	});
 
 	// The line under the form: why it cannot send yet, or how sending went.
-	const notice = $derived(!connected ? text().formNotConnected : ambiguous ? text().formDuplicateNames : unchoosable ? text().formNoChoices : status === 'sending' ? text().formSendingStatus : status === 'sent' ? successMessage || text().formSent : '');
-	const noticeKind = $derived(!ready ? 'setup' : status);
+	const notice = $derived.by(() => {
+		if (!has(fields)) return '';
+		if (!connected) return text().formNotConnected;
+		if (ambiguous) return text().formDuplicateNames;
+		if (unchoosable) return text().formNoChoices;
+		if (unstated) return text().formConsentUnstated;
+		if (unchecked) return text().formNeedsScript;
+		if (status === 'sending') return text().formSendingStatus;
+		if (status === 'sent') return has(successMessage) ? successMessage : text().formSent;
+		return '';
+	});
+	const noticeKind = $derived(!ready || unchecked ? 'setup' : status);
 
 	// A file travels as one of the form's parts, which a form without one has no need of.
 	const sendsFiles = $derived((fields ?? []).some((field) => field?.type === 'file'));
@@ -292,7 +317,7 @@
 	// The ids of what describes a field's control: its hint, then what is wrong with it.
 	// Until the form can send, each field is read-only and points to the notice that says why, so a visitor never writes
 	// a message the form cannot send (a dropdown or a file chooser, which cannot be read-only, stays usable).
-	const describedBy = (field, i) => [hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error', !ready && uid + '-status'].filter(Boolean).join(' ') || undefined;
+	const describedBy = (field, i) => [hintOf(field) && uid + '-' + i + '-hint', problems[i] && uid + '-' + i + '-error', (!ready || unchecked) && uid + '-status'].filter(Boolean).join(' ') || undefined;
 
 	// The sent or error message describes the last attempt; once the visitor edits again it no longer does. A field
 	// that was wrong keeps saying what is wrong with it now, and loses its message as soon as its answer is right.
@@ -447,7 +472,7 @@
 				oninput={(event) => edited(i, event)}
 			>
 				<!-- Empty, so a required question is not answered until a choice is picked; picked again, an optional one is cleared. -->
-				<option value="">{field.placeholder || text().formChoose}</option>
+				<option value="">{has(field.placeholder) ? field.placeholder : text().formChoose}</option>
 				{#each choicesOf(field) as choice (choice.key)}
 					<option value={choice.value} data-draft-choice={choice.id || undefined}>{choice.label}</option>
 				{/each}
@@ -465,7 +490,7 @@
 				data-field={i}
 				accept={String(field.accept ?? '').trim() || undefined}
 				required={field.required}
-				disabled={status === 'sending'}
+				disabled={status === 'sending' || !ready}
 				aria-invalid={problems[i] ? 'true' : undefined}
 				aria-describedby={describedBy(field, i)}
 				oninput={(event) => edited(i, event)}
@@ -502,7 +527,7 @@
 <!-- While a message sends the button keeps its place and its focus; both labels share one cell, so it keeps its width. -->
 {#snippet send()}
 	<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
-		<span class={['so-form__send-label', status === 'sending' && 'so-form__send-label--off']} aria-hidden={status === 'sending' ? 'true' : undefined}>{submitLabel || text().formSubmit}</span>
+		<span class={['so-form__send-label', status === 'sending' && 'so-form__send-label--off']} aria-hidden={status === 'sending' ? 'true' : undefined}>{buttonLabel}</span>
 		<span class={['so-form__send-label', status !== 'sending' && 'so-form__send-label--off']} aria-hidden={status !== 'sending' ? 'true' : undefined}>{text().formSending}</span>
 	</button>
 {/snippet}
@@ -536,6 +561,7 @@
 				data-netlify={provider === 'netlify' ? 'true' : undefined}
 				netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
 				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+				aria-label={!has(heading) ? buttonLabel : undefined}
 				aria-busy={status === 'sending'}
 				novalidate={live || undefined}
 				data-keep-draft
@@ -545,13 +571,13 @@
 				{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
 				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
-				{#each fields as field, i (field.id)}
+				{#each (fields ?? []) as field, i (field.id)}
 					{#if field.type === 'choice' || field.type === 'checkboxes'}
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
 						<fieldset class={['so-form__field', 'so-form__choices', so_o?.fieldGroup]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+							<legend class={['so-form__label', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</legend>
 							<div class={['so-form__options', variant_choices === 'words' && 'so-form__options--words', so_o?.choices]}>
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words. -->
@@ -598,7 +624,7 @@
 									data-field={i}
 									data-draft-field={field.id ?? i}
 									required={field.required}
-									disabled={status === 'sending'}
+									disabled={status === 'sending' || !ready}
 									aria-invalid={problems[i] ? 'true' : undefined}
 									aria-describedby={describedBy(field, i)}
 									oninput={(event) => edited(i, event)}
@@ -606,14 +632,14 @@
 								<span class="so-form__box" aria-hidden="true"
 									><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 								>
-								<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
+								<span class={['so-form__option-text', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</span>
 							</label>
 							{@render hint(field, i)}
 							{@render fieldError(i)}
 						</div>
 					{:else}
 						<div class={['so-form__field', paired[i] && 'so-form__field--paired', so_o?.fieldGroup]}>
-							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
+							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}</label>
 							<!-- A hint shares the control's row of the field, as a file's shares its chooser's. -->
 							{#if field.type !== 'file' && hintOf(field)}<div class="so-form__hinted">{@render control(field, i)}{@render hint(field, i)}</div>{:else}{@render control(field, i)}{/if}
 							{@render fieldError(i)}
@@ -629,16 +655,16 @@
 					{/if}
 				</div>
 				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
-				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
+				{#if siteKey && has(fields)}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<div class="so-form__actions">
-					{@render send()}
-					{#if has(directLabel)}<SoLink data-so-text={so_text?.('directLabel')} link={directLink} appearance={ready ? 'text' : 'primary'} class="so-form__direct">{directLabel}</SoLink>{/if}
+					{#if has(fields)}{@render send()}{/if}
+					{#if has(directLabel) && has(directLink)}<SoLink data-so-text={so_text?.('directLabel')} link={directLink} appearance={ready ? 'text' : 'primary'} class="so-form__direct">{directLabel}</SoLink>{/if}
 				</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages">
 				<p class={['so-form__status', 'so-form__status--' + noticeKind]} id={uid + '-status'} role="status">{#if notice}{#if noticeKind === 'setup' || noticeKind === 'sent'}{@render mark(noticeKind)}{/if}<span>{notice}</span>{/if}</p>
-				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{@render mark('error')}<span>{errorMessage || text().formFailed}</span>{/if}</p>
+				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{@render mark('error')}<span>{has(errorMessage) ? errorMessage : text().formFailed}</span>{/if}</p>
 			</div>
 		</div>
 	</div>

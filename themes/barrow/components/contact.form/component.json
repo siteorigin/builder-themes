@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "Let shoppers ask a question, send a photo or choose options. Offer a direct email or phone link and a privacy notice. Connect a form endpoint, Web3Forms or Netlify Forms to receive messages.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 64
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Send us a message",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 140
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,10 +68,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A sentence on what to include in a message and how soon you reply.",
+			"default": "For help with an order, include the order number and the item you’re asking about.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 500
 		},
 		"fields": {
 			"type": "list",
@@ -266,21 +269,40 @@
 					"label": "Netlify Forms (Netlify hosting only)"
 				}
 			],
-			"group": "Sending"
+			"group": "Sending",
+			"description": "Choose the service that will receive the form. Leave the endpoint empty while setting up."
 		},
 		"endpoint": {
 			"type": "string",
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -295,27 +317,39 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					}
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Leave blank for the site’s translated send button.",
+			"group": "Messages",
+			"maxLength": 64
 		},
 		"directLabel": {
 			"type": "string",
 			"label": "Direct contact label",
 			"default": "",
-			"description": "Another way to reach you, beside the send button: your email address or telephone. Until the form is connected to a form service it is the button visitors are offered first.",
-			"group": "Messages"
+			"description": "Supply both a label and a destination, such as an email address or a phone number. The direct link leads when the form cannot send.",
+			"group": "Messages",
+			"maxLength": 120
 		},
 		"directLink": {
 			"type": "link",
 			"label": "Direct contact link",
 			"default": {
-				"kind": "none"
+				"type": "none",
+				"target": ""
 			},
 			"group": "Messages"
 		},
@@ -324,23 +358,25 @@
 			"label": "Sent message",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Shown after sending. Leave blank for the site’s translated confirmation.",
+			"group": "Messages",
+			"maxLength": 460
 		},
 		"errorMessage": {
 			"type": "string",
 			"label": "Error message",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Shown if sending fails. Leave blank for the site’s translated message.",
+			"group": "Messages",
+			"maxLength": 460
 		},
 		"privacyNotice": {
 			"type": "richtext",
 			"label": "Privacy notice",
 			"default": [],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
+			"description": "Tell people what happens to their answers. Link the name of your privacy policy to its page.",
 			"group": "Messages"
 		},
 		"redirect": {
