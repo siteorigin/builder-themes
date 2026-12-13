@@ -2,7 +2,7 @@
   "componentId": "block.callout",
   "contractVersion": 1,
   "name": "Callout box",
-  "description": "A ruled note for corrections, announcements and next steps. Add an icon, a kicker and a button or a quiet text link.",
+  "description": "A short ruled note for corrections, announcements or the next step. Add an icon, a kicker and a button or a quiet text link.",
   "category": "conversion",
   "tags": [
     "callout",
@@ -17,10 +17,26 @@
   ],
   "icon": "badge-info",
   "properties": {
+    "showIcon": {
+      "type": "boolean",
+      "label": "Show an icon",
+      "default": true,
+      "group": "Media"
+    },
     "icon": {
       "type": "icon",
       "label": "Icon",
-      "default": "info"
+      "default": "info",
+      "group": "Media",
+      "rules": [
+        {
+          "effect": "hide",
+          "when": {
+            "prop": "showIcon",
+            "equals": false
+          }
+        }
+      ]
     },
     "eyebrow": {
       "type": "string",
@@ -189,7 +205,7 @@
     },
     "icon": {
       "nodeId": "icon",
-      "label": "Icon and rule",
+      "label": "Icon",
       "styleControls": [
         "color"
       ]

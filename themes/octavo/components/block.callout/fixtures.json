@@ -23,8 +23,8 @@
   },
   "no-icon": {
     "props": {
-      "icon": "",
-      "eyebrow": "Short label"
+      "showIcon": false,
+      "eyebrow": "A word from the editor"
     }
   },
   "empty": {
@@ -132,6 +132,30 @@
         "type": "url",
         "target": "https://example.com/issue"
       }
+    }
+  },
+  "quote": {
+    "props": {
+      "icon": "quote",
+      "heading": "",
+      "text": "On the short route I could get all the way to my front door without saying a word.",
+      "actionLabel": "Read the editor’s letter",
+      "actionStyle": "text",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/letter"
+      }
+    }
+  },
+  "text-only": {
+    "props": {
+      "showIcon": false,
+      "heading": "",
+      "eyebrow": "",
+      "text": "Our first edition put the stop outside number 34. The bench is outside number 43."
+    },
+    "variants": {
+      "tone": "inverse"
     }
   }
 }

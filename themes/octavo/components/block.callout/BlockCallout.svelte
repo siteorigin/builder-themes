@@ -10,6 +10,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
+		showIcon = true,
 		icon = 'info',
 		eyebrow = '',
 		heading = 'A note on corrections',
@@ -37,7 +38,7 @@
 
 {#if has(eyebrow) || has(heading) || has(text) || action || so_editing}
 	<div class={['callout', `callout--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-		{#if has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
+		{#if showIcon && has(icon)}<SoIcon name={icon} class={['callout__icon', so_o?.icon]} />{/if}
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['callout__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		{#if has(heading) || has(text) || action}
 			<div class={['callout__content', so_o?.content]}>
