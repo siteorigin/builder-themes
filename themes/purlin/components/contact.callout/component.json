@@ -1,0 +1,491 @@
+{
+	"componentId": "contact.callout",
+	"contractVersion": 1,
+	"name": "Call-out line",
+	"description": "Make one number easy to find. Set the area, phone hours and what to have ready, with another way to ask for work that can wait. Choose a large telephone sign or a short strip.",
+	"category": "conversion",
+	"tags": [
+		"call-out",
+		"repair",
+		"urgent",
+		"emergency",
+		"telephone",
+		"contact",
+		"opening hours",
+		"service area",
+		"dispatch",
+		"book a visit"
+	],
+	"icon": "phone-call",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 82
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Need a repair visit?",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Tell us where the job is and what has happened. We’ll check the next available time and the call-out fee with you.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"phone": {
+			"type": "string",
+			"label": "Phone number",
+			"default": "",
+			"group": "Telephone",
+			"maxLength": 60,
+			"description": "The number as it should appear on the sign. Set its link separately to include the country code."
+		},
+		"phoneLink": {
+			"type": "link",
+			"label": "Call link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Choose Phone and enter the full number to let visitors tap to call. Without a link the sign shows the number as text.",
+			"group": "Telephone"
+		},
+		"hours": {
+			"type": "string",
+			"label": "Phone hours",
+			"default": "",
+			"group": "Telephone",
+			"maxLength": 132
+		},
+		"area": {
+			"type": "string",
+			"label": "Call-out area",
+			"default": "",
+			"group": "Telephone",
+			"maxLength": 188
+		},
+		"note": {
+			"type": "string",
+			"label": "Outside hours or other advice",
+			"default": "",
+			"group": "Telephone",
+			"multiline": true
+		},
+		"showHandset": {
+			"type": "boolean",
+			"label": "Draw a telephone",
+			"default": true,
+			"group": "Drawing",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "line"
+					},
+					"value": false
+				}
+			]
+		},
+		"handsetAccent": {
+			"label": "Handset stripe",
+			"type": "token",
+			"tokenGroup": "color",
+			"default": {
+				"token": "color.accent"
+			},
+			"group": "Drawing",
+			"description": "Paints the two bands on the receiver, leaving all text on the original ground.",
+			"rules": [
+				{
+					"when": {
+						"prop": "showHandset",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			]
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action",
+			"maxLength": 86,
+			"description": "Add the link as well to show the button."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"phone",
+		"hours",
+		"area",
+		"note",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "phone",
+					"tag": "p",
+					"text": {
+						"$prop": "phone"
+					},
+					"when": {
+						"$prop": "phone"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "hours",
+					"tag": "p",
+					"text": {
+						"$prop": "hours"
+					},
+					"when": {
+						"$prop": "hours"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "area",
+					"tag": "p",
+					"text": {
+						"$prop": "area"
+					},
+					"when": {
+						"$prop": "area"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--callout-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths the introduction takes next to the number.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide phone number"
+						},
+						{
+							"value": 5,
+							"label": "Balanced sign"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide instructions"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"line": {
+			"nodeId": "line",
+			"label": "Call details",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"numberScale": {
+					"css": "--callout-number",
+					"kind": "number",
+					"label": "Number size",
+					"description": "As a percentage of the usual size.",
+					"min": 70,
+					"max": 120,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Long number"
+						},
+						{
+							"value": 85,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Large"
+						}
+					]
+				}
+			}
+		},
+		"phone": {
+			"nodeId": "phone",
+			"label": "Phone number",
+			"styleControls": [
+				"color",
+				"fontWeight",
+				"letterSpacing"
+			]
+		},
+		"hours": {
+			"nodeId": "hours",
+			"label": "Phone hours",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"area": {
+			"nodeId": "area",
+			"label": "Area",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Advice",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Alternative action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Instructions and number",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"line"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "sign",
+			"options": {
+				"sign": {
+					"label": "Telephone sign"
+				},
+				"line": {
+					"label": "Compact strip"
+				}
+			}
+		}
+	}
+}
