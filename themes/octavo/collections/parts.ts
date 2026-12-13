@@ -78,7 +78,7 @@ export type CoverInk = 'cover' | 'cover-2' | 'cover-3';
 export const onInk = (ink: CoverInk) => ({ background: tok(`color.${ink}`), color: tok(`color.on-${ink}`) });
 
 /** The page's start and end edges for words on a band that itself runs to the window's edges. */
-const EDGE = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
+export const PAGE_EDGE = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
 
 /**
  * The start edge for words whose picture stands before them, shown only while the entry has none: beside a picture the
@@ -88,7 +88,7 @@ export function startEdge(b: ContentBuilder): string {
   return b.el('start-edge', 'div', {
     name: 'Page edge',
     unless: { $entry: 'featuredImage' },
-    styles: { base: { customCss: `flex: 0 0 0; margin-inline-end: calc(${EDGE} - var(--so-space-xl))` }, phone: { customCss: 'flex: 0 0 0; margin-inline-end: 0' } }
+    styles: { base: { customCss: `flex: 0 0 0; margin-inline-end: calc(${PAGE_EDGE} - var(--so-space-xl))` }, phone: { customCss: 'flex: 0 0 0; margin-inline-end: 0' } }
   }, []);
 }
 
@@ -137,7 +137,7 @@ export function coverOpening(b: ContentBuilder, o: OpeningOptions): string {
         gap: tok('space.sm'),
         justify: 'end',
         paddingBlock: tok('space.2xl'),
-        customCss: `flex: 1 1 min(100%, 26rem); min-width: 0; padding-inline: ${start ? `var(--so-space-xl) ${EDGE}` : `${EDGE} var(--so-space-xl)`}`
+        customCss: `flex: 1 1 min(100%, 26rem); min-width: 0; padding-inline: ${start ? `var(--so-space-xl) ${PAGE_EDGE}` : `${PAGE_EDGE} var(--so-space-xl)`}`
       },
       phone: { paddingBlock: tok('space.lg'), customCss: 'flex: 1 1 100%; min-width: 0; padding-inline: var(--so-container-gutter)' }
     }

@@ -149,7 +149,7 @@
 	.media__inner {
 		--media-split: 4;
 		--media-spread: 8;
-		--media-print: 14;
+		--media-print: 8;
 		--media-poster-split: 5;
 		display: flex;
 		flex-direction: column;
@@ -586,6 +586,8 @@
 		line-height: 1.2;
 		font-weight: var(--so-text-h3-weight);
 		transform: scaleX(-1);
+		/* Ink seen through paper has no sharp edge. */
+		filter: blur(0.025em);
 	}
 	:is(.media__title, .media__content, .media__frame):where(.media--layout-verso *)::before {
 		margin-block-end: var(--so-space-sm);

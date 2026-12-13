@@ -6,7 +6,7 @@
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-import { DATED, NOTE_COLUMN, MEASURE, SCHEDULED, WAVE, coverOpening, credits, editionSignup, entryHeader, figure, measure, metaLine, neighbours, onInk, prose, reading, related, saying, startEdge, wide } from './parts';
+import { DATED, NOTE_COLUMN, MEASURE, SCHEDULED, WAVE, PAGE_EDGE, coverOpening, credits, editionSignup, entryHeader, figure, measure, metaLine, neighbours, onInk, prose, reading, related, saying, startEdge, wide } from './parts';
 
 export const ARTICLE_LAYOUT = collectionLayout(
   {
@@ -76,28 +76,42 @@ const marginFact = (b: ContentBuilder, id: string, label: string, field: string,
       : b.text(id, 'p', { $entry: field }, { name: label, ...(kind === 'date' ? { datetime: { $entry: field } } : {}), styles: { textStyle: tok('text.h4') } })
   ]);
 
+/** An episode's artwork: the far side of the opening, its whole height, and on a phone the width of the page. */
+const EPISODE_ART = {
+  base: { width: '44%', customCss: 'flex: 0 0 44%; min-width: 0; height: auto; min-height: min(44vw, 52rem); max-height: 52rem; object-fit: cover' },
+  tablet: { width: '44%', customCss: 'flex: 0 0 44%; min-width: 0; height: auto; min-height: 24rem; max-height: none; object-fit: cover' },
+  phone: { width: 'fill', customCss: 'flex: none; height: auto; min-height: 0; max-height: none' }
+};
+
 /**
- * A recording's page, not an article's: the title runs the whole width over a band of waveform, and under it the
- * sleeve and the facts hold the margin while the notes and the conversation run beside them. The room between the two
+ * A recording's page, not an article's: the title stands over a waveform that runs into the artwork, which fills the far
+ * side of the opening, and under it the facts hold the margin while the notes and the conversation run beside them. The room between the two
  * is where the speakers' names hang (base.css.ts).
  */
 export const EPISODE_LAYOUT = collectionLayout(
   {
     id: 'episode',
     name: 'Episode',
-    description: 'The title (which opens with the episode’s number) across the whole page with its summary, over a drawn waveform; then the artwork, guest, length, date and topic in the margin, and the show notes and transcript beside them with each speaker’s name at the side; previous and next, and more episodes by number.',
+    description: 'The title (which opens with the episode’s number) and summary with a drawn waveform running from the page’s edge into the artwork, which fills the other side; then the guest, length, date and topic in the margin, and the show notes and transcript beside them with each speaker’s name at the side; previous and next, and more episodes by number.',
     tags: ['podcast', 'episode', 'show notes', 'transcript', 'audio'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => [
     b.el('episode', 'article', { name: 'Episode' }, [
-      b.el('header', 'header', { name: 'Opening', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), marginBlockEnd: tok('space.2xl'), ...onInk('cover-2') }, phone: { paddingBlock: tok('space.xl'), marginBlockEnd: tok('space.xl') } } }, [
-        b.el('header-column', 'div', { name: 'Headline', styles: { base: wide({ gap: tok('space.lg') }) } }, [
-          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.75), 10.5vw); line-height: 0.96; text-wrap: balance' } }),
-          b.el('wave', 'div', { name: 'Waveform', styles: { base: { customCss: WAVE } } }, []),
-          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'max-width: 34em; text-wrap: pretty' } })
-        ])
+      b.el('header', 'header', { name: 'Opening', styles: { base: { layout: 'row', align: 'stretch', gap: 0, marginBlockEnd: tok('space.2xl'), ...onInk('cover-2') }, phone: { layout: 'stack', marginBlockEnd: tok('space.xl') } } }, [
+        b.el('header-column', 'div', { name: 'Headline', styles: {
+          base: { layout: 'stack', justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.2xl'), customCss: `flex: 1 1 0; min-width: 0; padding-inline: ${PAGE_EDGE} 0` },
+          phone: { paddingBlock: tok('space.xl'), customCss: 'flex: none; min-width: 0; padding-inline: var(--so-container-gutter) 0' }
+        } }, [
+          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.display'), paddingInlineEnd: tok('space.xl'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.5), 6vw); line-height: 0.98; text-wrap: balance' }, phone: { paddingInlineEnd: tok('container.gutter'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.75), 10.5vw); line-height: 0.96; text-wrap: balance' } } }),
+          // The voice starts at the page's edge and runs into the picture.
+          b.el('wave', 'div', { name: 'Waveform', styles: { base: { customCss: `${WAVE}; margin-inline-start: calc(-1 * ${PAGE_EDGE})` }, phone: { customCss: `${WAVE}; margin-inline-start: calc(-1 * var(--so-container-gutter))` } } }, []),
+          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), paddingInlineEnd: tok('space.xl'), customCss: 'max-width: 34em; text-wrap: pretty' } })
+        ]),
+        // A wide picture may bring a square one for this page.
+        b.image('square-art', { $entry: 'field.square' }, { name: 'Square artwork', when: { $entry: 'field.square' }, styles: EPISODE_ART }),
+        b.image('art', { $entry: 'featuredImage' }, { name: 'Artwork', when: { $entry: 'featuredImage' }, unless: { $entry: 'field.square' }, styles: EPISODE_ART })
       ]),
       b.el('recording', 'div', { name: 'Notes and facts', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.2xl') } } }, [
         b.el('recording-columns', 'div', { name: 'Columns', styles: {
@@ -106,7 +120,6 @@ export const EPISODE_LAYOUT = collectionLayout(
           phone: { gridTemplate: 'minmax(0, 1fr)' }
         } }, [
           b.el('margin', 'aside', { name: 'Margin', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), position: 'sticky', top: 'calc(var(--so-header-offset, 0px) + 1.5rem)' }, phone: { position: 'static' } } }, [
-            b.image('art', { $entry: 'featuredImage' }, { name: 'Artwork', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', customCss: 'height: auto' }, phone: { width: 'calc(100% + 2 * var(--so-container-gutter))', marginInline: 'calc(-1 * var(--so-container-gutter))', marginBlockStart: 'calc(-1 * var(--so-space-xl))', customCss: 'height: auto; max-width: none' } } }),
             b.el('facts', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.md') } } }, [
               marginFact(b, 'guest', 'Guest', 'tags.links', 'links'),
               marginFact(b, 'length', 'Length', 'field.length'),

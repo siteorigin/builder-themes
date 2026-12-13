@@ -415,10 +415,12 @@
 			grid-column: 1;
 			grid-row: 3 / span 4;
 			inline-size: calc(100% - var(--so-space-lg));
-			max-block-size: none;
 			margin-inline: calc(-1 * var(--so-space-lg)) 0;
-			margin-block-start: var(--so-space-md);
+			margin-block-start: var(--so-space-sm);
+			/* As tall as the first screen has room for under the promise, so what is in the picture is seen at once. */
+			max-block-size: max(24rem, 60svh);
 			object-fit: contain;
+			object-position: 0 0;
 		}
 		/* A short promise fills its columns, three or four lines of it; a longer one keeps the display size. */
 		.edition__promise-heading:where(.edition--layout-opening:not(.edition--long) .edition__promise-heading) {
@@ -437,6 +439,12 @@
 		.edition__promise-heading:where(.edition--illustrated .edition__promise-heading) {
 			font-size: min(calc(var(--so-text-display-size) * 2.2), 10.2cqi);
 			line-height: 0.92;
+		}
+		/* In a window no taller than a laptop's the promise leaves the picture under it room on the first screen. */
+		@media (max-height: 56rem) {
+			.edition__promise-heading:where(.edition--illustrated .edition__promise-heading) {
+				font-size: min(calc(var(--so-text-display-size) * 1.7), 10.2cqi);
+			}
 		}
 		.edition__sheet:where(.edition--illustrated .edition__sheet) {
 			margin-block-start: var(--so-space-lg);

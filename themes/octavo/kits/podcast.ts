@@ -73,7 +73,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
           lead: '',
           items: [
             { id: 'a1', quote: 'The date, and a sentence about why I started it. Not a plan, just a sentence.', name: 'Ada Renner', role: 'One paper notebook', source: '', portrait: sampleImage('guest-ada', 'Portrait of Ada Renner'), featured: false },
-            { id: 'a2', quote: 'Nothing. A card has no first page, so there is nothing to be nervous about.', name: 'Joaquim Bell', role: 'A box of index cards', source: '', portrait: sampleImage('guest-joaquim', 'Portrait of Joaquim Bell'), featured: false },
+            { id: 'a2', quote: 'There isn’t one. A card has no first page, so there is nothing to be nervous about.', name: 'Joaquim Bell', role: 'A box of index cards', source: '', portrait: sampleImage('guest-joaquim', 'Portrait of Joaquim Bell'), featured: false },
             { id: 'a3', quote: 'Nothing, for about a week. Then something I am sure I will not need.', name: 'Suri Hale', role: 'Ten years of old notes', source: '', portrait: sampleImage('guest-suri', 'Portrait of Suri Hale'), featured: false }
           ]
         }, { variant: { layout: 'answers', tone: 'default' } }),

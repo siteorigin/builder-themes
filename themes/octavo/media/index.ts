@@ -68,6 +68,7 @@ export const OCTAVO_MEDIA: PackMediaSource[] = [
   picture('episode-art-labels', 'episode-art-labels.jpg', 'Episode artwork: three labels', 'Podcast artwork: three blank luggage labels with loose string on a petrol background'),
   picture('episode-art-diary', 'episode-art-diary.jpg', 'Episode artwork: a diary in the rain', 'Podcast artwork: a closed red notebook and a cup on a window sill, with rain outside'),
   picture('episode-art-first', 'episode-art-first.jpg', 'Episode artwork: a stack of notebooks', 'Podcast artwork: a tall stack of old notebooks tied with string on an apricot background'),
+  picture('episode-art-table', 'episode-art-table.jpg', 'Recording table', 'An illustration of two studio microphones leaning in over an open notebook and two mugs on a round table'),
   picture('two-microphones', 'two-microphones.jpg', 'Two microphones', 'An illustration of two studio microphones facing each other over an open notebook and two mugs'),
   picture('letterbox', 'letterbox.jpg', 'Letterbox on a corner', 'An illustration of a red letterbox with an envelope half posted, on a quiet corner in front of a marigold wall'),
   picture('harbour', 'harbour.jpg', 'Harbour at low tide', 'An illustration of a long stone jetty curving round two rowing boats left on the sand at low tide'),

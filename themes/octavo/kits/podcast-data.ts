@@ -3,7 +3,7 @@
  * episodes, three guests and two original sample transcripts. No listener numbers, reviews or sponsors are claimed.
  */
 import type { KitCollection } from '@catalogue/content';
-import { sampleRef } from '@catalogue/content-dsl';
+import { sampleImage, sampleRef } from '@catalogue/content-dsl';
 import { entry } from './entry';
 
 const md = (...blocks: string[]) => blocks.join('\n\n');
@@ -33,7 +33,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         categories: { label: 'Topics', terms: { habits: { label: 'Habits' }, tools: { label: 'Tools' }, archives: { label: 'Archives' } } },
         tags: { label: 'Guests', terms: { 'ada-renner': { label: 'Ada Renner' }, 'joaquim-bell': { label: 'Joaquim Bell' }, 'suri-hale': { label: 'Suri Hale' } } }
       },
-      fields: { length: { type: 'string', label: 'Length' }, number: { type: 'string', label: 'Episode' } }
+      fields: { length: { type: 'string', label: 'Length' }, number: { type: 'string', label: 'Episode' }, square: { type: 'image', label: 'Square artwork for its own page, when the picture is wide' } }
     },
     entryLayout: 'episode',
     inMenu: true,
@@ -46,7 +46,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Ada Renner' }],
         excerpt: 'Ada Renner on keeping one paper notebook while everything around it changed. With part of the transcript.',
         featuredImage: sampleRef('two-microphones'),
-        values: { length: '42 minutes', number: 'Episode 6' },
+        values: { length: '42 minutes', number: 'Episode 6', square: sampleImage('episode-art-table', 'Two microphones leaning in over an open notebook and two mugs on a round table') },
         body: md(
           '## In this episode',
           'Ada talks about the paper notebook she has kept through three different note apps, and what she has learned about what belongs on paper.',
@@ -165,7 +165,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         excerpt: 'Believes in boring systems, index cards and a bin within reach.',
         featuredImage: sampleRef('guest-joaquim'),
         values: { role: 'keeps a box of index cards' },
-        body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> Nothing. A card has no first page, so there is nothing to be nervous about.')
+        body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> There isn’t one. A card has no first page, so there is nothing to be nervous about.')
       },
       {
         title: 'Suri Hale',
