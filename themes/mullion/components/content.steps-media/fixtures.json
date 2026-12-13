@@ -443,5 +443,222 @@
 				}
 			}
 		}
+	},
+	"all-eight": {
+		"variants": {
+			"layout": "all",
+			"fit": "contain",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Starting a house",
+			"lead": "A record of a year on site.",
+			"steps": [
+				{
+					"id": "visit",
+					"title": "Meet on site",
+					"description": "Bring any old plans of the house. We will look at the midday sun and walk the boundary.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "brief",
+					"title": "Write the brief",
+					"description": "We agree the rooms you need and the places where you want to sit.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "plans",
+					"title": "Test the plan",
+					"description": "We draw the outline of the new room on the grass.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "design",
+					"title": "Make a model",
+					"description": "Take the roof off the model to see how the rooms connect.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "materials",
+					"title": "Choose materials",
+					"description": "We lay the samples by the window and again in the shadow of the wall.",
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "Samples of timber, blue paint, cloth, stone and brass"
+					}
+				},
+				{
+					"id": "draw",
+					"title": "Draw the details",
+					"description": "See where the new work meets the old brick.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "site",
+					"title": "Follow the build",
+					"description": "We meet the builder at the house to review the first finished window.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "handover",
+					"title": "Walk the rooms",
+					"description": "We check each door and window with you and leave a set of care notes.",
+					"image": {
+						"assetId": "@media:ar-long-2",
+						"alt": "A table and a sofa in the timber living room above a meadow"
+					}
+				}
+			]
+		}
+	},
+	"partial": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "From the first plan to the last visit",
+			"lead": "",
+			"steps": [
+				{
+					"id": "t",
+					"title": "The brief",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "plans",
+					"title": "Test the plan",
+					"description": "We draw the outline of the new room on the grass.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "materials",
+					"title": "Choose materials",
+					"description": "We lay the samples by the window and again in the shadow of the wall.",
+					"image": {
+						"assetId": "@media:in-materials",
+						"alt": "Samples of timber, blue paint, cloth, stone and brass"
+					}
+				},
+				{
+					"id": "blank",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "handover",
+					"title": "Walk the rooms",
+					"description": "We check each door and window with you and leave a set of care notes.",
+					"image": {
+						"assetId": "@media:ar-long-2",
+						"alt": "A table and a sofa in the timber living room above a meadow"
+					}
+				}
+			]
+		}
+	},
+	"no-title": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "note",
+					"title": "",
+					"description": "A first note from a visit to the house.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "handover",
+					"title": "Walk the rooms",
+					"description": "We check each door and window with you and leave a set of care notes.",
+					"image": {
+						"assetId": "@media:ar-long-2",
+						"alt": "A table and a sofa in the timber living room above a meadow"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"steps": [
+				{
+					"id": "blank",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"whole-works": {
+		"variants": {
+			"fit": "contain",
+			"layout": "media-first"
+		},
+		"props": {
+			"heading": "Two passes through the press",
+			"eyebrow": "Printing",
+			"lead": "",
+			"steps": [
+				{
+					"id": "one",
+					"title": "The first colour",
+					"description": "Start with the cliffs.",
+					"image": {
+						"assetId": "@media:ac-tide-2",
+						"alt": "Gulls wheel over a chalk cliff."
+					}
+				},
+				{
+					"id": "two",
+					"title": "The next layer",
+					"description": "Add the blue of the water.",
+					"image": {
+						"assetId": "@media:ac-tide-3",
+						"alt": "Waves forming white lines along the shore."
+					}
+				}
+			]
+		}
 	}
 }
