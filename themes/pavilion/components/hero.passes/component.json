@@ -76,7 +76,8 @@
 			"type": "string",
 			"label": "Primary button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a label and a destination to show this button."
 		},
 		"primaryLink": {
 			"type": "link",
@@ -91,7 +92,8 @@
 			"type": "string",
 			"label": "Secondary link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"description": "Add a label and a destination to show this link."
 		},
 		"secondaryLink": {
 			"type": "link",
@@ -101,6 +103,13 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"showPasses": {
+			"type": "boolean",
+			"label": "Show passes",
+			"default": true,
+			"description": "Keep the dates for later while showing just the registration message.",
+			"group": "Passes"
 		},
 		"passes": {
 			"type": "list",
@@ -151,6 +160,16 @@
 					"month": "March 2027",
 					"time": "9:45 to 15:30"
 				}
+			],
+			"description": "Give each pass a day or a date. Three passes stack when space is tight. Leave the name label blank to omit the writing line.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPasses",
+						"equals": true
+					}
+				}
 			]
 		},
 		"nameLabel": {
@@ -158,7 +177,16 @@
 			"label": "Label under the line",
 			"default": "Your name",
 			"group": "Text",
-			"description": "Shown under the empty line on each pass. Leave empty for no line."
+			"description": "Shown under the empty line on each pass. Leave empty for no line.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showPasses",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -173,6 +201,114 @@
 		"passes.time",
 		"nameLabel"
 	],
+	"shownWhen": {
+		"primaryLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"copyColumn",
+					"actions",
+					"primaryAction"
+				]
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"copyColumn",
+					"actions",
+					"secondaryAction"
+				]
+			]
+		},
+		"nameLabel": {
+			"has": [
+				"showPasses",
+				"passes"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"passesColumn",
+					"list",
+					"pass",
+					"card",
+					"name"
+				]
+			]
+		},
+		"passes.day": {
+			"has": [
+				"showPasses"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"passesColumn",
+					"list",
+					"pass",
+					"card",
+					"day"
+				]
+			]
+		},
+		"passes.date": {
+			"has": [
+				"showPasses"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"passesColumn",
+					"list",
+					"pass",
+					"card",
+					"date"
+				]
+			]
+		},
+		"passes.month": {
+			"has": [
+				"showPasses"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"passesColumn",
+					"list",
+					"pass",
+					"card",
+					"month"
+				]
+			]
+		},
+		"passes.time": {
+			"has": [
+				"showPasses"
+			],
+			"parts": [
+				[
+					"root",
+					"container",
+					"passesColumn",
+					"list",
+					"pass",
+					"card",
+					"time"
+				]
+			]
+		}
+	},
 	"outline": {
 		"root": {
 			"kind": "element",
@@ -240,7 +376,7 @@
 											},
 											"appearance": "light",
 											"when": {
-												"$prop": "primaryLabel"
+												"$prop": "primaryLink"
 											}
 										},
 										{
@@ -254,7 +390,7 @@
 											},
 											"appearance": "plain",
 											"when": {
-												"$prop": "secondaryLabel"
+												"$prop": "secondaryLink"
 											}
 										}
 									]
@@ -352,7 +488,10 @@
 										}
 									]
 								}
-							]
+							],
+							"when": {
+								"$prop": "showPasses"
+							}
 						}
 					]
 				}
@@ -584,6 +723,44 @@
 			"sizing": "space"
 		}
 	],
-	"variantAxes": {},
-	"examples": []
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "inverse",
+			"options": {
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"page": {
+					"label": "Page"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Two conference days before booking opens",
+			"props": {
+				"eyebrow": "Register",
+				"lead": "See which day your session runs on. We’ll post prices and the booking link here when registration opens.",
+				"primaryLabel": "Contact the organisers",
+				"primaryLink": {
+					"type": "email",
+					"target": "forum@example.org"
+				},
+				"secondaryLabel": "View the programme",
+				"secondaryLink": {
+					"type": "url",
+					"target": "https://example.org/programme"
+				}
+			}
+		}
+	]
 }

@@ -16,8 +16,10 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
+		showPasses = true,
 		passes,
 		nameLabel = 'Your name',
+		variant_tone = 'inverse',
 		so_text,
 		so_editing,
 		so_oi = undefined,
@@ -31,13 +33,19 @@
 	const hasPrimary = $derived(has(primaryLabel) && has(primaryLink));
 	const hasSecondary = $derived(has(secondaryLabel) && has(secondaryLink));
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasPrimary || hasSecondary);
-	const days = $derived((Array.isArray(passes) ? passes : []).filter((pass) => has(pass?.date) || has(pass?.day)));
+	const days = $derived((showPasses && Array.isArray(passes) ? passes : []).filter((pass) => has(pass?.date) || has(pass?.day) || so_editing));
+	/** Keep very tall cards upright so the corners cannot cross the next pass. */
+	const upright = $derived(
+		String(nameLabel ?? '').length > 18 ||
+		days.some((day) => String(day.time ?? '').length > 26 || String(day.day ?? '').length > 14 ||
+			String(day.month ?? '').length > 18 || String(day.date ?? '').length > 4)
+	);
 	const shown = $derived(hasCopy || days.length > 0 || !!so_editing);
 </script>
 
 {#if shown}
 <section
-	class={['passes', 'so-section', so_o?.root, className]}
+	class={['hero', 'passes', 'so-section', `passes--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['passes__inner', so_o?.container]}>
@@ -56,7 +64,7 @@
 		{/if}
 		{#if days.length}
 			<div class={['passes__side', so_o?.passesColumn]}>
-				<ul role="list" class={['passes__list', so_o?.list]}>
+				<ul role="list" class={['passes__list', days.length === 3 && 'passes__list--three', upright && 'passes__list--upright', so_o?.list]}>
 					{#each passes as pass (pass.id)}
 						{#if days.includes(pass)}
 							<li class={['passes__pass', so_o?.pass, so_oi?.[pass.id]?.pass]}>
@@ -87,12 +95,29 @@
 <style>
 	.passes {
 		align-content: start;
+		overflow-wrap: anywhere;
 		overflow: clip;
 		padding-inline: var(--so-container-gutter);
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		border-block-start: var(--so-space-sm) solid color-mix(in srgb, var(--so-color-inverse) 62%, black);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.passes:where(.passes--tone-brand) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.passes:where(.passes--tone-page, .passes--tone-muted) {
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.passes:where(.passes--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	:where(.passes--tone-page, .passes--tone-muted) :global(.passes__action) {
+		--so-btn-bg: var(--so-color-brand);
+		--so-btn-fg: var(--so-color-on-brand);
+		--so-btn-bg-hover: var(--so-color-brand-strong);
 	}
 	/* --passes-copy-share: how many of twelve columns the words take beside the passes. */
 	.passes__inner {
@@ -110,6 +135,7 @@
 		min-width: 0;
 	}
 	.passes__side {
+		container: passes-side / inline-size;
 		min-width: 0;
 	}
 	.passes__eyebrow {
@@ -121,6 +147,12 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-accent);
 	}
+	:where(.passes--tone-page, .passes--tone-muted) .passes__eyebrow {
+		color: var(--so-color-brand);
+	}
+	:where(.passes--tone-brand) .passes__eyebrow {
+		color: var(--so-color-on-brand);
+	}
 	.passes__heading {
 		font-family: var(--so-text-display-family);
 		font-size: min(14cqi, var(--so-text-display-size));
@@ -129,10 +161,10 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
 		text-wrap: balance;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.passes__lead {
-		max-width: 30em;
+		max-width: min(100%, 30em);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -148,15 +180,26 @@
 	:where(.passes__actions) :global(.passes__route) {
 		display: inline-flex;
 		align-items: center;
+		min-width: min(100%, 44px);
+		max-width: 100%;
 		min-height: 44px;
 		font-weight: var(--so-text-eyebrow-weight);
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
 	}
-	:where(.passes__actions) :global(:is(.passes__route, .passes__action):where(:focus-visible)) {
-		outline-color: var(--so-color-on-inverse);
+	:where(.passes__actions) :global(.passes__route:where(:focus-visible)) {
+		outline-color: currentColor;
 	}
 
+	:where(.passes__actions) :global(.passes__action:where(:focus-visible)) {
+		outline-color: var(--so-color-on-inverse);
+	}
+	:where(.passes--tone-brand) :global(.passes__action:where(:focus-visible)) {
+		outline-color: var(--so-color-on-brand);
+	}
+	:where(.passes--tone-page, .passes--tone-muted) :global(.passes__action:where(:focus-visible)) {
+		outline-color: var(--so-color-text);
+	}
 	/* --passes-drop: how much lower each second pass hangs, as a percentage of its normal drop. */
 	.passes__list {
 		--passes-drop: 100;
@@ -185,6 +228,7 @@
 		margin-block-start: calc(var(--so-space-2xl) * var(--passes-drop) / 100);
 		rotate: 1deg;
 	}
+	:where(.passes__list--upright) .passes__pass,
 	.passes__pass:where(:only-child) {
 		rotate: none;
 	}
@@ -204,6 +248,12 @@
 	}
 	.passes__strap:where(.passes__strap--under) {
 		fill: var(--so-color-brand);
+	}
+	:where(.passes--tone-brand) .passes__strap {
+		fill: var(--so-color-accent);
+	}
+	:where(.passes--tone-brand) .passes__strap:where(.passes__strap--under) {
+		fill: color-mix(in srgb, var(--so-color-accent) 72%, var(--so-color-inverse));
 	}
 	.passes__clip {
 		fill: color-mix(in srgb, var(--so-color-on-inverse) 60%, var(--so-color-inverse));
@@ -233,7 +283,7 @@
 		font-size: min(14cqi, var(--so-text-h3-size));
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 	}
 	.passes__date {
 		font-family: var(--so-text-display-family);
@@ -250,7 +300,7 @@
 	.passes__time {
 		margin-block-start: var(--so-space-xs);
 		font-variant-numeric: tabular-nums;
-		overflow-wrap: break-word;
+		overflow-wrap: anywhere;
 		hyphens: auto;
 	}
 	/* The line to write a name on. */
@@ -306,6 +356,43 @@
 	@media (min-width: 1024px) {
 		.passes__heading {
 			font-size: min(14cqi, 1.25 * var(--so-text-display-size));
+		}
+	}
+	/* A narrow rail cannot carry three passes abreast. Stack the dates under one clip. */
+	@container passes-side (max-width: 28rem) {
+		.passes__list--three {
+			flex-direction: column;
+		}
+		:where(.passes__list--three) .passes__pass {
+			flex: none;
+			rotate: none;
+			margin-block-start: 0;
+		}
+		:where(.passes__list--three .passes__pass:not(:first-child)) :is(.passes__lanyard, .passes__slot) {
+			display: none;
+		}
+		:where(.passes__list--three) .passes__card {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			padding: var(--so-space-md);
+		}
+		:where(.passes__list--three .passes__pass:first-child) .passes__card {
+			padding-block-start: var(--so-space-xl);
+		}
+		:where(.passes__list--three) .passes__card:where(:has(.passes__date)) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			column-gap: var(--so-space-md);
+		}
+		:where(.passes__list--three) .passes__date {
+			grid-area: 1 / 1 / span 3;
+			font-size: min(23cqi, 1.6 * var(--so-text-display-size));
+		}
+		:where(.passes__list--three) .passes__date:where(.passes__date--long) {
+			font-size: min(11cqi, var(--so-text-display-size));
+		}
+		:where(.passes__list--three) .passes__name {
+			grid-column: 1 / -1;
+			margin-block-start: var(--so-space-md);
 		}
 	}
 	@media (forced-colors: active) {
