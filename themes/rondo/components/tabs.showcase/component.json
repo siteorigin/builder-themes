@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "Two to six tabs, each opening an image beside a heading, rich text and an optional action.",
+	"description": "Set a statement and a picture on a step of colour under a ruled strip. Scroll or wrap up to six tabs, or show the whole set down the page.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Every project moves through the same three stages. Choose one to see what it involves.",
+			"default": "We start with pencil and paper, build a working site and stay on for the first round of changes.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -75,19 +75,35 @@
 			"type": "boolean",
 			"label": "Show tab icons",
 			"default": true,
-			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
+			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "scroll"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "wrap"
+					}
+				}
+			]
 		},
 		"tabs": {
 			"type": "list",
 			"label": "Tabs",
 			"itemLabel": "Tab",
 			"titleField": "label",
-			"description": "Two to six. The first tab is open when the page loads.",
+			"description": "One to six subjects. A single panel stands on its own. Print and visitors without scripts get the full set.",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Tab label",
-					"default": "Tab",
+					"default": "Handover",
 					"sampleDefault": true
 				},
 				"icon": {
@@ -99,7 +115,7 @@
 				"heading": {
 					"type": "string",
 					"label": "Heading",
-					"default": "What this tab covers",
+					"default": "A working session for your team",
 					"sampleDefault": true
 				},
 				"copy": {
@@ -110,7 +126,7 @@
 							"type": "p",
 							"spans": [
 								{
-									"text": "Say what this involves and who it is for, in a sentence or two."
+									"text": "Bring a piece of news and a photograph. We’ll publish your first post together and leave you the steps on one sheet."
 								}
 							]
 						}
@@ -217,9 +233,54 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 1,
 			"max": 6,
 			"sampleDefault": true
+		},
+		"initialTab": {
+			"type": "number",
+			"label": "Open on tab",
+			"description": "Start on this panel. A shorter set starts on its last tab.",
+			"default": 1,
+			"min": 1,
+			"max": 6,
+			"step": 1,
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "scroll"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "wrap"
+					}
+				}
+			]
+		},
+		"backColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Step colour",
+			"description": "The block behind the picture follows this site colour.",
+			"default": {
+				"token": "color.brand"
+			},
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "back",
+						"equals": "custom"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -476,7 +537,8 @@
 			"label": "Panel text",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"list": "tabs"
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -488,14 +550,33 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
-			"label": "Image",
+			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"objectFit",
+				"objectPosition",
+				"radius",
+				"shadow",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "tabs"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Panel action",
+			"list": "tabs",
+			"styleControls": [
+				"color",
+				"fontSize",
+				"minHeight"
 			]
 		}
 	},
@@ -515,6 +596,51 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Tabs",
+			"prop": "variant_layout",
+			"default": "scroll",
+			"options": {
+				"scroll": {
+					"label": "Scroll"
+				},
+				"wrap": {
+					"label": "Wrap"
+				},
+				"all": {
+					"label": "Show all panels"
+				}
+			}
+		},
+		"picture": {
+			"label": "Picture position",
+			"prop": "variant_picture",
+			"default": "end",
+			"options": {
+				"end": {
+					"label": "After text"
+				},
+				"start": {
+					"label": "Before text"
+				}
+			}
+		},
+		"back": {
+			"label": "Picture backing",
+			"prop": "variant_back",
+			"default": "register",
+			"options": {
+				"register": {
+					"label": "Register mark"
+				},
+				"plain": {
+					"label": "Plain"
+				},
+				"custom": {
+					"label": "Site colour"
+				}
+			}
 		}
 	},
 	"fullListingOnly": true,
@@ -524,9 +650,13 @@
 				[
 					"root",
 					"container",
-					"panels"
+					"panels",
+					"action"
 				]
 			]
 		}
-	}
+	},
+	"clippedPictures": [
+		"image"
+	]
 }

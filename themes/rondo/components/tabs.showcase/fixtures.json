@@ -820,5 +820,289 @@
         }
       }
     }
+  },
+  "wrap": {
+    "variants": { "tone": "muted", "layout": "wrap", "picture": "start", "back": "plain" },
+    "props": {
+      "eyebrow": "Courses",
+      "heading": "Six ways into the studio",
+      "lead": "Every course includes paper, proofs and print.",
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Beginners in type",
+          "icon": "coffee",
+          "heading": "Six Tuesday evenings",
+          "copy": [ { "type": "p", "spans": [ { "text": "Set, proof and print a small poster, two hours a week." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "item-2",
+          "label": "Hand lettering",
+          "icon": "palette",
+          "heading": "Pen, brush and chisel edge",
+          "copy": [ { "type": "p", "spans": [ { "text": "A weekend course for anyone who would rather not use a keyboard." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "item-3",
+          "label": "Colour day",
+          "icon": "sparkles",
+          "heading": "Ink and finish",
+          "copy": [ { "type": "p", "spans": [ { "text": "One Saturday on inks and papers, for anyone who has printed before." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "item-4",
+          "label": "Private sessions",
+          "icon": "users",
+          "heading": "Up to four people",
+          "copy": [ { "type": "p", "spans": [ { "text": "At a time that suits you, with a designer to yourselves." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "item-5",
+          "label": "Young designers’ club",
+          "icon": "heart",
+          "heading": "Saturday mornings",
+          "copy": [ { "type": "p", "spans": [ { "text": "Ages eight to twelve, with everything printed and ready in three weeks." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        },
+        {
+          "id": "item-6",
+          "label": "Open studio",
+          "icon": "clock",
+          "heading": "Members’ hours",
+          "copy": [ { "type": "p", "spans": [ { "text": "Presses, desk space and paper for members, four evenings a week." } ] } ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": null, "alt": "" }
+        }
+      ],
+      "initialTab": 6
+    }
+  },
+  "index": {
+    "variants": { "layout": "all", "picture": "start", "back": "custom" },
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Identity drawn around what you do",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We listen, sketch and test until the idea holds, then turn it into files a printer or a developer can use." } ]
+            }
+          ],
+          "actionLabel": "See recent projects",
+          "actionLink": { "type": "url", "target": "https://example.com/projects" },
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" }
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "app-window",
+          "heading": "One team from layout to launch",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "The designer who drew it builds it, in the browser, with real content and someone you can always reach." } ]
+            }
+          ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" }
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after once it is live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Every project ends with a handover session and a check-in visit after the first three months." } ]
+            }
+          ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Folded leaflet, appointment card and entrance sign on a sage-green wall" }
+        }
+      ],
+      "backColor": { "token": "color.accent" }
+    }
+  },
+  "single": {
+    "variants": { "back": "plain" },
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Identity drawn around what you do",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We listen, sketch and test until the idea holds, then turn it into files a printer or a developer can use." } ]
+            }
+          ],
+          "actionLabel": "See recent projects",
+          "actionLink": { "type": "url", "target": "https://example.com/projects" },
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" }
+        }
+      ]
+    }
+  },
+  "missing": {
+    "props": {
+      "tabs": [
+        { "id": "blank", "label": " ", "heading": "", "copy": [], "actionLabel": "Go", "actionLink": { "type": "none", "target": "" } },
+        {
+          "id": "item-2",
+          "label": "",
+          "icon": "app-window",
+          "heading": "One team from layout to launch",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "The designer who drew it builds it, in the browser, with real content and someone you can always reach." } ]
+            }
+          ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" }
+        },
+        {
+          "id": "item-3",
+          "label": "",
+          "icon": "shield-check",
+          "heading": "",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Every project ends with a handover session and a check-in visit after the first three months." } ]
+            }
+          ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Folded leaflet, appointment card and entrance sign on a sage-green wall" }
+        }
+      ],
+      "initialTab": 4
+    }
+  },
+  "no-panels": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "tabs": [ { "id": "blank", "label": "", "heading": "", "copy": [], "actionLabel": "Go", "actionLink": { "type": "none", "target": "" } } ]
+    }
+  },
+  "unbroken": {
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "StudioInternationalPortfolioShowcaseStudioInternationalPortfolioShowcaseStudioInternationalPortfolioShowcase",
+          "icon": "pen-tool",
+          "heading": "DirectionArtistiqueEtProductionDirectionArtistiqueEtProduction",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We listen, sketch and test until the idea holds, then turn it into files a printer or a developer can use." } ]
+            }
+          ],
+          "actionLabel": "See recent projects",
+          "actionLink": { "type": "url", "target": "https://example.com/projects" },
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" }
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "app-window",
+          "heading": "One team from layout to launch",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "The designer who drew it builds it, in the browser, with real content and someone you can always reach." } ]
+            }
+          ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" }
+        }
+      ]
+    }
+  },
+  "plate-first": {
+    "variants": { "tone": "inverse", "picture": "start", "back": "register", "layout": "scroll" },
+    "props": {
+      "tabs": [
+        {
+          "id": "item-1",
+          "label": "Design",
+          "icon": "pen-tool",
+          "heading": "Identity drawn around what you do",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "We listen, sketch and test until the idea holds, then turn it into files a printer or a developer can use." } ]
+            }
+          ],
+          "actionLabel": "See recent projects",
+          "actionLink": { "type": "url", "target": "https://example.com/projects" },
+          "image": { "assetId": "@media:fs-wall", "alt": "Posters and abstract type specimens pinned to a studio wall" }
+        },
+        {
+          "id": "item-2",
+          "label": "Build",
+          "icon": "app-window",
+          "heading": "One team from layout to launch",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "The designer who drew it builds it, in the browser, with real content and someone you can always reach." } ]
+            }
+          ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:fs-process", "alt": "Sketches, colour chips and tracing paper layered on a desk" }
+        },
+        {
+          "id": "item-3",
+          "label": "Care",
+          "icon": "shield-check",
+          "heading": "Looked after once it is live",
+          "copy": [
+            {
+              "type": "p",
+              "spans": [ { "text": "Every project ends with a handover session and a check-in visit after the first three months." } ]
+            }
+          ],
+          "actionLabel": "",
+          "actionLink": { "type": "none", "target": "" },
+          "image": { "assetId": "@media:fs-marrow-cover", "alt": "Folded leaflet, appointment card and entrance sign on a sage-green wall" }
+        }
+      ],
+      "initialTab": 2
+    }
   }
 }
