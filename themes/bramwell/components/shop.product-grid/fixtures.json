@@ -1,38 +1,63 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"eyebrow": "Supply and installation",
+			"heading": "Replacement parts and fittings for older machines that are still in service",
+			"lead": "Check the reference on the original part before you order. For parts that no longer carry a reference, we can work from a photograph and a few measurements. The drawing for each range shows the dimensions that matter."
 		}
 	},
 	"cards-in-full": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
 		"props": {
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to order",
 			"pageSize": 4,
-			"moreLabel": "A show more label"
+			"moreLabel": "See more parts",
+			"imageShape": "portrait"
 		}
 	},
 	"with-filters": {
+		"variants": {
+			"tone": "muted",
+			"layout": "four-columns"
+		},
 		"props": {
-			"lead": "A sentence or two on what this collection holds."
+			"eyebrow": "Trade catalogue",
+			"heading": "Standard parts and workshop services",
+			"lead": "We supply small batches in standard sizes. If you need a different finish or a non-standard part, send a drawing to the workshop.",
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"useCollectionTitle": true,
+			"imageShape": "landscape",
+			"fitImage": false,
+			"source": "collection",
+			"sort": "price-up"
 		},
 		"slots": {
 			"filters": [
 				{
-					"component": "shop.collection-filters"
+					"component": "shop.collection-filters",
+					"props": {},
+					"variants": {
+						"display": "list"
+					}
 				}
 			]
 		}
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Checking stock…",
+			"emptyMessage": "We couldn’t find a match. Try a different term or clear your filters.",
+			"errorMessage": "We couldn’t reach the shop. Please try again in a moment.",
+			"retryLabel": "Check again"
 		}
 	},
 	"no-heading": {
@@ -40,5 +65,684 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"folding-filters": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "two-columns"
+		},
+		"props": {
+			"eyebrow": "Trade catalogue",
+			"heading": "Standard parts and workshop services",
+			"lead": "We supply small batches in standard sizes. If you need a different finish or a non-standard part, send a drawing to the workshop.",
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"sort": "newest",
+			"imageShape": "square"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"label": "Filter and sort"
+					},
+					"variants": {
+						"display": "disclosure"
+					}
+				}
+			]
+		}
+	},
+	"empty-filters": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"showBadge": false,
+			"sort": "price-down"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": false,
+						"showFilters": false
+					},
+					"variants": {
+						"display": "list"
+					}
+				}
+			]
+		}
+	},
+	"index": {
+		"variants": {
+			"tone": "default",
+			"layout": "index"
+		},
+		"props": {
+			"eyebrow": "Trade catalogue",
+			"heading": "Standard parts and workshop services",
+			"lead": "We supply small batches in standard sizes. If you need a different finish or a non-standard part, send a drawing to the workshop.",
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"imageShape": "square",
+			"sort": "title-up"
+		}
+	},
+	"order-list": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "index"
+		},
+		"props": {
+			"eyebrow": "Trade catalogue",
+			"heading": "Standard parts and workshop services",
+			"lead": "We supply small batches in standard sizes. If you need a different finish or a non-standard part, send a drawing to the workshop.",
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"sort": "featured",
+			"imageShape": "none"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"startOpen": true
+					},
+					"variants": {
+						"display": "disclosure"
+					}
+				}
+			]
+		}
+	},
+	"short-index": {
+		"variants": {
+			"tone": "default",
+			"layout": "index"
+		},
+		"props": {
+			"sort": "title-down",
+			"imageShape": "landscape"
+		}
+	},
+	"maximum": {
+		"variants": {
+			"tone": "muted",
+			"layout": "four-columns"
+		},
+		"props": {
+			"source": "manual",
+			"products": [
+				{
+					"id": "product-1",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/1",
+						"handle": "sample-1",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-2",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/2",
+						"handle": "sample-2",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-3",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/3",
+						"handle": "sample-3",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-4",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/4",
+						"handle": "sample-4",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-5",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/5",
+						"handle": "sample-5",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-6",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/6",
+						"handle": "sample-6",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-7",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/7",
+						"handle": "sample-7",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-8",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/8",
+						"handle": "sample-8",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-9",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/9",
+						"handle": "sample-9",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-10",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/10",
+						"handle": "sample-10",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-11",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/11",
+						"handle": "sample-11",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-12",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/12",
+						"handle": "sample-12",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-13",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/13",
+						"handle": "sample-13",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-14",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/14",
+						"handle": "sample-14",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-15",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/15",
+						"handle": "sample-15",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-16",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/16",
+						"handle": "sample-16",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-17",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/17",
+						"handle": "sample-17",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-18",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/18",
+						"handle": "sample-18",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-19",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/19",
+						"handle": "sample-19",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-20",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/20",
+						"handle": "sample-20",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-21",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/21",
+						"handle": "sample-21",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-22",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/22",
+						"handle": "sample-22",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-23",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/23",
+						"handle": "sample-23",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-24",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/24",
+						"handle": "sample-24",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-25",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/25",
+						"handle": "sample-25",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-26",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/26",
+						"handle": "sample-26",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-27",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/27",
+						"handle": "sample-27",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-28",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/28",
+						"handle": "sample-28",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-29",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/29",
+						"handle": "sample-29",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-30",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/30",
+						"handle": "sample-30",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-31",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/31",
+						"handle": "sample-31",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-32",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/32",
+						"handle": "sample-32",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-33",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/33",
+						"handle": "sample-33",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-34",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/34",
+						"handle": "sample-34",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-35",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/35",
+						"handle": "sample-35",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-36",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/36",
+						"handle": "sample-36",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-37",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/37",
+						"handle": "sample-37",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-38",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/38",
+						"handle": "sample-38",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-39",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/39",
+						"handle": "sample-39",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-40",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/40",
+						"handle": "sample-40",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-41",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/41",
+						"handle": "sample-41",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-42",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/42",
+						"handle": "sample-42",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-43",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/43",
+						"handle": "sample-43",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-44",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/44",
+						"handle": "sample-44",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-45",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/45",
+						"handle": "sample-45",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-46",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/46",
+						"handle": "sample-46",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-47",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/47",
+						"handle": "sample-47",
+						"connectionId": "sample-store"
+					}
+				},
+				{
+					"id": "product-48",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/48",
+						"handle": "sample-48",
+						"connectionId": "sample-store"
+					}
+				}
+			],
+			"pageSize": 48,
+			"imageShape": "landscape",
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order"
+		}
+	},
+	"one-product": {
+		"variants": {
+			"tone": "default",
+			"layout": "two-columns"
+		},
+		"props": {
+			"source": "manual",
+			"products": [
+				{
+					"id": "product-1",
+					"product": {
+						"kind": "product",
+						"id": "gid://shopify/Product/1",
+						"handle": "sample-1",
+						"connectionId": "sample-store"
+					}
+				}
+			],
+			"pageSize": 1,
+			"imageShape": "portrait",
+			"quickAdd": true
+		}
+	},
+	"empty-selection": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"source": "manual",
+			"products": [],
+			"heading": "Workshop days",
+			"emptyMessage": "New workshop dates are coming soon."
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {},
+					"variants": {
+						"display": "list"
+					}
+				}
+			]
+		}
+	},
+	"sort-only": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"sort": "best-selling",
+			"imageShape": "none"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showFilters": false
+					},
+					"variants": {
+						"display": "list"
+					}
+				}
+			]
+		}
+	},
+	"long-button": {
+		"variants": {
+			"tone": "muted",
+			"layout": "four-columns"
+		},
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add this product to the items in your order",
+			"eyebrow": "Supply and installation",
+			"heading": "Replacement parts and fittings for older machines that are still in service",
+			"lead": "Check the reference on the original part before you order. For parts that no longer carry a reference, we can work from a photograph and a few measurements. The drawing for each range shows the dimensions that matter.",
+			"imageShape": "square"
+		}
+	},
+	"rtl": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "index"
+		},
+		"props": {
+			"eyebrow": "كتالوج المنتجات",
+			"heading": "القطع والخدمات المتاحة",
+			"lead": "اختر المجموعة المناسبة أو اتصل بنا لمناقشة احتياجاتك.",
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "أضف إلى الطلب",
+			"moreLabel": "عرض المزيد",
+			"sort": "featured",
+			"imageShape": "square"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"label": "تصفية المنتجات",
+						"startOpen": true
+					},
+					"variants": {
+						"display": "disclosure"
+					}
+				}
+			]
+		},
+		"lang": "ar"
 	}
 }
