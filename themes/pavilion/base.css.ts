@@ -272,14 +272,13 @@ html:has(.so-viewer[open]) { overflow: hidden; }
    runs, they look the same, so nothing moves when they start working. */
 .so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
-  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-pill);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: inherit; font: inherit;
+  display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: max(44px, 2.5rem);
+  max-width: 100%; overflow-wrap: anywhere; padding: 0.35em 1.1em; border-radius: var(--so-radius-pill);
+  border: 1px solid color-mix(in srgb, currentColor 60%, transparent); background: none; color: inherit; font: inherit;
   font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 .so-filter__pill:disabled { cursor: default; }
-/* At phone width each pill is a fingertip tall (WCAG 2.5.5's 44 px). */
-@media (max-width: 767.98px) { .so-filter__pill { min-width: 44px; min-height: max(44px, 2.5rem); } }
 @media (hover: hover) { .so-filter__pill:not([aria-pressed='true']):not(:disabled):hover { border-color: currentColor; } }
 .so-filter__pill[aria-pressed='true'] {
   border-color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand));

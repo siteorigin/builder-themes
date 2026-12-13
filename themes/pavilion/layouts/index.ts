@@ -295,11 +295,12 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
       eyebrow: '',
       heading: 'The agenda',
       lead: '',
+      filterDays: true,
       items: [
         { day: 'First day', time: '09:00', title: 'Registration and coffee', details: '', place: 'Main entrance' },
         { day: 'First day', time: '10:00', title: 'Opening session', details: 'A short welcome and the plan for the day.', place: 'Main hall' },
         { day: 'First day', time: '11:00', title: 'Keeping the doors open', details: 'How a small team keeps a shared building open all week.', place: 'Main hall' },
-        { day: 'Second day', time: '09:30', title: 'Workshop: planning a busy week', details: 'Work through a real calendar in groups of four.', place: 'Room 2' },
+        { day: 'Second day', time: '09:30', title: 'Plan a busy week', details: 'Work through a real calendar in groups of four.', place: 'Room 2' },
         { day: 'Second day', time: '12:00', title: 'Closing session', details: '', place: 'Main hall' }
       ]
     }),

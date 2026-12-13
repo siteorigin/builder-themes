@@ -1,4 +1,113 @@
 {
+	"programme-by-day": {
+		"props": {
+			"eyebrow": "Programme",
+			"heading": "Two days at a glance",
+			"lead": "The sessions in time order. All times are Central European Time.",
+			"items": [
+				{
+					"id": "1",
+					"day": "March 18, 2027 at 9:30 AM",
+					"time": "March 18, 2027 at 9:30 AM",
+					"length": "45 minutes",
+					"label": "Community practice",
+					"title": "Opening keynote: building places people share",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s1"
+					},
+					"people": "Imani Adeyemi",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "2",
+					"day": "March 18, 2027 at 11:15 AM",
+					"time": "March 18, 2027 at 11:15 AM",
+					"length": "60 minutes",
+					"label": "Community practice",
+					"title": "Running a neighbourhood forum people come back to",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s2"
+					},
+					"people": "Tomas Brandt",
+					"place": "Lecture room",
+					"details": ""
+				},
+				{
+					"id": "3",
+					"day": "March 18, 2027 at 2:00 PM",
+					"time": "March 18, 2027 at 2:00 PM",
+					"length": "60 minutes",
+					"label": "Shared spaces",
+					"title": "Designing a public room that works for everyone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s3"
+					},
+					"people": "Priya Raman",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "4",
+					"day": "March 19, 2027 at 9:45 AM",
+					"time": "March 19, 2027 at 9:45 AM",
+					"length": "60 minutes",
+					"label": "Shared spaces",
+					"title": "Keeping a community venue accessible and affordable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s4"
+					},
+					"people": "Elena Voss",
+					"place": "Lecture room",
+					"details": ""
+				},
+				{
+					"id": "5",
+					"day": "March 19, 2027 at 11:30 AM",
+					"time": "March 19, 2027 at 11:30 AM",
+					"length": "60 minutes",
+					"label": "Community practice",
+					"title": "Volunteers, staff and the work in between",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"people": "",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "6",
+					"day": "March 19, 2027 at 2:15 PM",
+					"time": "March 19, 2027 at 2:15 PM",
+					"length": "75 minutes",
+					"label": "Shared spaces",
+					"title": "Local partnerships for shared spaces",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s6"
+					},
+					"people": "",
+					"place": "Lecture room",
+					"details": ""
+				}
+			],
+			"actionLabel": "See the full programme",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"filterDays": true,
+			"allDaysLabel": "Both days"
+		},
+		"variants": {
+			"layout": "days"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"eyebrow": "Short label",
@@ -1370,6 +1479,1098 @@
 				"base": {
 					"aspectRatio": "1 / 1"
 				}
+			}
+		}
+	},
+	"full-week": {
+		"props": {
+			"heading": "A week at the forum",
+			"lead": "Doors open at 8:30 each morning.",
+			"items": [
+				{
+					"id": "s0",
+					"day": "Monday",
+					"time": "8:30",
+					"title": "Doors and coffee",
+					"place": "Atrium"
+				},
+				{
+					"id": "s1",
+					"day": "Monday",
+					"time": "9:00",
+					"title": "Opening remarks",
+					"place": "Great hall"
+				},
+				{
+					"id": "s2",
+					"day": "Monday",
+					"time": "9:30",
+					"title": "Community-led projects",
+					"place": "Garden room"
+				},
+				{
+					"id": "s3",
+					"day": "Monday",
+					"time": "10:00",
+					"title": "Questions and discussion",
+					"place": "Great hall"
+				},
+				{
+					"id": "s4",
+					"day": "Monday",
+					"time": "10:30",
+					"title": "Tea break",
+					"place": "Atrium"
+				},
+				{
+					"id": "s5",
+					"day": "Monday",
+					"time": "11:00",
+					"title": "Planning together",
+					"place": "Workshop room"
+				},
+				{
+					"id": "s6",
+					"day": "Monday",
+					"time": "11:30",
+					"title": "Round tables",
+					"place": "Garden room"
+				},
+				{
+					"id": "s7",
+					"day": "Monday",
+					"time": "12:00",
+					"title": "Lunch in the hall",
+					"place": "Great hall"
+				},
+				{
+					"id": "s8",
+					"day": "Monday",
+					"time": "12:30",
+					"title": "Site visit",
+					"place": "Outside the main doors"
+				},
+				{
+					"id": "s9",
+					"day": "Monday",
+					"time": "13:00",
+					"title": "Afternoon workshop",
+					"place": "Workshop room"
+				},
+				{
+					"id": "s10",
+					"day": "Monday",
+					"time": "13:30",
+					"title": "Project reports",
+					"place": "Great hall"
+				},
+				{
+					"id": "s11",
+					"day": "Monday",
+					"time": "14:00",
+					"title": "Questions from the floor",
+					"place": "Great hall"
+				},
+				{
+					"id": "s12",
+					"day": "Monday",
+					"time": "14:30",
+					"title": "Coffee in the garden",
+					"place": "Community garden"
+				},
+				{
+					"id": "s13",
+					"day": "Monday",
+					"time": "15:00",
+					"title": "Small group discussions",
+					"place": "Garden room"
+				},
+				{
+					"id": "s14",
+					"day": "Monday",
+					"time": "15:30",
+					"title": "Closing conversation",
+					"place": "Great hall"
+				},
+				{
+					"id": "s15",
+					"day": "Monday",
+					"time": "16:00",
+					"title": "Meet the hosts",
+					"place": "Atrium"
+				},
+				{
+					"id": "s16",
+					"day": "Tuesday",
+					"time": "8:30",
+					"title": "Doors and coffee",
+					"place": "Atrium"
+				},
+				{
+					"id": "s17",
+					"day": "Tuesday",
+					"time": "9:00",
+					"title": "Opening remarks",
+					"place": "Great hall"
+				},
+				{
+					"id": "s18",
+					"day": "Tuesday",
+					"time": "9:30",
+					"title": "Community-led projects",
+					"place": "Garden room"
+				},
+				{
+					"id": "s19",
+					"day": "Tuesday",
+					"time": "10:00",
+					"title": "Questions and discussion",
+					"place": "Great hall"
+				},
+				{
+					"id": "s20",
+					"day": "Tuesday",
+					"time": "10:30",
+					"title": "Tea break",
+					"place": "Atrium"
+				},
+				{
+					"id": "s21",
+					"day": "Tuesday",
+					"time": "11:00",
+					"title": "Planning together",
+					"place": "Workshop room"
+				},
+				{
+					"id": "s22",
+					"day": "Tuesday",
+					"time": "11:30",
+					"title": "Round tables",
+					"place": "Garden room"
+				},
+				{
+					"id": "s23",
+					"day": "Tuesday",
+					"time": "12:00",
+					"title": "Lunch in the hall",
+					"place": "Great hall"
+				},
+				{
+					"id": "s24",
+					"day": "Tuesday",
+					"time": "12:30",
+					"title": "Site visit",
+					"place": "Outside the main doors"
+				},
+				{
+					"id": "s25",
+					"day": "Tuesday",
+					"time": "13:00",
+					"title": "Afternoon workshop",
+					"place": "Workshop room"
+				},
+				{
+					"id": "s26",
+					"day": "Tuesday",
+					"time": "13:30",
+					"title": "Project reports",
+					"place": "Great hall"
+				},
+				{
+					"id": "s27",
+					"day": "Tuesday",
+					"time": "14:00",
+					"title": "Questions from the floor",
+					"place": "Great hall"
+				},
+				{
+					"id": "s28",
+					"day": "Tuesday",
+					"time": "14:30",
+					"title": "Coffee in the garden",
+					"place": "Community garden"
+				},
+				{
+					"id": "s29",
+					"day": "Tuesday",
+					"time": "15:00",
+					"title": "Small group discussions",
+					"place": "Garden room"
+				},
+				{
+					"id": "s30",
+					"day": "Tuesday",
+					"time": "15:30",
+					"title": "Closing conversation",
+					"place": "Great hall"
+				},
+				{
+					"id": "s31",
+					"day": "Tuesday",
+					"time": "16:00",
+					"title": "Meet the hosts",
+					"place": "Atrium"
+				},
+				{
+					"id": "s32",
+					"day": "Wednesday",
+					"time": "8:30",
+					"title": "Doors and coffee",
+					"place": "Atrium"
+				},
+				{
+					"id": "s33",
+					"day": "Wednesday",
+					"time": "9:00",
+					"title": "Opening remarks",
+					"place": "Great hall"
+				},
+				{
+					"id": "s34",
+					"day": "Wednesday",
+					"time": "9:30",
+					"title": "Community-led projects",
+					"place": "Garden room"
+				},
+				{
+					"id": "s35",
+					"day": "Wednesday",
+					"time": "10:00",
+					"title": "Questions and discussion",
+					"place": "Great hall"
+				},
+				{
+					"id": "s36",
+					"day": "Wednesday",
+					"time": "10:30",
+					"title": "Tea break",
+					"place": "Atrium"
+				},
+				{
+					"id": "s37",
+					"day": "Wednesday",
+					"time": "11:00",
+					"title": "Planning together",
+					"place": "Workshop room"
+				},
+				{
+					"id": "s38",
+					"day": "Wednesday",
+					"time": "11:30",
+					"title": "Round tables",
+					"place": "Garden room"
+				},
+				{
+					"id": "s39",
+					"day": "Wednesday",
+					"time": "12:00",
+					"title": "Lunch in the hall",
+					"place": "Great hall"
+				},
+				{
+					"id": "s40",
+					"day": "Wednesday",
+					"time": "12:30",
+					"title": "Site visit",
+					"place": "Outside the main doors"
+				},
+				{
+					"id": "s41",
+					"day": "Wednesday",
+					"time": "13:00",
+					"title": "Afternoon workshop",
+					"place": "Workshop room"
+				},
+				{
+					"id": "s42",
+					"day": "Wednesday",
+					"time": "13:30",
+					"title": "Project reports",
+					"place": "Great hall"
+				},
+				{
+					"id": "s43",
+					"day": "Wednesday",
+					"time": "14:00",
+					"title": "Questions from the floor",
+					"place": "Great hall"
+				},
+				{
+					"id": "s44",
+					"day": "Wednesday",
+					"time": "14:30",
+					"title": "Coffee in the garden",
+					"place": "Community garden"
+				},
+				{
+					"id": "s45",
+					"day": "Wednesday",
+					"time": "15:00",
+					"title": "Small group discussions",
+					"place": "Garden room"
+				},
+				{
+					"id": "s46",
+					"day": "Wednesday",
+					"time": "15:30",
+					"title": "Closing conversation",
+					"place": "Great hall"
+				},
+				{
+					"id": "s47",
+					"day": "Wednesday",
+					"time": "16:00",
+					"title": "Meet the hosts",
+					"place": "Atrium"
+				},
+				{
+					"id": "s48",
+					"day": "Thursday",
+					"time": "8:30",
+					"title": "Doors and coffee",
+					"place": "Atrium"
+				},
+				{
+					"id": "s49",
+					"day": "Thursday",
+					"time": "9:00",
+					"title": "Opening remarks",
+					"place": "Great hall"
+				},
+				{
+					"id": "s50",
+					"day": "Thursday",
+					"time": "9:30",
+					"title": "Community-led projects",
+					"place": "Garden room"
+				},
+				{
+					"id": "s51",
+					"day": "Thursday",
+					"time": "10:00",
+					"title": "Questions and discussion",
+					"place": "Great hall"
+				},
+				{
+					"id": "s52",
+					"day": "Thursday",
+					"time": "10:30",
+					"title": "Tea break",
+					"place": "Atrium"
+				},
+				{
+					"id": "s53",
+					"day": "Thursday",
+					"time": "11:00",
+					"title": "Planning together",
+					"place": "Workshop room"
+				},
+				{
+					"id": "s54",
+					"day": "Thursday",
+					"time": "11:30",
+					"title": "Round tables",
+					"place": "Garden room"
+				},
+				{
+					"id": "s55",
+					"day": "Thursday",
+					"time": "12:00",
+					"title": "Lunch in the hall",
+					"place": "Great hall"
+				},
+				{
+					"id": "s56",
+					"day": "Thursday",
+					"time": "12:30",
+					"title": "Site visit",
+					"place": "Outside the main doors"
+				},
+				{
+					"id": "s57",
+					"day": "Thursday",
+					"time": "13:00",
+					"title": "Afternoon workshop",
+					"place": "Workshop room"
+				},
+				{
+					"id": "s58",
+					"day": "Thursday",
+					"time": "13:30",
+					"title": "Project reports",
+					"place": "Great hall"
+				},
+				{
+					"id": "s59",
+					"day": "Thursday",
+					"time": "14:00",
+					"title": "Questions from the floor",
+					"place": "Great hall"
+				},
+				{
+					"id": "s60",
+					"day": "Thursday",
+					"time": "14:30",
+					"title": "Coffee in the garden",
+					"place": "Community garden"
+				},
+				{
+					"id": "s61",
+					"day": "Thursday",
+					"time": "15:00",
+					"title": "Small group discussions",
+					"place": "Garden room"
+				},
+				{
+					"id": "s62",
+					"day": "Thursday",
+					"time": "15:30",
+					"title": "Closing conversation",
+					"place": "Great hall"
+				},
+				{
+					"id": "s63",
+					"day": "Thursday",
+					"time": "16:00",
+					"title": "Meet the hosts",
+					"place": "Atrium"
+				},
+				{
+					"id": "s64",
+					"day": "Friday",
+					"time": "8:30",
+					"title": "Doors and coffee",
+					"place": "Atrium"
+				},
+				{
+					"id": "s65",
+					"day": "Friday",
+					"time": "9:00",
+					"title": "Opening remarks",
+					"place": "Great hall"
+				},
+				{
+					"id": "s66",
+					"day": "Friday",
+					"time": "9:30",
+					"title": "Community-led projects",
+					"place": "Garden room"
+				},
+				{
+					"id": "s67",
+					"day": "Friday",
+					"time": "10:00",
+					"title": "Questions and discussion",
+					"place": "Great hall"
+				},
+				{
+					"id": "s68",
+					"day": "Friday",
+					"time": "10:30",
+					"title": "Tea break",
+					"place": "Atrium"
+				},
+				{
+					"id": "s69",
+					"day": "Friday",
+					"time": "11:00",
+					"title": "Planning together",
+					"place": "Workshop room"
+				},
+				{
+					"id": "s70",
+					"day": "Friday",
+					"time": "11:30",
+					"title": "Round tables",
+					"place": "Garden room"
+				},
+				{
+					"id": "s71",
+					"day": "Friday",
+					"time": "12:00",
+					"title": "Lunch in the hall",
+					"place": "Great hall"
+				},
+				{
+					"id": "s72",
+					"day": "Friday",
+					"time": "12:30",
+					"title": "Site visit",
+					"place": "Outside the main doors"
+				},
+				{
+					"id": "s73",
+					"day": "Friday",
+					"time": "13:00",
+					"title": "Afternoon workshop",
+					"place": "Workshop room"
+				},
+				{
+					"id": "s74",
+					"day": "Friday",
+					"time": "13:30",
+					"title": "Project reports",
+					"place": "Great hall"
+				},
+				{
+					"id": "s75",
+					"day": "Friday",
+					"time": "14:00",
+					"title": "Questions from the floor",
+					"place": "Great hall"
+				},
+				{
+					"id": "s76",
+					"day": "Friday",
+					"time": "14:30",
+					"title": "Coffee in the garden",
+					"place": "Community garden"
+				},
+				{
+					"id": "s77",
+					"day": "Friday",
+					"time": "15:00",
+					"title": "Small group discussions",
+					"place": "Garden room"
+				},
+				{
+					"id": "s78",
+					"day": "Friday",
+					"time": "15:30",
+					"title": "Closing conversation",
+					"place": "Great hall"
+				},
+				{
+					"id": "s79",
+					"day": "Friday",
+					"time": "16:00",
+					"title": "Meet the hosts",
+					"place": "Atrium"
+				}
+			],
+			"filterDays": true
+		}
+	},
+	"one-day-filter": {
+		"props": {
+			"heading": "One day",
+			"lead": "",
+			"items": [
+				{
+					"id": "1",
+					"day": "Saturday 13 March",
+					"time": "9:30",
+					"length": "",
+					"label": "Workshop",
+					"title": "A session with a long title that wraps over two lines in a half-width panel",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					},
+					"people": "Two people, named here",
+					"place": "Room 1",
+					"details": "A short description."
+				}
+			],
+			"filterDays": true
+		},
+		"variants": {
+			"layout": "days"
+		}
+	},
+	"repeated-day": {
+		"props": {
+			"filterDays": true,
+			"items": [
+				{
+					"id": "a",
+					"day": "Tuesday",
+					"time": "8:00",
+					"title": "Breakfast",
+					"place": "Coffee bar"
+				},
+				{
+					"id": "b",
+					"day": " Friday ",
+					"time": "09:00",
+					"title": "Open workshop",
+					"place": "Community garden"
+				},
+				{
+					"id": "c",
+					"day": "tuesday",
+					"time": "10:30",
+					"title": "Seed swap",
+					"place": "Garden"
+				},
+				{
+					"id": "d",
+					"day": "",
+					"time": "By appointment",
+					"title": "One-to-one conversations",
+					"place": "Room 2"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "days"
+		}
+	},
+	"opening-filter": {
+		"props": {
+			"eyebrow": "Programme",
+			"heading": "Two days at a glance",
+			"lead": "The sessions in time order. All times are Central European Time.",
+			"items": [
+				{
+					"id": "1",
+					"day": "March 18, 2027 at 9:30 AM",
+					"time": "March 18, 2027 at 9:30 AM",
+					"length": "45 minutes",
+					"label": "Community practice",
+					"title": "Opening keynote: building places people share",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s1"
+					},
+					"people": "Imani Adeyemi",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "2",
+					"day": "March 18, 2027 at 11:15 AM",
+					"time": "March 18, 2027 at 11:15 AM",
+					"length": "60 minutes",
+					"label": "Community practice",
+					"title": "Running a neighbourhood forum people come back to",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s2"
+					},
+					"people": "Tomas Brandt",
+					"place": "Lecture room",
+					"details": ""
+				},
+				{
+					"id": "3",
+					"day": "March 18, 2027 at 2:00 PM",
+					"time": "March 18, 2027 at 2:00 PM",
+					"length": "60 minutes",
+					"label": "Shared spaces",
+					"title": "Designing a public room that works for everyone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s3"
+					},
+					"people": "Priya Raman",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "4",
+					"day": "March 19, 2027 at 9:45 AM",
+					"time": "March 19, 2027 at 9:45 AM",
+					"length": "60 minutes",
+					"label": "Shared spaces",
+					"title": "Keeping a community venue accessible and affordable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s4"
+					},
+					"people": "Elena Voss",
+					"place": "Lecture room",
+					"details": ""
+				},
+				{
+					"id": "5",
+					"day": "March 19, 2027 at 11:30 AM",
+					"time": "March 19, 2027 at 11:30 AM",
+					"length": "60 minutes",
+					"label": "Community practice",
+					"title": "Volunteers, staff and the work in between",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"people": "",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "6",
+					"day": "March 19, 2027 at 2:15 PM",
+					"time": "March 19, 2027 at 2:15 PM",
+					"length": "75 minutes",
+					"label": "Shared spaces",
+					"title": "Local partnerships for shared spaces",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s6"
+					},
+					"people": "",
+					"place": "Lecture room",
+					"details": ""
+				}
+			],
+			"actionLabel": "See the full programme",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"filterDays": true,
+			"allDaysLabel": ""
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "days"
+		}
+	},
+	"rtl-range": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أوقات اللقاءات",
+			"heading": "برنامج الأسبوع",
+			"lead": "جميع اللقاءات مفتوحة للجيران.",
+			"items": [
+				{
+					"id": "am",
+					"day": "الأربعاء",
+					"time": "١٠:٣٠–١١:١٥",
+					"title": "العمل في الحديقة",
+					"place": "حديقة القاعة",
+					"length": "٤٥ دقيقة",
+					"people": "سلمى",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/schedule"
+					}
+				},
+				{
+					"id": "lunch",
+					"day": "الأربعاء",
+					"time": "12:15–13:00",
+					"title": "الغداء",
+					"place": "القاعة الرئيسية"
+				},
+				{
+					"id": "eve",
+					"day": "الخميس",
+					"time": "18:30 – 20:00",
+					"title": "ورشة الإصلاح",
+					"place": "غرفة الأدوات"
+				}
+			],
+			"filterDays": true,
+			"allDaysLabel": "كل الأيام"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "days"
+		}
+	},
+	"rtl-book": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "",
+			"heading": "أوقات اللقاءات",
+			"lead": "",
+			"items": [
+				{
+					"id": "am",
+					"day": "الأربعاء",
+					"time": "١٠:٣٠–١١:١٥",
+					"title": "العمل في الحديقة",
+					"place": "حديقة القاعة",
+					"length": "٤٥ دقيقة",
+					"people": "سلمى",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/schedule"
+					},
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "lunch",
+					"day": "الأربعاء",
+					"time": "12:15–13:00",
+					"title": "الغداء",
+					"place": "القاعة الرئيسية",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					}
+				},
+				{
+					"id": "eve",
+					"day": "الخميس",
+					"time": "18:30 – 20:00",
+					"title": "ورشة الإصلاح",
+					"place": "غرفة الأدوات",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				}
+			],
+			"filterDays": true
+		},
+		"variants": {
+			"layout": "book",
+			"tone": "inverse"
+		}
+	},
+	"time-first": {
+		"lang": "vi",
+		"props": {
+			"eyebrow": "Lịch",
+			"heading": "Hội nghị",
+			"lead": "",
+			"filterDays": true,
+			"items": [
+				{
+					"id": "a",
+					"day": "lúc 09:30 18 tháng 3, 2027",
+					"time": "lúc 09:30 18 tháng 3, 2027",
+					"title": "Chào mừng",
+					"place": "Hội trường"
+				},
+				{
+					"id": "b",
+					"day": "lúc 10:45 18 tháng 3, 2027",
+					"time": "lúc 10:45 18 tháng 3, 2027",
+					"title": "Hội thảo",
+					"place": "Phòng 2"
+				},
+				{
+					"id": "c",
+					"day": "lúc 11:00 19 tháng 3, 2027",
+					"time": "lúc 11:00 19 tháng 3, 2027",
+					"title": "Thảo luận",
+					"place": "Phòng 1"
+				}
+			]
+		}
+	},
+	"dotted-date": {
+		"lang": "de",
+		"props": {
+			"eyebrow": "",
+			"heading": "Termine",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"day": "18.03.2027, 09:45",
+					"time": "18.03.2027, 09:45",
+					"title": "Begrüßung",
+					"place": "Saal"
+				},
+				{
+					"id": "b",
+					"day": "18.03.2027, 10:15",
+					"time": "18.03.2027, 10:15",
+					"title": "Gemeinsamer Rundgang",
+					"place": "Hof"
+				}
+			]
+		}
+	},
+	"period-first": {
+		"lang": "ko",
+		"props": {
+			"eyebrow": "",
+			"heading": "회의 일정",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"day": "2027년 3월 18일 오전 9:30",
+					"time": "2027년 3월 18일 오전 9:30",
+					"title": "인사",
+					"place": "강당"
+				},
+				{
+					"id": "b",
+					"day": "2027년 3월 18일 오후 1:30",
+					"time": "2027년 3월 18일 오후 1:30",
+					"title": "토론",
+					"place": "강당"
+				}
+			]
+		}
+	},
+	"same-side": {
+		"props": {
+			"eyebrow": "Typical day",
+			"heading": "From arrival to home time",
+			"lead": "Times move a little with each age group.",
+			"items": [
+				{
+					"id": "a",
+					"day": "Morning",
+					"time": "8:00 to 9:00",
+					"title": "Arrival and free play",
+					"details": "A low peg for each coat and time to choose what to play with.",
+					"place": "Entrance hall",
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Morning",
+					"time": "10:30 AM to 12:45 PM",
+					"length": "2 hours 15 minutes",
+					"label": "Everyone together",
+					"title": "Outdoor play, gardening and the long walk to the allotment and back",
+					"people": "Amina and Tom",
+					"details": "Garden time for digging, climbing, water and mud, with coats and boots for all weathers.",
+					"place": "The garden behind the main building",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Midday",
+					"time": "11:45",
+					"title": "Lunch",
+					"details": "",
+					"place": "",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"day": "Afternoon",
+					"time": "Late afternoon",
+					"title": "Stories",
+					"details": "An item with no picture and its time in words.",
+					"place": "Reading corner"
+				},
+				{
+					"id": "e",
+					"day": "Afternoon",
+					"time": "17:00",
+					"title": "Home time",
+					"details": "A few words about the day.",
+					"place": "Entrance hall"
+				}
+			],
+			"alternatePictures": false
+		},
+		"variants": {
+			"layout": "book",
+			"tone": "muted"
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"scale": 1.12
+				}
+			}
+		}
+	},
+	"book-long-times": {
+		"props": {
+			"eyebrow": "Typical day",
+			"heading": "From arrival to home time",
+			"lead": "Times move a little with each age group.",
+			"items": [
+				{
+					"id": "day0",
+					"day": "Morning",
+					"time": "10:30–11:45",
+					"title": "Arrival and free play",
+					"details": "A low peg for each coat and time to choose what to play with.",
+					"place": "Entrance hall",
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "day1",
+					"day": "Morning",
+					"time": "12:45–13:15",
+					"length": "2 hours 15 minutes",
+					"label": "Everyone together",
+					"title": "Outdoor play, gardening and the long walk to the allotment and back",
+					"people": "Amina and Tom",
+					"details": "Garden time for digging, climbing, water and mud, with coats and boots for all weathers.",
+					"place": "The garden behind the main building",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "day2",
+					"day": "Midday",
+					"time": "1230",
+					"title": "Lunch",
+					"details": "",
+					"place": "",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				},
+				{
+					"id": "day3",
+					"day": "Afternoon",
+					"time": "12.45 in the afternoon",
+					"title": "Stories",
+					"details": "An item with no picture and its time in words.",
+					"place": "Reading corner"
+				}
+			]
+		},
+		"variants": {
+			"layout": "book"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"no-destination": {
+		"props": {
+			"heading": "Drop in",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"day": "Friday",
+					"time": "10:30",
+					"title": "Open session",
+					"place": "Hall"
+				}
+			],
+			"actionLabel": "See the programme",
+			"actionLink": {
+				"type": "none",
+				"target": ""
 			}
 		}
 	}

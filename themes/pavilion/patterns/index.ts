@@ -104,10 +104,11 @@ export const PAVILION_PATTERNS: Pattern[] = [
       eyebrow: '',
       heading: 'The agenda',
       lead: '',
+      filterDays: true,
       items: [
         { day: 'First day', time: '09:00', title: 'Registration and coffee', details: '', place: 'Main entrance' },
         { day: 'First day', time: '10:00', title: 'Opening session', details: 'A short welcome and the plan for the day.', place: 'Main hall' },
-        { day: 'Second day', time: '09:30', title: 'Workshop: planning a busy week', details: 'Work through a real calendar in groups of four.', place: 'Room 2' }
+        { day: 'Second day', time: '09:30', title: 'Plan a busy week', details: 'Work through a real calendar in groups of four.', place: 'Room 2' }
       ]
     }),
     b.place('info.panel', {

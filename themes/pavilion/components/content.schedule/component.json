@@ -2,7 +2,7 @@
 	"componentId": "content.schedule",
 	"contractVersion": 1,
 	"name": "Schedule",
-	"description": "An event's running order: each item with its time and length, a label such as its track, a title that can link to the item's page, who leads it, its place and details, grouped under day headings in the order the author sets. Days can sit side by side, or each item can have a picture and its time set large, as a picture book of the day, and the list can be connected to a collection of dated entries.",
+	"description": "Group a programme by day, keep each session with its time and room, and offer a day filter. Put days alongside one another or choose a picture book for a tour of one day.",
 	"category": "content",
 	"tags": [
 		"schedule",
@@ -211,12 +211,53 @@
 			"titleField": "title",
 			"sampleDefault": true
 		},
+		"filterDays": {
+			"type": "boolean",
+			"label": "Filter by day",
+			"default": false,
+			"description": "Offer a day at a time when there are at least two named days. All shows the complete schedule, including sessions without a day.",
+			"group": "Schedule"
+		},
+		"allDaysLabel": {
+			"type": "string",
+			"label": "All days label",
+			"default": "",
+			"description": "Leave empty for the site’s translation of “All”.",
+			"maxLength": 48,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "filterDays",
+						"equals": true
+					}
+				}
+			],
+			"group": "Schedule"
+		},
+		"alternatePictures": {
+			"type": "boolean",
+			"label": "Alternate pictures",
+			"default": true,
+			"description": "Switch the picture to the opposite side on every other row of the book on wide screens.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "book"
+					}
+				}
+			],
+			"group": "Schedule"
+		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
 			"group": "Action",
-			"maxLength": 72
+			"maxLength": 72,
+			"description": "Add a label and destination to show the button below the programme."
 		},
 		"actionLink": {
 			"type": "link",
@@ -241,6 +282,18 @@
 		"items.place",
 		"actionLabel"
 	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"body",
+					"action"
+				]
+			]
+		}
+	},
 	"outline": {
 		"buttonsOnly": true,
 		"root": {
@@ -255,7 +308,7 @@
 					"children": [
 						{
 							"kind": "element",
-							"id": "md-body",
+							"id": "body",
 							"tag": "div",
 							"children": [
 								{
@@ -390,6 +443,21 @@
 				"maxWidth"
 			]
 		},
+		"filters": {
+			"nodeId": "filters",
+			"label": "Day filter",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"body": {
 			"nodeId": "md-body",
 			"label": "Days and action",
@@ -521,7 +589,11 @@
 			"nodeId": "picture",
 			"label": "Picture",
 			"styleControls": [
-				"objectPosition"
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		}
 	},
@@ -657,5 +729,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"picture"
 	]
 }

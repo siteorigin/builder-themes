@@ -313,11 +313,13 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           ]
         }),
         // The agenda leads the page: both days side by side, every session time first, from the sessions collection. The
-        // hero's second action jumps here (a phone reaches it a screen and more down); the full programme is below it.
+        // first action jumps here. Keep both days on arrival, with one at a time for someone holding a day pass.
         connectSessions(b, b.place('content.schedule', {
           eyebrow: 'Programme',
           heading: 'Both days at a glance',
           lead: `All times are ${ZONE}.`,
+          filterDays: true,
+          allDaysLabel: 'Both days',
           items: [],
           actionLabel: 'See the full programme',
           actionLink: collectionLink('sessions')
