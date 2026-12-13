@@ -1,0 +1,80 @@
+{
+	"whole": {
+		"props": {
+			"heading": "£65 for your first 45 minutes.",
+			"lead": "The fee is the same whichever physiotherapist you see.",
+			"fees": [
+				{
+					"id": "fee-1",
+					"name": "Initial assessment",
+					"minutes": "45",
+					"price": "£65",
+					"description": "We talk through what has been happening and look at how you move.",
+					"tag": ""
+				},
+				{
+					"id": "fee-2",
+					"name": "Follow-up appointment",
+					"minutes": "30",
+					"price": "£50",
+					"description": "With the same physiotherapist.",
+					"tag": ""
+				},
+				{
+					"id": "fee-3",
+					"name": "Online follow-up",
+					"minutes": "30",
+					"price": "£45",
+					"description": "A video call to review your exercises.",
+					"tag": "Video call"
+				}
+			],
+			"note": "Paid on the day, by card or cash."
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "£1,250 for a whole day of walking with somebody who knows the way",
+			"fees": [
+				{
+					"id": "fee-1",
+					"name": "An appointment with a much longer name than the others",
+					"minutes": "120",
+					"price": "£1,250.00",
+					"description": "A longer description that runs over a few lines on a phone and stays under its own line.",
+					"tag": "In the clinic"
+				},
+				{
+					"id": "fee-2",
+					"name": "A short one",
+					"minutes": "5",
+					"price": "£4",
+					"description": "",
+					"tag": ""
+				},
+				{
+					"id": "fee-3",
+					"name": "One without a length",
+					"minutes": "by arrangement",
+					"price": "Ask",
+					"description": "It has no line.",
+					"tag": ""
+				}
+			]
+		}
+	},
+	"no-fees": {
+		"props": {
+			"fees": []
+		}
+	},
+	"every-size": {
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			}
+		}
+	}
+}

@@ -23,7 +23,7 @@ The entry layouts open with the theme's `intro.page` in one of its layouts, its 
 | `person-entry` | entry | a practitioner, instructor, stylist or trainer |
 | `person-entry-picture-first`, `person-entry-framed`, `person-entry-centered` | entry | the same page with the portrait leading, framed by the opening ground, or round and centred |
 | `person-archive` | archive | the index of people, as cards |
-| `person-roster`, `person-centered`, `person-portraits` | archive | the same index as a directory, round portraits, or tall portraits |
+| `person-roster`, `person-roster-everyday`, `person-centered`, `person-portraits` | archive | the same index as a directory, a directory under three drawings of everyday things, round portraits, or tall portraits |
 | `article` | entry | a blog or news post (`kind: 'editorial'`); it is the theme's default entry layout |
 
 ## Built-in entry fields they read

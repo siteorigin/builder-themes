@@ -66,17 +66,15 @@ export const SALON_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('services')
         }),
         b.place(
-          'features.grid',
+          'features.locks',
           {
-            eyebrow: 'What we do',
-            heading: 'Three kinds of appointment',
+            heading: 'What would you like to change?',
             lead: 'Whichever you need, it starts with a short consultation, so the first thing we do is look at your hair together.',
             suitsLabel: 'Good for',
-            items: [
+            kinds: [
               {
                 id: 'cat-1',
-                icon: 'scissors',
-                image: sampleImage('salon-hero'),
+                question: 'The shape?',
                 title: CATEGORY_CUTTING,
                 description: 'Cuts for every length and texture, from a tidy-up to a whole new shape, and short crops, tapers and children’s cuts.',
                 suits: 'A fresh shape, a tidy-up or a change you have been thinking about.',
@@ -87,8 +85,7 @@ export const SALON_KIT: SiteKit = siteKit(
               },
               {
                 id: 'cat-2',
-                icon: 'palette',
-                image: sampleImage('salon-colour'),
+                question: 'The colour?',
                 title: CATEGORY_COLOUR,
                 description: 'Root colour, all-over colour, balayage and highlights, and a gloss to refresh the tone of colour you already have.',
                 suits: 'Covering regrowth, going lighter or warmer, or softening a grow-out.',
@@ -99,8 +96,7 @@ export const SALON_KIT: SiteKit = siteKit(
               },
               {
                 id: 'cat-3',
-                icon: 'wind',
-                image: sampleImage('salon-detail'),
+                question: 'The finish?',
                 title: CATEGORY_OCCASION,
                 description: 'A good blow-dry for no reason at all, or plaits and pinned-up styles for a wedding, a party or a photograph.',
                 suits: 'An event, a photograph or a day you just want to feel put together.',

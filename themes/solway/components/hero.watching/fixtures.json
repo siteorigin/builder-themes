@@ -1,0 +1,46 @@
+{
+	"whole": {
+		"props": {
+			"title": "Your first appointment lasts 45 minutes and costs £65",
+			"lead": "You pay on the day. The clinic is step-free and on the ground floor.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "Can you show me how far it goes?",
+			"answer": "A longer line under the question, which says that stopping is fine at any time.",
+			"title": "A longer title that says how long a first visit lasts and what it costs",
+			"lead": "A longer line about paying and about getting in, which runs over a few lines on a phone.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"question-only": {
+		"props": {
+			"answer": "",
+			"title": ""
+		}
+	},
+	"every-size": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			}
+		}
+	}
+}

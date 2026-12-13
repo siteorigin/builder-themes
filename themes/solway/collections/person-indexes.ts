@@ -49,6 +49,39 @@ export const PERSON_ROSTER_LAYOUT = collectionLayout(
   }
 );
 
+/** The directory under three ordinary things that get harder, drawn: what brings people in, then who to tell. */
+export const PERSON_ROSTER_EVERYDAY_LAYOUT = collectionLayout(
+  {
+    id: 'person-roster-everyday',
+    name: 'People, under three everyday things',
+    description: 'Three drawings of ordinary things people find harder, then the people a row each on the page itself: a portrait, the name, role and introduction, then their areas of focus and days.',
+    tags: ['team', 'people', 'practitioners', 'index', 'archive', 'physiotherapist', 'drawing', 'clinic'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => {
+    const opening = b.place('hero.harder', { headingLevel: 'h2', lead: 'Tell any of us. Whoever you start with is who you will usually see.' }, { id: 'opening', name: 'What has got harder' });
+    const words = b.el('words', 'div', { name: 'Name and introduction', styles: { base: { layout: 'stack', gap: tok('space.xs'), flexGrow: 1, flexBasis: '0', minWidth: '0' } } }, [name(b), role(b), intro(b)]);
+    const row = b.el('person', 'article', { name: 'Person', styles: {
+      base: { layout: 'row', align: 'start', gap: tok('space.2xl') },
+      phone: { layout: 'row', wrap: true, gap: tok('space.md') },
+      tablet: { gap: tok('space.lg') }
+    } }, [
+      portrait(b, {
+        base: { width: '12rem', flexShrink: 0, aspectRatio: '1/1', objectFit: 'cover', radius: tok('radius.md'), customCss: 'object-position: 50% 22%' },
+        phone: { width: '5rem' },
+        tablet: { width: '8rem' }
+      }),
+      words,
+      facts(b, { phone: { width: 'fill', flexShrink: 0 }, tablet: { width: '12rem', flexShrink: 0 }, desktop: { width: '17rem', flexShrink: 0 } })
+    ]);
+    const list = b.el('list', 'div', { name: 'People', styles: { base: { layout: 'stack', gap: tok('space.2xl'), ...WIDTH } } }, [archiveLoop(b, 'loop', [row], 'People on this page')]);
+    // The band behind the collection's name is deep, for a card to cross; the question comes up into it instead.
+    const raised = b.el('raised', 'section', { name: 'Opening', styles: { base: { customCss: CROSSING } } }, [opening]);
+    return [raised, b.el('section', 'section', { name: 'People', styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter') } } }, [list])];
+  }
+);
+
 /** Round portraits with everything set down the middle. */
 export const PERSON_CENTERED_LAYOUT = collectionLayout(
   {

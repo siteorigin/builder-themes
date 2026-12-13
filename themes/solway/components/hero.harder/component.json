@@ -1,0 +1,224 @@
+{
+	"componentId": "hero.harder",
+	"contractVersion": 1,
+	"name": "Opening with three everyday things",
+	"description": "An opening that asks what has become difficult and draws three ordinary things people do: tying a shoe, putting a coat on and climbing stairs, each with its name beneath. Use above a list of physiotherapists, for a falls class, an occupational therapist or a home help service.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"physiotherapist",
+		"everyday",
+		"drawing",
+		"team",
+		"occupational therapy",
+		"movement"
+	],
+	"icon": "accessibility",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What has got harder?",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"first": {
+			"type": "string",
+			"label": "Under the drawing of a shoe",
+			"default": "Tying a shoe",
+			"sampleDefault": true
+		},
+		"second": {
+			"type": "string",
+			"label": "Under the drawing of a coat",
+			"default": "Putting a coat on",
+			"sampleDefault": true
+		},
+		"third": {
+			"type": "string",
+			"label": "Under the drawing of stairs",
+			"default": "The stairs",
+			"sampleDefault": true
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"first",
+		"second",
+		"third",
+		"lead"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "first",
+					"tag": "p",
+					"text": {
+						"$prop": "first"
+					},
+					"when": {
+						"$prop": "first"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "second",
+					"tag": "p",
+					"text": {
+						"$prop": "second"
+					},
+					"when": {
+						"$prop": "second"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "third",
+					"tag": "p",
+					"text": {
+						"$prop": "third"
+					},
+					"when": {
+						"$prop": "third"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Drawings",
+			"styleControls": [
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "opening",
+			"options": {
+				"opening": {
+					"label": "Opening colour"
+				},
+				"default": {
+					"label": "Page background"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "An occupational therapist",
+			"props": {
+				"heading": "What takes longer than it did?",
+				"first": "Getting dressed",
+				"second": "Going out",
+				"third": "Coming home"
+			}
+		}
+	],
+	"fullListingOnly": true
+}

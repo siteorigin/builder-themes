@@ -278,7 +278,7 @@ const practitioners: KitCollection = {
     }
   },
   entryLayout: 'person-entry-picture-first',
-  archiveLayout: 'person-roster',
+  archiveLayout: 'person-roster-everyday',
   inMenu: true,
   entries: PEOPLE.map((p, i) =>
     entry(p.id, {
@@ -584,19 +584,15 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           actionLink: REQUEST_LINK
         });
         return [
-        b.place('intro.page', {
-          eyebrow: '',
-          heading: 'What happens at your first appointment',
-          lead: 'What to bring, and how we agree your treatment plan.',
-          facts: [
-            { icon: 'clock', label: '45 minutes' },
-            { icon: 'pound-sterling', label: `${FEE_ROWS[0].price}, paid on the day` },
-            { icon: 'accessibility', label: 'Step-free, ground floor' }
-          ],
-          actionLabel: REQUEST,
-          actionLink: REQUEST_LINK,
-          image: sampleImage('physio-plan')
-        }, { variant: { layout: 'media-start', facts: 'plain' } }),
+        // The moment it starts: one person watches, the other shows them.
+        b.place('hero.watching', {
+          heading: 'Can you show me?',
+          answer: 'Only as far as you want to go.',
+          title: `Your first appointment lasts ${minutesOf(FEE_ROWS[0])} minutes and costs ${FEE_ROWS[0].price}`,
+          lead: 'You pay on the day. The clinic is step-free and on the ground floor.',
+          primaryLabel: REQUEST,
+          primaryLink: REQUEST_LINK
+        }),
         b.place('content.visit', {
           heading: 'Our part, and yours',
           lead: 'Nothing is done to you without being explained first, and you can stop at any time.',
@@ -633,14 +629,13 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         ];
       }),
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'Appointment fees at {siteName}, with cancellation, payment and insurance information.' }, (b) => [
-        // The fees are the page's opening: each price in large figures on the kit's own gold.
-        b.place('pricing.menu', {
-          heading: 'What an appointment costs',
-          headingLevel: 'h1',
+        // The first fee is the opening, and each of the four stands on a line as long as the time it buys.
+        b.place('pricing.walk', {
+          heading: `${FEE_ROWS[0].price} for your first ${minutesOf(FEE_ROWS[0])} minutes.`,
           lead: 'The fee is the same whichever physiotherapist you see, and you are told it before you book.',
-          items: FEE_ROWS.map(fee),
+          fees: FEE_ROWS.map((row) => ({ name: row.name, minutes: minutesOf(row), price: row.price, description: row.description, tag: row.tags })),
           note: 'Paid on the day, by card or cash. Please give 24 hours’ notice to change a time.'
-        }, { variant: { tone: 'opening', layout: 'figures' } }),
+        }),
         b.place('content.text', {
           eyebrow: 'Good to know',
           heading: 'Cancellations, insurance and receipts',

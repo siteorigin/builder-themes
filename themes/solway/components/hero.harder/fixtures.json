@@ -1,0 +1,37 @@
+{
+	"whole": {
+		"props": {
+			"lead": "Tell any of us. Whoever you start with is who you will usually see."
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "What has become harder than it was a year ago?",
+			"first": "Bending down to tie a shoe",
+			"second": "Getting an arm into a winter coat",
+			"third": "Carrying shopping up the stairs",
+			"lead": "A longer line about who to tell and what they will do about it, which runs over a few lines on a phone."
+		}
+	},
+	"heading-only": {
+		"props": {
+			"first": "",
+			"second": "",
+			"third": ""
+		}
+	},
+	"every-size": {
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "7rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "3rem"
+				}
+			}
+		}
+	}
+}
