@@ -14,19 +14,22 @@ lists it.
 /release                     the whole release
 /release --check             preflight and the full checks only: no dispatch
 /release --resume <run-id>   pick up a release run already dispatched, at whatever stage it is
-/release --publish <run-id>  publish a release run already verified (step 6), check the catalogue (step 7) and the Builder (step 8)
+/release --publish <run-id>  publish a release run already verified (steps 5 and 6), check the catalogue (step 7) and the Builder (step 8)
 ```
 
 Read first: `AGENTS.md` ("Publishing a theme"), and `.github/workflows/sopack.yml` as it stands on `origin/develop`.
 
 ## What a release is, today
 
-One release, however many themes it carries, is three stages, each a GitHub Actions job or set of jobs:
+One release, however many themes it carries, is four stages, each a GitHub Actions job or set of jobs:
 
 1. **Build**: every theme that needs releasing is built, each in a job of its own, all at once.
 2. **Package**: one signing job gathers every theme's build, signs them together and uploads them as one artifact,
    `sopack-release`.
-3. **Publish**: the Catalogue workflow puts that artifact's releases, all of them, on the catalogue site in one index.
+3. **Verify**: one job checks that artifact against the run's plan, picture by picture, and uploads its result,
+   `sopack-verification`, a few kilobytes, only when every check passed.
+4. **Publish**: the Catalogue workflow puts that artifact's releases, all of them, on the catalogue site in one index,
+   only when the verification passed.
 
 A theme needs releasing when its version (`version` in `themes/<id>/pack.ts`) is not in the live catalogue yet: a new
 theme, or a published one whose version was raised. Every other published theme is left as the catalogue has it, so a
@@ -37,15 +40,24 @@ theme in `PUBLISHED_THEMES` at the version its `pack.ts` gives, less those the l
 version; it takes no per-theme input. Its jobs:
 
 1. `themes` lists the published themes whose version is new to the catalogue (`scripts/published-themes.ts
-   --unreleased`).
+   --unreleased`), and keeps the catalogue as it read it (`--catalogue`: each listed version's manifest digest).
 2. `release-build` builds each of them in a job of its own, twice from empty caches, with its kits' covers, unsigned.
 3. `release-key` runs in the `theme-release` environment, which needs no approval: once every `release-build` job
    has passed, it downloads all their builds into `.tmp/sopack/`, signs exactly the themes `themes` listed with `SOPACK_RELEASE_KEY` under the environment's `SOPACK_RELEASE_KEY_ID` and uploads `sopack-release`: each
    theme's `.sopack`, its `.sha256`, `release.json`, and the covers and full-length captures beside it with the
    Builder's `covers.json` and `captures.json`.
+4. `verify` (display name `Verify signed releases`) downloads that artifact by the ID the upload gave and checks its
+   bytes against the digest the upload gave, then runs `verify.mjs` on it against the plan: every published theme at
+   its version at the commit, less those the `themes` job's catalogue snapshot lists, signed under the key ID the
+   signing job used (which the pinned Builder must trust), from the commit and its Builder pin, and exactly the themes
+   `themes` chose. Only when every check passed does it upload `sopack-verification`: `verification.json` (the result,
+   the plan it was held to, and the `sopack-release` artifact's ID and SHA-256) and each release's `release.json`.
 
 Then the Catalogue workflow (`gh workflow run catalogue.yml --ref develop -f release_run=<run-id>`) publishes that
-run's releases as they were signed, never rebuilt: it builds the next catalogue index from the one published now and
+run's releases as they were signed, never rebuilt. It refuses a run whose `verify` job did not pass, or whose
+`sopack-verification` that job did not upload, and publishes the `sopack-release` artifact the verification names, by
+ID, only if its bytes are the digest that was verified, each release one for one with a verified row (`verified.mjs`).
+It builds the next catalogue index from the one published now and
 those releases (`npm run catalogue`, scripts/catalogue.ts), signs it with the catalogue key, uploads each new archive,
 cover and full-length capture to its content-addressed path, 32 at a time, each checked at its public URL as it goes, then
 the index (`npm run catalogue:upload`, scripts/catalogue-upload.ts): a wave of new themes publishes in minutes. The index lists each theme's
@@ -166,7 +178,8 @@ It polls until someone has to act, and its last line and exit code say which:
 - **3, still running.** Run the wait again. Each theme's `release-build` job takes about 5 to 15 minutes, and they run side by side, so
   the slowest theme sets the pace; signing takes a minute or two after the last one.
 - **1, failed.** Read why: `gh run view <run-id> -R siteorigin/builder-themes --log-failed | tail -120`. Report the job,
-  the step and the lines that say why. A static-HTML baseline change is a reviewed change: the log prints the rows, and
+  the step and the lines that say why. A failed `Verify signed releases` job prints `verify.mjs`'s `FAIL` lines: the
+  release is not to be published, and the Catalogue workflow would refuse it. A static-HTML baseline change is a reviewed change: the log prints the rows, and
   accepting them is a pull request of its own, never part of a release. A thumbnail that differs between the two builds
   ("two builds of the same commit are not the same archive") is a real fault in the theme or the preview drawer, never
   retried until it passes. "trusts no key" means the pinned Builder does not trust the environment's key ID
@@ -176,29 +189,39 @@ It polls until someone has to act, and its last line and exit code say which:
 
 ## 5. Verify what was signed
 
+The run checked its releases itself, on GitHub (`verify`, above): every archive, cover and full-length capture against
+its recorded size and SHA-256, and the rest of `verify.mjs`'s checks. Here, read that result, a few kilobytes, and hold
+it to this release's own plan from step 1, so nothing GitHub was told differs from what was checked here:
+
 ```bash
 run=$(cat .tmp/release/run)
-# The artifact's zip, fetched and unpacked into an empty folder: one download per run, and nothing else writing there.
-aid=$(gh api "repos/siteorigin/builder-themes/actions/runs/$run/artifacts" --jq '.artifacts[] | select(.name == "sopack-release") | .id')
-rm -rf ".tmp/release/$run" && mkdir -p ".tmp/release/$run" \
-  && gh api "repos/siteorigin/builder-themes/actions/artifacts/$aid/zip" > ".tmp/release/$run.zip" \
-  && unzip -q ".tmp/release/$run.zip" -d ".tmp/release/$run"
-node .claude/skills/release/scripts/verify.mjs ".tmp/release/$run" "$(cat .tmp/release/commit)" \
-  "$(git rev-parse HEAD:builder)" "$(cat .tmp/release/key-id)" .tmp/release/published.json \
-  .tmp/release/catalogue-digests.json
+# Only the verification: never the sopack-release artifact, which is gigabytes of pictures.
+rm -rf ".tmp/release/$run" && gh run download "$run" -R siteorigin/builder-themes -n sopack-verification -D ".tmp/release/$run"
+node .claude/skills/release/scripts/verified.mjs ".tmp/release/$run" --commit "$(cat .tmp/release/commit)" \
+  --builder "$(git rev-parse HEAD:builder)" --key-id "$(cat .tmp/release/key-id)" \
+  --published .tmp/release/published.json --catalogue .tmp/release/catalogue-digests.json
 ```
 
-It holds every release to the plan: every published theme and no other (less those the catalogue already lists at
-their version, which the run skips), each at its version, `publishable`, signed
-under the environment's key ID, built twice to the same bytes, from the checked commit and the pinned Builder, with an
-archive matching its recorded size and SHA-256, a site kit listed, a cover of every kit page on both screens, each
-present beside the archive with its recorded size and SHA-256 (checked against `covers.json`), its content counts and a full-length capture of every kit page on both screens
-beside the archive (checked against `captures.json`), and a version the catalogue already lists built to the manifest
-digest it lists (a version is published once). A `FAIL` means the release is not to be published: report it.
+A run with no `sopack-verification` was not verified (its `verify` job failed, or never ran): it is not to be
+published. `verified.mjs` passes only when the result says every check passed, was held to the same commit, Builder pin,
+key ID and published themes at their versions as `.tmp/release/`, the catalogue listed each planned version the same
+way when the run chose what to build as it did at preflight (a publish in between moved the plan: report it), every
+planned theme is released or skipped once, and each `release.json` beside it is the one verified. It prints, per
+theme, the version, archive, size, SHA-256, manifest digest and key ID, and the `sopack-release` artifact's ID and
+SHA-256 the Catalogue workflow will publish. A `FAIL` means the release is not to be published: report it.
+
+For `--resume` and `--publish`, the `.tmp/release/` files must be this run's: check `.tmp/release/run` names it, and
+otherwise run `verified.mjs` with the run's own commit (`gh run view <run-id> --json headSha`) and its Builder pin
+(`git rev-parse <commit>:builder`) and the environment's key ID, without `--published` and `--catalogue`, and say that
+the comparison with a preflight was not made.
+
+`verify.mjs` still checks a downloaded artifact by hand (`gh run download <run-id> -n sopack-release`, then its usage
+line), for a run whose verification needs looking at more closely; a release never needs it.
 
 ## 6. Publish
 
-Only a release that step 5 verified is published. Dispatch the Catalogue workflow with the release run's ID:
+Only a release that step 5 verified is published, and the Catalogue workflow refuses a run whose own verification
+did not pass. Dispatch it with the release run's ID:
 
 ```bash
 since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
@@ -216,6 +239,8 @@ is the one case where running it again is right, and it says so.
 ```bash
 npx tsx --tsconfig tsconfig.json .claude/skills/release/scripts/live.ts ".tmp/release/$(cat .tmp/release/run)"
 ```
+
+The folder is step 5's verification: `live.ts` reads only each release's `release.json`, which it carries.
 
 It reads the live index as an app does (verified with the catalogue keys the pinned Builder trusts, and usable now)
 and checks that it lists every release of the run at its digest, with an archive at its URL that is the bytes the run
@@ -243,7 +268,8 @@ the Builder's message, never worked around.
 ## 9. Report
 
 - the release run's and the Catalogue run's URLs, and the commit;
-- per theme: ID, version, archive name, size, SHA-256, manifest digest and key ID, from `verify.mjs`;
+- per theme: ID, version, archive name, size, SHA-256, manifest digest and key ID, from `verified.mjs`;
 - the live index's sequence and expiry, and each release's archive URL, from `live.ts`;
-- where the signed files are (`.tmp/release/<run-id>/`, and the run's `sopack-release` artifact);
+- where the signed files are (the run's `sopack-release` artifact, by the ID `verified.mjs` printed) and its
+  verification (`.tmp/release/<run-id>/`, the run's `sopack-verification` artifact);
 - the Builder check: the catalogue's state, each theme installed and loaded with its version and component count.

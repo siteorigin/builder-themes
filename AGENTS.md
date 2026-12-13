@@ -287,6 +287,13 @@ as long as its slowest theme however many are published, and the signing job gat
 release run builds only the published themes whose version the live catalogue does not list yet
 (`scripts/published-themes.ts --unreleased`): a version is published once, so an unchanged theme is not built again,
 and a changed one needs a new version.
+After signing, the run's `verify` job checks the signed releases on GitHub, as uploaded (by the artifact's ID and
+digest), with `.claude/skills/release/scripts/verify.mjs`: every published theme at its version, less those the
+catalogue snapshot the run was planned on lists, signed under the environment's key ID, built twice to the same bytes
+from the run's commit and Builder pin, and each archive, cover and full-length capture its recorded size and SHA-256. It
+uploads its result, `sopack-verification` (a few kilobytes), only when every check passed; the Catalogue workflow
+publishes only a run whose verification passed, and only the artifact it verified, and `/release` reads that result
+(`verified.mjs`) instead of downloading the pictures.
 Foundation is always published, so the whole path always runs: its release installs back under its own ID. A dispatch
 without `production` signs with this repository's public test key, which no released Builder trusts: that output says
 `"publishable": false` and is never published. Only its `release-key` job, dispatched by hand with `production` ticked, signs with SiteOrigin's
@@ -298,7 +305,8 @@ Builder reads one address, `index.json`, which is always the latest and is cache
 it names is at a content-addressed path that never changes, so a cached file is always the bytes the index's SHA-256
 expects. Its one
 signed index lists each theme's current release, and `.github/workflows/catalogue.yml` publishes to it: dispatched on `develop` with a
-Sopack release run's ID, it publishes that run's releases exactly as they were signed, never rebuilt. `npm run
+Sopack release run's ID, it publishes that run's releases exactly as they were signed and verified, never rebuilt, and
+refuses a run whose `verify` job did not pass. `npm run
 catalogue` (scripts/catalogue.ts, shared/catalogue.ts) builds the next index from the one published now and those
 releases, each checked from its own archive (size, SHA-256, manifest digest, signature) and described from its own
 `pack.json` and the covers and captures beside it, and signs it with the catalogue key (`SOPACK_CATALOGUE_KEY`, read out of the environment
@@ -334,7 +342,7 @@ last. Visitors see the order only. The scores are compiled into the Worker, so c
 
 `/release` (`.claude/skills/release/`) runs a release from `develop`'s head: it checks the commit, the `theme-release`
 environment, the key ID the pinned Builder trusts and the versions against the live catalogue, runs the full checks,
-dispatches the production run, waits for it to sign (no approval step), verifies what was signed, publishes it to
+dispatches the production run, waits for it to sign and verify (no approval step), reads what the run verified, publishes it to
 the catalogue and checks the live catalogue lists it.
 
 ## The Builder's test releases
