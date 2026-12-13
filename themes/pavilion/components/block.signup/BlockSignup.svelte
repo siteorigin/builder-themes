@@ -795,6 +795,15 @@
 		overflow: hidden;
 	}
 
+	/* As on the contact form, the hidden field has no target in the page layout. */
+	:where(.so-form__trap) input {
+		width: 0;
+		height: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
 	/* The button: the theme's primary, one step from the last field. Without a connected service it is disabled and
 	   looks it: a flat neutral fill with the muted ink, never the live brand colour. */
 	.so-form__actions {

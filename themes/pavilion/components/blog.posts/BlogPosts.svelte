@@ -574,9 +574,10 @@
 	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px): its box reaches above and
 	   below the line by as much as it falls short, so the words keep their place in the card. This rule is the title's
 	   only reach, in place of the one above. */
-	@media (max-width: 767.98px) {
+	@media (any-pointer: coarse), (max-width: 767.98px) {
 		:where(.posts__name) :global(a.posts__title) {
 			--posts-reach: max(0px, (44px - 1lh) / 2);
+			min-height: 44px;
 			padding-block: var(--posts-reach);
 			margin-block: calc(-1 * var(--posts-reach));
 		}

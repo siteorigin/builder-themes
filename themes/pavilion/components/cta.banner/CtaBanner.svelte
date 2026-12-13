@@ -242,6 +242,7 @@
 	/* The text link keeps the base stylesheet's inline layout, so a label that wraps keeps its arrow on its last word;
 	   padding gives it a 44 px target around one line. */
 	:where(.cta__actions) :global(.cta__link) {
+		min-height: 44px;
 		padding-block: max(0px, (44px - 1lh) / 2);
 	}
 	@media (min-width: 768px) {

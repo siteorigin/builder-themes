@@ -329,10 +329,11 @@
 	}
 	/* At phone width the name is a fingertip tall however short it is (WCAG 2.5.5's 44 px): its box reaches above and
 	   below the line by as much as it falls short, so the words stay flush under the portrait and close to the role. */
-	@media (max-width: 767.98px) {
+	@media (any-pointer: coarse), (max-width: 767.98px) {
 		:where(.team__name) :global(a.team__link) {
 			--team-reach: max(0px, (44px - 1lh) / 2);
 			display: block;
+			min-height: 44px;
 			padding-block: var(--team-reach);
 			margin-block: calc(-1 * var(--team-reach));
 		}

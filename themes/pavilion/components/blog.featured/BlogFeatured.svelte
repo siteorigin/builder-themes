@@ -375,10 +375,21 @@
 		outline: 2px solid var(--so-color-focus);
 		outline-offset: -4px;
 	}
-	/* The whole card is the title's target, so the title keeps to its own lines: none of the touch padding a heading's
-	   only link gets elsewhere, which would push it away from its category and date. */
+	/* Like the other entry lists, give the title a quiet underline even without a pointer. */
 	:where(.featured-post__name) :global(a.featured-post__title) {
-		padding-block: 0;
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+		text-underline-offset: 0.2em;
+	}
+	/* The link itself is tall enough for a tap. Its words keep their distance from the category and date. */
+	@media (any-pointer: coarse), (max-width: 767.98px) {
+		:where(.featured-post__name) :global(a.featured-post__title) {
+			--featured-reach: max(0px, (44px - 1lh) / 2);
+			min-height: 44px;
+			padding-block: var(--featured-reach);
+			margin-block: calc(-1 * var(--featured-reach));
+		}
 	}
 
 	@media (hover: hover) {
@@ -386,8 +397,7 @@
 			border-color: color-mix(in srgb, var(--so-color-brand) 45%, var(--so-color-border));
 		}
 		:where(.featured-post__card:hover) :global(a.featured-post__title) {
-			text-decoration: underline;
-			text-underline-offset: 4px;
+			text-decoration-color: currentColor;
 		}
 	}
 	/* Pressed: the card's line takes the action colour at full strength, on touch as well as with a pointer (after the

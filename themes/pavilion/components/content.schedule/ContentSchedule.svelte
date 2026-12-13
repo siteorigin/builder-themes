@@ -411,6 +411,7 @@
 	:where(.schedule__title) :global(a.schedule__link) {
 		--schedule-reach: max(0px, (44px - 1lh) / 2);
 		display: block;
+		min-height: 44px;
 		padding-block: var(--schedule-reach);
 		margin-block: calc(-1 * var(--schedule-reach));
 		color: inherit;
