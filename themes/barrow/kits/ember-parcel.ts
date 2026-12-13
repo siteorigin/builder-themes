@@ -317,6 +317,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           careTitle: 'Storage'
         },
         'night-decaf': {
+          soldOut: { note: 'House espresso has the cocoa. It also has the caffeine.', label: 'See House espresso', link: productRoute('house-espresso'), picture: sampleImage('ember-espresso', 'A cream coffee bag with a cup on its label') },
           statement: 'Dark chocolate, cherry',
           note: 'Good by any method.',
           facts: [
@@ -356,7 +357,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           care: 'Brush the burrs out every few weeks. Keep the grinder dry.'
         }
       }, LOOK),
-      searchKitPage('Search {siteName}.', { heading: 'Search the shelf', lead: 'By coffee or by brewer.', search: { tone: 'campaign', arrangement: 'wide' }, browse: { tone: 'default' }, across: 4, pageSize: 8 }),
+      searchKitPage('Search {siteName}.', { heading: 'Search the shelf', nothing: 'We don’t roast that.', lead: 'By coffee or by brewer.', search: { tone: 'campaign', arrangement: 'wide' }, browse: { tone: 'default' }, across: 4, pageSize: 8 }),
       // What a roaster asks first, over the end of a cup; the form is for an order that went wrong.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         b.place('intro.page', {

@@ -325,11 +325,21 @@
 		margin: 0;
 		color: var(--so-color-muted);
 	}
-	/* Nothing found: the line is the result, at the body's size and ink, with what to try under it. */
+	/* Nothing found: the line is the result, so it is set as one, with what to try under it. */
 	:where(.shop-search__outcome--none) .shop-search__count {
 		color: inherit;
-		font-size: var(--so-text-body-size);
-		font-weight: var(--so-text-h3-weight);
+		font-family: var(--so-text-display-family);
+		/* design-lint-allow literal-font-size: one line across the whole page, larger than any token */
+		font-size: clamp(2.75rem, 8vw, 7.5rem);
+		line-height: 0.96;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		text-wrap: balance;
+	}
+	.shop-search__outcome:where(.shop-search__outcome--none) {
+		gap: var(--so-space-md);
+		padding-block-start: var(--so-space-md);
 	}
 	:where(.shop-search--tone-inverse) .shop-search__count,
 	:where(.shop-search--tone-inverse) .shop-search__advice {

@@ -5,7 +5,7 @@
  */
 
 /** A drawing as a stylesheet takes it. */
-const drawn = (svg: string): string => `url("data:image/svg+xml,${svg.replace(/\s*\n\s*/g, '').replace(/[<>#%]/g, encodeURIComponent)}")`;
+export const drawn = (svg: string): string => `url("data:image/svg+xml,${svg.replace(/\s*\n\s*/g, '').replace(/[<>#%]/g, encodeURIComponent)}")`;
 
 const INK = '#2f1b10';
 const OAK = '#c98f55';

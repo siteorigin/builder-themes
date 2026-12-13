@@ -236,6 +236,33 @@
 			"group": "Built-in arrangement",
 			"description": "Shown when the chosen option is sold out, linking to the last step of the breadcrumb (the product’s category). Empty: no link."
 		},
+		"soldOutNote": {
+			"type": "string",
+			"label": "Sold out note",
+			"default": "",
+			"group": "Built-in arrangement",
+			"description": "Shown with “Sold out” once none of the product can be bought: what is nearest to it, or who to ask. Empty: none."
+		},
+		"nearestLink": {
+			"type": "link",
+			"label": "Nearest product link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Built-in arrangement",
+			"description": "Where the sold out link goes instead of the product’s category."
+		},
+		"nearestPicture": {
+			"type": "image",
+			"label": "Nearest product picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Built-in arrangement",
+			"description": "What the sold out link leads to, beside its words. Empty: none."
+		},
 		"notes": {
 			"type": "list",
 			"label": "More about it",
@@ -341,6 +368,7 @@
 		"choiceLinkLabel",
 		"buyNote",
 		"buyLinkLabel",
+		"soldOutNote",
 		"soldOutLabel",
 		"notes.title",
 		"notes.body",

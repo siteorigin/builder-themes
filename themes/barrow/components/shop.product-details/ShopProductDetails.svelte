@@ -51,6 +51,9 @@
 		buyLinkLabel = '',
 		buyLink = undefined,
 		soldOutLabel = '',
+		soldOutNote = '',
+		nearestLink = undefined,
+		nearestPicture = null,
 		notes = [
 			{ id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options and their cost for your address are shown before you pay.' },
 			{ id: 'note-returns', title: 'Returns', body: 'Email us with your order number to start a return. Our returns policy, shown at checkout, says how long you have.' }
@@ -81,9 +84,11 @@
 	// The way on when the chosen option cannot be bought: the last step of the trail, the product's own category, and
 	// only while it links somewhere (an earlier step would lead somewhere the label doesn't name).
 	const way = $derived(has(steps.at(-1)?.link) ? steps.at(-1) : undefined);
+	// Where a sold-out product sends its shopper: the link of its own, or else back to the category.
+	const exit = $derived(has(nearestLink) ? nearestLink : way?.link);
 	const soldOut = $derived(shop.state === 'sold-out');
 	// Nothing of it can be bought: one line says so, with the way on, in place of choices that would each say it again.
-	const gone = $derived(shop.product?.availableForSale === false && !!way && has(soldOutLabel));
+	const gone = $derived(shop.product?.availableForSale === false && !!exit && has(soldOutLabel));
 	// No store to read: the page shows the product its author named.
 	const away = $derived(!shopOn && has(awayTitle));
 	const name = $derived(away ? awayTitle : shop.product?.title);
@@ -130,9 +135,11 @@
 	{#if away}
 		{#if has(emptyMessage)}<p data-so-text={so_text?.('emptyMessage')} class="product-details__away">{emptyMessage}</p>{/if}
 	{:else if built && gone}
-		<div class="product-details__gone">
+		<div class={['product-details__gone', has(soldOutNote) && 'product-details__gone--told', has(nearestPicture) && 'product-details__gone--pictured']}>
+			{#if has(nearestPicture)}<SoLink link={exit} appearance="plain" class="product-details__gone-picture"><SoImage image={nearestPicture} sizes="160px" class="product-details__gone-image" /></SoLink>{/if}
 			<p class="product-details__gone-note" role="status">{text().shopSoldOut}</p>
-			<SoLink data-so-text={so_text?.('soldOutLabel')} link={way.link} appearance="primary">{soldOutLabel}</SoLink>
+			{#if has(soldOutNote)}<p data-so-text={so_text?.('soldOutNote')} class="product-details__gone-why">{soldOutNote}</p>{/if}
+			<SoLink data-so-text={so_text?.('soldOutLabel')} link={exit} appearance="primary">{soldOutLabel}</SoLink>
 		</div>
 	{:else if built}
 		{#if choicePlacement === 'before'}{@render help()}{/if}
@@ -140,9 +147,9 @@
 		{#if choicePlacement !== 'before'}{@render help()}{/if}
 		<div class="product-details__buy">
 			<ShopPurchase showQuantity={showQuantity && !soldOut} {buttonLabel} rootClass={so_o?.purchase} buttonClass={so_o?.button} />
-			{#if soldOut && has(soldOutLabel) && way}
+			{#if soldOut && has(soldOutLabel) && exit}
 				<p class="product-details__way">
-					<SoLink data-so-text={so_text?.('soldOutLabel')} link={way.link} appearance="plain" class="product-details__way-link"><span>{soldOutLabel}</span><SoIcon name="arrow-right" class="product-details__way-icon" /></SoLink>
+					<SoLink data-so-text={so_text?.('soldOutLabel')} link={exit} appearance="plain" class="product-details__way-link"><span>{soldOutLabel}</span><SoIcon name="arrow-right" class="product-details__way-icon" /></SoLink>
 				</p>
 			{/if}
 			{#if !soldOut && (has(buyNote) || (has(buyLinkLabel) && has(buyLink)))}
@@ -666,6 +673,67 @@
 	}
 	.product-details__gone-note {
 		font-weight: var(--so-text-h3-weight);
+	}
+	/* With something to say about it, the two words are the headline of the panel and the rules go. */
+	.product-details__gone:where(.product-details__gone--told) {
+		padding-block: 0;
+		border: 0;
+	}
+	:where(.product-details__gone--told) .product-details__gone-note {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: 1;
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* What is nearest to it, seen: the picture stands beside the words. */
+	.product-details__gone:where(.product-details__gone--pictured) {
+		display: grid;
+		grid-template-columns: clamp(5.5rem, 26%, 8rem) minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+		column-gap: var(--so-space-md);
+		justify-items: start;
+	}
+	:where(.product-details__gone--pictured) .product-details__gone-note {
+		grid-column: 1 / -1;
+	}
+	:where(.product-details__gone--pictured) > :global(.product-details__gone-picture) {
+		grid-column: 1;
+		grid-row: 2 / span 2;
+		display: block;
+		width: 100%;
+	}
+	:where(.product-details__gone--pictured) :global(.product-details__gone-image) {
+		display: block;
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	:where(.product-details__gone--pictured) > :global(.so-btn) {
+		grid-column: 2;
+	}
+	@media (min-width: 768px) {
+		/* On the counter's long bar the two words take the start and what is nearest stands after them. */
+		.product-details__gone:where(.product-details__gone--pictured):where(.product-details--layout-counter *) {
+			grid-template-columns: minmax(0, 5fr) 6rem minmax(0, 6fr);
+			grid-template-rows: auto 1fr;
+		}
+		:where(.product-details--layout-counter .product-details__gone--pictured) > :global(.product-details__gone-picture) {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
+		:where(.product-details--layout-counter .product-details__gone--pictured) .product-details__gone-note {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		:where(.product-details--layout-counter .product-details__gone--pictured) > :global(:is(.product-details__gone-why, .so-btn)) {
+			grid-column: 3;
+		}
+	}
+	.product-details__gone-why {
+		max-width: 26rem;
+		text-wrap: pretty;
 	}
 
 	/* ---- The four trades ---------------------------------------------------------------------------------------------

@@ -95,7 +95,7 @@ const standing = (b: ContentBuilder, handle: string): string[] => {
     b.el(`floor-${i}`, 'div', { name: i ? 'Low pieces' : 'Tall pieces', styles: { base: { layout: 'row', customCss: 'align-items: flex-end; justify-content: space-between; flex-wrap: nowrap; border-style: solid; border-width: 0 0 2px 0' }, desktop: { customCss: i ? 'padding-inline-start: 3%' : 'padding-inline-end: 3%' } } }, pieces.map((piece) => {
       const self = piece.handle === handle;
       const picture = b.image(`stands-${piece.picture}`, sampleImage(`form-piece-${piece.picture}`, self ? `${piece.title}, ${piece.size}` : piece.title), { name: piece.title, styles: { base: { width: 'fill', customCss: 'height: auto' } } });
-      const styles = { base: { layout: 'block', customCss: `flex: 0 0 ${((piece.wide / FLOOR) * 100).toFixed(2)}%` + (self ? '' : '; opacity: 0.42; transition: opacity 0.2s') }, ...(self ? {} : { 'base:hover': { customCss: 'opacity: 1' }, 'base:focus': { customCss: 'opacity: 1' } }) } as never;
+      const styles = { base: { layout: 'block', customCss: `flex: 0 0 ${((piece.wide / FLOOR) * 100).toFixed(2)}%`, ...(self ? {} : { opacity: '0.42' }) }, ...(self ? {} : { 'base:hover': { opacity: '1' }, 'base:focus': { opacity: '1' } }) } as never;
       return b.el(`piece-${piece.picture}`, 'div', { name: piece.title, styles, ...(self ? {} : { link: productRoute(piece.handle) as never, ariaLabel: piece.title }) }, [picture]);
     }));
   return [
@@ -407,6 +407,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Spot clean, and dry clean when it needs it. Air it between seasons.'
         },
         'oak-tray': {
+          soldOut: { note: 'On a table meanwhile, the serving bowl: 32\u00a0cm across and 8\u00a0cm deep.', label: 'See the serving bowl', link: productRoute('serving-bowl'), picture: sampleImage('form-bowl', 'A wide shallow stoneware serving bowl') },
           statement: '45 cm', statementNote: 'long and 30\u00a0cm wide.',
           note: '',
           facts: [
@@ -417,7 +418,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Wipe with a damp cloth and dry at once. Never soak it.'
         }
       }, LOOK),
-      searchKitPage('Search {siteName}.', { heading: 'Find a piece', lead: 'Search by its name, such as lamp or stool.', search: { arrangement: 'rail' }, browse: { tone: 'campaign' }, across: 5, pageSize: 10 }),
+      searchKitPage('Search {siteName}.', { heading: 'Find a piece', nothing: 'We don’t make that one.', lead: 'Search by its name, such as lamp or stool.', search: { arrangement: 'rail' }, browse: { tone: 'campaign' }, across: 5, pageSize: 10 }),
       // Furniture is asked about before it is bought: the form asks about the room, beside the workshop's own lines.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Ask the workshop', lead: 'Tell us the piece and the space it has to fit, and we will say whether it will.' }, {

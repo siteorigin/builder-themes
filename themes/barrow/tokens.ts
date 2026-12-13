@@ -239,6 +239,34 @@ export const BARROW_TOKENS: TokenDef[] = [
     description: 'How tall a drawing of clear drops with one gone stands under “Page not found”. At 0 there is none.'
   },
   {
+    id: 'space.empty-rail',
+    label: 'Empty cart: clothes rail',
+    group: 'space',
+    value: 'clamp(13rem, 25vw, 23rem)',
+    description: 'How tall a drawing of a rail of bare hangers stands in an empty cart. At 0 there is none.'
+  },
+  {
+    id: 'space.empty-table',
+    label: 'Empty cart: table',
+    group: 'space',
+    value: '0px',
+    description: 'How tall a drawing of a bare table stands in an empty cart. At 0 there is none.'
+  },
+  {
+    id: 'space.empty-jar',
+    label: 'Empty cart: jar',
+    group: 'space',
+    value: '0px',
+    description: 'How tall a drawing of an empty jar stands in an empty cart. At 0 there is none.'
+  },
+  {
+    id: 'space.empty-bag',
+    label: 'Empty cart: coffee bag',
+    group: 'space',
+    value: '0px',
+    description: 'How tall a drawing of an empty coffee bag stands in an empty cart. At 0 there is none.'
+  },
+  {
     id: 'space.button-secondary-edge',
     label: 'Secondary button edge width',
     group: 'space',

@@ -79,6 +79,7 @@ const ALL_PANELS = (root = '') => {
  * the colours drawn on dark and brand grounds, the image viewer, the carousel controls, reduced motion and print.
  * A theme's stylesheet starts with its own title line, then this, then any rules of its own.
  */
+import { EMPTY_BAG, EMPTY_JAR, EMPTY_RAIL, EMPTY_TABLE } from './empty-cart';
 import { MISSING_DROP, MISSING_STOOL } from './not-found';
 export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -718,6 +719,26 @@ const CART_SKIN = `.so-cart-page {
 .so-cart__page { align-self: center; min-height: 44px; display: inline-flex; align-items: center; color: inherit; font-size: var(--so-text-small-size); font-weight: 600; text-underline-offset: 0.2em; }
 `;
 
+/** How tall the empty cart's drawing stands: only one of them has a height in any one look. */
+const EMPTY_DRAWINGS = [[EMPTY_RAIL, 'rail'], [EMPTY_TABLE, 'table'], [EMPTY_JAR, 'jar'], [EMPTY_BAG, 'bag']] as const;
+const emptyHeight = (share: number): string => `${share} * (${EMPTY_DRAWINGS.map(([, id]) => `var(--so-space-empty-${id}, 0px)`).join(' + ')})`;
+const emptyGround = (share: number): string => `${EMPTY_DRAWINGS.map(([art, id]) => `${art} 50% 100% / auto calc(${share} * var(--so-space-empty-${id}, 0px)) no-repeat`).join(', ')}, var(--so-color-campaign, var(--so-color-surface-alt))`;
+
+/**
+ * The cart with nothing in it, on its page and in its drawer: the store's own sentence as a poster on the shop's ground,
+ * over the shop's own empty thing. It waits a moment before it shows, because the cart says it is loading in the same place.
+ */
+const EMPTY_CART_SKIN = `.so-cart-page:has(.so-cart__empty) {
+  max-width: none; min-height: min(72svh, 48rem); padding-block: var(--so-space-xl) calc(var(--so-space-xl) + ${emptyHeight(1)}); padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2); background: ${emptyGround(1)}; animation: barrow-empty 0.2s 0.3s backwards;
+}
+.so-cart-page:has(.so-cart__empty) > h1 { margin-block-end: var(--so-space-xs); font-family: var(--so-text-lead-family); font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); font-weight: 500; letter-spacing: 0; }
+.so-cart-page:has(.so-cart__empty) > .so-cart { max-width: none; }
+.so-cart-page .so-cart__empty { max-width: 9em; font-family: var(--so-text-display-family); font-size: clamp(3rem, 9vw, 8.5rem); line-height: 0.96; font-weight: var(--so-text-display-weight); letter-spacing: var(--so-text-display-tracking); text-transform: var(--so-text-display-transform, none); text-wrap: balance; color: var(--so-color-text); }
+.so-cart-drawer .so-cart:has(> .so-cart__empty) { padding-block: var(--so-space-lg) calc(var(--so-space-lg) + ${emptyHeight(0.75)}); background: ${emptyGround(0.75)}; animation: barrow-empty 0.2s 0.3s backwards; }
+.so-cart-drawer .so-cart__empty { font-family: var(--so-text-h1-family); font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); font-weight: var(--so-text-h1-weight); letter-spacing: var(--so-text-h1-tracking); text-transform: var(--so-text-h1-transform, none); text-wrap: balance; color: var(--so-color-text); }
+@keyframes barrow-empty { from { opacity: 0; } }
+`;
+
 /**
  * The archive page of a collection of guides or stories, which the Builder draws with its own scoped rules (two to four
  * classes, so these name theirs more often): Barrow's flat index, as on its home pages. The cards after the lead have
@@ -750,5 +771,6 @@ export const BARROW_BASE_CSS = `/* Barrow theme base styles */
 ${SHARED_BASE_CSS}
 ${SHOP_SKIN}
 ${CART_SKIN}
+${EMPTY_CART_SKIN}
 ${ARCHIVE_SKIN}
 ${NOT_FOUND_SKIN}`;

@@ -370,6 +370,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           care: 'Machine wash with similar colours. Tumble on low, or hang to dry.'
         },
         'leather-belt': {
+          soldOut: { note: 'The nearest leather we have is on the handles of the tote.', label: 'See the canvas tote', link: productRoute('canvas-tote'), picture: sampleImage('alder-tote', 'A natural canvas tote bag with two tan leather handles') },
           note: 'Measure a belt you wear, from the buckle to the hole you use.',
           facts: [
             { label: 'Strap', value: 'Plain brown leather' },
@@ -378,7 +379,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           care: 'Wipe with a dry cloth. Feed the leather once or twice a year.'
         }
       }, LOOK),
-      searchKitPage('Search {siteName}.', { heading: 'Looking for something?', lead: 'Search by garment, such as shirt or scarf.', browse: { tone: 'inverse' }, across: 4, pageSize: 8 }),
+      searchKitPage('Search {siteName}.', { heading: 'Looking for something?', nothing: 'Not on our rail.', lead: 'Search by garment, such as shirt or scarf.', browse: { tone: 'inverse' }, across: 4, pageSize: 8 }),
       // A clothes shop is written to about a size, an order or a repair: the answers come first, then the form.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         // A repair at full width, then the three questions on the same dark ground, so they read as one opening.

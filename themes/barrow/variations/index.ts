@@ -32,6 +32,8 @@ const VARIATIONS: StyleVariation[] = [
     description: 'Light: sand campaigns on a cream canvas with dark walnut actions, in DM Sans at a softer weight, with rounded controls and wide spaces between products. For furniture, homeware and craft.',
     tags: ['warm', 'sand', 'brown', 'craft', 'home'],
     tokens: {
+      'space.empty-rail': '0px',
+      'space.empty-table': 'clamp(13rem, 25vw, 23rem)',
       'color.background': '#fcf7f0',
       'color.surface': '#fffdf9',
       'color.surface-alt': '#f4e8d9',
@@ -68,6 +70,8 @@ const VARIATIONS: StyleVariation[] = [
     description: 'Light: pale mineral blue campaigns on a white canvas with deep petrol actions, in Manrope with light, open headings, soft-cornered pictures and pill-shaped buttons. For skin care, wellbeing and beauty.',
     tags: ['fresh', 'blue', 'light', 'beauty', 'calm'],
     tokens: {
+      'space.empty-rail': '0px',
+      'space.empty-jar': 'clamp(13rem, 25vw, 23rem)',
       'color.background': '#ffffff',
       'color.surface-alt': '#e9f3f5',
       'color.text': '#0f2a33',
@@ -98,6 +102,8 @@ const VARIATIONS: StyleVariation[] = [
     description: 'Saturated: ember-orange campaigns and header over cream pages, with espresso type and actions, in Manrope at its heaviest with square corners and products set close. For coffee, food and drink.',
     tags: ['bright', 'orange', 'bold', 'coffee', 'food'],
     tokens: {
+      'space.empty-rail': '0px',
+      'space.empty-bag': 'clamp(13rem, 25vw, 23rem)',
       'color.background': '#fff7ec',
       'color.surface': '#fffdf8',
       'color.surface-alt': '#fbe6cf',
@@ -137,6 +143,7 @@ const VARIATIONS: StyleVariation[] = [
     description: 'Dark: a midnight shop whose bright denim campaigns stand in from the edges and whose products are solid tiles with icy-blue prices, in Archivo with capital headings, square corners and heavy rules. For denim, audio, tools and equipment.',
     tags: ['cool', 'dark', 'navy', 'blue', 'technical'],
     tokens: {
+      'space.empty-rail': '0px',
       'color.background': '#142944',
       'color.surface': '#1b3556',
       'color.surface-alt': '#1a3353',

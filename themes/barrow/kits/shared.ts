@@ -202,6 +202,8 @@ export function productBody(
     /** The fact that decides between the options, right over them, and where it goes on. */
     choice: { note: string; linkLabel?: string; link?: LinkValue; before?: boolean };
     facts: Array<{ label: string; value: string; link?: LinkValue }>;
+    /** Once it has sold out: what is nearest to it, and the way there. */
+    soldOut?: SoldOut;
     care?: string;
     /** The name of the care row: what it covers for this kind of product (Care, Storage, Storage and use). */
     careTitle?: string;
@@ -240,7 +242,8 @@ export function productBody(
         buyNote: 'Delivery options and costs are shown at checkout.',
         buyLinkLabel: 'Delivery and returns',
         buyLink: pageLink('delivery-and-returns'),
-        soldOutLabel: `Browse the rest of ${what.category.title}`,
+        soldOutLabel: what.soldOut?.label ?? `Browse the rest of ${what.category.title}`,
+        ...(what.soldOut ? { soldOutNote: what.soldOut.note, nearestLink: what.soldOut.link, nearestPicture: what.soldOut.picture } : {}),
         notes
       },
       { ...(look.layout ? { variant: { layout: look.layout } } : {}), ...(look.gallery ? { overrides: { columns: { base: { 'var:galleryShare': look.gallery } } } } : {}), slots: { details: [facts] } }
@@ -278,6 +281,14 @@ export function collectionKitPage(handle: string, title: string, description: st
   return kitPage({ key: `collection-${handle}`, title, route: `/collections/${handle}/`, description, inMenu: false }, body);
 }
 
+/** What a sold-out product says in place of its options. */
+export interface SoldOut {
+  note: string;
+  label: string;
+  link: LinkValue;
+  picture: ReturnType<typeof sampleImage>;
+}
+
 /** What a product's own page says beyond the store's description: its facts and how to look after it. */
 export interface ProductNotes {
   statement?: string;
@@ -286,6 +297,7 @@ export interface ProductNotes {
   facts: Array<{ label: string; value: string; link?: LinkValue }>;
   care?: string;
   careTitle?: string;
+  soldOut?: SoldOut;
 }
 
 /** A grid of which has what, for the table's Marked grid: each row a name, its second name and a 1 or 0 for every column after. */
@@ -316,7 +328,7 @@ export function sampleProductPages(samples: ShopSamples, featured: readonly stri
       },
       (b) =>
         more && category
-          ? productBody(b, { product, category: { title: category.title, handle: category.handle }, statement: more.statement, statementNote: more.statementNote, choice: { note: more.note }, facts: more.facts, care: more.care, careTitle: more.careTitle, moreHeading: 'Keep browsing', look })
+          ? productBody(b, { product, category: { title: category.title, handle: category.handle }, statement: more.statement, statementNote: more.statementNote, choice: { note: more.note }, facts: more.facts, care: more.care, careTitle: more.careTitle, soldOut: more.soldOut, moreHeading: 'Keep browsing', look })
           : [b.place('shop.product-details', { trail, emptyMessage: SHOP_UNAVAILABLE, ...away(product) }), b.place('shop.collection-grid', { heading: 'Keep browsing', lead: '' })]
     );
   });
@@ -327,9 +339,9 @@ export function sampleProductPages(samples: ShopSamples, featured: readonly stri
  * shopper who knows the thing and not its name, then the categories. `across` is how many products stand side by side;
  * the first `pageSize` are shown.
  */
-export const searchKitPage = (description: string, look: { heading: string; lead: string; search?: Record<string, string>; browse: Record<string, string>; across: number; pageSize: number }): KitPage =>
+export const searchKitPage = (description: string, look: { heading: string; lead: string; nothing: string; search?: Record<string, string>; browse: Record<string, string>; across: number; pageSize: number }): KitPage =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description, inMenu: false }, (b) => [
-    b.place('shop.search', { heading: look.heading, headingLevel: 'h1', lead: look.lead, unavailableMessage: SHOP_UNAVAILABLE, pageSize: 12, showBadge: true }, { variant: look.search ?? {} }),
+    b.place('shop.search', { heading: look.heading, headingLevel: 'h1', lead: look.lead, emptyMessage: look.nothing, unavailableMessage: SHOP_UNAVAILABLE, pageSize: 12, showBadge: true }, { variant: look.search ?? {} }),
     shelf(b, look.across, look.pageSize),
     b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: look.browse })
   ]);
