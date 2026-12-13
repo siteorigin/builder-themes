@@ -155,8 +155,7 @@
 	}
 	:where(.audio--tone-inverse) .audio__eyebrow,
 	:where(.audio--tone-inverse) .audio__lead {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 
 	/* The recording hangs from a hairline: its title and artist, then the player, the transcript and the download.
@@ -202,8 +201,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.audio--tone-inverse) .audio__artist {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 	/* The browser's own player, as wide as its column. */
 	.audio__player {

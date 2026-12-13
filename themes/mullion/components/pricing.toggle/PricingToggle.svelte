@@ -191,7 +191,7 @@
 	/* One track around both options, square-cornered; the theme's choice group fills the one chosen. */
 	.billing__switch {
 		display: flex;
-		border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
 		border-radius: var(--so-radius-sm);
 	}
 	:where(.billing__switch) :global(.billing__option) {

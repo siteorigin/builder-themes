@@ -89,6 +89,7 @@
 		color: var(--so-color-text);
 	}
 	:where(.featured-post--tone-inverse) {
+		--featured-post-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -126,7 +127,7 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
-		color: var(--so-color-muted);
+		color: var(--featured-post-quiet, var(--so-color-muted));
 	}
 	.featured-post__heading {
 		max-width: 22ch;
@@ -143,15 +144,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		color: var(--so-color-muted);
-	}
-	:where(.featured-post--tone-inverse) .featured-post__eyebrow,
-	:where(.featured-post--tone-inverse) .featured-post__lead,
-	:where(.featured-post--tone-inverse) .featured-post__category,
-	:where(.featured-post--tone-inverse) .featured-post__meta,
-	:where(.featured-post--tone-inverse) .featured-post__text {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: var(--featured-post-quiet, var(--so-color-muted));
 	}
 
 	/*
@@ -220,7 +213,7 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--so-color-muted);
+		color: var(--featured-post-quiet, var(--so-color-muted));
 	}
 	/* A comma joins the category to the date that follows it. */
 	.featured-post__category:where(:has(+ .featured-post__meta))::after {
@@ -228,7 +221,7 @@
 	}
 	.featured-post__text {
 		margin-block-start: var(--so-space-lg);
-		color: var(--so-color-muted);
+		color: var(--featured-post-quiet, var(--so-color-muted));
 	}
 
 	/* Under a pointer the picture's tone lowers and the title underlines; nothing moves. */
@@ -249,7 +242,7 @@
 	}
 	/* The link's focus ring is round the title; the picture it stands for takes one too. */
 	:where(.featured-post__card:has(:global(.featured-post__title):focus-visible)) :global(.featured-post__image) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 3px;
 	}
 

@@ -274,7 +274,7 @@
 		--search-ink: var(--so-color-on-inverse);
 		--search-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		--search-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
-		--search-edge: color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
+		--search-edge: color-mix(in srgb, var(--so-color-on-inverse) 55%, transparent);
 		--search-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 75%, transparent);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);

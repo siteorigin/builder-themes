@@ -295,7 +295,7 @@
 		min-height: 48px;
 		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-space-md);
-		border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
@@ -307,7 +307,7 @@
 		color: var(--so-color-muted);
 	}
 	.shop-search__field:where(:focus-visible) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.shop-search__found {

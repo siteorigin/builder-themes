@@ -85,19 +85,6 @@
 	:where(.audio-block--tone-card, .audio-block--tone-inverse) {
 		padding: var(--so-space-lg);
 	}
-	/* The caption sits under the frame in the small muted text, as under a picture. */
-	.audio-block__caption {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		color: var(--so-color-muted);
-	}
-	:where(.audio-block--tone-inverse) .audio-block__caption {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
-	}
 	.audio-block__caption {
 		display: flex;
 		flex-direction: column;
@@ -119,8 +106,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.audio-block--tone-inverse) .audio-block__artist {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 	/* The browser's own player, as wide as its column. */
 	.audio-block__player {

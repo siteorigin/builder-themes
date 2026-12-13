@@ -73,8 +73,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.video-block--tone-inverse) .video-block__caption {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 
 	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a

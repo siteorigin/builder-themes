@@ -104,6 +104,7 @@
 		color: var(--so-color-text);
 	}
 	:where(.media--tone-inverse) {
+		--media-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -150,11 +151,7 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--so-color-muted);
-	}
-	:where(.media--tone-inverse) .media__caption {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: var(--media-quiet, var(--so-color-muted));
 	}
 
 	/* The text: the heading level with the picture's top edge. Beside a large picture, in a narrow rail, the words stand
@@ -176,12 +173,7 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
-		color: var(--so-color-muted);
-	}
-	/* After the eyebrow's own colour, which weighs the same, so the dark tone's wins. */
-	:where(.media--tone-inverse) .media__eyebrow {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: var(--media-quiet, var(--so-color-muted));
 	}
 	.media__heading {
 		font-family: var(--so-text-h2-family);
@@ -198,7 +190,6 @@
 	}
 	:where(.media--tone-inverse) :global(.media__body) {
 		color: var(--so-color-on-inverse);
-		opacity: 0.86;
 	}
 
 	/* Points as ruled rows rather than a list of boxes. */
@@ -224,7 +215,7 @@
 	.media__mark {
 		display: inline-flex;
 		flex: none;
-		color: var(--so-color-muted);
+		color: var(--media-quiet, var(--so-color-muted));
 	}
 	.media__actions {
 		display: flex;

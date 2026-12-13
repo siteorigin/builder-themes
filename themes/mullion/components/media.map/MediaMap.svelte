@@ -121,8 +121,7 @@
 	}
 	:where(.map-section--tone-inverse) .map-section__eyebrow,
 	:where(.map-section--tone-inverse) .map-section__lead {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 	}
 
 	/* The frame is the runtime's own (the player, the map, the embed): here only how wide it runs. */

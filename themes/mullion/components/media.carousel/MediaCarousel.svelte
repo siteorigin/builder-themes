@@ -90,6 +90,7 @@
 		color: var(--so-color-text);
 	}
 	:where(.carousel--tone-inverse) {
+		--carousel-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -127,7 +128,7 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
-		color: var(--so-color-muted);
+		color: var(--carousel-quiet, var(--so-color-muted));
 	}
 	.carousel__heading {
 		max-width: 22ch;
@@ -144,13 +145,7 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		color: var(--so-color-muted);
-	}
-	:where(.carousel--tone-inverse) .carousel__eyebrow,
-	:where(.carousel--tone-inverse) .carousel__lead,
-	:where(.carousel--tone-inverse) .carousel__caption {
-		color: var(--so-color-on-inverse);
-		opacity: 0.78;
+		color: var(--carousel-quiet, var(--so-color-muted));
 	}
 
 	/* The strip: one picture and the edge of the next on a phone, then the layout's number across. The runtime lays
@@ -189,7 +184,7 @@
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
-		color: var(--so-color-muted);
+		color: var(--carousel-quiet, var(--so-color-muted));
 	}
 
 	/* The count and the two buttons sit under the strip, count at the start, in the strip's own text colour. */
