@@ -381,7 +381,17 @@
 		:where(.tour__step--finished .tour__stage) :global(.tour__picture) { aspect-ratio: 2 / 1; }
 	}
 	@container tour (min-width: 1024px) {
-		.tour__steps:where(.tour--layout-props *) { display: flex; flex-wrap: wrap; flex: none; align-items: stretch; min-height: 27rem; }
+		/* The bases stand on the sill. Keep space for a finished room only if we have its photograph. */
+		.tour__steps:where(.tour--layout-props *) {
+			display: flex;
+			flex-wrap: wrap;
+			flex: none;
+			align-content: stretch;
+			align-items: stretch;
+			min-height: 14rem;
+			border-block-end: 0.5rem solid color-mix(in srgb, currentColor 22%, var(--prop-open));
+		}
+		.tour__steps:where(.tour--layout-props *:has(> .tour__step--finished)) { min-height: 27rem; }
 		.tour__step:where(.tour__step--held) { flex: calc(var(--tour-split) / var(--tour-held)) 1 0; min-width: min(100%, 14rem); container: bay / inline-size; padding-inline: 3.9rem var(--so-space-xs); padding-block: var(--so-space-xl); }
 		.tour__step:where(.tour__step--finished) { flex: calc((12 - var(--tour-split)) / var(--tour-finished)) 1 0; min-width: min(100%, 16rem); }
 		:where(.tour__step--finished .tour__stage) :global(.tour__picture) { aspect-ratio: auto; position: absolute; inset: 0; }
