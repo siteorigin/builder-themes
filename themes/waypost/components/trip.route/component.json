@@ -67,6 +67,27 @@
 				"alt": ""
 			}
 		},
+		"length": {
+			"type": "string",
+			"label": "Length",
+			"default": "",
+			"description": "Beside the price under the opening lines when there is a map, such as: 6 hours."
+		},
+		"pace": {
+			"type": "string",
+			"label": "Pace",
+			"default": "",
+			"description": "Such as: Moderate, 11 km."
+		},
+		"map": {
+			"type": "image",
+			"label": "Map of the route",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A drawing of this route (about 5 to 4) with its stops numbered in the order of the itinerary. The stops are then numbered to match. Without one, a line is drawn through the day."
+		},
 		"jumpLabel": {
 			"type": "string",
 			"label": "Link to practical details",
@@ -322,6 +343,8 @@
 		"heading",
 		"lead",
 		"image",
+		"length",
+		"pace",
 		"jumpLabel",
 		"itinerary.time",
 		"itinerary.title",
@@ -374,6 +397,35 @@
 							"when": {
 								"$prop": "lead"
 							}
+						},
+						{
+							"kind": "element",
+							"id": "brief",
+							"tag": "p",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-length",
+									"tag": "span",
+									"text": {
+										"$prop": "length"
+									},
+									"when": {
+										"$prop": "length"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "md-pace",
+									"tag": "span",
+									"text": {
+										"$prop": "pace"
+									},
+									"when": {
+										"$prop": "pace"
+									}
+								}
+							]
 						}
 					]
 				},
@@ -921,6 +973,59 @@
 			"label": "Route facts",
 			"styleControls": [
 				"gap"
+			]
+		},
+		"brief": {
+			"nodeId": "brief",
+			"label": "Length, pace and price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Map and stops",
+			"styleControls": [
+				"gap"
+			],
+			"variables": {
+				"mapShare": {
+					"css": "--route-map-share",
+					"kind": "number",
+					"label": "Map width",
+					"description": "Share of twelve columns taken by the map beside the stops, on desktop.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 8,
+							"label": "Large map"
+						}
+					]
+				}
+			}
+		},
+		"map": {
+			"nodeId": "map",
+			"label": "Map",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			]
+		},
+		"number": {
+			"nodeId": "number",
+			"label": "Stop number",
+			"styleControls": [
+				"background",
+				"color"
 			]
 		}
 	}

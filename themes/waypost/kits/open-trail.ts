@@ -54,6 +54,7 @@ const TOURS = [
       gallery: ['ot-headland-1', 'ot-headland-2'],
       body: ['We walk the cliff path from the harbour to the next bay and back by the inland track, stopping where there is something to see or somewhere to sit.', 'We’ll point out the rock layers in the cliffs and the seabirds nesting on them in season.'],
       extra: {
+        routeMap: sampleImage('ot-route-headland'),
         itinerary: steps([
           ['09:30', 'Meet the guide', 'Harbour car park', 'We’ll check your boots and the weather before we set off.'],
           ['10:00', 'The climb', 'South headland', 'We climb steadily, then the path runs level along the cliff.'],
@@ -91,6 +92,7 @@ const TOURS = [
       gallery: ['ot-paddle-1', 'ot-paddle-2'],
       body: ['Two of us lead the group in sea kayaks. The tide does most of the work, and we stop on the sandbanks for a hot drink.', 'You don’t need any experience. We teach you how to paddle before we set off.'],
       extra: {
+        routeMap: sampleImage('ot-route-paddle'),
         itinerary: steps([
           ['10:00', 'Meet and kit up', 'Boatyard slipway', 'We’ll fit your buoyancy aid, talk through safety and show you how to paddle on dry land.'],
           ['10:45', 'On the water', 'The estuary', 'We paddle out on the rising tide.'],
@@ -130,6 +132,7 @@ const TOURS = [
       gallery: ['ot-ridge-1', 'ot-ridge-2'],
       body: ['A full day on the ridge, with the longest climb in the first hour and the views for the rest. We carry the group’s first-aid kit and a shelter.'],
       extra: {
+        routeMap: sampleImage('ot-route-ridge'),
         itinerary: steps([
           ['09:00', 'Meet the guide', 'Village hall car park', 'We’ll check your kit and talk you through the route.'],
           ['09:30', 'The climb', 'The ridge path', 'The steepest stretch comes first. We’ll take it steadily.'],
@@ -167,6 +170,7 @@ const TOURS = [
       gallery: ['ot-marsh-1', 'ot-marsh-2'],
       body: ['We start early, while the marsh is quiet. We’ll lend you binoculars for the morning.'],
       extra: {
+        routeMap: sampleImage('ot-route-marsh'),
         itinerary: steps([
           ['07:30', 'An early start', 'Reserve car park', 'We’ll hand out binoculars and tell you what to look for.'],
           ['08:00', 'The first hide', 'Reed hide', 'We sit and listen before we look.'],
@@ -205,6 +209,7 @@ const TOURS = [
       gallery: ['ot-cycle-1', 'ot-cycle-2'],
       body: ['The route follows a traffic-free railway path and then quiet lanes. It is mostly flat and we stop often.'],
       extra: {
+        routeMap: sampleImage('ot-route-cycle'),
         itinerary: steps([
           ['10:00', 'Getting ready', 'Old station', 'We’ll fit the bikes and check helmets.'],
           ['10:30', 'Along the old line', 'Railway path', 'We start on a flat stretch with no traffic.'],
@@ -396,6 +401,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           kind: 'structured',
           pages: { detail: true, archive: false },
           fields: listingFields({
+            routeMap: { type: 'image', label: 'Map of the route', description: 'Its stops are numbered in the order of the itinerary.', default: { assetId: null, alt: '' } },
             itinerary: {
               type: 'list',
               label: 'Itinerary',

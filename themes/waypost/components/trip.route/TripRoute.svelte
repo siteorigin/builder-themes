@@ -10,7 +10,10 @@
 		headingLevel = 'h1',
 		lead = 'A day on the clifftop path between two bays, with a guide who knows the geology and the birds.',
 		image = { src: null, alt: '' },
+		length = '',
+		pace = '',
 		jumpLabel = '',
+		map = { src: null, alt: '' },
 		itinerary,
 		timing = '',
 		facts,
@@ -52,6 +55,9 @@
 	const offer = $derived(has(status) || has(price) || action);
 	const summary = $derived(factList.length || offer);
 	const stops = $derived((itinerary ?? []).filter((step) => has(step.title)));
+	/** With a map of this route, the map and its numbered stops take the place of the drawn line. */
+	const mapped = $derived(has(map) && stops.length > 0);
+	const brief = $derived(mapped && (has(length) || has(pace) || has(price)));
 	const clock = /^[\p{N}:.,\s–—-]+$/u;
 
 	// Four stops fit across the sheet. Share a short final row with the one above
@@ -115,7 +121,7 @@
 {#if has(heading) || has(lead) || has(cover) || stops.length || summary || groups.length || has(body)}
 	<section class={['route', 'so-section', 'route--tone-default', so_o?.root, className]} id={so_id}>
 		{#if has(heading) || has(lead) || has(cover) || stops.length}
-			<div class={['route__field', long && 'route__field--long', !has(cover) && 'route__field--bare', stops.length && 'route__field--path', so_o?.field]}>
+			<div class={['route__field', long && 'route__field--long', !has(cover) && 'route__field--bare', stops.length && 'route__field--path', mapped && 'route__field--mapped', so_o?.field]}>
 				<div class="route__opening">
 					{#if has(cover)}
 						<div class={['route__view', so_o?.coverFrame]}>
@@ -126,17 +132,54 @@
 						<div class={['route__intro', so_o?.intro]}>
 							{#if has(heading)}<svelte:element this={headingLevel} class={['route__heading', so_o?.heading]} data-so-text={so_text?.('heading')}>{heading}</svelte:element>{/if}
 							{#if has(lead)}<div class="route__lead-cell"><p class={['route__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p></div>{/if}
+							{#if brief}
+								<p class={['route__brief', so_o?.brief]}>
+									{#if has(length)}<span data-so-text={so_text?.('length')}>{length}</span>{/if}
+									{#if has(pace)}<span data-so-text={so_text?.('pace')}>{pace}</span>{/if}
+									{#if has(price)}<strong class="route__from" data-so-text={so_text?.('price')}>{price}</strong>{/if}
+								</p>
+							{/if}
 							{#if stops.length && summary && has(jumpLabel)}
 								<SoLink link={{ href: `#${uid}-facts` }} appearance="plain" class="route__jump" data-so-text={so_text?.('jumpLabel')}>{jumpLabel}<span aria-hidden="true">↓</span></SoLink>
 							{/if}
-							{#if stops.length && (!long || !has(cover))}
+							{#if stops.length && !mapped && (!long || !has(cover))}
 								{#if has(cover)}{@render stroke('exit', 'M0 0 C0 65 100 12 100 100')}{/if}
 								{@render stroke('side', 'M50 0 C50 24 98 28 72 54 S50 84 50 100')}
 							{/if}
 						</div>
 					{/if}
 				</div>
-				{#if stops.length}
+				{#if mapped}
+					<div class={['route__day', so_o?.day]}>
+						<div class="route__map">
+							<SoAction mode="image" image={map} group={[uid, 'photos']}>
+								<SoImage image={map} sizes="(min-width: 1024px) 50vw, 100vw" class={['route__sheet', so_o?.map]} />
+							</SoAction>
+						</div>
+						<div class="route__course">
+							<ol class="route__stops" role="list">
+								{#each itinerary as step (step.id)}
+									{#if stops.includes(step)}
+										<li class="route__call">
+											<span class={['route__number', so_o?.number]} aria-hidden="true">{stops.indexOf(step) + 1}</span>
+											<div class={['route__words', so_o?.words]}>
+												{#if has(step.time)}
+													<p data-so-text={so_text?.('itinerary.time', step.id)} class={['route__time', so_o?.time, so_oi?.[step.id]?.time]}>
+														{#if clock.test(step.time)}<bdo dir="ltr">{step.time}</bdo>{:else}{step.time}{/if}
+													</p>
+												{/if}
+												<svelte:element this={level} data-so-text={so_text?.('itinerary.title', step.id)} class={['route__title', so_o?.title, so_oi?.[step.id]?.title]}>{step.title}</svelte:element>
+												{#if has(step.place)}<p class={['route__place', so_o?.place]} data-so-text={so_text?.('itinerary.place', step.id)}>{step.place}</p>{/if}
+												{#if has(step.text)}<p class={['route__text', so_o?.text]} data-so-text={so_text?.('itinerary.text', step.id)}>{step.text}</p>{/if}
+											</div>
+										</li>
+									{/if}
+								{/each}
+							</ol>
+							{#if has(timing)}<p class={['route__timing', so_o?.timing]} data-so-text={so_text?.('timing')}>{timing}</p>{/if}
+						</div>
+					</div>
+				{:else if stops.length}
 					<div class="route__approach" style:--route-span={positions[0].span}>
 						{@render stroke('approach', 'M100 0 C100 65 78 24 61 52 S35 82 24 70 S0 59 0 100')}
 					</div>
@@ -355,6 +398,63 @@
 	}
 	.route__stroke:where(:dir(rtl)) {
 		transform: scaleX(-1);
+	}
+	/* What settles most people, before the day itself: how long, how hard and how much. */
+	.route__brief {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-2xs) var(--so-space-lg);
+	}
+	.route__from {
+		font-weight: var(--so-text-button-weight);
+	}
+	.route__intro:where(.route__field--mapped *) {
+		padding-block: var(--so-space-xl) var(--so-space-lg);
+	}
+	/* The route itself, and under the same numbers what happens at each place along it. */
+	.route__day {
+		--route-map-share: 7;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+	}
+	.route__map {
+		min-inline-size: 0;
+	}
+	:where(.route__map) :global(.route__sheet) {
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: 5 / 4;
+		object-fit: cover;
+	}
+	.route__course {
+		min-inline-size: 0;
+		padding-inline: var(--route-edge);
+	}
+	.route__stops {
+		display: grid;
+		row-gap: var(--so-space-xl);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.route__call {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+		align-items: start;
+	}
+	.route__number {
+		display: grid;
+		place-items: center;
+		min-inline-size: 1.9em;
+		block-size: 1.9em;
+		border-radius: 1em;
+		background: var(--so-color-intro-text, var(--so-color-text));
+		color: var(--so-color-intro, var(--so-color-surface-alt));
+		font-weight: var(--so-text-button-weight);
+		line-height: 1;
+		font-variant-numeric: lining-nums tabular-nums;
 	}
 	.route__stroke--exit {
 		inset-block-start: 0;
@@ -748,6 +848,24 @@
 		}
 	}
 	@media (min-width: 1024px) {
+		.route__intro:where(.route__field--mapped *) {
+			padding-block: var(--so-space-2xl);
+		}
+		.route__field:where(.route__field--mapped) {
+			padding-block-end: 0;
+		}
+		.route__day {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--route-map-share) / 12)) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+			align-items: center;
+			padding-block: var(--so-space-2xl);
+			padding-inline: var(--route-edge);
+		}
+		.route__course {
+			padding: 0;
+		}
+	}
+	@media (min-width: 1024px) {
 		.route__summary:where(:has(.route__facts)) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
 			grid-template-rows: auto 1fr;
@@ -764,5 +882,15 @@
 		.route__packing:where(:has(.route__kit):has(> :nth-child(4))) {
 			grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
 		}
+	}
+	/* Beside a number on the map a stop needs none of the room the drawn line takes. */
+	.route__words:where(.route__call *),
+	.route__timing:where(.route__course *) {
+		grid-row: auto;
+		margin-inline: 0;
+		padding: 0;
+	}
+	.route__timing:where(.route__course *) {
+		margin-block-start: var(--so-space-xl);
 	}
 </style>

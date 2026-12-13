@@ -352,9 +352,37 @@
 	.room__gallery {
 		gap: var(--so-space-lg);
 	}
-	@media (max-width: 359px) {
+	/* On a phone the name, the view, the rate and the request share the first screen; the facts follow. */
+	@media (max-width: 599.98px) {
+		.room {
+			padding-block-start: var(--so-space-lg);
+		}
 		.room__heading {
-			font-size: calc(var(--so-text-display-size) * 1.2);
+			font-size: var(--so-text-display-size);
+		}
+		.room__title {
+			gap: var(--so-space-2xs);
+			margin-block-end: var(--so-space-md);
+		}
+		.room__opening {
+			row-gap: var(--so-space-md);
+		}
+		.room__summary {
+			gap: var(--so-space-md);
+		}
+		.room__lead {
+			max-inline-size: 30ch;
+			font-size: var(--so-text-h3-size);
+		}
+		.room__offer {
+			gap: var(--so-space-xs);
+		}
+		.room__facts {
+			order: 1;
+			margin-block-start: var(--so-space-md);
+		}
+		:where(.room__view) :global(.room__photo) {
+			aspect-ratio: 4 / 3;
 		}
 	}
 	@media (min-width: 600px) {

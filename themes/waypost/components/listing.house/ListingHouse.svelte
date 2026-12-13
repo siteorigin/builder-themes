@@ -311,6 +311,24 @@
 		gap: var(--so-space-xs);
 	}
 
+	/* On a phone the price, the house and the request share the first screen; the facts follow. */
+	@media (max-width: 599.98px) {
+		.house {
+			padding-block-start: var(--so-space-lg);
+		}
+		.house__title {
+			margin-block-end: calc(var(--so-space-md) - var(--so-space-xl));
+		}
+		.house__opening,
+		.house__summary {
+			gap: var(--so-space-md);
+		}
+		.house__facts {
+			order: 1;
+			margin-block-start: var(--so-space-md);
+		}
+	}
+
 	/* Inside: the first room takes the whole window, its caption on the page's edge below. */
 	.house__figure {
 		margin: 0;
