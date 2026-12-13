@@ -1225,7 +1225,7 @@
 			align-items: stretch;
 		}
 		.so-form__inner:where(.so-form--frame-coupon .so-form__inner:has(> .so-form__intro)) {
-			grid-template-columns: minmax(0, calc(var(--coupon-split) * 1fr)) minmax(0, calc((12 - var(--coupon-split)) * 1fr));
+			grid-template-columns: calc(100% * var(--coupon-split) / 12) minmax(0, 1fr);
 			column-gap: 0;
 			align-items: stretch;
 		}

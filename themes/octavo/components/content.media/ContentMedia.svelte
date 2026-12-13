@@ -81,7 +81,7 @@
 				{#each boxes.slice(3) as name, i (i)}<div class="media__box" data-line={name}></div>{/each}
 			</div>
 		{/if}
-		{#if words || !(across || verso)}<div data-line={boxes[1]} class={['media__content', poster ? so_o?.posterContent : so_o?.content]}>
+		{#if words || !(across || verso)}<div data-line={boxes[1]} class={['media__content', poster ? so_o?.posterContent : variant_layout === 'spread' ? so_o?.spreadContent : so_o?.content]}>
 			{#if !(across || verso)}{@render titleBlock()}{/if}
 			{#if words}
 				<div class={['media__text', so_o?.copyText]}>
@@ -638,7 +638,7 @@
 	}
 	@container (min-width: 44rem) {
 		.media__inner:where(.media--layout-verso .media__inner) {
-			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		:is(.media__line, .media__title, .media__boxes):where(.media--layout-verso *) {
 			grid-column: 1 / -1;
@@ -653,13 +653,13 @@
 			margin-inline-start: -2px;
 		}
 		.media__content:where(.media--layout-verso .media__content) {
-			grid-column: 1;
+			grid-column: 1 / span calc(12 - var(--media-split));
 		}
 		.media__content:where(.media--layout-verso.media--text-only .media__content) {
 			grid-column: 1 / -1;
 		}
 		.media__frame:where(.media--layout-verso .media__frame) {
-			grid-column: 2;
+			grid-column: calc(13 - var(--media-split)) / -1;
 			margin-inline-start: -2px;
 		}
 		:where(.media--layout-verso .media__frame) :global(.media__image) {

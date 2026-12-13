@@ -469,6 +469,7 @@
 			"nodeId": "image",
 			"label": "Picture",
 			"styleControls": [
+				"aspectRatio",
 				"objectFit",
 				"objectPosition"
 			]

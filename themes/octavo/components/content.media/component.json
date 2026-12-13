@@ -513,6 +513,14 @@
 				"paddingInline"
 			]
 		},
+		"spreadContent": {
+			"nodeId": "spreadContent",
+			"label": "Words beside the cut-out",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"copyText": {
 			"nodeId": "copyText",
 			"label": "Text",
@@ -661,6 +669,18 @@
 			"between": [
 				"frame",
 				"posterContent"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Words and cut-out",
+			"part": "container",
+			"variable": "spreadPictureShare",
+			"between": [
+				"frame",
+				"spreadContent"
 			],
 			"of": 12,
 			"sizing": "tracks"

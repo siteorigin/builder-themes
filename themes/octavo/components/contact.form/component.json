@@ -417,6 +417,30 @@
 							"label": "Wide introduction"
 						}
 					]
+				},
+				"tableIntroShare": {
+					"css": "--form-table-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "In the Across the table layout, how many twelfths of the available width the heading takes beside the picture.",
+					"min": 5,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
 				}
 			}
 		},
@@ -530,6 +554,14 @@
 				}
 			}
 		},
+		"pictureColumn": {
+			"nodeId": "pictureColumn",
+			"label": "Picture's side",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"form": {
 			"nodeId": "form",
 			"label": "Form",
@@ -601,6 +633,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and picture",
+			"part": "container",
+			"variable": "tableIntroShare",
+			"between": [
+				"intro",
+				"pictureColumn"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

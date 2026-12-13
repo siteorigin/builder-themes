@@ -78,9 +78,9 @@ const marginFact = (b: ContentBuilder, id: string, label: string, field: string,
 
 /** An episode's artwork: the far side of the opening, its whole height, and on a phone the width of the page. */
 const EPISODE_ART = {
-  base: { width: '44%', customCss: 'flex: 0 0 44%; min-width: 0; height: auto; min-height: min(44vw, 52rem); max-height: 52rem; object-fit: cover' },
-  tablet: { width: '44%', customCss: 'flex: 0 0 44%; min-width: 0; height: auto; min-height: 24rem; max-height: none; object-fit: cover' },
-  phone: { width: 'fill', customCss: 'flex: none; height: auto; min-height: 0; max-height: none' }
+  base: { width: '44%', maxWidth: '60%', customCss: 'flex: 0 0 auto; min-width: 0; height: auto; min-height: min(44vw, 52rem); max-height: 52rem; object-fit: cover' },
+  tablet: { width: '44%', maxWidth: '60%', customCss: 'flex: 0 0 auto; min-width: 0; height: auto; min-height: 24rem; max-height: none; object-fit: cover' },
+  phone: { width: 'fill', maxWidth: '100%', customCss: 'flex: none; height: auto; min-height: 0; max-height: none' }
 };
 
 /**

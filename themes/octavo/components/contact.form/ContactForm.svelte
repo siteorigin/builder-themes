@@ -475,7 +475,12 @@
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 		{/if}
-		{#if (variant_layout === 'table' || variant_layout === 'question') && has(picture)}<div class={['so-form__picture', so_o?.picture]}><SoImage image={picture} sizes={variant_layout === 'question' ? '100vw' : '(min-width: 900px) 55vw, 100vw'} eager={so_eager} class="so-form__cut-out" /></div>{/if}
+		<!-- Across the table the picture has a side of its own, so the line between it and the heading can be moved. -->
+		{#if variant_layout === 'table' && has(picture)}
+			<div class={['so-form__picture-side', so_o?.pictureColumn]}><div class={['so-form__picture', so_o?.picture]}><SoImage image={picture} sizes="(min-width: 900px) 55vw, 100vw" eager={so_eager} class="so-form__cut-out" /></div></div>
+		{:else if variant_layout === 'question' && has(picture)}
+			<div class={['so-form__picture', so_o?.picture]}><SoImage image={picture} sizes="100vw" eager={so_eager} class="so-form__cut-out" /></div>
+		{/if}
 		<div class={['so-form__main', so_o?.body]}>
 		<form
 			class={['so-form__form', so_o?.form]}
@@ -622,6 +627,7 @@
 	.so-form__inner {
 		--form-split: 3;
 		--form-panel-split: 5;
+		--form-table-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -1190,6 +1196,10 @@
 	:where(.so-form--layout-table) .so-form__lead {
 		max-width: 24em;
 	}
+	.so-form__picture-side {
+		display: grid;
+		min-width: 0;
+	}
 	.so-form__picture {
 		--form-picture: 100;
 		--form-reach: 100;
@@ -1231,7 +1241,7 @@
 	}
 	@container (min-width: 56rem) {
 		.so-form__inner:where(.so-form--layout-table .so-form__inner--rail.so-form__inner--picture) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--form-table-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
 		.so-form__intro:where(.so-form--layout-table .so-form__intro) {
