@@ -270,7 +270,7 @@
 		margin-block-start: var(--so-space-xl);
 	}
 
-	.cta__actions:where(:empty),
+	.cta__actions:where(:not(:has(> *))),
 	.cta__copy:where(:not(:has(p, a, button, span))) {
 		display: none;
 	}

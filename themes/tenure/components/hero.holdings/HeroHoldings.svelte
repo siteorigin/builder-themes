@@ -230,7 +230,7 @@
 		gap: var(--so-space-sm) var(--so-space-lg);
 	}
 	/* The editor previews a label awaiting its link. The published page gets neither the button nor its gap. */
-	.whole__actions:where(:empty),
+	.whole__actions:where(:not(:has(> *))),
 	.whole__foot:where(:not(:has(p, a, button, span))) {
 		display: none;
 	}

@@ -173,7 +173,7 @@
 		gap: var(--so-space-md) var(--so-space-xl);
 		margin-block-start: var(--so-space-xl);
 	}
-	.hero__actions:where(:empty) {
+	.hero__actions:where(:not(:has(> *))) {
 		display: none;
 	}
 	:where(.hero__content) > :is(.hero__lead, .hero__note, .hero__actions):where(:first-child) {
