@@ -388,6 +388,12 @@ details[open] > summary .so-icon { transform: rotate(45deg); }
 .so-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 .so-container { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
+/* A connected section's message sits in its own container after the section, outside its padding. */
+:where(.so-container > p.so-collection-empty:only-child) {
+  padding-block: var(--so-space-lg);
+  max-width: var(--so-container-reading);
+  overflow-wrap: anywhere;
+}
 
 /* Where scripts never run, a component's tabs would do nothing. The generator then shows every tab's panel (its rules
    hide them only under <html class="so-js">, which a script of the page's own sets), laid out as printed, and the tabs

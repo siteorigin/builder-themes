@@ -1797,5 +1797,24 @@
 				}
 			}
 		}
+	},
+	"pencil-no-entries": {
+		"props": {
+			"eyebrow": "FAQs",
+			"heading": "Questions and answers",
+			"lead": "Ask about lessons, fees and what to bring.",
+			"items": [],
+			"openFirst": true,
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "opening",
+			"drawing": "pencil"
+		}
 	}
 }

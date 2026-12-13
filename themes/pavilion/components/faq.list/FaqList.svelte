@@ -375,15 +375,19 @@
 		stroke-linecap: round;
 	}
 	@media (min-width: 768px) {
-		.faq__intro:where(.faq--pencil.faq--layout-beside *) {
+		.faq__intro:where(.faq--pencil.faq--layout-beside *):where(:not(:only-child)) {
 			padding-inline-end: 0;
+		}
+		/* Keep the question beside a short introduction while the first entries are still drafts. */
+		.faq__intro:where(.faq--pencil.faq--layout-beside *):where(:only-child) {
+			max-width: var(--so-container-reading);
 		}
 		.faq__heading:where(.faq--pencil.faq--layout-beside *) {
 			font-size: clamp(var(--so-text-h2-size), 13cqi, var(--so-text-h1-size));
 		}
-		.faq__pencil:where(.faq--layout-beside *) {
+		.faq__pencil:where(.faq--layout-beside *):where(.faq__intro:not(:only-child) *) {
 			position: static;
-			width: min(100%, 18rem);
+			width: min(100%, 14rem);
 			margin-block-start: var(--so-space-md);
 		}
 	}
