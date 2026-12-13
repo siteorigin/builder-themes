@@ -1,8 +1,8 @@
 {
 	"componentId": "logos.strip",
 	"contractVersion": 1,
-	"name": "Logo strip",
-	"description": "A strip of numbered, labelled text items under a short label, such as the sectors a firm works in, each with an optional line of detail. A picture can stand in for an item's name, shown in greyscale. Still, or moving past as a slow ticker.",
+	"name": "Sectors and logos",
+	"description": "Set out specialist areas, affiliations or customer groups in a ruled list, a numbered index or a ticker. Add a picture, a line of detail or a link to each name. Linked entries stay still.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
@@ -30,13 +30,15 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Sector",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"detail": {
 					"type": "string",
 					"label": "Detail",
 					"default": "",
-					"description": "An optional short line under the name, such as who is in the sector."
+					"description": "An optional short line under the name, such as who is in the sector.",
+					"maxLength": 220
 				},
 				"logo": {
 					"type": "image",
@@ -45,7 +47,16 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "Optional. Shown in greyscale in place of the name's text."
+					"description": "An optional picture you have permission to use. Write a name or alternative text for a picture that stands alone."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link from the name",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Add a name and destination to link the whole entry. The strip then stays still so every link is in reach."
 				}
 			},
 			"default": [
@@ -56,6 +67,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -65,6 +80,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -74,6 +93,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -83,6 +106,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -92,6 +119,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -101,6 +132,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
@@ -108,6 +143,36 @@
 			"titleField": "name",
 			"sampleDefault": true,
 			"description": "The sectors, specialisms or names to list. Add a picture to an item only if you hold the right to show it; with none, the name is set as text."
+		},
+		"showNames": {
+			"type": "boolean",
+			"label": "Show names below pictures",
+			"default": false,
+			"description": "Linked entries always show their name.",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": true
+				}
+			]
+		},
+		"pictureStyle": {
+			"type": "enum",
+			"label": "Logo colours",
+			"default": "grey",
+			"options": [
+				{
+					"value": "grey",
+					"label": "Greyscale"
+				},
+				{
+					"value": "colour",
+					"label": "Original colours"
+				}
+			]
 		},
 		"speed": {
 			"type": "enum",
@@ -122,7 +187,17 @@
 					"value": "standard",
 					"label": "Standard"
 				}
-			]
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
+				}
+			],
+			"description": "The ticker moves only when there is more than one item, the row is too wide to fit, and it has no links. It stays still for visitors who choose reduced motion."
 		},
 		"direction": {
 			"type": "enum",
@@ -136,6 +211,15 @@
 				{
 					"value": "end",
 					"label": "Toward the end"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "ticker"
+					}
 				}
 			]
 		}
@@ -181,15 +265,39 @@
 											"tag": "li",
 											"children": [
 												{
-													"kind": "text",
+													"kind": "element",
 													"id": "wordmark",
 													"tag": "span",
-													"text": {
-														"$item": "name"
-													},
-													"unless": {
-														"$item": "logo"
-													}
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-name",
+															"tag": "span",
+															"text": {
+																"$item": "name"
+															},
+															"when": {
+																"$item": "name"
+															},
+															"unless": {
+																"$item": "link"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "md-logo-link",
+															"link": {
+																"$item": "link"
+															},
+															"label": {
+																"$item": "name"
+															},
+															"appearance": "plain",
+															"when": {
+																"$item": "link"
+															}
+														}
+													]
 												},
 												{
 													"kind": "text",
@@ -219,6 +327,7 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
+				"paddingInline",
 				"background",
 				"minHeight"
 			]
@@ -235,7 +344,7 @@
 					"css": "--logos-heading-share",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the logos, from desktop up, in the Wrapping row layout.",
+					"description": "The number of twelfths to give the heading when it sits beside the entries on a wide screen.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -264,8 +373,34 @@
 		},
 		"itemsColumn": {
 			"nodeId": "itemsColumn",
-			"label": "Logos column",
-			"styleControls": []
+			"label": "Entries",
+			"styleControls": [],
+			"variables": {
+				"pictureHeight": {
+					"kind": "number",
+					"css": "--logos-picture-height",
+					"label": "Logo height",
+					"description": "Height of the picture in pixels. Very wide marks fit within the available width.",
+					"min": 20,
+					"max": 80,
+					"default": 36,
+					"step": 4,
+					"presets": [
+						{
+							"label": "Small",
+							"value": 28
+						},
+						{
+							"label": "Standard",
+							"value": 36
+						},
+						{
+							"label": "Prominent",
+							"value": 56
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -286,7 +421,7 @@
 		},
 		"item": {
 			"nodeId": "item",
-			"label": "Logo cell",
+			"label": "Entry",
 			"styleControls": [
 				"paddingBlock"
 			],
@@ -357,7 +492,10 @@
 			"default": "wrap",
 			"options": {
 				"wrap": {
-					"label": "Wrapping row"
+					"label": "Beside the heading"
+				},
+				"directory": {
+					"label": "Numbered index"
 				},
 				"ticker": {
 					"label": "Ticker"
@@ -413,5 +551,138 @@
 				]
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"logos",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"logos__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"logos__heading-column"
+						],
+						"part": "headingColumn",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"logos__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow"
+									}
+								},
+								"text": {
+									"prop": "heading"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"logos__viewport"
+						],
+						"part": "itemsColumn",
+						"children": [
+							{
+								"tag": "ul",
+								"classes": [
+									"logos__row"
+								],
+								"part": "row",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"logos__item"
+										],
+										"part": "item",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"logos__wordmark"
+												],
+												"part": "wordmark",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "name"
+												}
+											},
+											{
+												"tag": "span",
+												"classes": [
+													"logos__detail"
+												],
+												"part": "detail",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.82
+													}
+												},
+												"text": {
+													"field": "detail"
+												}
+											}
+										],
+										"each": "logos"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }
