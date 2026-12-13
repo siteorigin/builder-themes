@@ -19,7 +19,7 @@
 		showLanyard = true,
 		talksLabel = 'Hear them at',
 		talks,
-		programme,
+		speakerSlug = '',
 		label = 'Speaker',
 		variant_tone = 'inverse',
 		so_text,
@@ -35,13 +35,17 @@
 	} = $props();
 
 	const long = $derived(String(heading ?? '').length > 18 || /\S{12,}/.test(String(heading ?? '')));
-	const sessions = $derived((talks ?? []).filter((talk) => has(talk?.title) || so_editing).length);
-	/** A title only earns a link when it identifies one session. The speaker can also give a direct link. */
-	function sessionLink(talk) {
-		if (has(talk.link)) return talk.link;
-		const matches = (programme ?? []).filter((session) => session.title?.trim() === talk.title?.trim());
-		return matches.length === 1 ? matches[0].link : null;
+	// A session's linked speaker references point to the speakers' current pages. Compare the last
+	// segment with this entry's slug, so a change of name, date, room or session title needs only one edit.
+	const slug = $derived(speakerSlug?.trim());
+	function onBadge(talk) {
+		if (!slug) return has(talk.title) || so_editing;
+		if (!has(talk.title)) return false;
+		return talk.speakers?.some((block) => block.spans?.some(({ link }) =>
+			link?.href?.split(/[?#]/, 1)[0].replace(/\/$/, '').endsWith('/' + slug)
+		));
 	}
+	const sessions = $derived(talks?.some(onBadge));
 	const talkHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 1) + 1, 6)}` : headingLevel);
 	const identity = $derived(has(heading) || has(role) || has(organisation));
 	const shown = $derived(identity || !!portrait?.src || sessions > 0 || !!so_editing);
@@ -84,12 +88,11 @@
 					{#if has(talksLabel)}<svelte:element this={talkHeading} data-so-text={so_text?.('talksLabel')} class={['credential__label', so_o?.talksLabel]}>{talksLabel}</svelte:element>{/if}
 					<ul role="list" class={['credential__list', so_o?.talkList]}>
 						{#each talks as talk (talk.id)}
-							{#if has(talk.title) || so_editing}
-								{@const page = sessionLink(talk)}
+							{#if onBadge(talk)}
 								<li class={['credential__talk', so_o?.talk, so_oi?.[talk.id]?.talk]}>
 									<p class={['credential__title', so_o?.talkTitle, so_oi?.[talk.id]?.talkTitle]}>
-										{#if has(talk.title) && has(page)}
-											<SoLink link={page} appearance="plain" class="credential__session" data-so-text={so_text?.('talks.title', talk.id)}>{talk.title}</SoLink>
+										{#if has(talk.title) && has(talk.link)}
+											<SoLink link={talk.link} appearance="plain" class="credential__session" data-so-text={so_text?.('talks.title', talk.id)}>{talk.title}</SoLink>
 										{:else}
 											<span data-so-text={so_text?.('talks.title', talk.id)}>{talk.title}</span>
 										{/if}

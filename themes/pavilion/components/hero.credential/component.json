@@ -96,30 +96,6 @@
 			"group": "Media",
 			"description": "A head and shoulders, square. Without one the name has the card to itself."
 		},
-		"programme": {
-			"type": "list",
-			"label": "Programme links",
-			"itemLabel": "Session",
-			"group": "Session links",
-			"description": "Optionally connect this list to a programme. Each session on the badge links to the one matching title. A link set on the badge takes priority. Duplicate titles stay as plain text.",
-			"titleField": "title",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Session title",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Session page",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
-			"default": []
-		},
 		"label": {
 			"type": "string",
 			"label": "Words on the badge's foot",
@@ -143,11 +119,17 @@
 			"group": "Sessions",
 			"maxLength": 72
 		},
+		"speakerSlug": {
+			"type": "string",
+			"label": "Limit to a speaker",
+			"default": "",
+			"group": "Sessions",
+			"description": "Leave blank to show the whole list. On a speaker page, connect this to the speaker’s slug and the sessions to your programme. Each session needs its linked speaker references."
+		},
 		"talks": {
 			"type": "list",
 			"label": "Sessions",
 			"itemLabel": "Session",
-			"max": 6,
 			"titleField": "title",
 			"group": "Sessions",
 			"fields": {
@@ -175,9 +157,17 @@
 						"target": ""
 					},
 					"description": "Link the title to a session. Leave the link empty for plain text."
+				},
+				"speakers": {
+					"type": "richtext",
+					"label": "Linked speakers",
+					"default": [],
+					"description": "Only used with Limit to a speaker. Connect this to the speaker reference field’s links.",
+					"codeForm": "blocks"
 				}
 			},
-			"default": []
+			"default": [],
+			"description": "Add sessions yourself, or connect the list to a programme in start order. Fill the page link to make a session title clickable."
 		}
 	},
 	"copyFields": [
@@ -395,7 +385,10 @@
 												}
 											]
 										}
-									]
+									],
+									"unless": {
+										"$prop": "speakerSlug"
+									}
 								},
 								{
 									"kind": "text",

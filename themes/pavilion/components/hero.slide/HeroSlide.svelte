@@ -20,6 +20,8 @@
 		length = '60 minutes',
 		room = 'Main hall',
 		speakers,
+		onlyListed = false,
+		speakerLinks,
 		showAudience = true,
 		actionLabel = '',
 		actionLink = null,
@@ -38,10 +40,16 @@
 	const hasBack = $derived(has(backLabel) && has(backLink));
 	const hasTitle = $derived(hasBack || has(eyebrow) || has(heading) || has(lead));
 	const long = $derived(String(heading ?? '').length > 52 || /\S{16,}/.test(heading ?? ''));
-	const people = $derived((speakers ?? []).filter((person) => has(person?.name) || so_editing).length);
+	// A session can select from a connected directory. Only published profiles have reference links.
+	// Matching the page, rather than a name, keeps two speakers with the same name distinct.
+	const profiles = $derived(new Set((speakerLinks ?? []).flatMap((block) =>
+		(block.spans ?? []).map((span) => span.link?.href).filter(Boolean)
+	)));
+	const onStage = (person) => onlyListed ? has(person.name) && profiles.has(person.link?.href) : has(person.name) || so_editing;
+	const people = $derived(speakers?.some(onStage));
 	const hasAction = $derived(has(actionLabel) && has(actionLink));
 	const hasFoot = $derived(has(when) || has(length) || has(room));
-	const shown = $derived(hasTitle || hasFoot || people > 0 || hasAction || !!so_editing);
+	const shown = $derived(hasTitle || hasFoot || people || hasAction || !!so_editing);
 </script>
 
 {#if shown}
@@ -78,7 +86,7 @@
 				{#if people}
 					<ul role="list" class={['slide__speakers', so_o?.speakers]}>
 						{#each speakers as person (person.id)}
-							{#if has(person.name) || so_editing}
+							{#if onStage(person)}
 								<li class={['slide__speaker', so_o?.speaker, so_oi?.[person.id]?.speaker]}>
 									{#if person.portrait?.src}<SoImage image={person.portrait} fallbackAlt="" sizes="160px" class={['slide__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />{/if}
 									<div class="slide__who">

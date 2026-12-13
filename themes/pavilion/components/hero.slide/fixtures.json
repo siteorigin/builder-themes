@@ -527,5 +527,513 @@
 				"target": ""
 			}
 		}
+	},
+	"linked-directory": {
+		"props": {
+			"backLabel": "Programme",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"eyebrow": "Community practice",
+			"heading": "Running a neighbourhood forum people come back to",
+			"zone": "CET",
+			"speakers": [
+				{
+					"id": "item-2",
+					"name": "Tomas Brandt",
+					"role": "Neighbourhood coordinator",
+					"organisation": "Alder Bridge Neighbours’ Forum",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": "Tomas Brandt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tomas"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Priya Raman",
+					"role": "Access and inclusion lead",
+					"organisation": "Willow Row Community Centre",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": "Priya Raman"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/priya"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Elena Voss",
+					"role": "Facilities and partnerships manager",
+					"organisation": "Eastside Commons Cooperative",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": "Elena Voss"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/elena"
+					}
+				},
+				{
+					"id": "fourth",
+					"name": "Nina Bell",
+					"role": "Volunteer coordinator",
+					"organisation": "Millbrook Community Hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "speaker-other",
+					"name": "Priya Raman",
+					"role": "Another speaker",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/priya"
+					}
+				},
+				{
+					"id": "speaker-local",
+					"name": "Organiser"
+				}
+			],
+			"actionLabel": "Register your interest",
+			"actionLink": {
+				"type": "email",
+				"target": "forum@example.org"
+			},
+			"onlyListed": true,
+			"speakerLinks": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Tomas Brandt",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/tomas"
+							}
+						},
+						{
+							"text": ", "
+						},
+						{
+							"text": "Priya Raman",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/priya"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"duplicate-names": {
+		"props": {
+			"backLabel": "Programme",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"eyebrow": "Community practice",
+			"heading": "Running a neighbourhood forum people come back to",
+			"zone": "CET",
+			"speakers": [
+				{
+					"id": "item-2",
+					"name": "Tomas Brandt",
+					"role": "Neighbourhood coordinator",
+					"organisation": "Alder Bridge Neighbours’ Forum",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": "Tomas Brandt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tomas"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Priya Raman",
+					"role": "Access and inclusion lead",
+					"organisation": "Willow Row Community Centre",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": "Priya Raman"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/priya"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Elena Voss",
+					"role": "Facilities and partnerships manager",
+					"organisation": "Eastside Commons Cooperative",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": "Elena Voss"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/elena"
+					}
+				},
+				{
+					"id": "fourth",
+					"name": "Nina Bell",
+					"role": "Volunteer coordinator",
+					"organisation": "Millbrook Community Hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "speaker-other",
+					"name": "Priya Raman",
+					"role": "Another speaker",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/priya"
+					}
+				},
+				{
+					"id": "speaker-local",
+					"name": "Organiser"
+				}
+			],
+			"actionLabel": "Register your interest",
+			"actionLink": {
+				"type": "email",
+				"target": "forum@example.org"
+			},
+			"onlyListed": true,
+			"speakerLinks": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Priya Raman",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/priya"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-profile": {
+		"props": {
+			"backLabel": "Programme",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"eyebrow": "Community practice",
+			"heading": "Running a neighbourhood forum people come back to",
+			"zone": "CET",
+			"speakers": [
+				{
+					"id": "item-2",
+					"name": "Tomas Brandt",
+					"role": "Neighbourhood coordinator",
+					"organisation": "Alder Bridge Neighbours’ Forum",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": "Tomas Brandt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tomas"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Priya Raman",
+					"role": "Access and inclusion lead",
+					"organisation": "Willow Row Community Centre",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": "Priya Raman"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/priya"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Elena Voss",
+					"role": "Facilities and partnerships manager",
+					"organisation": "Eastside Commons Cooperative",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": "Elena Voss"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/elena"
+					}
+				},
+				{
+					"id": "fourth",
+					"name": "Nina Bell",
+					"role": "Volunteer coordinator",
+					"organisation": "Millbrook Community Hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "speaker-other",
+					"name": "Priya Raman",
+					"role": "Another speaker",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/priya"
+					}
+				},
+				{
+					"id": "speaker-local",
+					"name": "Organiser"
+				}
+			],
+			"actionLabel": "Register your interest",
+			"actionLink": {
+				"type": "email",
+				"target": "forum@example.org"
+			},
+			"onlyListed": true,
+			"speakerLinks": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Priya Raman"
+						}
+					]
+				}
+			]
+		}
+	},
+	"cleared-links": {
+		"props": {
+			"backLabel": "Programme",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"eyebrow": "Community practice",
+			"heading": "Running a neighbourhood forum people come back to",
+			"zone": "CET",
+			"speakers": [
+				{
+					"id": "item-2",
+					"name": "Tomas Brandt",
+					"role": "Neighbourhood coordinator",
+					"organisation": "Alder Bridge Neighbours’ Forum",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": "Tomas Brandt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tomas"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Priya Raman",
+					"role": "Access and inclusion lead",
+					"organisation": "Willow Row Community Centre",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": "Priya Raman"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/priya"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Elena Voss",
+					"role": "Facilities and partnerships manager",
+					"organisation": "Eastside Commons Cooperative",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": "Elena Voss"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/elena"
+					}
+				},
+				{
+					"id": "fourth",
+					"name": "Nina Bell",
+					"role": "Volunteer coordinator",
+					"organisation": "Millbrook Community Hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "speaker-other",
+					"name": "Priya Raman",
+					"role": "Another speaker",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/priya"
+					}
+				},
+				{
+					"id": "speaker-local",
+					"name": "Organiser"
+				}
+			],
+			"actionLabel": "Register your interest",
+			"actionLink": {
+				"type": "email",
+				"target": "forum@example.org"
+			},
+			"onlyListed": true,
+			"speakerLinks": []
+		}
+	},
+	"last-in-directory": {
+		"props": {
+			"backLabel": "Programme",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programme"
+			},
+			"eyebrow": "Community practice",
+			"heading": "Running a neighbourhood forum people come back to",
+			"zone": "CET",
+			"speakers": [
+				{
+					"id": "item-2",
+					"name": "Tomas Brandt",
+					"role": "Neighbourhood coordinator",
+					"organisation": "Alder Bridge Neighbours’ Forum",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": "Tomas Brandt"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tomas"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Priya Raman",
+					"role": "Access and inclusion lead",
+					"organisation": "Willow Row Community Centre",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": "Priya Raman"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/priya"
+					}
+				},
+				{
+					"id": "item-1",
+					"name": "Elena Voss",
+					"role": "Facilities and partnerships manager",
+					"organisation": "Eastside Commons Cooperative",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": "Elena Voss"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/elena"
+					}
+				},
+				{
+					"id": "fourth",
+					"name": "Nina Bell",
+					"role": "Volunteer coordinator",
+					"organisation": "Millbrook Community Hall",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "speaker-other",
+					"name": "Priya Raman",
+					"role": "Another speaker",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/speakers/priya"
+					}
+				},
+				{
+					"id": "speaker-local",
+					"name": "Organiser"
+				}
+			],
+			"actionLabel": "Register your interest",
+			"actionLink": {
+				"type": "email",
+				"target": "forum@example.org"
+			},
+			"onlyListed": true,
+			"speakerLinks": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Priya Raman",
+							"link": {
+								"type": "url",
+								"target": "https://example.org/speakers/priya"
+							}
+						}
+					]
+				}
+			]
+		}
 	}
 }

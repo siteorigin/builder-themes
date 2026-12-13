@@ -149,20 +149,6 @@ const TOMAS = 'en_cgftomas';
 const PRIYA = 'en_cgfpriya';
 const ELENA = 'en_cgfelena';
 
-const entryLink = (id: string) => ({ type: 'entry', target: id });
-
-/** Who each speaker is, as a session's page introduces them. */
-const WHO: Record<string, { name: string; role: string; organisation: string; portrait: string }> = {
-  [IMANI]: { name: 'Imani Adeyemi', role: 'Hall manager', organisation: 'Harbour Lane Community Trust', portrait: 'conference-speaker-imani' },
-  [TOMAS]: { name: 'Tomas Brandt', role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum', portrait: 'conference-speaker-tomas' },
-  [PRIYA]: { name: 'Priya Raman', role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre', portrait: 'conference-speaker-priya' },
-  [ELENA]: { name: 'Elena Voss', role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative', portrait: 'conference-speaker-elena' }
-};
-const introduce = (id: string) => {
-  const { portrait, ...who } = WHO[id]!;
-  return { ...who, portrait: sampleImage(portrait), link: entryLink(id) };
-};
-
 /** A sample entry with a fixed ID, which the kit's entry type leaves out but the Builder's entry.create takes. */
 const entry = (entryId: string, fields: Record<string, unknown>): KitCollection['entries'][number] => ({ entryId, ...fields }) as unknown as KitCollection['entries'][number];
 
@@ -178,7 +164,7 @@ type Session = {
   body: string[];
 };
 
-/** The two collections start with the same session details. Each badge links back to the relevant programme entries. */
+/** Assign each speaker on the session. Both the slide and the badge read that one reference. */
 const PROGRAMME: Session[] = [
   {
     title: 'Opening keynote: building places people share',
@@ -201,7 +187,7 @@ const PROGRAMME: Session[] = [
     track: 'community-practice',
     duration: '60 minutes',
     room: 'Lecture room',
-    speakers: [TOMAS, PRIYA],
+    speakers: [PRIYA, TOMAS],
     excerpt: 'A conversation about agendas, accessibility and follow-up that make a forum worth a second visit.',
     body: [
       'Tomas and Priya compare notes on how a monthly forum stays useful: how an agenda is set, how people who cannot attend still shape it, and what is done after the meeting.',
@@ -266,20 +252,13 @@ const PROGRAMME: Session[] = [
   }
 ];
 
-const talksFor = (speaker: string) =>
-  PROGRAMME.filter(({ speakers }) => speakers.includes(speaker)).map(({ day, time, title, room }) => ({
-    when: `${longDay(day)}, ${time} CET`,
-    title,
-    room
-  }));
-
 const session = (fields: Session): KitCollection['entries'][number] => ({
   title: fields.title,
   publishedAt: demoDate(fields.day),
   draft: false,
   terms: { categories: [fields.track] },
   excerpt: fields.excerpt,
-  values: { start: demoDateTime(fields.day, fields.time), duration: fields.duration, room: fields.room, speakers: fields.speakers, introductions: fields.speakers.map(introduce) },
+  values: { start: demoDateTime(fields.day, fields.time), duration: fields.duration, room: fields.room, speakers: fields.speakers },
   body: fields.body.join('\n\n')
 });
 
@@ -552,23 +531,10 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           singularName: 'Speaker',
           route: '/speakers/',
           kind: 'structured',
-          description: 'The people speaking at the forum.',
+          description: 'Profile details also appear on the sessions this speaker presents. Choose speakers on each programme entry.',
           fields: {
             role: { type: 'string', label: 'Role' },
-            organisation: { type: 'string', label: 'Organisation' },
-            talks: {
-              type: 'list',
-              label: 'Their sessions',
-              itemLabel: 'Session',
-              titleField: 'title',
-              fields: {
-                when: { type: 'string', label: 'When', default: '' },
-                title: { type: 'string', label: 'Session', default: '' },
-                room: { type: 'string', label: 'Room', default: '' },
-                link: { type: 'link', label: 'Session page', default: { type: 'none', target: '' } }
-              },
-              default: []
-            }
+            organisation: { type: 'string', label: 'Organisation' }
           },
           archiveSort: { field: 'title', direction: 'asc' },
           termArchives: false,
@@ -586,10 +552,10 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Manages a volunteer-run community hall and writes about keeping it open to everyone.',
             featuredImage: sampleRef('conference-speaker-imani'),
-            values: { role: 'Hall manager', organisation: 'Harbour Lane Community Trust', talks: talksFor(IMANI) },
+            values: { role: 'Hall manager', organisation: 'Harbour Lane Community Trust' },
             body: [
               'Imani manages a volunteer-run community hall and has spent years working out how a shared building stays open, useful and affordable.',
-              'She opens the forum with a talk on what makes a place feel like it belongs to the people who use it.'
+              'Her work starts at the front door, from deciding who holds a key to finding space on the timetable for a new group.'
             ].join('\n\n')
           }),
           entry(TOMAS, {
@@ -598,10 +564,10 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Coordinates a neighbourhood forum and the volunteers who keep it going.',
             featuredImage: sampleRef('conference-speaker-tomas'),
-            values: { role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum', talks: talksFor(TOMAS) },
+            values: { role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum' },
             body: [
               'Tomas coordinates a neighbourhood forum that meets every month, and the small team of volunteers behind it.',
-              'He leads two sessions: one on running a forum people return to, and one on how volunteers and paid staff share the work.'
+              'He works with residents to set meeting agendas, share the work of running each session and follow up on decisions.'
             ].join('\n\n')
           }),
           entry(PRIYA, {
@@ -610,10 +576,10 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Leads access and inclusion at a busy community centre.',
             featuredImage: sampleRef('conference-speaker-priya'),
-            values: { role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre', talks: talksFor(PRIYA) },
+            values: { role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre' },
             body: [
               'Priya leads access and inclusion at a community centre that hosts classes, meetings and events every day of the week.',
-              'She speaks in two sessions: a conversation with Tomas on running a forum, and her own on keeping a venue accessible and affordable.'
+              'Her work covers the cost of hiring a room, the layout of the space and how people who cannot attend a meeting can still take part.'
             ].join('\n\n')
           }),
           entry(ELENA, {
@@ -622,10 +588,10 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Manages shared rooms and the partnerships that fund them.',
             featuredImage: sampleRef('conference-speaker-elena'),
-            values: { role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative', talks: talksFor(ELENA) },
+            values: { role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative' },
             body: [
               'Elena manages a cooperative’s shared rooms and the local partnerships that help pay for them.',
-              'She leads a session on designing a public room that works for everyone, and another on building partnerships around shared spaces.'
+              'Her team adapts the rooms between groups, working out how to move furniture quickly and where to keep the things each group needs.'
             ].join('\n\n')
           })
         ]
@@ -651,21 +617,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             start: { type: 'date', time: true, label: 'Starts', description: `Date and start time in ${ZONE}.` },
             duration: { type: 'string', label: 'Length', description: 'For example 60 minutes.' },
             room: { type: 'string', label: 'Room' },
-            speakers: { type: 'reference', collection: 'speakers', multiple: true, label: 'Speakers' },
-            introductions: {
-              type: 'list',
-              label: 'Speakers, as the session introduces them',
-              itemLabel: 'Speaker',
-              titleField: 'name',
-              fields: {
-                name: { type: 'string', label: 'Name', default: '' },
-                role: { type: 'string', label: 'Role', default: '' },
-                organisation: { type: 'string', label: 'Organisation', default: '' },
-                portrait: { type: 'image', label: 'Portrait', default: { assetId: null, alt: '' } },
-                link: { type: 'link', label: 'Speaker page', default: NO_LINK }
-              },
-              default: []
-            }
+            speakers: { type: 'reference', collection: 'speakers', multiple: true, label: 'Speakers', description: 'Select the people giving this session. It also appears on their speaker pages.' }
           },
           // Time order, every session of both days: a programme republished on day two still shows day one.
           archiveSort: { field: 'field.start', direction: 'asc' },
