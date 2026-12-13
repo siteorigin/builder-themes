@@ -240,12 +240,13 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   installed-theme path, which takes a release with Svelte code of its own only when a key it trusts signed it; and
   `<id>-<version>.sopack.sha256`;
 - `covers/` and `covers.json`: the covers of its site kits' pages (the first screen, drawn at 2×: 2560×1600 and
-  780×1688), in each kit's own style and again in each of the theme's other style variations, drawn by the Builder
-  beside the release and never in it, and the Builder's list of them, naming the release's manifest digest
-  (`writeCovers`). The catalogue publishes them, and the Builder shows every kit picture from there, whether the theme
+  780×1688, and each again at the smaller widths the Builder makes from the same drawing, 640 and 1280 for a desktop
+  and 390 for a phone, `PICTURE_WIDTHS`), in each kit's own style and again in each of the theme's other style
+  variations, drawn by the Builder beside the release and never in it, and the Builder's list of them, naming the
+  release's manifest digest (`writeCovers`). The catalogue publishes them, and the Builder shows every kit picture from there, whether the theme
   is installed or not;
 - `captures/` and `captures.json`: the full-length capture of every kit page on both screens (the whole page at 2×,
-  2560 or 780 pixels wide), in each kit's own style and again in each other style variation, as the covers are, drawn
+  2560 or 780 pixels wide, and at the same smaller widths as the covers), in each kit's own style and again in each other style variation, as the covers are, drawn
   by the Builder beside the release and never in it, and the Builder's list of them, naming the release's manifest
   digest (`writeCaptures`);
 - `release.json`: the archive's size and SHA-256, the manifest digest a project pins, the key it was signed with,
@@ -253,11 +254,12 @@ to everything above, and `npm run sopack` (scripts/sopack.ts) builds what the ca
   lists it (`CatalogueOffers`, with each cover's `file` where the index has its URL): each site kit (ID, name,
   description, site types, tags, pages, Home, style variation, whether it has sample pictures), the default kit, each
   style variation with its swatches, the fonts, and each cover (kit, page, viewport, the style variation it is drawn in
-  when not the kit's own, file, size, SHA-256, width, height, alt text), its content `counts` (components, shell parts
+  when not the kit's own, file, size, SHA-256, width, height, alt text, and `sizes`: each smaller width's file, size,
+  SHA-256, width and height, narrowest first), its content `counts` (components, shell parts
   aside, page layouts and patterns, as Settings → Themes counts them) and each full-length capture as a `render`
   (the same fields as a cover). It is read from the signed `pack.json` and the covers and captures beside it, each
-  checked against `covers.json` or `captures.json` (`shared/release-offers.ts`), and put through the Builder's index
-  parser before it is written. A published theme needs a site kit, every kit a site type and a Home page, and every kit
+  checked against `covers.json` or `captures.json` (`shared/release-offers.ts`) at every width the Builder makes it
+  in, and put through the Builder's index parser before it is written. A published theme needs a site kit, every kit a site type and a Home page, and every kit
   page both covers in the kit's own style and in each of the theme's other style variations, and both full-length
   captures in the kit's own style.
 
@@ -316,17 +318,20 @@ leaves that theme as the index had it and applies the rest. A publish also stops
 release offers, and a renewal applies it too (leaving such a design out), so a change to it reaches the catalogue at
 the next renewal or a dispatch of the workflow with no run, with no theme release. `npm run catalogue:upload`
 (scripts/catalogue-upload.ts, shared/catalogue-upload.ts) then writes each new archive
-(`releases/<id>/<version>/<sha256>.sopack`), cover (`covers/<sha256>.webp`) and render (`renders/<sha256>.webp`) only
-where nothing is, immutable and cached for a year, 32 at a time, each fetched back from its public URL as it is
+(`releases/<id>/<version>/<sha256>.sopack`), cover (`covers/<sha256>.webp`) and render (`renders/<sha256>.webp`), each
+width of a picture at its own address, only where nothing is, immutable and cached for a year, 32 at a time, each fetched back from its public URL as it is
 written, and the index last, only once every one is served as uploaded and only over the index it was built from
 (If-Match), cached for a minute. The renewal, which writes the index alone, uses scripts/catalogue-upload.sh. A daily
-sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives, covers and renders the index no
-longer names, 14 days after the release that replaced them (counted from the index's newest `publishedAt`, which the
+sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives, covers and renders (any width) the
+index no longer names, 14 days after the release that replaced them (counted from the index's newest `publishedAt`, which the
 weekly renewal never moves), so the bucket holds each theme's current release and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`
 environment (the catalogue key, never the release key), re-signs the index alone with a fresh 30-day expiry.
 
 The Cloudflare Worker in `catalogue/site/` serves the gallery at `/` and the decoded signed payload at `/themes.json`.
-The bucket serves everything else. The gallery shows each theme’s newest listed, unrevoked release.
+The bucket serves everything else. The gallery shows each theme’s newest listed, unrevoked release, each picture through
+`srcset` and `sizes`, so a card loads a small width and the preview a large one. An index that lists widths is refused
+by a Builder from before siteorigin/builder#5652, and a release already published keeps the one width it was listed
+with (re-indexing adds its captures at full size alone); it gains the others with its next version.
 It and Builder use the signed index's `rating` for editorial order. Higher scores come first, using
 the full value. Ties keep catalogue order and unrated themes come last. Visitors see only the order.
 When adding a theme to `PUBLISHED_THEMES`, use [theme-rating](.agents/skills/theme-rating/SKILL.md)

@@ -242,10 +242,16 @@ is the one case where running it again is right, and it says so.
 ## 7. Check the catalogue
 
 ```bash
-npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/live.ts ".tmp/release/$(cat .tmp/release/run)"
+npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/live.ts ".tmp/release/$(cat .tmp/release/run)" \
+  --listed .tmp/release/catalogue-digests.json
 ```
 
 The folder is step 5's verification: `live.ts` reads only each release's `release.json`, which it carries.
+
+`--listed` is preflight's snapshot of what the catalogue listed before this release published, so each release the run
+published must be listed with exactly the covers and full-length captures it drew, at every width. Pass it only when
+that snapshot was taken before publishing (a preflight run again afterwards lists the new releases, and a release it
+lists is only noted); without it, differences are notes.
 
 It reads the live index as an app does (verified with the catalogue keys the pinned Builder trusts, and usable now)
 and checks that it lists every release of the run at its digest, with an archive at its URL that is the bytes the run

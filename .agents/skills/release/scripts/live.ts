@@ -2,20 +2,33 @@
  * Check that the live catalogue lists a release run's releases, as an app reads it: the index at the catalogue's URL,
  * verified with the catalogue keys the pinned Builder trusts and usable now, listing each release in the artifact
  * folder at its version and manifest digest, with an archive at its URL that is the bytes the index names, the run's
- * content counts, and every full-length capture the run drew, each served as the index names it.
+ * content counts, and every cover and full-length capture the run drew, at each of its widths, each width served as the
+ * index names it.
  *
- *   npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/live.ts <artifact dir> [base URL]
+ *   npx tsx --tsconfig tsconfig.json .agents/skills/release/scripts/live.ts <artifact dir> [base URL] [--listed <catalogue-digests.json>]
  *
- * Prints one line per release and exits 1 if any check fails. The index is asked for past the edge cache. The archives
- * and captures are fetched 32 at a time (`LIVE_CONCURRENCY` sets it), so a wave of new themes checks in a few minutes.
+ * `--listed` is what the catalogue listed before the release (preflight.sh's `<theme>@<version>` to manifest digest). A
+ * release it did not list was published by this run, so the index must list exactly the covers and full-length captures
+ * the run drew, at every width; one it listed keeps the pictures first published, and a difference is a note.
+ *
+ * Prints one line per release and exits 1 if any check fails. The index is asked for past the edge cache. The archives,
+ * covers and captures are fetched 32 at a time (`LIVE_CONCURRENCY` sets it), so a wave of new themes checks in a few minutes.
  */
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { verifyCatalogueIndex } from '@builder/main/packs/catalogue-index';
 
-const [dir, base = 'https://themes.siteorigin.com/'] = process.argv.slice(2);
-if (!dir) throw new Error('usage: live.ts <artifact dir> [base URL]');
+const USAGE = 'usage: live.ts <artifact dir> [base URL] [--listed <catalogue-digests.json>]';
+const argv = process.argv.slice(2);
+const at = argv.indexOf('--listed');
+const listedFile = at >= 0 ? argv[at + 1] : undefined;
+const positional = at >= 0 ? [...argv.slice(0, at), ...argv.slice(at + 2)] : argv;
+// Nothing else is taken, so a misspelled option stops the check rather than running it without what it asks for.
+if ((at >= 0 && (!listedFile || listedFile.startsWith('--'))) || positional.length < 1 || positional.length > 2 || positional.some((a) => a.startsWith('--'))) throw new Error(USAGE);
+const [dir, base = 'https://themes.siteorigin.com/'] = positional;
+/** The releases the catalogue listed before this run published, when `--listed` names them. */
+const before: Record<string, string> | undefined = listedFile ? JSON.parse(readFileSync(listedFile, 'utf8')) : undefined;
 const root = base.endsWith('/') ? base : `${base}/`;
 const sha256 = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const concurrency = Number(process.env.LIVE_CONCURRENCY ?? '') || 32;
@@ -80,16 +93,34 @@ for (const id of readdirSync(dir).filter((d) => existsSync(join(dir, d, 'release
       for (const p of k.pages)
         for (const v of ['desktop', 'phone'])
           if (!renders.some((r) => r.kit === k.id && r.page === p.key && r.viewport === v && r.variation === undefined)) problems.push(`no ${v} full-length capture of ${k.id}/${p.key}`);
-    const at = (r: { kit: string; page: string; viewport: string; variation?: string; sha256: string; size: number; width: number; height: number }) =>
-      `${r.kit}/${r.variation ?? ''}/${r.page}/${r.viewport}/${r.sha256}/${r.size}/${r.width}x${r.height}`;
-    const want = ((record.offers?.renders ?? []) as Parameters<typeof at>[0][]).map(at);
-    const have = new Set(renders.map(at));
-    if (renders.length !== want.length || want.some((w) => !have.has(w))) notes.push(`it keeps the ${renders.length} full-length captures first published, not the ${want.length} this run drew`);
-    for (const r of renders)
-      jobs.push(async () => {
-        const { bytes: picture } = await bytesOf(r.url);
-        if (!picture || picture.length !== r.size || sha256(picture) !== r.sha256) problems.push(`${r.url} is not the capture the index names`);
-      });
+    // A picture with every width it is listed at: its full size, then each smaller one (siteorigin/builder#5652).
+    type Width = { sha256: string; size: number; width: number; height: number };
+    type Picture = Width & { kit: string; page: string; viewport: string; variation?: string; sizes?: Width[] };
+    const widths = (r: Picture) => [r, ...(r.sizes ?? [])].map((w) => `${w.sha256}/${w.size}/${w.width}x${w.height}`).join('+');
+    const where = (r: Picture) => `${r.kit}/${r.variation ?? ''}/${r.page}/${r.viewport}/${widths(r)}`;
+    const same = (listedHere: Picture[], drawn: Picture[]) => {
+      const have = new Set(listedHere.map(where));
+      return listedHere.length === drawn.length && drawn.every((w) => have.has(where(w)));
+    };
+    // Published by this run: the index lists exactly what the run drew. Listed before it: a listing keeps the pictures
+    // first published (a picture the index names is never replaced), so a rebuild's other pictures are a note.
+    const fresh = before !== undefined && before[`${id}@${record.version}`] === undefined;
+    const differs = (what: string, listedCount: number, drawnCount: number) =>
+      fresh
+        ? problems.push(`it does not list the ${drawnCount} ${what} this run drew, each at every width`)
+        : notes.push(`it keeps the ${listedCount} ${what} first published, not the ${drawnCount} this run drew`);
+    const drawnRenders = (record.offers?.renders ?? []) as Picture[];
+    if (!same(renders, drawnRenders)) differs('full-length captures', renders.length, drawnRenders.length);
+    const drawnCovers = (record.offers?.covers ?? []) as Picture[];
+    if (!same(listed.offers.covers, drawnCovers)) differs('covers', listed.offers.covers.length, drawnCovers.length);
+    // Every width of every cover and capture, each served as the index names it.
+    for (const [what, list] of [['cover', listed.offers.covers], ['capture', renders]] as const)
+      for (const r of list)
+        for (const w of [r, ...(r.sizes ?? [])])
+          jobs.push(async () => {
+            const { bytes: picture } = await bytesOf(w.url);
+            if (!picture || picture.length !== w.size || sha256(picture) !== w.sha256) problems.push(`${w.url} is not the ${what} the index names`);
+          });
   }
 }
 await runJobs();

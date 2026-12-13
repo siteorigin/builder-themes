@@ -6,7 +6,7 @@ import type { CatalogueIndex, CatalogueRelease, CatalogueTheme } from '@catalogu
 import { PUBLISHED_THEMES } from '@themes/index';
 import { readEditorial } from '../shared/catalogue';
 import editorial from '../catalogue/editorial.json';
-import { renderPage } from '../catalogue/site/page';
+import { PREVIEW_SIZES, renderPage, srcset } from '../catalogue/site/page';
 import worker, { readIndex } from '../catalogue/site/worker';
 
 const release = (version: string, digest: string, status: CatalogueRelease['status'] = 'listed'): CatalogueRelease =>
@@ -23,7 +23,13 @@ const release = (version: string, digest: string, status: CatalogueRelease['stat
       defaultKit: 'business',
       styleVariations: [{ id: 'night', name: 'Night', swatches: [] }],
       renders: [
-        { kit: 'business', page: 'start', viewport: 'desktop', url: 'https://themes.siteorigin.com/renders/full.webp', width: 2560, height: 4200, alt: 'Full home' }
+        {
+          kit: 'business', page: 'start', viewport: 'desktop', url: 'https://themes.siteorigin.com/renders/full.webp', width: 2560, height: 4200, alt: 'Full home',
+          sizes: [
+            { url: 'https://themes.siteorigin.com/renders/full-640.webp', width: 640, height: 1050 },
+            { url: 'https://themes.siteorigin.com/renders/full-1280.webp', width: 1280, height: 2100 }
+          ]
+        }
       ],
       covers: [
         // Another kit's Home, and another page of the default kit: the page shows the default kit's own Home.
@@ -32,7 +38,13 @@ const release = (version: string, digest: string, status: CatalogueRelease['stat
         { kit: 'business', page: 'start', viewport: 'phone', url: 'https://themes.siteorigin.com/covers/p.webp', width: 390, height: 844, alt: 'phone' },
         // In another style than the kit's own, listed first: the page still shows the kit's own.
         { kit: 'business', page: 'start', viewport: 'desktop', variation: 'night', url: 'https://themes.siteorigin.com/covers/night.webp', width: 1280, height: 800, alt: 'Night' },
-        { kit: 'business', page: 'start', viewport: 'desktop', url: `https://themes.siteorigin.com/covers/${version}.webp`, width: 1280, height: 800, alt: `Home ${version}` }
+        {
+          kit: 'business', page: 'start', viewport: 'desktop', url: `https://themes.siteorigin.com/covers/${version}.webp`, width: 2560, height: 1600, alt: `Home ${version}`,
+          sizes: [
+            { url: `https://themes.siteorigin.com/covers/${version}-640.webp`, width: 640, height: 400 },
+            { url: `https://themes.siteorigin.com/covers/${version}-1280.webp`, width: 1280, height: 800 }
+          ]
+        }
       ]
     }
   }) as unknown as CatalogueRelease;
@@ -71,13 +83,36 @@ describe('the catalogue home page', () => {
     // Other kits and variations can be previewed, but do not load on arrival.
     expect(html).toContain('covers/night.webp');
     expect(html).toContain('covers/journal.webp');
-    expect(html.match(/<img src=/g)).toHaveLength(1);
+    expect(html.match(/<img[^>]*\ssrc=/g)).toHaveLength(1);
     expect(html).not.toContain('covers/about.webp');
     expect(html).not.toContain('Gone');
     expect(html).not.toContain('0.11.0');
     expect(html).toContain('2026-12-09');
     expect(html).toContain('href="https://themes.siteorigin.com/releases/foundation/0.10.0/c.sopack" download="foundation-0.10.0.sopack"');
     expect(html).toContain('5.3 MB');
+  });
+
+  it('offers each picture at every width it is published in, sized for the place it fills', () => {
+    const html = renderPage(index([theme({ releases: [release('1.0.0', 'a')] })]));
+    const card = html.match(/<img srcset="([^"]*)" sizes="([^"]*)" src="([^"]*)"[^>]*>/)!;
+    // Narrowest first, its full size last, so a card on a 1× screen loads the small one.
+    expect(card[1]).toBe(
+      'https://themes.siteorigin.com/covers/1.0.0-640.webp 640w, https://themes.siteorigin.com/covers/1.0.0-1280.webp 1280w, https://themes.siteorigin.com/covers/1.0.0.webp 2560w'
+    );
+    // Two themes or fewer stand two to a row; more, three beside the filters, and the phone cover at 43% of a card.
+    expect(card[2]).toBe('(max-width: 379px) calc(100vw - 32px), (max-width: 675px) calc(100vw - 40px), (max-width: 899px) calc(46.5vw - 12px), (max-width: 1170px) calc(44.5vw - 87px), (max-width: 1750px) 37.3vw, min(calc(44.5vw - 126px), 700px)');
+    expect(card[3]).toBe('https://themes.siteorigin.com/covers/1.0.0.webp');
+    expect(card[0]).toContain('data-phone-sizes="(max-width: 379px) calc(43vw - 13.76px), (max-width: 675px) calc(43vw - 17.2px), (max-width: 899px) calc(20vw - 5.16px), (max-width: 1170px) calc(19.13vw - 37.41px), (max-width: 1750px) 16.04vw, min(calc(19.13vw - 54.18px), 301px)"');
+    const many = renderPage(index(['a', 'b', 'c'].map((id) => theme({ id, name: id, releases: [release('1.0.0', id)] }))));
+    expect(many).toContain('sizes="(max-width: 379px) calc(100vw - 32px), (max-width: 675px) calc(100vw - 40px), (max-width: 899px) calc(46.5vw - 12px), (max-width: 1170px) calc(44.5vw - 87px), (max-width: 1750px) 24.1vw, min(calc(29.67vw - 98px), 450px)"');
+    // The preview's render, in the script's data, at every width; a picture published at one width lists that alone.
+    expect(html).toContain('full-640.webp 640w, https://themes.siteorigin.com/renders/full-1280.webp 1280w, https://themes.siteorigin.com/renders/full.webp 2560w');
+    expect(html).toContain('&quot;srcset&quot;:&quot;https://themes.siteorigin.com/covers/night.webp 1280w&quot;');
+    expect(html).toContain(
+      '<img id="picture" alt="" data-desktop-sizes="(max-width: 899px) 94vw, min(calc(90.24vw - 300.8px), 1353.6px)" data-phone-sizes="min(390px, 94vw)">'
+    );
+    // A URL keeps to one candidate.
+    expect(srcset({ url: 'https://x.test/a b,c.webp', width: 10 })).toBe('https://x.test/a%20b%2Cc.webp 10w');
   });
 
   it('gives each published theme, and no other, a rating on the 0–10 scale and a launch date that is an instant', () => {
@@ -212,22 +247,35 @@ describe('the catalogue home page', () => {
       await page.getByRole('button', { name: 'Filters' }).click();
       await page.getByLabel('Blog & magazine').check();
       expect(await page.locator('.cover img').getAttribute('src')).toBe(origin + '/covers/journal.webp');
+      // The preview loads nothing until it is opened.
+      expect(await page.locator('#picture').evaluate((img) => [img.getAttribute('src'), img.getAttribute('srcset')])).toEqual([null, null]);
       await page.getByRole('link', { name: 'Preview Foundation' }).click();
       expect(await page.getByRole('dialog').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
       expect(await page.locator('#kit').inputValue()).toBe('Journal');
       await page.locator('#kit').selectOption({ label: 'Business' });
       expect(await page.locator('#picture').getAttribute('src')).toBe(origin + '/renders/full.webp');
+      // A phone's stage is narrow: the browser takes the narrowest width of the render that fills it.
+      await expect.poll(() => page.locator('#picture').evaluate((img: HTMLImageElement) => img.currentSrc)).toBe(origin + '/renders/full-640.webp');
       await page.locator('#style').selectOption({ label: 'Night' });
       expect(await page.locator('#picture').getAttribute('src')).toBe(origin + '/covers/night.webp');
+      // A picture published at one width replaces every width of the one before.
+      await expect.poll(() => page.locator('#picture').evaluate((img: HTMLImageElement) => img.currentSrc)).toBe(origin + '/covers/night.webp');
       await page.locator('#style').selectOption({ label: 'Default' });
       await page.getByRole('dialog').getByLabel('Mobile').check();
       expect(await page.locator('#picture').getAttribute('src')).toBe(origin + '/covers/p.webp');
+      // A phone page takes the phone's sizes.
+      expect(await page.locator('#picture').getAttribute('sizes')).toBe('min(390px, 94vw)');
       await page.keyboard.press('Escape');
+      await expect.poll(() => page.locator('#picture').evaluate((img) => [img.getAttribute('src'), img.getAttribute('srcset')])).toEqual([null, null]);
       // The Business kit matches this search but the Blog & magazine filter selects Journal.
       await page.getByRole('searchbox').fill('interiors');
       expect(await page.getByText('No matching themes').isVisible()).toBe(true);
       await page.getByRole('button', { name: 'Show all themes' }).click();
       expect(await page.locator('.theme').isVisible()).toBe(true);
+      // Back to the Business kit's own cover, at the width a phone's card needs.
+      await page.getByRole('searchbox').fill('Foundation interiors');
+      expect(await page.locator('.cover img').getAttribute('src')).toBe(origin + '/covers/1.0.0.webp');
+      await expect.poll(() => page.locator('.cover img').evaluate((img: HTMLImageElement) => img.currentSrc)).toBe(origin + '/covers/1.0.0-640.webp');
       await page.getByRole('searchbox').fill('Foundation NEWSLETTER');
       expect(await page.locator('.cover img').getAttribute('src')).toBe(origin + '/covers/journal.webp');
       expect(errors).toEqual([]);
@@ -235,4 +283,56 @@ describe('the catalogue home page', () => {
       await browser.close();
     }
   }, 30_000);
+
+  // Each place's `sizes` says how wide it really is: never narrower (a blurred picture), and never so much wider that it
+  // fetches a larger width than the place needs.
+  it.skipIf(!existsSync(chromium.executablePath()))('sizes each card and the preview to the place it fills', async () => {
+    const origin = 'https://themes.siteorigin.com';
+    const browser = await chromium.launch();
+    try {
+      for (const count of [1, 3]) {
+        const data = index(['a', 'b', 'c'].slice(0, count).map((id) => theme({ id, name: id, releases: [release('1.0.0', id)] })));
+        const body = renderPage(data);
+        for (const width of [360, 600, 800, 1000, 1280, 1600, 1800, 2000]) {
+          const page = await browser.newPage({ viewport: { width, height: 900 } });
+          await page.route('**/*', (route) => route.request().url() === origin + '/'
+            ? route.fulfill({ body, contentType: 'text/html' })
+            : route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64"/>' }));
+          await page.goto(origin);
+          /** The width `sizes` gives `img`, read back by the browser from a candidate every pixel, beside its shown width. */
+          const measure = (selector: string, sizes: 'desktopSizes' | 'phoneSizes', phone = false) =>
+            page.locator(selector).first().evaluate(async (img: HTMLImageElement, [key, phone]) => {
+              const probe = new Image();
+              probe.sizes = img.dataset[key as string]!;
+              // URLs of its own, since a browser may take a candidate it holds already.
+              const own = Math.random().toString(36).slice(2);
+              probe.srcset = Array.from({ length: 2000 }, (_, i) => `/${own}/w${i + 1} ${i + 1}w`).join(', ');
+              img.classList.toggle('phone', phone as boolean);
+              img.style.display = 'block';
+              document.body.append(probe);
+              probe.style.position = 'absolute';
+              for (let frame = 0; frame < 60 && !probe.currentSrc; frame++) await new Promise((r) => setTimeout(r, 16));
+              const chosen = probe.currentSrc.match(/\/w(\d+)$/);
+              if (!chosen) throw new Error(`no candidate chosen for sizes "${probe.sizes}" (${probe.currentSrc})`);
+              return { said: Number(chosen[1]), shown: img.getBoundingClientRect().width };
+            }, [sizes, phone] as const);
+          const near = ({ said, shown }: { said: number; shown: number }, label: string) => {
+            expect(said, `${label} at ${width}px: sizes says ${said}, shown ${shown}`).toBeGreaterThanOrEqual(Math.floor(shown) - 1);
+            expect(said, `${label} at ${width}px: sizes says ${said}, shown ${shown}`).toBeLessThanOrEqual(shown * 1.08 + 8);
+          };
+          near(await measure('.cover img', 'desktopSizes'), `${count}-theme card`);
+          near(await measure('.cover img', 'phoneSizes', true), `${count}-theme phone card`);
+          if (count === 1) {
+            await page.getByRole('link', { name: 'Preview a' }).click();
+            await page.locator('#picture').evaluate((img: HTMLImageElement) => { img.hidden = false; img.classList.remove('phone'); });
+            near(await measure('#picture', 'desktopSizes'), 'desktop preview');
+            near(await measure('#picture', 'phoneSizes', true), 'phone preview');
+          }
+          await page.close();
+        }
+      }
+    } finally {
+      await browser.close();
+    }
+  }, 60_000);
 });

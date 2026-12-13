@@ -4,7 +4,7 @@
  * version (less any the live catalogue already lists at that version, which a release run does not build again), signed with the release key under the expected ID, built twice to the same bytes, from the dispatched
  * commit and the pinned Builder, with archives that match their recorded SHA-256, the site kits and covers each release
  * record lists (a cover of every kit page on both screens, each beside the archive with its recorded size and SHA-256,
- * and listed by the Builder's covers.json for this release), and any
+ * at its full size and every smaller width, and listed by the Builder's covers.json for this release), and any
  * version the live catalogue already lists built to the digest it lists (a version is published once).
  *
  *   node .agents/skills/release/scripts/verify.mjs <artifact dir> <commit> <builder commit> <key id> <published.json> \
@@ -96,7 +96,29 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
   // The Builder's covers.json beside the archive names this release and lists exactly the covers the record does.
   const coversList = join(dir, id, 'covers.json');
   const coverIndex = existsSync(coversList) ? JSON.parse(readFileSync(coversList, 'utf8')) : null;
-  const pictureRow = (c) => JSON.stringify([c.kit, c.variation ?? null, c.page, c.viewport, c.file, c.size, c.sha256, c.width, c.height, c.alt]);
+  // Every width of a picture is part of its row: its full size, then each smaller one, narrowest first.
+  const widthRow = (s) => [s.file, s.size, s.sha256, s.width, s.height];
+  const pictureRow = (c) =>
+    JSON.stringify([c.kit, c.variation ?? null, c.page, c.viewport, c.file, c.size, c.sha256, c.width, c.height, c.alt, Array.isArray(c.sizes) ? c.sizes.map(widthRow) : null]);
+  /**
+   * Every file of a picture the record lists, its full size and each smaller width, beside the archive with its recorded
+   * size and SHA-256, and only a file of its kind (`pattern`), so nothing it names reads outside the release's folder.
+   */
+  const checkFiles = (c, what, pattern) => {
+    if (!Array.isArray(c.sizes) || !c.sizes.length) problems.push(`${what} ${c.file} lists no smaller width`);
+    for (const f of [c, ...(Array.isArray(c.sizes) ? c.sizes : [])]) {
+      if (typeof f.file !== 'string' || !pattern.test(f.file)) {
+        problems.push(`a ${what} at ${JSON.stringify(f.file)}`);
+        continue;
+      }
+      const at = join(dir, id, f.file);
+      if (!existsSync(at)) problems.push(`${what} ${f.file} missing`);
+      else {
+        const bytes = readFileSync(at);
+        if (bytes.length !== f.size || createHash('sha256').update(bytes).digest('hex') !== f.sha256) problems.push(`${what} ${f.file} differs from release.json`);
+      }
+    }
+  };
   // The same rows, each as often: a list that repeats one is not the record's.
   const sameRows = (a, b) => a.length === b.length && JSON.stringify(a.map(pictureRow).sort()) === JSON.stringify(b.map(pictureRow).sort());
   if (!coverIndex) problems.push('covers.json missing');
@@ -104,21 +126,10 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
   else {
     if (!sameRows(coverIndex.covers ?? [], r.offers?.covers ?? [])) problems.push('covers.json and release.json list different covers');
   }
-  for (const c of r.offers?.covers ?? []) {
-    // Only a cover file, so nothing it names reads outside the release's folder.
-    if (typeof c.file !== 'string' || !/^covers\/[a-z0-9.-]+\.webp$/.test(c.file)) {
-      problems.push(`a cover at ${JSON.stringify(c.file)}`);
-      continue;
-    }
-    const at = join(dir, id, c.file);
-    if (!existsSync(at)) problems.push(`cover ${c.file} missing`);
-    else {
-      const bytes = readFileSync(at);
-      if (bytes.length !== c.size || createHash('sha256').update(bytes).digest('hex') !== c.sha256) problems.push(`cover ${c.file} differs from release.json`);
-    }
-  }
+  for (const c of r.offers?.covers ?? []) checkFiles(c, 'cover', /^covers\/[a-z0-9.-]+\.webp$/);
   // Its content counts, and a full-length capture of every page of every kit on both screens, in the kit's own style,
-  // each beside the archive with its recorded size and SHA-256, and listed by the Builder's captures.json for this release.
+  // each beside the archive with its recorded size and SHA-256 at every width, and listed by the Builder's captures.json
+  // for this release.
   const counts = r.offers?.counts;
   if (!counts || !['components', 'pageLayouts', 'patterns'].every((k) => Number.isInteger(counts[k]) && counts[k] >= 0)) problems.push('lists no content counts');
   if (!r.offers?.renders?.length) problems.push('lists no full-length capture');
@@ -134,18 +145,7 @@ for (const { id, version } of themes.filter((t) => found.includes(t.id))) {
     // The Builder's list and the record agree, capture for capture.
     if (!sameRows(captures.captures ?? [], r.offers?.renders ?? [])) problems.push('captures.json and release.json list different captures');
   }
-  for (const c of r.offers?.renders ?? []) {
-    if (typeof c.file !== 'string' || !/^captures\/[A-Za-z0-9._-]+\.webp$/.test(c.file)) {
-      problems.push(`a full-length capture at ${JSON.stringify(c.file)}`);
-      continue;
-    }
-    const at = join(dir, id, c.file);
-    if (!existsSync(at)) problems.push(`capture ${c.file} missing`);
-    else {
-      const bytes = readFileSync(at);
-      if (bytes.length !== c.size || createHash('sha256').update(bytes).digest('hex') !== c.sha256) problems.push(`capture ${c.file} differs from release.json`);
-    }
-  }
+  for (const c of r.offers?.renders ?? []) checkFiles(c, 'capture', /^captures\/[A-Za-z0-9._-]+\.webp$/);
   if (problems.length) fail(`${id} ${version}: ${problems.join('; ')}`);
   else {
     say(`ok    ${id} ${version}${listed ? ' (already published, same release)' : ''}: ${r.archive.path}, ${r.archive.bytes} bytes, sha256 ${r.archive.sha256}, manifest ${r.manifestDigest}, ${r.keyId}`);

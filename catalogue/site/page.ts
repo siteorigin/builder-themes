@@ -1,5 +1,5 @@
 /** The catalogue as a gallery. Only the home pages of the kits go into the HTML, and only covers load on arrival. */
-import type { CatalogueIndex, CatalogueOffers, CatalogueRelease, CatalogueTheme } from '../../builder/src/catalogue/catalogue-index';
+import type { CatalogueIndex, CatalogueOffers, CataloguePicture, CatalogueRelease, CatalogueTheme } from '../../builder/src/catalogue/catalogue-index';
 import type { SiteType } from '../../builder/src/catalogue/content';
 import { comparePackVersions } from '../../builder/src/catalogue/pack';
 import { addoMarkup } from '../../builder/src/shared/app-icon';
@@ -42,15 +42,52 @@ function devices(group: string): string {
   </div>`;
 }
 
+/**
+ * A picture at every width it is published in, as an image's `srcset`: each smaller size and its full size, narrowest
+ * first (siteorigin/builder#5652), so the browser fetches the narrowest that fills the place it is shown in. A release
+ * published before pictures came in sizes lists its full size alone. A URL's spaces and commas are escaped, so it stays
+ * one candidate.
+ */
+export function srcset(picture: Pick<CataloguePicture, 'url' | 'width' | 'sizes'>): string {
+  return [...(picture.sizes ?? []), picture].map((w) => `${w.url.replace(/[\s,]/g, (c) => encodeURIComponent(c))} ${w.width}w`).join(', ');
+}
+
+/** What the gallery's script needs of a picture to show it: its full size, and every width it is published in. */
+const shot = (picture: CataloguePicture | undefined) => picture && { src: picture.url, srcset: srcset(picture) };
+
+/**
+ * How wide a card's cover is shown, in CSS pixels, as an image's `sizes` (styles.ts): the wrapper, at most 1,840 pixels
+ * less its gutters (3.5vw, 80 pixels at most), less the filters column (12vw, 150 to 210 pixels) and its gap (4vw, 72 at
+ * most) from 900 pixels up, shared among the columns less their gaps (2.4vw, 24 to 42 pixels): one on a phone (its
+ * gutters 16 pixels below 380), two to
+ * 1,170 pixels, then three, or two when the gallery shows two themes or fewer (`.pair`). A phone cover stands at 43% of
+ * the card (`.cover .phone`). Each slot is a share of the viewport less a fixed width, and the widest is capped.
+ */
+const cardSizes = (pair: boolean, phone: boolean) => {
+  const share = phone ? 0.43 : 1;
+  const n = (x: number) => +(x * share).toFixed(2);
+  const slot = (vw: number, px: number) => (px ? `calc(${n(vw)}vw - ${n(px)}px)` : `${n(vw)}vw`);
+  // From 1,750 pixels the filters column and the gaps stop growing, so the cards take what they leave.
+  const wide = pair ? `(max-width: 1750px) ${slot(37.3, 0)}, min(${slot(44.5, 126)}, ${n(700)}px)` : `(max-width: 1750px) ${slot(24.1, 0)}, min(${slot(29.67, 98)}, ${n(450)}px)`;
+  return `(max-width: 379px) ${slot(100, 32)}, (max-width: 675px) ${slot(100, 40)}, (max-width: 899px) ${slot(46.5, 12)}, (max-width: 1170px) ${slot(44.5, 87)}, ${wide}`;
+};
+
+/**
+ * How wide the preview shows a picture, as an image's `sizes` (styles.ts `dialog`, `.preview-body`, `.stage`): a desktop
+ * page across 94% of the stage (its padding is 3% a side), which is the whole screen to 899 pixels and from 900 the
+ * dialog (96vw, 1,760 pixels at most) less the 320-pixel options column; a phone page at its own 390 pixels at most.
+ */
+export const PREVIEW_SIZES = { desktop: '(max-width: 899px) 94vw, min(calc(90.24vw - 300.8px), 1353.6px)', phone: 'min(390px, 94vw)' } as const;
+
 /** Use the kit's own style first. A picture in a different style always names that variation. */
 function previews(offers: CatalogueOffers) {
   const { covers, renders = [], siteKits, defaultKit, styleVariations = [] } = offers;
   const kits = siteKits.toSorted((a, b) => Number(b.id === defaultKit) - Number(a.id === defaultKit));
   const home = new Map(kits.map((k) => [k.id, k.home]));
-  const pictures = new Map<string, string>();
+  const pictures = new Map<string, CataloguePicture>();
   // A full-page render wins over a cover of the same page in the preview, never in the grid.
   for (const p of [...covers, ...renders]) {
-    if (p.page === home.get(p.kit)) pictures.set(`${p.kit}/${p.variation ?? ''}/${p.viewport}`, p.url);
+    if (p.page === home.get(p.kit)) pictures.set(`${p.kit}/${p.variation ?? ''}/${p.viewport}`, p);
   }
   const grid = covers.filter((c) => !c.variation && c.page === home.get(c.kit));
   return kits.map((k) => {
@@ -58,32 +95,34 @@ function previews(offers: CatalogueOffers) {
     const choices = [own, ...styleVariations.filter((v) => v !== own)];
     const styles = choices.flatMap((v) => {
       const key = `${k.id}/${v === own ? '' : v?.id}/`;
-      const desktop = pictures.get(key + 'desktop');
-      const phone = pictures.get(key + 'phone');
+      const desktop = shot(pictures.get(key + 'desktop'));
+      const phone = shot(pictures.get(key + 'phone'));
       return desktop || phone ? [{ name: v?.name ?? 'Default', desktop, phone }] : [];
     });
     const types = k.siteTypes ?? [];
     return {
       name: k.name, types, styles,
       keywords: [k.name, ...(k.tags ?? []), ...types, ...types.map((t) => siteTypes[t])].join(' '),
-      desktop: grid.find((c) => c.kit === k.id && c.viewport === 'desktop')?.url,
-      phone: grid.find((c) => c.kit === k.id && c.viewport === 'phone')?.url
+      desktop: shot(grid.find((c) => c.kit === k.id && c.viewport === 'desktop')),
+      phone: shot(grid.find((c) => c.kit === k.id && c.viewport === 'phone'))
     };
   });
 }
 
-function themeCard(theme: CatalogueTheme, release: CatalogueRelease, position: number): string {
+function themeCard(theme: CatalogueTheme, release: CatalogueRelease, position: number, pair: boolean): string {
   const { offers, version, archive } = release;
   const { siteKits, covers, styleVariations = [] } = offers;
   const kits = previews(offers);
   const first = kits.find((k) => k.desktop);
-  const cover = covers.find((c) => c.url === first?.desktop) ?? covers.find((c) => !c.variation && c.viewport === 'desktop');
+  const cover = covers.find((c) => c.url === first?.desktop?.src) ?? covers.find((c) => !c.variation && c.viewport === 'desktop');
   const search = [theme.name, theme.description, ...theme.tags, ...styleVariations.map((v) => v.name), ...(offers.fonts ?? [])].join(' ');
   const name = escape(theme.name);
   const count = (n: number, label: string) => `${n} ${label}${n === 1 ? '' : 's'}`;
   const size = `${(archive.size / 1_000_000).toFixed(1)} MB`;
-  const preview = cover ? `<a class="cover" href="${escape(first?.styles[0]?.desktop ?? cover.url)}" aria-label="Preview ${name}">
-    <img src="${escape(cover.url)}" width="${escape(cover.width)}" height="${escape(cover.height)}" alt="${escape(cover.alt)}"
+  const preview = cover ? `<a class="cover" href="${escape(first?.styles[0]?.desktop?.src ?? cover.url)}" aria-label="Preview ${name}">
+    <img srcset="${escape(srcset(cover))}" sizes="${cardSizes(pair, false)}" src="${escape(cover.url)}"
+      data-desktop-sizes="${cardSizes(pair, false)}" data-phone-sizes="${cardSizes(pair, true)}"
+      width="${escape(cover.width)}" height="${escape(cover.height)}" alt="${escape(cover.alt)}"
       ${position < 3 ? '' : 'loading="lazy"'}>
     <span>Preview theme ${arrow}</span>
   </a>` : `<div class="cover">${name}</div>`;
@@ -136,7 +175,7 @@ function gallery(themes: ReturnType<typeof catalogue>): string {
       ${choices ? `<fieldset><legend>Site type</legend>${choices}</fieldset>` : ''}
       <button type="button" class="reset" hidden>Clear filters</button>
     </aside>
-    <ul class="themes${themes.length <= 2 ? ' pair' : ''}">${themes.map(({ theme, release }, i) => themeCard(theme, release, i)).join('\n')}</ul>
+    <ul class="themes${themes.length <= 2 ? ' pair' : ''}">${themes.map(({ theme, release }, i) => themeCard(theme, release, i, themes.length <= 2)).join('\n')}</ul>
     <div id="empty" hidden>
       <h2>No matching themes</h2>
       <p>Try another search or clear your filters.</p>
@@ -157,7 +196,7 @@ function gallery(themes: ReturnType<typeof catalogue>): string {
         <details id="details"><summary>Theme details</summary></details>
       </div>
       <div class="stage" tabindex="0" role="region" aria-label="Website preview">
-        <img id="picture" alt="">
+        <img id="picture" alt="" data-desktop-sizes="${PREVIEW_SIZES.desktop}" data-phone-sizes="${PREVIEW_SIZES.phone}">
         <p role="status"></p>
       </div>
     </div>

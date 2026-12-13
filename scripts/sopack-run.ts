@@ -185,7 +185,8 @@ async function sign(theme: AuthoredPack, key: SigningKey): Promise<string> {
     // Only the lists and the files they list, as checked: nothing else in the folder goes out with the release.
     for (const [folder, list, files] of [['covers', COVERS_INDEX, covers], ['captures', CAPTURES_INDEX, renders]] as const) {
       mkdirSync(join(stage, folder), { recursive: true });
-      for (const f of files) copyFileSync(join(pictures, f.file), join(stage, f.file));
+      // Every width of each picture: its full size and each of its smaller sizes.
+      for (const f of files.flatMap((p) => [p, ...p.sizes])) copyFileSync(join(pictures, f.file), join(stage, f.file));
       copyFileSync(join(pictures, list), join(stage, list));
     }
     const offers = { ...signed, covers, renders };
