@@ -1,35 +1,34 @@
 {
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
-	"name": "Framed picture hero",
-	"description": "A heading on paper over a picture of a document or a place mounted in a linen mat inside a hairline, with a caption under it. For a sample plan, a report page, an office or a view.",
+	"name": "A mounted picture",
+	"description": "A mounted photograph or a page from a document, with a reference and caption. Place the introduction above it or set the two side by side like an open folio. Leave the picture out for an introduction in type alone.",
 	"category": "hero",
 	"tags": [
 		"hero",
-		"banner",
+		"picture",
+		"photograph",
+		"document",
+		"folio",
+		"office",
+		"plan",
+		"report",
 		"screenshot",
-		"product",
-		"app",
-		"software",
-		"dashboard",
-		"preview",
-		"demo",
-		"intro",
-		"landing"
+		"preview"
 	],
-	"icon": "app-window",
+	"icon": "image",
 	"properties": {
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "Your home",
+			"default": "The family file",
 			"group": "Text",
 			"sampleDefault": true
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Planning for the home you want to keep",
+			"default": "A place for the papers your family will need",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -86,7 +85,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Where you live is the first thing most plans protect. We look at what it costs to stay, what might change, and what to do if it does.",
+			"default": "A list of accounts, the names of the people to call and a note of where to find the originals. We put the file together with you.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -128,16 +127,25 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A picture of a document or a place, about 16:10: a sample page of a plan, a report, an office or a view. On a phone a taller part of it shows, around its Image focus.",
+			"description": "Choose a photograph of a place or a page from an example document. Describe the relevant detail in the alternative text. Leave the picture empty to omit the mount.",
 			"group": "Picture"
 		},
 		"frameTitle": {
 			"type": "string",
 			"label": "Picture label",
-			"default": "Retirement planning",
-			"description": "A short label on the mat above the picture when the frame is labelled, such as what the document is. Leave it empty for none.",
+			"default": "The family file",
+			"description": "A short name on the mount. A reference can sit opposite it.",
 			"group": "Picture",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
 		},
 		"caption": {
 			"type": "string",
@@ -145,6 +153,39 @@
 			"default": "",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture"
+		},
+		"reference": {
+			"type": "string",
+			"label": "Reference",
+			"default": "",
+			"maxLength": 64,
+			"description": "An optional page number, edition or date.",
+			"group": "Picture",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "frame",
+						"equals": "window"
+					}
+				}
+			]
+		},
+		"showWhole": {
+			"type": "boolean",
+			"label": "Show the whole picture",
+			"default": false,
+			"description": "Keep the edges of a page or photograph in view. Turn off to crop around its focus point.",
+			"group": "Picture",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "folio"
+					},
+					"value": true
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -155,7 +196,8 @@
 		"secondaryLabel",
 		"frameTitle",
 		"caption",
-		"image"
+		"image",
+		"reference"
 	],
 	"outline": {
 		"root": {
@@ -404,7 +446,7 @@
 		},
 		"figure": {
 			"nodeId": "figure",
-			"label": "Screenshot",
+			"label": "Mounted picture",
 			"styleControls": [
 				"width",
 				"maxWidth"
@@ -443,7 +485,7 @@
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Heading and copy",
+			"label": "Heading and introduction",
 			"part": "content",
 			"variable": "headingShare",
 			"between": [
@@ -480,7 +522,10 @@
 					"label": "Split introduction"
 				},
 				"centered": {
-					"label": "Centered introduction"
+					"label": "Centred introduction"
+				},
+				"folio": {
+					"label": "Open folio"
 				}
 			}
 		},
@@ -497,5 +542,273 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"primaryLabel": {
+			"has": [
+				"primaryLink"
+			]
+		},
+		"secondaryLabel": {
+			"has": [
+				"secondaryLink"
+			]
+		},
+		"frameTitle": {
+			"has": [
+				"image"
+			],
+			"variant": {
+				"frame": [
+					"window"
+				]
+			}
+		},
+		"reference": {
+			"has": [
+				"image"
+			],
+			"variant": {
+				"frame": [
+					"window"
+				]
+			}
+		},
+		"caption": {
+			"has": [
+				"image"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"hero",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"tone-default": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"hero__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"hero__intro"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__title"
+								],
+								"part": "title",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.accent"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h1",
+										"classes": [
+											"hero__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h1"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"hero__copy"
+								],
+								"part": "copy",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"hero__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.lead"
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"hero__figure"
+						],
+						"part": "figure",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"hero__frame"
+								],
+								"part": "frame",
+								"rules": {
+									"tone-default": {
+										"background": {
+											"token": "color.surface-alt"
+										}
+									},
+									"tone-muted": {
+										"background": {
+											"token": "color.background"
+										}
+									}
+								},
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"hero__key"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"hero__frame-title"
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"prop": "frameTitle"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"hero__reference"
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"prop": "reference"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "figcaption",
+								"classes": [
+									"hero__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
