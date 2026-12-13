@@ -419,8 +419,10 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               },
               {
                 question: 'How do I pay, and what if I need to cancel?',
+                linkLabel: 'Compare session fees',
+                link: FEES,
                 answer:
-                  'The fees are on the Coaching page. Please pay in advance and give me 24 hours’ notice to move or cancel a session.'
+                  'Please pay in advance and give me 24 hours’ notice to move or cancel a session.'
               }
             ]
           }),
@@ -1005,11 +1007,15 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               },
               {
                 question: 'What happens if it rains?',
+                linkLabel: 'Find our meeting points',
+                link: WHERE,
                 answer: 'We train outdoors in most weather. If it is not safe or pleasant, we move to the studio or to a video session instead, at the same fee.'
               },
               {
                 question: 'How do I pay, and what if I need to cancel?',
-                answer: 'The fees are on the Coaching page. Please pay in advance and give me 24 hours’ notice to move or cancel a session.'
+                linkLabel: 'Compare session fees',
+                link: FEES,
+                answer: 'Please pay in advance and give me 24 hours’ notice to move or cancel a session.'
               },
               {
                 question: 'Can I pause or stop whenever I want?',

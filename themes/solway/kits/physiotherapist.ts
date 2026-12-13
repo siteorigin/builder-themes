@@ -441,6 +441,8 @@ const FAQ = [
   },
   {
     question: 'What should I wear?',
+    linkLabel: 'First visit checklist',
+    link: { ...pageLink('faqs'), anchor: 'checklist' },
     answer: ['Comfortable clothes you can move in. If you have a sore knee or shoulder, shorts or a vest let us see the area. There is a private space to change.']
   },
   {
@@ -645,10 +647,10 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           heading: 'Coming back',
           items: [
-            { question: 'Can I see the same person?', answer: ['That’s how we usually work. Give reception their name when you call. If they’re away, we’ll talk through whether to wait or see a colleague.'] },
+            { question: 'Can I see the same person?', linkLabel: 'Find a practitioner', link: collectionLink('practitioners'), answer: ['That’s how we usually work. Give reception their name when you call. If they’re away, we’ll talk through whether to wait or see a colleague.'] },
             { question: 'Can we meet by video?', answer: [`Yes, for follow-ups. Your physiotherapist can help you decide whether to come in or review your plan over a call. A video appointment is ${ONLINE.duration} and costs ${ONLINE.price}.`] },
             { question: 'What do I need for the call?', answer: ['We’ll send you a link with your appointment details. You’ll need a device with a camera and microphone, somewhere private and your notes from the last visit.'] },
-            { question: 'How do I move a visit?', answer: [`Call ${PHONE} at least 24 hours ahead if you can. Later changes may be charged in full. If you’re unwell on the day, call and we’ll talk it through.`] },
+            { question: 'How do I move a visit?', linkLabel: 'Call reception', link: PHONE_LINK, answer: [`Call ${PHONE} at least 24 hours ahead if you can. Later changes may be charged in full. If you’re unwell on the day, call and we’ll talk it through.`] },
             { question: 'Can I have a receipt?', answer: ['Yes. We give you a receipt after each appointment. If you plan to make a claim, check your insurer’s requirements before booking.'] }
           ],
           actionLabel: 'Fees and cancellation terms',

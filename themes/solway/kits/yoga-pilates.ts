@@ -570,10 +570,10 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           heading: 'Paying for classes',
           items: [
-            { question: 'Can I try one class?', answer: [`Yes. Your first Beginner class is ${PASS_LIST[0].price}, including Reformer foundations. Ask us for a trial place and pay at the studio.`] },
+            { question: 'Can I try one class?', linkLabel: 'Ask for a trial place', link: ENQUIRY, answer: [`Yes. Your first Beginner class is ${PASS_LIST[0].price}, including Reformer foundations. Ask us for a trial place and pay at the studio.`] },
             { question: 'How far does a pass go?', answer: ['A pass has ten credits. A mat class uses one and a reformer class uses two. For example, six mat classes and two reformer classes use all ten credits. Use them within three months.'] },
             { question: 'Can I bring a friend on my pass?', answer: ['Ask us first so we can check for two places. We’ll confirm both names and how many credits the visit will use.'] },
-            { question: 'How do I pause my membership?', answer: ['Contact the desk with the dates you have in mind. We’ll confirm when your classes will resume. To stop a monthly membership, give us a month’s notice.'] }
+            { question: 'How do I pause my membership?', linkLabel: 'Email the studio', link: EMAIL_LINK, answer: ['Contact the desk with the dates you have in mind. We’ll confirm when your classes will resume. To stop a monthly membership, give us a month’s notice.'] }
           ],
           actionLabel: 'Work out your mix of classes',
           actionLink: pageLink('pricing')

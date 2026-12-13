@@ -279,11 +279,15 @@ export const SALON_KIT: SiteKit = siteKit(
             {
               id: 'faq-1',
               question: 'How do I know what my appointment will cost?',
+              linkLabel: 'Return to the price list',
+              link: menuLink,
               answer: paragraphs('The menu shows our standard fees. Where it says “from”, your stylist agrees the exact price with you at the consultation, before they start. If it would be more than you planned, you can change what you have asked for.')
             },
             {
               id: 'faq-2',
               question: 'What if I need to change or cancel?',
+              linkLabel: 'Call the salon',
+              link: telLink,
               answer: paragraphs('Let us know at least 24 hours before your appointment, by phone or email, and we will move it or cancel it. A late change may be charged, which we explain when we confirm your time.')
             },
             {
@@ -294,6 +298,8 @@ export const SALON_KIT: SiteKit = siteKit(
             {
               id: 'faq-4',
               question: 'Can I bring a picture of what I want?',
+              linkLabel: 'Look through the gallery',
+              link: pageLink('gallery'),
               answer: paragraphs('Please do. A photograph helps us talk about length, shape and colour. We will tell you honestly what will suit your hair and what it would take.')
             },
             {

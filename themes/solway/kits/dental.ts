@@ -525,7 +525,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           items: rows('faq', [
             { question: 'Are you taking on new patients?', answer: ['Tell reception who the appointment is for and which days work for you. We’ll check the diary and call or write back with options.'] },
             { question: 'What should I bring?', answer: ['Your contact details and a list of your medicines. Bring any recent letters or X-rays you have. You’ll find a checklist on the new patient page.'] },
-            { question: 'How much is a first visit?', answer: [`A first examination costs ${FEE.newPatient} for an adult or ${FEE.child} for a child under 18. You’ll get an estimate in writing before any treatment.`] },
+            { question: 'How much is a first visit?', linkLabel: 'See fees', link: pageLink('fees'), answer: [`A first examination costs ${FEE.newPatient} for an adult or ${FEE.child} for a child under 18. You’ll get an estimate in writing before any treatment.`] },
             { question: 'I’m nervous. Can we take it slowly?', answer: ['Yes. We can start with a conversation and a look around. Agree a signal with your dentist and use it whenever you need a break.'] }
           ]),
           structuredData: true
@@ -695,9 +695,9 @@ export const DENTAL_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           heading: 'Arranging a time',
           items: rows('appointments', [
-            { question: 'Can I ask for the same dentist?', answer: ['Of course. Give us their name and the days you’re free. If the two don’t match, we’ll talk through the alternatives.'] },
+            { question: 'Can I ask for the same dentist?', linkLabel: 'See who’s in each day', link: collectionLink('team'), answer: ['Of course. Give us their name and the days you’re free. If the two don’t match, we’ll talk through the alternatives.'] },
             { question: 'Is the hygienist included in a check-up?', answer: [`No. A visit with Chloe is a separate 30-minute appointment and costs ${FEE.hygiene}.`] },
-            { question: 'What if I need to move or cancel?', answer: ['Call or email reception as soon as you know. Please include the date and time so we can offer the space to someone else.'] },
+            { question: 'What if I need to move or cancel?', linkLabel: 'Call reception', link: PHONE_LINK, answer: ['Call or email reception as soon as you know. Please include the date and time so we can offer the space to someone else.'] },
             { question: 'Are there steps inside?', answer: ['The ramp leads to the front door. Reception, the waiting area and all the treatment rooms are on the ground floor.'] }
           ]),
           actionLabel: 'Check fees and visit lengths',
