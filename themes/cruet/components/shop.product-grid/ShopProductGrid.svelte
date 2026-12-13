@@ -7,6 +7,7 @@
 	 * filters block. While the store is read, or when nothing is found or it cannot be reached, it says so, with a button
 	 * to try again. Its options (tone, and columns or ruled rows) are modifier classes.
 	 */
+	import { tick } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import ShopCard from '../runtime/ShopCard.svelte';
 	import ShopNote from '../runtime/ShopNote.svelte';
@@ -46,12 +47,26 @@
 	} = $props();
 
 	const text = visitorText();
+	let shelf;
 	// The section's anchor names its view in the page's address, so two grids of one collection keep their own.
 	const grid = productGrid(() => ({ source, collection, products, pageSize, sort, address: so_id }));
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), or at its level without one. */
 	const cardLevel = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	// Samples belong in the editor. A disconnected section on the site needs a message or no space at all.
 	const available = $derived(shopOn && grid.status !== 'idle');
+
+	// Move a keyboard reader to the first new item, unless they have moved on during the request.
+	async function more(event) {
+		if (grid.more === 'loading' || grid.status !== 'ready') return;
+		const button = event.currentTarget;
+		const start = grid.products.length;
+		const focused = button.matches(':focus');
+		await grid.showMore();
+		await tick();
+		if (focused && (button.matches(':focus') || (!button.isConnected && document.activeElement === document.body))) {
+			shelf?.children[start]?.querySelector('a')?.focus();
+		}
+	}
 </script>
 
 {#if available || has(unavailableMessage)}
@@ -78,7 +93,7 @@
 					retryLabel={has(retryLabel) ? retryLabel : ''}
 				/>
 				{#if grid.products.length}
-					<ul class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+					<ul bind:this={shelf} class={['product-grid__grid', so_o?.grid]} aria-busy={grid.status === 'loading' || grid.more === 'loading'}>
 						{#each grid.products as product (product.id)}
 							<li>
 								<ShopCard
@@ -102,8 +117,14 @@
 					</ul>
 				{/if}
 				{#if grid.hasMore}
-					<button type="button" class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]} disabled={grid.more === 'loading' || grid.status !== 'ready'} onclick={grid.showMore}>
-						{has(moreLabel) ? moreLabel : text().browseMore}
+					<button
+						type="button"
+						class={['so-btn', 'so-btn--secondary', 'product-grid__more', so_o?.more]}
+						aria-disabled={grid.more === 'loading' || grid.status !== 'ready'}
+						onclick={more}
+					>
+						{#if grid.more === 'error'}{has(retryLabel) ? retryLabel : text().browseRetry}
+						{:else}{has(moreLabel) ? moreLabel : text().browseMore}{/if}
 					</button>
 					<p class="product-grid__status" role="status">
 						{#if grid.more === 'loading'}{has(loadingMessage) ? loadingMessage : text().browseLoading}
@@ -335,6 +356,14 @@
 	.product-grid__more {
 		align-self: center;
 		margin-block-start: var(--so-space-md);
+	}
+	.product-grid__more:where([aria-disabled='true']) {
+		cursor: progress;
+	}
+	@media (scripting: none), print {
+		.product-grid__more {
+			display: none;
+		}
 	}
 	.product-grid__status {
 		margin: 0;

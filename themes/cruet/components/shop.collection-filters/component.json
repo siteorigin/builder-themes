@@ -2,7 +2,7 @@
 	"componentId": "shop.collection-filters",
 	"contractVersion": 1,
 	"name": "Collection filters",
-	"description": "Sorting and Shopify’s own filters, with their counts, for the Product grid section it is in.",
+	"description": "Give a collection its own sorting and filters. Leave them in view or fold them into a single ruled line.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -25,6 +25,21 @@
 			"type": "boolean",
 			"label": "Show filters",
 			"default": true
+		},
+		"foldLabel": {
+			"type": "string",
+			"label": "Folded label",
+			"default": "Sort and filter",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "fold"
+					}
+				}
+			]
 		}
 	},
 	"parts": {
@@ -38,6 +53,16 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline"
+			]
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Folded label",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"paddingBlock",
+				"minHeight"
 			]
 		},
 		"filters": {
@@ -91,6 +116,36 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "strip",
+			"options": {
+				"strip": {
+					"label": "Ruled strip"
+				},
+				"fold": {
+					"label": "Fold away"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"foldLabel": {
+			"variant": {
+				"layout": [
+					"fold"
+				]
+			},
+			"parts": [
+				[
+					"root",
+					"summary"
+				]
 			]
 		}
 	}

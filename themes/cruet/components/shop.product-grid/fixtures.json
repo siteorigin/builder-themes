@@ -17,7 +17,8 @@
 	},
 	"with-filters": {
 		"props": {
-			"lead": "A sentence or two on what this collection holds."
+			"lead": "Choose a loaf or something sweet to collect on Saturday.",
+			"pageSize": 4
 		},
 		"slots": {
 			"filters": [
@@ -319,6 +320,90 @@
 			"sort": "newest",
 			"heading": "From the counter",
 			"pageSize": 6
+		}
+	},
+	"fold-away": {
+		"props": {
+			"heading": "Weekend baking",
+			"pageSize": 4
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "rows"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"foldLabel": "Sort and filter the Saturday shelf"
+					},
+					"variants": {
+						"layout": "fold"
+					}
+				}
+			]
+		}
+	},
+	"sort-only": {
+		"props": {
+			"heading": "Weekend baking",
+			"pageSize": 4
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showFilters": false
+					}
+				}
+			]
+		}
+	},
+	"no-sort": {
+		"props": {
+			"heading": "Weekend baking",
+			"pageSize": 4
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "rows"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showSort": false
+					}
+				}
+			]
+		}
+	},
+	"neither": {
+		"props": {
+			"heading": "Weekend baking",
+			"pageSize": 4
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		},
+		"slots": {
+			"filters": [
+				{
+					"component": "shop.collection-filters",
+					"props": {
+						"showFilters": false,
+						"showSort": false
+					}
+				}
+			]
 		}
 	}
 }
