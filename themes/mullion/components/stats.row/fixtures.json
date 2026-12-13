@@ -37,7 +37,7 @@
 					"context": "Questions and small fixes included"
 				}
 			],
-			"note": "Terms for a single project; larger commissions are quoted individually."
+			"note": "These timings are for one project. We agree a schedule for larger commissions before work begins."
 		}
 	},
 	"three-across": {
@@ -475,7 +475,7 @@
 					"context": "Questions and small fixes included"
 				}
 			],
-			"note": "Terms for a single project; larger commissions are quoted individually."
+			"note": "These timings are for one project. We agree a schedule for larger commissions before work begins."
 		},
 		"overrides": {
 			"grid": {
@@ -492,6 +492,194 @@
 			"context": {
 				"base": {
 					"maxWidth": "10em"
+				}
+			}
+		}
+	},
+	"sitting-times": {
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Studio sessions",
+			"heading": "What to set aside",
+			"note": "Allow extra time for changing and for breaks between pictures.",
+			"items": [
+				{
+					"id": "brief",
+					"value": "20",
+					"unit": "min",
+					"label": "A call before the sitting",
+					"context": "Bring the names of everyone who will be in the picture."
+				},
+				{
+					"id": "session",
+					"value": "1–2",
+					"unit": "hours",
+					"label": "Your sitting",
+					"context": "We start by the window and move outside if the light holds."
+				},
+				{
+					"id": "proof",
+					"value": "5",
+					"unit": "days",
+					"label": "Until the proofs arrive",
+					"context": "Choose the frames you would like printed."
+				}
+			]
+		}
+	},
+	"print-sizes": {
+		"variants": {
+			"layout": "three-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "A pair of prints",
+			"eyebrow": "Tide",
+			"note": "",
+			"items": [
+				{
+					"id": "print",
+					"value": "300 × 420",
+					"unit": "mm",
+					"label": "Paper size"
+				},
+				{
+					"id": "weight",
+					"value": "310",
+					"unit": "g/m²",
+					"label": "Cotton paper"
+				},
+				{
+					"id": "width",
+					"value": "1,080",
+					"unit": "mm",
+					"label": "Wall width for two framed prints",
+					"context": "Includes a hand’s width between the frames."
+				}
+			]
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:size": 1.25
+				}
+			}
+		}
+	},
+	"rtl-rows": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الشروط",
+			"heading": "ما يمكنك توقعه",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "أسبوعان",
+					"label": "من الزيارة الأولى إلى عرض مكتوب",
+					"context": "لمشروع واحد"
+				},
+				{
+					"id": "item-2",
+					"value": "50",
+					"unit": "%",
+					"label": "دفعة مقدمة لحجز موعد البدء",
+					"context": "تُرد إذا لم نتمكن من البدء"
+				},
+				{
+					"id": "item-3",
+					"value": "5",
+					"unit": "أيام",
+					"label": "للرد على الاستفسار",
+					"context": "أيام عمل"
+				},
+				{
+					"id": "item-4",
+					"value": "12",
+					"unit": "شهرًا",
+					"label": "رعاية بعد التسليم",
+					"context": "الأسئلة والإصلاحات الصغيرة مشمولة"
+				}
+			],
+			"note": "شروط لمشروع واحد؛ المشاريع الأكبر يُتفق عليها كتابيًا."
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"partly-cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"note": "",
+			"items": [
+				{
+					"id": "cleared",
+					"value": "",
+					"label": "",
+					"unit": "days"
+				},
+				{
+					"id": "label",
+					"value": "44 × 31",
+					"unit": "cm",
+					"label": ""
+				}
+			]
+		}
+	},
+	"all-cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"narrow-column": {
+		"variants": {
+			"layout": "three-columns",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "A pair of prints",
+			"eyebrow": "Tide",
+			"note": "",
+			"items": [
+				{
+					"id": "print",
+					"value": "300 × 420",
+					"unit": "mm",
+					"label": "Paper size"
+				},
+				{
+					"id": "weight",
+					"value": "310",
+					"unit": "g/m²",
+					"label": "Cotton paper"
+				},
+				{
+					"id": "width",
+					"value": "1,080",
+					"unit": "mm",
+					"label": "Wall width for two framed prints",
+					"context": "Includes a hand’s width between the frames."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"figure": {
+				"base": {
+					"var:size": 1.65
 				}
 			}
 		}
