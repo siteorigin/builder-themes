@@ -265,8 +265,8 @@ text, sized in em so it stays a step above whatever text it sits in.
   they take a grid span only when one lies within 5% of it. Section copy and card text take a
   grid span, and the span is checked against the role's range. Two worked estimates: Broadsheet
   sets Newsreader (about 0.40 em) at 20 px, so 76 characters is about 32 em, 640 px; Foundation's
-  `30em` body cap holds about 61 Inter characters on the median line, too short for prose (the
-  shortest prose measure among the sites benchmarked in #102 is 62).
+  `30em` cap on `content.text` holds about 61 Inter characters on the median line, below the
+  prose range of 65 to 90 (the shortest prose measure among the sites #102 benchmarked is 62).
 - **Wrap [Theme].** The theme's stylesheet balances headings, sets paragraphs `text-wrap: pretty`
   and lets long words break (`overflow-wrap: anywhere`). Keep it.
 - **Numbers [Component].** Prices, statistics, times and counts that sit in a column or are
@@ -573,8 +573,8 @@ columns uses container queries instead, at below 480 px, 480 to 720 px and above
   or lets a grid squash, is capped at 6.
 - At 360 px: no horizontal overflow with any content, buttons span the width when their labels
   are long, touch targets clear 44 px, the strong move survives in some form.
-- At 1280 px: no paragraph's median full line outside its role's limits (§7) and no line past
-  100 characters, no control stretched to a width it does not need, the composition uses the width
+- At 1280 px: the median full line of every paragraph of three lines or more inside its role's
+  limits (§7), no line past 100 characters, no control stretched to a width it does not need, the composition uses the width
   rather than centring a phone layout in it.
 
 ### Family notes
@@ -760,11 +760,12 @@ or a height change from a screenshot.
   component's styles is a finding (§6.21).
 - **Measure.** Read each paragraph's lines in `measurements.json` (`paragraphs`: every
   paragraph of three lines or more, with its role, `lineChars`, `medianFullLine`, `longestLine`
-  and width) rather than counting by eye, and judge the median full line by its role. At
+  and width) rather than counting by eye, and judge its median full line by its role. At
   1280 px prose fails below 60 or above 95 characters (51 of the 59 prose sites #102 measured
   pass), a lead below 40 or above 80, section copy below 35 or above 70, card text below 20 or
-  above 55; any line over 100 fails, whatever the role. At 390 px any role fails below 30 or
-  above 55. Paragraphs of one or two lines are not recorded: read their lines on screen.
+  above 55. At 390 px any role fails below 30 or above 55. At 1280 px any line over 100 fails,
+  whatever the role and however short the paragraph: `longestLine` for those recorded, the
+  screen for paragraphs of one or two lines, which have no median and are not recorded.
 - **Radius nesting.** For every element inside a rounded container, inner ≤ outer − padding.
 - **Shadow audit.** Every shadow is a shadow token, or a literal with two or more layers whose
   offsets all point down.
