@@ -1,0 +1,504 @@
+{
+	"componentId": "portfolio.index",
+	"contractVersion": 1,
+	"name": "Project index",
+	"description": "A numbered list of projects. Hover, focus or press a number to see the work beside the list. On a phone, in the editor and in print each row keeps its own picture. Or set a compact register in type alone.",
+	"category": "content",
+	"icon": "list",
+	"tags": [
+		"projects",
+		"index",
+		"portfolio",
+		"work",
+		"archive",
+		"credits",
+		"list",
+		"case studies",
+		"preview"
+	],
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text",
+			"maxLength": 96
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Selected projects",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"group": "Text",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Projects",
+			"itemLabel": "Project",
+			"titleField": "title",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Project",
+					"default": "New project",
+					"sampleDefault": true
+				},
+				"discipline": {
+					"type": "string",
+					"label": "What you made",
+					"default": "",
+					"multiline": true
+				},
+				"date": {
+					"type": "string",
+					"label": "Year or season",
+					"default": "",
+					"maxLength": 48
+				},
+				"image": {
+					"type": "image",
+					"label": "Artwork",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"link": {
+					"type": "link",
+					"label": "Project link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"min": 0,
+			"max": 24,
+			"default": [
+				{
+					"id": "kettle",
+					"title": "Kettle",
+					"discipline": "Identity and bags",
+					"date": "2026",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "marrow",
+					"title": "Marrow",
+					"discipline": "Lettering",
+					"date": "2025",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "lowtide",
+					"title": "Low Tide",
+					"discipline": "Signage and wayfinding",
+					"date": "2025",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "orchard",
+					"title": "Orchard",
+					"discipline": "Identity and packaging",
+					"date": "2024",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"sampleDefault": true,
+			"description": "Give a project a title and a link to open it from the list. A project can also stand on its own."
+		},
+		"initialItem": {
+			"type": "number",
+			"label": "Open on artwork",
+			"default": 1,
+			"min": 1,
+			"max": 24,
+			"step": 1,
+			"description": "The first picture is 1. Projects without pictures are skipped. A shorter selection opens on its last picture.",
+			"group": "Preview",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "preview"
+					}
+				}
+			]
+		},
+		"previewLabel": {
+			"type": "string",
+			"label": "Preview button name",
+			"default": "Preview",
+			"description": "Spoken before the number and project title.",
+			"group": "Preview",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "preview"
+					}
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.title",
+		"items.discipline",
+		"items.date",
+		"items.image"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Content",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap",
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"work": {
+			"nodeId": "work",
+			"label": "Columns",
+			"variables": {
+				"share": {
+					"css": "--folio-share",
+					"kind": "number",
+					"label": "Preview width",
+					"description": "Columns out of twelve for the large preview beside the list.",
+					"min": 4,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow"
+						},
+						{
+							"value": 5,
+							"label": "Default"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				},
+				"size": {
+					"css": "--folio-thumb",
+					"kind": "number",
+					"label": "Thumbnail width",
+					"description": "Width in rem for pictures in the rows. On phones each picture fills the width.",
+					"min": 4,
+					"max": 10,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Small"
+						},
+						{
+							"value": 7,
+							"label": "Medium"
+						},
+						{
+							"value": 10,
+							"label": "Large"
+						}
+					]
+				}
+			}
+		},
+		"index": {
+			"nodeId": "index",
+			"label": "Index",
+			"styleControls": [
+				"border",
+				"paddingInline"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Row",
+			"styleControls": [
+				"paddingInline",
+				"paddingBlock",
+				"border",
+				"minHeight"
+			],
+			"list": "items"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Project title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"discipline": {
+			"nodeId": "discipline",
+			"label": "Work",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Year or season",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Artwork",
+			"styleControls": [
+				"objectPosition",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"print": {
+			"nodeId": "print",
+			"label": "Preview",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Preview caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"gap"
+			]
+		}
+	},
+	"clippedPictures": [
+		"picture"
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "preview",
+			"options": {
+				"preview": {
+					"label": "Large preview"
+				},
+				"strip": {
+					"label": "Pictures in rows"
+				},
+				"type": {
+					"label": "Type only"
+				}
+			}
+		},
+		"side": {
+			"label": "Preview position",
+			"prop": "variant_side",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "Before the list"
+				},
+				"end": {
+					"label": "After the list"
+				}
+			}
+		},
+		"shape": {
+			"label": "Picture shape",
+			"prop": "variant_shape",
+			"default": "square",
+			"options": {
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait (4:5)"
+				},
+				"landscape": {
+					"label": "Landscape (3:2)"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"brand": {
+					"label": "Solid field"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A filmography by title, format and year.",
+			"props": {
+				"heading": "Short films",
+				"items": [
+					{
+						"id": "kiln",
+						"title": "Kiln Season",
+						"discipline": "Documentary",
+						"date": "2025"
+					},
+					{
+						"id": "night",
+						"title": "Night Shift",
+						"discipline": "Short fiction",
+						"date": "2024"
+					}
+				]
+			},
+			"variants": {
+				"layout": "type"
+			}
+		}
+	]
+}
