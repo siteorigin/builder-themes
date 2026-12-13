@@ -381,5 +381,565 @@
 				}
 			}
 		}
+	},
+	"default-tone": {
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"odd": {
+		"props": {
+			"items": [
+				{
+					"id": "quote-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "quote-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"two-plain": {
+		"props": {
+			"items": [
+				{
+					"id": "quote-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"four-plain": {
+		"props": {
+			"items": [
+				{
+					"id": "quote-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-4",
+					"quote": "Sample quote: moving over from a spreadsheet took an afternoon, not a week.",
+					"name": "Sample customer",
+					"role": "Founder, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-5",
+					"quote": "Sample quote: guests can comment on a task without seeing the rest of the workspace.",
+					"name": "Sample customer",
+					"role": "Account manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"two-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "quote-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "quote-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		}
+	},
+	"last-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "quote-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		}
+	},
+	"sources": {
+		"props": {
+			"items": [
+				{
+					"id": "quote-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Sample interview, May 2026",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/interviews/0"
+					}
+				},
+				{
+					"id": "quote-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "",
+					"role": "",
+					"source": "Sample interview, May 2026",
+					"portrait": {
+						"assetId": "@media:trailnote-garlic",
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/interviews/1"
+					}
+				},
+				{
+					"id": "quote-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Read the transcript of the full discussion about the team’s first four weeks on Taskline",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/interviews/2"
+					}
+				},
+				{
+					"id": "quote-4",
+					"quote": "Sample quote: moving over from a spreadsheet took an afternoon, not a week.",
+					"name": "Sample customer",
+					"role": "Founder, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"sources-rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "ماذا يقول العملاء",
+			"lead": "اقتباسات تجريبية: استبدلها بكلمات عملائك.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "اقتباس تجريبي: توقفنا عن السؤال عمن يملك ماذا في الاجتماع الأسبوعي.",
+					"name": "عميل تجريبي",
+					"role": "مدير العمليات، اسم الشركة",
+					"source": "اقرأ المقابلة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/ar/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"quote": "اقتباس تجريبي: خطوات المراجعة قللت المفاجآت.",
+					"name": "عميل تجريبي",
+					"role": "قائد التصميم",
+					"source": "اقرأ المقابلة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/ar/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"quote": "اقتباس تجريبي: الجدول الزمني جعل التأخيرات واضحة.",
+					"name": "عميل تجريبي",
+					"role": "مدير مشروع",
+					"source": "اقرأ المقابلة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/ar/2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"twelve": {
+		"props": {
+			"items": [
+				{
+					"id": "quote-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "quote-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-4",
+					"quote": "Sample quote: moving over from a spreadsheet took an afternoon, not a week.",
+					"name": "Sample customer",
+					"role": "Founder, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "quote-5",
+					"quote": "Sample quote: guests can comment on a task without seeing the rest of the workspace.",
+					"name": "Sample customer",
+					"role": "Account manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-6",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-7",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "quote-8",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-9",
+					"quote": "Sample quote: moving over from a spreadsheet took an afternoon, not a week.",
+					"name": "Sample customer",
+					"role": "Founder, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-10",
+					"quote": "Sample quote: guests can comment on a task without seeing the rest of the workspace.",
+					"name": "Sample customer",
+					"role": "Account manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "quote-11",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "Sample customer",
+					"role": "Operations lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-12",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"missing-quote": {
+		"props": {
+			"items": [
+				{
+					"id": "quote-2",
+					"quote": "Sample quote: review steps meant fewer surprises on the day work shipped.",
+					"name": "Sample customer",
+					"role": "Design lead, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "quote-1",
+					"quote": "",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "quote-3",
+					"quote": "Sample quote: the timeline made it easy to see what a delay would push back.",
+					"name": "Sample customer",
+					"role": "Project manager, Company name",
+					"source": "Source and date of the quote",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"no-credit": {
+		"props": {
+			"items": [
+				{
+					"id": "quote-1",
+					"quote": "Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/interviews/0"
+					}
+				}
+			]
+		}
 	}
 }
