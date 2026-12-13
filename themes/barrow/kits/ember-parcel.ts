@@ -261,7 +261,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { icon: 'package', title: 'Bag', description: 'With the roast date printed on it.' }
           ],
           actionLabel: ''
-        }),
+        }, { variant: { marker: 'icons' } }),
         b.place('team.grid', {
           eyebrow: '',
           heading: 'At the tasting table',

@@ -184,7 +184,15 @@ export const BARROW_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'landing', name: 'Landing page', description: 'A focused page for one product or offer: an opening, the steps, the products, questions and one call to action. No shared menu.', category: 'landing', tags: ['landing', 'campaign', 'offer', 'launch'], showHeader: false }, (b) => [
     b.place('hero.split', { primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '', image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 11%' } } } }),
-    b.place('content.steps'),
+    b.place('content.steps', {
+      heading: 'Check the fit', lead: 'Use a similar shirt you like. Button it, lay it flat and tick off each measurement.',
+      steps: [
+        { title: 'Chest', description: 'Take the tape across the front, just below the sleeves.' },
+        { title: 'Length', description: 'Measure down the back from the collar seam to the hem.' },
+        { title: 'Sleeve', description: 'Measure from the shoulder seam to the end of the cuff.' }
+      ],
+      actionLabel: 'See the size chart', actionLink: pageLink('size-and-care')
+    }, { variant: { marker: 'checklist' } }),
     b.place('shop.product-grid', { heading: 'The products', pageSize: 4 }, { anchor: 'products' }),
     b.place('faq.list', { initial: 'first' }, { variant: { tone: 'muted', spacing: 'compact' } }),
     b.place('cta.banner', { eyebrow: '', heading: 'Take another look', lead: '', primaryLabel: 'Back to the products', primaryLink: { type: 'anchor', target: 'products' } }, { variant: { tone: 'inverse', layout: 'line', width: 'full' } })

@@ -95,7 +95,8 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'steps-routine',
     componentId: 'content.steps',
     keywords: ['routine', 'steps', 'how to', 'guide', 'preparation', 'brew', 'use', 'care'],
-    description: 'Steps for using a product, in order',
+    description: 'An ordered routine with an icon for each product',
+    variants: { marker: 'icons' },
     props: { eyebrow: 'How to use', heading: 'Three steps', lead: '', steps: [{ icon: 'droplet', title: 'Cleanse', description: 'Massage onto damp skin and rinse.' }, { icon: 'sparkles', title: 'Treat', description: 'Press a few drops into clean skin.' }, { icon: 'sun', title: 'Moisturise', description: 'Finish with a layer of cream.' }], actionLabel: '', actionLink: { type: 'none', target: '' } }
   },
   {
