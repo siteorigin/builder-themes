@@ -93,6 +93,12 @@
 			"maxLength": 200,
 			"multiline": true
 		},
+		"openImage": {
+			"type": "boolean",
+			"default": true,
+			"label": "Open the original at full size",
+			"description": "The whole picture opens in the image viewer without its guide. The details stay on the page."
+		},
 		"details": {
 			"type": "list",
 			"label": "Details",

@@ -6,6 +6,7 @@
 	 * Printing and pages without scripts lay out all the notes together.
 	 */
 	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
+	import SoAction from '../runtime/Action.svelte';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -16,6 +17,7 @@
 		lead = '',
 		image,
 		caption = '',
+		openImage = true,
 		details,
 		guide = true,
 		selector = 'numbers',
@@ -90,26 +92,30 @@
 		{#if picture || notes.length || so_editing}
 			<div class={['study__pair', so_o?.pair]}>
 				{#if picture || so_editing}
-					<figure class={['study__plate', so_o?.plate]} style:--picture-shape={ratio || undefined}>
-						<div class="study__mount">
-							<div class="study__art" dir="ltr">
-								<SoImage {image} {sizes} eager={so_eager} class={['study__original', so_o?.original]} />
-								{#if marker}
-									<span
-										class="study__guide"
-										aria-hidden="true"
-										style:--from-start={marker.x}
-										style:--from-top={marker.y}
-										style:--extent={marker.width}
-										style:--depth={marker.height}
-									></span>
+					<div class={['study__plate', so_o?.plate]} style:--picture-shape={ratio || undefined}>
+						<SoAction mode={openImage ? 'image' : 'none'} {image} group={[uid, 'plate']}>
+							<figure class="study__figure">
+								<div class="study__mount">
+									<div class="study__art" dir="ltr">
+										<SoImage {image} {sizes} eager={so_eager} class={['study__original', so_o?.original]} />
+										{#if marker}
+											<span
+												class="study__guide"
+												aria-hidden="true"
+												style:--from-start={marker.x}
+												style:--from-top={marker.y}
+												style:--extent={marker.width}
+												style:--depth={marker.height}
+											></span>
+										{/if}
+									</div>
+								</div>
+								{#if has(caption)}
+									<figcaption class={['study__caption', so_o?.caption]} data-so-text={so_text?.('caption')}>{caption}</figcaption>
 								{/if}
-							</div>
-						</div>
-						{#if has(caption)}
-							<figcaption class={['study__caption', so_o?.caption]} data-so-text={so_text?.('caption')}>{caption}</figcaption>
-						{/if}
-					</figure>
+							</figure>
+						</SoAction>
+					</div>
 				{/if}
 				{#if notes.length}
 					<div class={['study__rail', so_o?.rail]} style:--detail-shape={shape}>
@@ -259,6 +265,27 @@
 		--study-limit: calc(80svh * var(--picture-shape, 2));
 		max-width: max(18rem, var(--study-limit));
 		margin: 0 auto;
+	}
+	.study__figure {
+		margin: 0;
+	}
+	/* The mark sits below the plate, clear of any part of the picture a
+	   note might enlarge, even when there is no caption. */
+	:where(.study__plate) > :global(.so-action--image)::after {
+		inset-block: auto 0.2em;
+		inset-inline-end: 0;
+		width: 0.875rem;
+		height: 0.875rem;
+		border-radius: 0;
+		background: linear-gradient(currentColor, currentColor);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+		opacity: 0.78;
+	}
+	:where(.study__plate > :global(.so-action--image)) .study__caption {
+		padding-inline-end: var(--so-space-lg);
+	}
+	:where(.study__plate > :global(.so-action--image)) .study__figure:where(:not(:has(.study__caption))) {
+		padding-block-end: var(--so-space-lg);
 	}
 	.study__mount {
 		max-width: var(--study-limit);
@@ -417,6 +444,12 @@
 		display: none;
 	}
 	@media print {
+		:where(.study__plate) > :global(.so-action--image)::after {
+			display: none;
+		}
+		:where(.study__plate > :global(.so-action--image)) .study__figure:where(:not(:has(.study__caption))) {
+			padding-block-end: 0;
+		}
 		.study__guide {
 			display: none;
 		}
