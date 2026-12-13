@@ -498,6 +498,14 @@
 	/* A linked name closes on an arrow in the action colour, as the principals' names do, so a phone visitor sees it
 	   leads to the person's page; focus rings the whole entry, which the link covers. */
 	:where(.dir__name) :global(.dir__link) {
+		--dir-inset: max(0px, (2.75rem - 1lh) / 2);
+		display: inline-block;
+		vertical-align: top;
+		min-width: 2.75rem;
+		max-width: 100%;
+		min-height: 2.75rem;
+		margin-block: calc(-1 * var(--dir-inset));
+		padding-block: var(--dir-inset);
 		color: inherit;
 		text-decoration: none;
 		text-decoration-thickness: 1px;

@@ -274,7 +274,7 @@ const otherQuestions = (b: ContentBuilder) => {
     phone: { layout: 'stack', gap: tok('space.2xs') }
   } }, [
     b.text('other-question', 'p', { $item: 'field.question' }, { name: 'Question', when: { $item: 'field.question' }, styles: { textStyle: tok('text.h1') } }),
-    linkedText(b, 'other-name', 'h3', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Service', styles: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'min-height: 44px; display: flex; align-items: center' } })
+    linkedText(b, 'other-name', 'h3', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Service', styles: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'min-height: 2.75rem; display: flex; align-items: center' } })
   ]);
   const loop = b.repeat('others', 'items', [row], { name: 'Other services' });
   Object.assign(b.nodes[loop], { list: { $query: { collectionId: '$current', sort: [{ field: 'publishedAt', direction: 'asc' }], excludeCurrent: true } } });
@@ -365,7 +365,7 @@ const SERVICES_CLOSE: Record<Ask, [heading: string, lead: string]> = {
 
 /** The parts of a service a list of them shows under what leads it: its name, its sentence and who does it. */
 const serviceWords = (b: ContentBuilder) => ({
-  title: () => linkedText(b, 'entry-title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'min-height: 44px; display: flex; align-items: center' } }),
+  title: () => linkedText(b, 'entry-title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'min-height: 2.75rem; display: flex; align-items: center' } }),
   excerpt: b.text('entry-excerpt', 'p', { $item: 'excerpt' }, { name: 'In a sentence', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: '34em' } }),
   people: b.text('entry-people', 'p', { $item: 'field.advisedBy' }, { name: 'Who does this work', when: { $item: 'field.advisedBy' }, styles: { textStyle: tok('text.small') } })
 });
@@ -413,8 +413,8 @@ export const TENURE_SERVICE_MEETING = collectionLayout(
       ]),
       // What belongs to this service and the next, on a line that runs from the one to the other.
       b.el('entry-join', 'div', { name: 'Where it meets the next', when: { $item: 'field.meets' }, styles: {
-        base: { marginBlockStart: tok('space.xl'), marginBlockEnd: tok('space.lg'), customCss: 'margin-inline-start: 25%; padding-block: var(--so-space-lg); padding-inline-start: var(--so-space-lg); border-style: solid; border-width: 0 0 0 2px; border-color: var(--so-color-brand)' },
-        phone: { marginBlockStart: tok('space.md'), marginBlockEnd: tok('space.md'), customCss: 'margin-inline-start: var(--so-space-md); padding-block: var(--so-space-md); padding-inline-start: var(--so-space-md); border-style: solid; border-width: 0 0 0 2px; border-color: var(--so-color-brand)' }
+        base: { marginBlockStart: tok('space.xl'), marginBlockEnd: tok('space.lg'), customCss: 'margin-inline-start: 25%; padding-block: var(--so-space-lg); padding-inline-start: var(--so-space-lg); border-inline-start: 2px solid var(--so-color-brand)' },
+        phone: { marginBlockStart: tok('space.md'), marginBlockEnd: tok('space.md'), customCss: 'margin-inline-start: var(--so-space-md); padding-block: var(--so-space-md); padding-inline-start: var(--so-space-md); border-inline-start: 2px solid var(--so-color-brand)' }
       } }, [b.text('entry-meets', 'p', { $item: 'field.meets' }, { name: 'Where they meet', styles: { textStyle: tok('text.h2'), maxWidth: '22em', customCss: 'font-style: italic; text-wrap: balance' } })])
     ]);
     return [
@@ -555,11 +555,11 @@ const insightEntry = (about: { id: string; name: string; description: string }, 
   },
   (b) => {
     const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
-    const target = 'display: inline-flex; align-items: center; min-height: 44px';
+    const target = 'display: inline-flex; align-items: center; min-height: 2.75rem';
     // The way back: every article, then the article's topics, each linked to its archive.
     const trail = b.el('trail', 'nav', { name: 'Way back', ariaLabel: 'Insights', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.md'), textStyle: tok('text.eyebrow') } } }, [
       b.link('all', collectionLink('insights'), 'All insights', 'link', { name: 'All insights', styles: { customCss: target } }),
-      b.rich('category', { $entry: 'categories.links' }, { name: 'Topic', when: { $entry: 'categories' }, styles: { color: tok('color.brand'), customCss: target } })
+      b.rich('category', { $entry: 'categories.links' }, { name: 'Topic', when: { $entry: 'categories' }, styles: { color: tok('color.brand') } })
     ]);
     const title = b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok(letter && turns ? 'text.h2' : 'text.h1') } });
     const excerpt = b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Standfirst', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } });
@@ -661,7 +661,7 @@ const insightsIndex = (about: { id: string; name: string; description: string },
     // A loop over the archive page's own entries ({ $archive: true }), so a topic's archive lists that topic alone and
     // later pages follow the collection's page size; a component's connected list would read the whole collection.
     const muted = { textStyle: tok('text.small'), color: tok('color.muted') };
-    const topic = b.rich('entry-topic', { $item: 'categories.links' }, { name: 'Topic', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: 'min-height: 44px; display: inline-flex; align-items: center' } });
+    const topic = b.rich('entry-topic', { $item: 'categories.links' }, { name: 'Topic', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } });
     const title = linkedText(b, 'entry-title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Title', styles: turns ? { textStyle: tok('text.h3') } : { textStyle: tok(dated ? 'text.h2' : 'text.h3'), ...(dated ? {} : { customCss: 'font-size: calc(var(--so-text-h3-size) * 1.22); line-height: 1.15' }) } });
     const excerpt = b.text('entry-excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: '40em' } });
     const meta = b.el('entry-meta', 'p', { name: 'Date and author', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), ...muted } } }, [

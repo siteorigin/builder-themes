@@ -189,13 +189,17 @@ ${SURFACES}
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
 @media (hover: hover) { :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); } }
 
-/* In the Insights index the heading's own link takes the full touch target, centred on its type. */
-@media (max-width: 767.98px), (any-pointer: coarse) {
-  :where(article > h2) > a:not([class]):where(:only-child) { display: inline-block; min-height: 44px; min-width: 44px; align-content: center; margin-block: clamp(calc(-1 * var(--so-space-xs)), calc((1lh - 44px) / 2), 0px); }
+/* Linked headings and adviser names come from the Builder as bare anchors in their own text block. Give
+   the anchor itself the height of a finger, keeping the lines before and after on their usual rhythm. */
+:where(h1, h2, h3, h4, p) > a:where(:not([class]):only-child) {
+  display: inline-block; vertical-align: top; min-height: 2.75rem; min-width: 2.75rem; max-width: 100%;
+  align-content: center; margin-block: clamp(calc(-1 * var(--so-space-xs)), calc((1lh - 2.75rem) / 2), 0px);
 }
 
-/* An article's topics above its title are links on their own, each a full target. */
-:where(article > div, nav) > .so-rich > p > a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+/* In the archive a topic list opens the entry's words or margin. On an article it sits in the trail. */
+:where(nav > .so-rich, article .so-rich:first-child) > :where(p:only-child) > a {
+  display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; max-width: 100%;
+}
 
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
 @media (hover: hover) { :is(a, button).so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; } }

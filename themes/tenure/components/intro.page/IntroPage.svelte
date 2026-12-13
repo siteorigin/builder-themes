@@ -400,6 +400,10 @@
 		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 	}
 	:where(.intro__route) :global(.intro__route-link) {
+		--intro-inset: max(0px, (2.75rem - 1lh) / 2);
+		min-height: 2.75rem;
+		margin-block: calc(-1 * var(--intro-inset));
+		padding-block: var(--intro-inset);
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;

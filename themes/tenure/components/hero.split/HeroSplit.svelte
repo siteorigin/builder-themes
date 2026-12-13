@@ -482,6 +482,10 @@
 		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
 	}
 	:where(.hero__route) :global(.hero__route-link) {
+		--hero-inset: max(0px, (2.75rem - 1lh) / 2);
+		min-height: 2.75rem;
+		margin-block: calc(-1 * var(--hero-inset));
+		padding-block: var(--hero-inset);
 		display: flex;
 		align-items: baseline;
 		justify-content: space-between;
