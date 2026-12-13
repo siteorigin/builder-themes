@@ -8,3 +8,6 @@ export const ACROSS = {
   marginInline: 'auto',
   paddingInline: tok('container.gutter')
 } as const satisfies StyleProps;
+
+/** Keep each colour together with the ink the theme tests against it. */
+export const ground = (background: string, color: string): StyleProps => ({ background: tok(background), color: tok(color) });

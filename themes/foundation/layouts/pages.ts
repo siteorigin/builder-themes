@@ -7,9 +7,7 @@ import { tok } from '@catalogue/dsl';
 import { pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { StyleProps } from '@shared/types';
-
-/** The page's columns, centred in the window with its gutters. */
-const ACROSS: StyleProps = { width: 'fill', maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') };
+import { ACROSS, ground } from '../content-styles';
 
 // These links stand alone in a row or stack. Keep a full tap target even when a heading wraps or its size changes.
 const LINE_LINK: StyleProps = { minHeight: '44px', textDecorationLine: 'underline', customCss: 'align-content: center' };
@@ -79,10 +77,10 @@ export function questionsPage(b: ContentBuilder): string[] {
       variant: { tone: 'inverse' },
       overrides: {
         root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } },
-        container: { base: { customCss: 'display: flex; flex-direction: column', rowGap: tok('space.xl') } },
+        container: { base: { layout: 'stack', rowGap: tok('space.xl') } },
         heading: { base: { textStyle: tok('text.h3'), color: tok('color.accent') } },
         summary: { base: { paddingBlock: tok('space.lg') }, phone: { paddingBlock: tok('space.md') } },
-        question: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance; max-width: 20em' }, phone: { customCss: 'font-size: 1.75rem; line-height: 1.2' } },
+        question: { base: { textStyle: tok('text.display'), maxWidth: '20em', customCss: 'text-wrap: balance' }, phone: { fontSize: '1.75rem', lineHeight: '1.2' } },
         answer: { base: { textStyle: tok('text.lead'), maxWidth: '38em' } }
       }
     }),
@@ -111,8 +109,8 @@ export function policyPage(b: ContentBuilder, full: string): string[] {
       b.el('short-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.xl') }, phone: { gap: tok('space.lg') } } }, [
         b.text('short-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.display'), paddingBlockEnd: tok('space.lg') }, phone: { paddingBlockEnd: '0px' } } }),
         ...IN_SHORT.map(([turn, rest], n) =>
-          b.el(`short-${n + 1}`, 'p', { name: 'Paragraph', styles: { base: { customCss: `display: block; max-width: 30em; padding-inline-start: 2.4em; text-indent: -2.4em; text-wrap: pretty; ${size}` }, phone: { customCss: 'padding-inline-start: 1.1em; text-indent: -1.1em' } } }, [
-            b.text(`short-${n + 1}-turn`, 'strong', turn, { name: 'Opening words', styles: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'font-size: 1.12em; line-height: 1; letter-spacing: inherit' } } }),
+          b.el(`short-${n + 1}`, 'p', { name: 'Paragraph', styles: { base: { customCss: `display: block; max-width: 30em; padding-inline-start: 2.4em; text-indent: -2.4em; text-wrap: pretty; ${size}` }, phone: { paddingInlineStart: '1.1em', customCss: 'text-indent: -1.1em' } } }, [
+            b.text(`short-${n + 1}-turn`, 'strong', turn, { name: 'Opening words', styles: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), fontSize: '1.12em', lineHeight: '1', customCss: 'letter-spacing: inherit' } } }),
             b.text(`short-${n + 1}-rest`, 'span', rest, { name: 'The rest' })
           ])
         )
@@ -134,37 +132,35 @@ export function processPage(b: ContentBuilder): string[] {
   const halves = { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '0px' } as const;
   const left = { paddingInlineEnd: tok('space.2xl') };
   const right = { paddingInlineStart: tok('space.2xl') };
-  const ground = `linear-gradient(90deg, var(--so-color-background) 50%, var(--so-color-surface-alt) 50%)`;
-  const words = { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty' };
-  const small = { customCss: 'font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty' };
+  const columns = 'linear-gradient(90deg, var(--so-color-background) 50%, var(--so-color-surface-alt) 50%)';
+  const words = { textStyle: tok('text.lead') };
+  const small = { fontSize: '1.0625rem', lineHeight: '1.5' };
   return [
-    b.el('who', 'section', { name: 'Who does what', styles: { base: { background: ground, color: tok('color.text') } } }, [
+    b.el('who', 'section', { name: 'Who does what', styles: { base: { background: columns, color: tok('color.text') } } }, [
       b.el('who-heads', 'div', { name: 'Title and sides', styles: { base: { ...ACROSS, ...halves, rowGap: tok('space.3xl'), paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.md') }, phone: { gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', rowGap: tok('space.xl'), paddingBlockStart: tok('space.2xl') } } }, [
-        b.text('who-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'grid-column: 1 / -1' } } }),
-        b.text('who-you', 'p', 'You', { name: 'Your side', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(3rem, 1rem + 8vw, 7.5rem); line-height: 1' } } }),
-        b.text('who-us', 'p', 'Us', { name: 'Our side', styles: { base: { textStyle: tok('text.display'), ...right, customCss: 'font-size: clamp(3rem, 1rem + 8vw, 7.5rem); line-height: 1' }, phone: { paddingInlineStart: tok('space.md') } } })
+        b.text('who-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), columnSpan: 'full' } } }),
+        b.text('who-you', 'p', 'You', { name: 'Your side', styles: { base: { textStyle: tok('text.display'), fontSize: 'clamp(3rem, 1rem + 8vw, 7.5rem)', lineHeight: '1' } } }),
+        b.text('who-us', 'p', 'Us', { name: 'Our side', styles: { base: { textStyle: tok('text.display'), ...right, fontSize: 'clamp(3rem, 1rem + 8vw, 7.5rem)', lineHeight: '1' }, phone: { paddingInlineStart: tok('space.md') } } })
       ]),
       ...STAGES.flatMap((s, n) => {
         const id = `stage-${n + 1}`;
         return [
           b.el(id, 'div', { name: s.name, styles: { base: { ...ACROSS, ...halves, rowGap: tok('space.md'), paddingBlock: tok('space.2xl') }, phone: { gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', paddingBlock: tok('space.xl') } } }, [
-            b.text(`${id}-name`, 'h2', s.name, { name: 'Stage', styles: { base: { textStyle: tok('text.h2'), customCss: 'grid-column: 1 / -1' } } }),
+            b.text(`${id}-name`, 'h2', s.name, { name: 'Stage', styles: { base: { textStyle: tok('text.h2'), columnSpan: 'full' } } }),
             b.text(`${id}-you`, 'p', s.you, { name: 'Your part', styles: { base: { ...words, ...left }, phone: { ...small, paddingInlineEnd: tok('space.sm') } } }),
             b.text(`${id}-us`, 'p', s.us, { name: 'Our part', styles: { base: { ...words, ...right }, phone: { ...small, paddingInlineStart: tok('space.md') } } })
           ]),
           b.el(`${id}-band`, 'div', { name: 'Where we meet', styles: { base: { background: tok('color.brand'), color: tok('color.on-brand'), paddingBlock: tok('space.md') } } }, [
-            b.text(`${id}-end`, 'p', s.end, { name: 'What you have', styles: { base: { ...ACROSS, textStyle: tok('text.h2'), textAlign: 'center', customCss: 'text-wrap: balance' }, phone: { customCss: 'font-size: 1.5rem; line-height: 1.25' } } })
+            b.text(`${id}-end`, 'p', s.end, { name: 'What you have', styles: { base: { ...ACROSS, textStyle: tok('text.h2'), textAlign: 'center', customCss: 'text-wrap: balance' }, phone: { fontSize: '1.5rem', lineHeight: '1.25' } } })
           ])
         ];
       }),
       b.el('who-start', 'div', { name: 'Start', styles: { base: { ...ACROSS, ...halves, paddingBlock: tok('space.3xl') }, phone: { gridTemplate: 'minmax(0, 1fr) minmax(0, 1fr)', paddingBlock: tok('space.2xl') } } }, [
-        b.link('who-button', pageLink('contact'), 'Book the first call', 'primary', { name: 'Button', styles: { base: { customCss: 'justify-self: start' }, phone: { customCss: 'margin-inline-end: 0.75rem; text-wrap: balance' } } })
+        b.link('who-button', pageLink('contact'), 'Book the first call', 'primary', { name: 'Button', styles: { base: { customCss: 'justify-self: start' }, phone: { marginInlineEnd: '0.75rem', customCss: 'text-wrap: balance' } } })
       ])
     ])
   ];
 }
-
-const ground = (background: string, color: string): StyleProps => ({ background: tok(background), color: tok(color) });
 
 const LENGTHS = [
   { price: '$350', name: 'A visit at home', action: 'Arrange a visit', length: '24rem', phone: '78%', paint: ground('color.accent', 'color.inverse'), parts: ['Two hours in the room with you', 'Everything measured', 'A written list, most urgent first'] },
@@ -178,14 +174,14 @@ export function pricingPage(b: ContentBuilder): string[] {
     b.el('prices', 'section', { name: 'Packages', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('prices-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.md'), paddingBlockEnd: tok('space.2xl') }, phone: { paddingBlockEnd: tok('space.xl') } } }, [
         b.text('prices-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.display') } } }),
-        b.text('prices-lead', 'p', 'The longer it is, the more of it we do. Whichever you take, the price is agreed in writing first.', { name: 'Introduction', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' } } })
+        b.text('prices-lead', 'p', 'The longer it is, the more of it we do. Whichever you take, the price is agreed in writing first.', { name: 'Introduction', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
       ]),
       b.el('lengths', 'div', { name: 'Lengths', styles: { base: { layout: 'grid', gap: '0px', align: 'start', width: 'fill', customCss: 'grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr))' }, phone: { layout: 'stack', gap: '0px' } } }, LENGTHS.map((p, n) => {
         const id = `length-${n + 1}`;
         return b.el(id, 'div', { name: p.name, styles: { base: { ...p.paint, layout: 'stack', gap: tok('space.sm'), minHeight: p.length, paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl') }, phone: { minHeight: '0px', width: p.phone, paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.xl') } } }, [
-          b.text(`${id}-price`, 'p', p.price, { name: 'Price', styles: { base: { textStyle: tok('text.stat'), customCss: 'font-size: clamp(2.25rem, 1rem + 2.6vw, 3.75rem); line-height: 1.1; text-wrap: balance' }, phone: { customCss: 'font-size: 2.25rem; line-height: 1.1' } } }),
-          b.text(`${id}-name`, 'h2', p.name, { name: 'Package', styles: { base: { textStyle: tok('text.h3'), customCss: 'order: -1' } } }),
-          b.el(`${id}-parts`, 'ul', { name: 'What is in it', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlock: tok('space.md'), textStyle: tok('text.lead'), customCss: 'list-style-type: none; padding-inline-start: 0' } } }, p.parts.map((t, i) => b.el(`${id}-part-${i + 1}`, 'li', { name: 'Part' }, [b.text(`${id}-part-${i + 1}-text`, 'span', t, { name: 'Text' })]))),
+          b.text(`${id}-price`, 'p', p.price, { name: 'Price', styles: { base: { textStyle: tok('text.stat'), fontSize: 'clamp(2.25rem, 1rem + 2.6vw, 3.75rem)', lineHeight: '1.1', customCss: 'text-wrap: balance' }, phone: { fontSize: '2.25rem', lineHeight: '1.1' } } }),
+          b.text(`${id}-name`, 'h2', p.name, { name: 'Package', styles: { base: { textStyle: tok('text.h3'), order: -1 } } }),
+          b.el(`${id}-parts`, 'ul', { name: 'What is in it', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlock: tok('space.md'), textStyle: tok('text.lead'), paddingInlineStart: '0px', customCss: 'list-style-type: none' } } }, p.parts.map((t, i) => b.el(`${id}-part-${i + 1}`, 'li', { name: 'Part' }, [b.text(`${id}-part-${i + 1}-text`, 'span', t, { name: 'Text' })]))),
           b.link(`${id}-link`, pageLink('contact'), p.action, 'link', { name: 'Link', styles: {
             base: { ...LINE_LINK, textStyle: tok('text.h3'), color: p.paint.color, outlineColor: p.paint.color, alignSelf: 'start', marginBlockStart: 'auto' }
           } })
@@ -211,9 +207,9 @@ export function teamPage(b: ContentBuilder): string[] {
       const id = `person-${n + 1}`;
       return b.el(id, 'div', { name: p.first, styles: { base: { ...p.paint, paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } }, [
         b.el(`${id}-words`, 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', columnGap: tok('space.2xl'), rowGap: tok('space.sm'), align: 'start' }, phone: { layout: 'stack', gap: tok('space.sm') } } }, [
-          b.text(`${id}-name`, 'h2', p.first, { name: 'Who to ask', styles: { base: { textStyle: tok('text.display'), customCss: 'grid-column: 1 / -1; font-size: clamp(3.25rem, 0.5rem + 12.5vw, 12rem); line-height: 1; letter-spacing: -0.035em' } } }),
+          b.text(`${id}-name`, 'h2', p.first, { name: 'Who to ask', styles: { base: { textStyle: tok('text.display'), columnSpan: 'full', fontSize: 'clamp(3.25rem, 0.5rem + 12.5vw, 12rem)', lineHeight: '1', letterSpacing: '-0.035em' } } }),
           b.text(`${id}-when`, 'p', p.when, { name: 'What to ask', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } } }),
-          b.text(`${id}-who`, 'p', p.who, { name: 'Who it is', styles: { base: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty; padding-block-start: 0.35em' }, phone: { customCss: 'padding-block-start: 0' } } })
+          b.text(`${id}-who`, 'p', p.who, { name: 'Who it is', styles: { base: { textStyle: tok('text.lead'), paddingBlockStart: '0.35em' }, phone: { paddingBlockStart: '0px' } } })
         ])
       ]);
     }))
@@ -224,16 +220,16 @@ export function teamPage(b: ContentBuilder): string[] {
 export function aboutPage(b: ContentBuilder): string[] {
   const half = (id: string, name: string, heading: string, text: string, styles: { base: StyleProps; tablet?: StyleProps; phone: StyleProps }) =>
     b.el(id, 'div', { name, styles: { base: { layout: 'stack', gap: tok('space.md'), ...styles.base }, ...(styles.tablet ? { tablet: styles.tablet } : {}), phone: styles.phone } }, [
-      b.text(`${id}-heading`, 'h2', heading, { name: 'Heading', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } } }),
-      b.text(`${id}-text`, 'p', text, { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em', customCss: 'text-wrap: pretty' } } })
+      b.text(`${id}-heading`, 'h2', heading, { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+      b.text(`${id}-text`, 'p', text, { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '30em' } } })
     ]);
   return [
-    b.el('story', 'section', { name: 'The story', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.3xl'), ...ground('color.surface-alt', 'color.text'), customCss: 'overflow: hidden' }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('story', 'section', { name: 'The story', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.3xl'), ...ground('color.surface-alt', 'color.text'), overflow: 'hidden' }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('story-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'grid', gridTemplate: 'minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr)', columnGap: tok('space.lg'), rowGap: tok('space.xl') }, phone: { layout: 'stack', gap: tok('space.md') } } }, [
-        b.text('story-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'grid-column: 1 / -1' } } }),
-        half('then', 'Then', 'Two of us and a van', 'We worked on family homes around Millbrook, a room at a time, and did the measuring in the evenings once the children were in bed.', { base: { customCss: 'grid-column: 1; grid-row: 2; align-self: start' }, phone: {} }),
-        b.text('and', 'p', '&', { name: 'And', styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), textAlign: 'center', customCss: 'grid-column: 2; grid-row: 2 / 4; align-self: center; font-size: clamp(15rem, 33vw, 31rem); line-height: 0.8; margin-inline: -20%' }, phone: { customCss: 'font-size: 13rem; line-height: 0.85; align-self: center' } } }),
-        half('now', 'Now', 'the same first question', 'What happens in this room on an ordinary day? There are three of us now, with a workroom on Harbor Lane. Whoever asks you that still sees the job through to the last day.', { base: { customCss: 'grid-column: 3; grid-row: 3; align-self: end; margin-block-start: 8rem' }, phone: { customCss: 'margin-block-start: 0' } })
+        b.text('story-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), columnSpan: 'full' } } }),
+        half('then', 'Then', 'Two of us and a van', 'We worked on family homes around Millbrook, a room at a time, and did the measuring in the evenings once the children were in bed.', { base: { alignSelf: 'start', customCss: 'grid-column: 1; grid-row: 2' }, phone: {} }),
+        b.text('and', 'p', '&', { name: 'And', styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), textAlign: 'center', alignSelf: 'center', fontSize: 'clamp(15rem, 33vw, 31rem)', lineHeight: '0.8', marginInlineStart: '-20%', marginInlineEnd: '-20%', customCss: 'grid-column: 2; grid-row: 2 / 4' }, phone: { fontSize: '13rem', lineHeight: '0.85', alignSelf: 'center' } } }),
+        half('now', 'Now', 'the same first question', 'What happens in this room on an ordinary day? There are three of us now, with a workroom on Harbor Lane. Whoever asks you that still sees the job through to the last day.', { base: { alignSelf: 'end', marginBlockStart: '8rem', customCss: 'grid-column: 3; grid-row: 3' }, phone: { marginBlockStart: '0px' } })
       ])
     ]),
     b.el('come', 'section', { name: 'Come and see', styles: { base: { ...ground('color.brand', 'color.on-brand'), paddingBlock: tok('space.2xl') } } }, [
@@ -248,12 +244,12 @@ export function aboutPage(b: ContentBuilder): string[] {
 /** Contact: every way to reach the place in one large sentence, each of them a link, and the form under it. */
 export function contactPage(b: ContentBuilder): string[] {
   const words = (id: string, t: string) => b.text(id, 'span', t, { name: 'Words' });
-  const way = (id: string, t: string, type: 'tel' | 'email', target: string) => b.link(id, { type, target }, t, 'link', { name: 'Link', styles: { base: { color: tok('color.brand'), textDecorationLine: 'underline', customCss: 'display: inline; font-size: inherit; font-family: inherit; font-weight: inherit; line-height: inherit; letter-spacing: inherit; text-decoration-thickness: 0.06em; text-underline-offset: 0.14em' } } });
+  const way = (id: string, t: string, type: 'tel' | 'email', target: string) => b.link(id, { type, target }, t, 'link', { name: 'Link', styles: { base: { color: tok('color.brand'), textDecorationLine: 'underline', fontFamily: 'inherit', textDecorationThickness: '0.06em', customCss: 'display: inline; font-size: inherit; font-weight: inherit; line-height: inherit; letter-spacing: inherit; text-underline-offset: 0.14em' } } });
   return [
     b.el('reach', 'section', { name: 'How to reach us', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockStart: tok('space.2xl') } } }, [
       b.el('reach-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg') } } }, [
         b.text('reach-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3'), color: tok('color.brand') } } }),
-        b.el('reach-sentence', 'p', { name: 'Sentence', styles: { base: { textStyle: tok('text.display'), customCss: 'display: block; line-height: 1.18; text-wrap: pretty' }, phone: { customCss: 'display: block; font-size: clamp(1.5rem, 8vw, 2.5rem); line-height: 1.22' } } }, [
+        b.el('reach-sentence', 'p', { name: 'Sentence', styles: { base: { textStyle: tok('text.display'), layout: 'block', lineHeight: '1.18' }, phone: { layout: 'block', fontSize: 'clamp(1.5rem, 8vw, 2.5rem)', lineHeight: '1.22' } } }, [
           words('reach-1', 'Call'), way('reach-phone', '+1 555 0134', 'tel', '+15550134'),
           words('reach-2', 'and Marcus will pick up. Write to'), way('reach-email', 'hello@example.com', 'email', 'hello@example.com'),
           words('reach-3', 'and you will hear back within two working days. Or come to 12 Harbor Lane, Millbrook, any weekday from nine to five.')
@@ -292,7 +288,7 @@ export function portfolioPage(b: ContentBuilder): string[] {
           b.text(`${id}-name`, 'h2', r.name, { name: 'Project', styles: { base: { textStyle: tok('text.display') } } }),
           b.text(`${id}-line`, 'p', r.line, { name: 'What changed', styles: { base: { textStyle: tok('text.lead'), maxWidth: '20em', customCss: 'text-wrap: balance' } } })
         ]),
-        b.el(`${id}-shape`, 'div', { name: 'Shape or photograph', styles: { base: { ...shape('min(29rem, 36vw)'), customCss: 'flex: 1 1 auto' }, tablet: shape('21rem'), phone: shape('16rem') } }, [])
+        b.el(`${id}-shape`, 'div', { name: 'Shape or photograph', styles: { base: { ...shape('min(29rem, 36vw)'), flexGrow: 1 }, tablet: shape('21rem'), phone: shape('16rem') } }, [])
       ]);
     }))
   ];
@@ -313,7 +309,7 @@ export function visitPage(b: ContentBuilder): string[] {
     b.el('address', 'section', { name: 'The address', styles: { base: { ...ground('color.brand', 'color.on-brand'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.3xl') } } }, [
       b.el('address-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.lg') } } }, [
         b.text('address-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3') } } }),
-        b.text('address-place', 'p', '12 Harbor Lane, Millbrook', { name: 'Address', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(3.25rem, 0.5rem + 13.5vw, 13rem); line-height: 0.95; letter-spacing: -0.04em' } } }),
+        b.text('address-place', 'p', '12 Harbor Lane, Millbrook', { name: 'Address', styles: { base: { textStyle: tok('text.display'), fontSize: 'clamp(3.25rem, 0.5rem + 13.5vw, 13rem)', lineHeight: '0.95', letterSpacing: '-0.04em' } } }),
         b.el('address-reach', 'p', { name: 'Phone and email', styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xl'), rowGap: tok('space.xs'), textStyle: tok('text.h2'), paddingBlockStart: tok('space.md') }, phone: { fontSize: '1.375rem' } } }, [
           b.link('address-phone', { type: 'tel', target: '+15550134' }, '+1 555 0134', 'link', { name: 'Phone', styles: { base: { ...plain, textStyle: tok('text.h2') }, phone: { fontSize: '1.375rem' } } }),
           b.link('address-email', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Email', styles: { base: { ...plain, textStyle: tok('text.h2') }, phone: { fontSize: '1.375rem' } } })
@@ -337,12 +333,12 @@ export function letterPage(b: ContentBuilder): string[] {
     b.el('letter', 'section', { name: 'The letter', styles: { base: { ...ground('color.surface', 'color.text'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.section') }, phone: { paddingBlockEnd: tok('space.3xl') } } }, [
       b.el('letter-words', 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', gap: tok('space.2xl') }, phone: { gap: tok('space.xl') } } }, [
         b.text('letter-title', 'h1', '{pageTitle}', { name: 'Page title', styles: { base: { textStyle: tok('text.h3') } } }),
-        b.text('letter-dear', 'p', 'Dear reader,', { name: 'Greeting', styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-size: clamp(3.25rem, 0.5rem + 14vw, 12rem); line-height: 0.95; letter-spacing: -0.04em' } } }),
+        b.text('letter-dear', 'p', 'Dear reader,', { name: 'Greeting', styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), fontSize: 'clamp(3.25rem, 0.5rem + 14vw, 12rem)', lineHeight: '0.95', letterSpacing: '-0.04em' } } }),
         // The letter keeps to the right, as a page under its greeting; on a phone it takes the width.
         b.el('letter-page', 'div', { name: 'Letter', styles: { base: { layout: 'stack', gap: tok('space.lg'), maxWidth: '44rem', marginInlineStart: 'auto', width: 'fill' } } }, [
-          ...LETTER.map((text, i) => b.text(`letter-${i + 1}`, 'p', text, { name: 'Paragraph', styles: { base: { textStyle: tok('text.h3'), customCss: 'font-weight: 400; line-height: 1.5; text-wrap: pretty' } } })),
+          ...LETTER.map((text, i) => b.text(`letter-${i + 1}`, 'p', text, { name: 'Paragraph', styles: { base: { textStyle: tok('text.h3'), fontWeight: '400', lineHeight: '1.5' } } })),
           b.el('letter-signed', 'div', { name: 'Signed', styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.lg') } } }, ['Hannah Wells', 'Sofia Alvarez', 'Marcus Lee'].map((name, i) =>
-            b.text(`signed-${i + 1}`, 'p', name, { name: 'Name', styles: { base: { textStyle: tok('text.h1'), color: tok('color.brand'), customCss: 'font-style: italic' } } })))
+            b.text(`signed-${i + 1}`, 'p', name, { name: 'Name', styles: { base: { textStyle: tok('text.h1'), color: tok('color.brand'), fontStyle: 'italic' } } })))
         ])
       ])
     ])
