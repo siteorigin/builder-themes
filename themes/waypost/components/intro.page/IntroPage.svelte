@@ -103,6 +103,9 @@
 		color: var(--so-color-intro-text, var(--so-color-text));
 		/* A breadcrumb on sea-glass or navy needs the introduction’s ink for its focus ring. */
 		--so-surface-ink: var(--so-color-intro-text, var(--so-color-text));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
+		--so-surface-ink-text: var(--so-color-intro, var(--so-color-surface-alt));
 		--intro-label: currentColor;
 		--intro-crumb: currentColor;
 		--intro-lead: currentColor;

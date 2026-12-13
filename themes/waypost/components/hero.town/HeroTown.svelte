@@ -157,6 +157,8 @@
 	/* The drawing multiplies against a light ground, even on a dark site. An ordinary photograph keeps the page colours. */
 	.town:where(:not(.town--plain)) {
 		--so-surface-ink: var(--so-color-sky-action, var(--so-color-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 		--so-surface-ink-text: var(--so-color-sky-action-text, var(--so-color-on-brand));
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 86%, var(--so-color-sky-text, var(--so-color-text)));
 		background: var(--so-color-sky, var(--so-color-surface-alt));
