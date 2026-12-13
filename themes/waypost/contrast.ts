@@ -32,6 +32,9 @@ export const WAYPOST_CONTRAST_PAIRS: ContrastPair[] = [
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `focus-${bg.slice(6)}`, use: `Keyboard focus outline on ${label}`, fg: 'color.focus', bg, state: 'rest', group: 'focus', fixable: false, min: 3 })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-${bg.slice(6)}`, use: `Error messages on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error', fixable: false })),
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `error-edge-${bg.slice(6)}`, use: `Edges of fields to put right on ${label}`, fg: 'color.error', bg, state: 'rest', group: 'error-edge', fixable: false, min: 3 })),
+  // The match in a search result is underlined over a light tint of the brand colour or dark-section ink.
+  ...grounds.filter(([bg]) => bg !== 'color.surface').map(([bg, label]): ContrastPair => ({ id: `match-${bg.slice(6)}`, use: `Search matches on ${label}`, fg: 'color.text', bg: { mix: ['color.brand', 14, bg] }, state: 'rest', group: 'text', fixable: false })),
+  { id: 'dark-match', use: 'Search matches in a dark section', fg: 'color.on-inverse', bg: { mix: ['color.on-inverse', 14, 'color.inverse'] }, state: 'rest', group: 'dark-text', fixable: false },
   // While the form connects, the submit button has a tint of the surrounding ink.
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `waiting-${bg.slice(6)}`, use: `Waiting submit label on ${label}`, fg: 'color.text', opacity: 0.84, bg: { mix: ['color.text', 7, bg] }, state: 'rest', group: 'text', fixable: false })),
   { id: 'dark-waiting', use: 'Waiting submit label in dark sections', fg: 'color.on-inverse', opacity: 0.84, bg: { mix: ['color.on-inverse', 7, 'color.inverse'] }, state: 'rest', group: 'dark-text', fixable: false },
