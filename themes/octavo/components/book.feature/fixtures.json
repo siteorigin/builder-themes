@@ -214,7 +214,7 @@
 				"alt": "Cover of The Salt Ledger"
 			},
 			"eyebrow": "A novel in four seasons, with a long kicker",
-			"heading": "The Salt Ledger and the Long Account of Everything the Maren Family Kept",
+			"heading": "The Salt Ledger and the Long Account of Everything the Aldous Family Kept",
 			"subtitle": "A quiet novel about a family that keeps tide tables, and about the generations who inherit the habit before they inherit the house.",
 			"retailers": [
 				{
@@ -1457,6 +1457,41 @@
 		},
 		"variants": {
 			"layout": "landscape"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "For four generations the Aldous family has kept the tide tables for a harbour too small to appear on most maps. Every autumn Ines copies the figures into a ledger bound in salt-stained cloth."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "This October she writes the hour of high water, puts the cap back on her pen and turns the book round for her brother to see. The second column is blank."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "On the other side of the glass a boy in a green pullover is scraping the paint off his boat. All afternoon he has been working on the last two letters of the name."
+						}
+					]
+				}
+			],
+			"heading": "The Salt Ledger and Other Stories from the Last Harbour on the Coast",
+			"subtitle": "A book about families, the names they give to things and the things they choose to leave behind."
+		},
+		"variants": {
+			"layout": "jacket"
 		}
 	}
 }
