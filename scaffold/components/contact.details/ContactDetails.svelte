@@ -16,6 +16,10 @@
 		items,
 		actionLabel = '',
 		actionLink = null,
+		iconPlacement = 'side',
+		showRules = true,
+		actionStyle = 'primary',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -28,8 +32,18 @@
 </script>
 
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	class={[
+		'contact', 'so-section',
+		`contact--tone-${variant_tone}`,
+		`contact--layout-${variant_layout}`,
+		`contact--icons-${iconPlacement}`,
+		showRules && 'contact--ruled',
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
 >
 	<div class={['contact__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
@@ -44,7 +58,7 @@
 					</div>
 				{/if}
 				{#if has(actionLabel)}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle} class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
@@ -52,9 +66,9 @@
 			<ul class={['contact__list', so_o?.list]}>
 				{#each items as item (item.id)}
 					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
-						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
+						{#if iconPlacement !== 'hidden' && has(item.icon)}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
+						<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>
+						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={['contact__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</SoLink>
 					</li>
 				{/each}
 			</ul>
@@ -86,8 +100,11 @@
 		--contact-split: 6;
 	}
 	@media (min-width: 768px) {
-		:where(.contact__inner) {
+		:where(.contact--layout-default .contact__inner, .contact--layout-details-first .contact__inner) {
 			display: flex;
+		}
+		:where(.contact--layout-details-first .contact__content) {
+			order: 1;
 		}
 		:where(.contact__inner > .contact__content) {
 			flex: var(--contact-split) 1 0;

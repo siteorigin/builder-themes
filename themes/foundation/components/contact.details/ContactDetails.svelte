@@ -12,6 +12,10 @@
 		items = [],
 		actionLabel = 'Email us',
 		actionLink = { href: 'mailto:hello@example.com' },
+		iconPlacement = 'side',
+		showRules = true,
+		actionStyle = 'primary',
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_editing = false,
@@ -39,7 +43,21 @@
 <!-- An email address too long for its card breaks after its "@" or before a dot, never inside a part, so a line never
      ends in the middle of ".example". The breaks add nothing to the text a visitor copies. -->
 {#snippet value(copy)}{@const parts = emailParts(copy)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{copy}{/if}{/snippet}
-<section class={['contact', 'so-section', so_editing && 'contact--editing', `contact--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section
+	class={[
+		'contact', 'so-section',
+		`contact--tone-${variant_tone}`,
+		`contact--layout-${variant_layout}`,
+		`contact--icons-${iconPlacement}`,
+		showRules && 'contact--ruled',
+		so_editing && 'contact--editing',
+		so_o?.root,
+		className
+	]}
+	id={so_id}
+	data-appear={so_appear}
+	data-appear-stagger={so_stagger}
+>
 	<div class={['contact__inner', so_o?.container]}>
 		{#if hasIntro || action}
 			<div class={['contact__content', so_o?.content]}>
@@ -53,7 +71,7 @@
 					</div>
 				{/if}
 				{#if action}
-					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle} class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
@@ -61,10 +79,10 @@
 			{#each items as item (item.id)}
 				{#if has(item.value) || (so_editing && has(item.label))}
 					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-						{#if has(item.icon)}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
+						{#if iconPlacement !== 'hidden' && has(item.icon)}<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>{/if}
 						<div class="contact__text">
-							{#if has(item.label)}<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>{/if}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render value(item.value)}</SoLink>
+							{#if has(item.label)}<span data-so-text={so_text?.('items.label', item.id)} class={['contact__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</span>{/if}
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class={['contact__value', so_o?.value, so_oi?.[item.id]?.value]}>{@render value(item.value)}</SoLink>
 						</div>
 					</li>
 				{/if}
@@ -106,6 +124,9 @@
 		margin-inline: auto;
 	}
 
+	:where(.contact--layout-stacked) .contact__inner {
+		max-width: var(--so-container-reading);
+	}
 	.contact__content {
 		min-width: 0;
 		display: flex;
@@ -155,6 +176,12 @@
 		opacity: 0.78;
 	}
 
+	:where(.contact__content) :global(.contact__action:where(.so-link)) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		min-width: 44px;
+	}
 	.contact__list {
 		min-width: 0;
 		display: grid;
@@ -170,7 +197,13 @@
 		align-items: start;
 		gap: var(--so-space-md);
 		padding-block: var(--so-space-lg);
+	}
+	:where(.contact--ruled) .contact__method {
 		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	:where(.contact--icons-above) .contact__method {
+		flex-direction: column;
+		gap: var(--so-space-sm);
 	}
 	.contact__icon {
 		display: flex;
@@ -190,6 +223,9 @@
 		flex-direction: column;
 		min-width: 0;
 		align-self: center;
+	}
+	:where(.contact--icons-above) .contact__text {
+		align-self: stretch;
 	}
 	.contact__label {
 		font-family: var(--so-text-small-family);
@@ -239,9 +275,16 @@
 	/* Share the line when both parts have room. A width set on the container in the
 	   inspector, or larger text, can bring the methods below the introduction. */
 	@media (min-width: 1024px) {
-		.contact__inner:where(:has(> .contact__content + .contact__list .contact__method)) {
+		:where(.contact--layout-default) .contact__inner:where(:has(> .contact__content + .contact__list .contact__method)) {
 			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			align-items: start;
+		}
+		:where(.contact--layout-details-first) .contact__inner:where(:has(> .contact__content + .contact__list .contact__method)) {
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-2xl)) * var(--contact-split) / 12);
+			align-items: start;
+		}
+		:where(.contact--layout-details-first) .contact__list {
+			order: -1;
 		}
 		.contact__lead {
 			margin-block-start: var(--so-space-md);
@@ -251,10 +294,11 @@
 		.contact__content,
 		.contact__list {
 			grid-column: 1 / -1;
+			order: 0;
 		}
 	}
 	@container details (42rem <= width < 56rem) {
-		.contact__list {
+		:where(.contact:not(.contact--layout-stacked)) .contact__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.contact__method:where(:last-child:nth-child(odd)) {
@@ -262,11 +306,21 @@
 		}
 	}
 	@container details (width >= 56rem) {
-		.contact__list:where(:only-child) {
+		:where(.contact:not(.contact--layout-stacked)) .contact__list:where(:only-child) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:where(.contact__list:only-child) .contact__method:where(:last-child:nth-child(odd)) {
+		:where(.contact:not(.contact--layout-columns) .contact__list:only-child) .contact__method:where(:last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
+		}
+	}
+	/* Keep a row of four for the common email, phone, address and hours. With
+	   five or six methods use two rows of three. */
+	@container details (width >= 56rem) {
+		:where(.contact--layout-columns) .contact__list {
+			grid-template-columns: repeat(auto-fit, minmax(max(12rem, (100% - 3 * var(--so-space-xl)) / 4), 1fr));
+		}
+		:where(.contact--layout-columns) .contact__list:where(:has(> :nth-child(5)):not(:has(> :nth-child(7)))) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 </style>

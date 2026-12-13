@@ -171,5 +171,16 @@
 			},
 			"items": []
 		}
+	},
+	"details-first": {
+		"variants": { "layout": "details-first" }
+	},
+	"stacked": {
+		"props": { "iconPlacement": "hidden" },
+		"variants": { "layout": "stacked" }
+	},
+	"columns": {
+		"props": { "showRules": false, "actionStyle": "link" },
+		"variants": { "layout": "columns" }
 	}
 }
