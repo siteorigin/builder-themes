@@ -237,6 +237,13 @@
 			"nodeId": "body",
 			"label": "Search and results"
 		},
+		"form": {
+			"nodeId": "form",
+			"label": "Search form",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"label": {
 			"nodeId": "label",
 			"label": "Search box label",

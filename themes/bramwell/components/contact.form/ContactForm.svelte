@@ -589,7 +589,11 @@
 			{#if shownContacts.length}
 				<div class={['so-form__aside', 'so-form__direct', allLater && 'so-form__direct--later', so_o?.contactPanel, variant_layout === 'desk' && so_o?.deskPanel, (variant_layout === 'guided' || variant_layout === 'sheet') && so_o?.contactColumn]}>{@render ways()}</div>
 			{/if}
-			{#if variant_layout === 'cable'}<div class={['so-form__cable', so_o?.cableColumn]} aria-hidden="true"></div>{/if}
+			{#if variant_layout === 'cable'}
+				<!-- The same cables twice: a narrow screen keeps them at one width, so only the wide ones can be moved. -->
+				<div class="so-form__cable so-form__cable--narrow" aria-hidden="true"></div>
+				<div class={['so-form__cable', 'so-form__cable--wide', so_o?.cableColumn]} aria-hidden="true"></div>
+			{/if}
 			{#if shownSteps.length && !routed}
 				<div class={['so-form__aside', 'so-form__steps', so_o?.nextSteps, variant_layout === 'direct' && so_o?.stepsColumn, (variant_layout === 'guided' || variant_layout === 'sheet') && so_o?.footColumn]}>{@render after()}</div>
 			{/if}
@@ -2211,6 +2215,11 @@
 		width: var(--form-plug);
 		height: auto;
 	}
+	@media (max-width: 1023.98px) {
+		.so-form__cable:where(.so-form__cable--wide) {
+			display: none;
+		}
+	}
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form--layout-cable .so-form__inner--split) {
 			--form-strand: 0.875rem;
@@ -2224,6 +2233,9 @@
 		}
 		.so-form__cable {
 			grid-column: 1 / var(--form-line);
+		}
+		.so-form__cable:where(.so-form__cable--narrow) {
+			display: none;
 		}
 		:where(.so-form--layout-cable .so-form__inner--split) > :not(.so-form__cable) {
 			grid-column: var(--form-line) / -1;

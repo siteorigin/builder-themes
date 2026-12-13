@@ -86,7 +86,7 @@
 			</div>
 		{/if}
 		{#if pictured}
-			<div class={['intro__picture', layout === 'split' && so_o?.pictureColumn, layout === 'portrait' && so_o?.portraitColumn]}>
+			<div class={['intro__picture', layout === 'split' && so_o?.pictureColumn, layout === 'portrait' && so_o?.portraitColumn, layout === 'panorama' && so_o?.panoramaStrip]}>
 			<figure class={['intro__figure', so_o?.figure]}>
 				<SoImage {image} eager={so_eager} sizes={pictureSizes} frame={so_px?.media} class={['intro__media', so_o?.media]} />
 			</figure>
@@ -331,6 +331,15 @@
 	:where(.intro--layout-panorama, .intro--layout-plate) .intro__figure {
 		margin-block: calc(-1 * var(--so-space-2xl)) var(--so-space-xl);
 	}
+	/* Across the top, the strip holds the height: left alone, it is as tall as the picture's own shape makes it. */
+	:where(.intro--layout-panorama) .intro__picture {
+		margin-block: calc(-1 * var(--so-space-2xl)) var(--so-space-xl);
+	}
+	:where(.intro--layout-panorama) .intro__figure {
+		width: calc(100% + 2 * var(--so-container-gutter));
+		height: 100%;
+		margin-block: 0;
+	}
 	/* The upright picture keeps its frame on every screen. */
 	:where(.intro--layout-portrait) .intro__figure {
 		aspect-ratio: 3 / 2;
@@ -404,8 +413,11 @@
 		}
 
 		/* Across the top: a wide strip, then the title and its description under it. */
-		:where(.intro--layout-panorama) .intro__figure {
+		:where(.intro--layout-panorama) .intro__picture {
 			height: clamp(16rem, 42vh, 26rem);
+		}
+		:where(.intro--layout-panorama) .intro__figure {
+			width: auto;
 			aspect-ratio: auto;
 			margin-inline: calc(-1 * var(--intro-bleed));
 		}

@@ -204,7 +204,9 @@
 							{#each facts ?? [] as fact (fact.id)}
 							{#if rows[0] === fact}
 								<div class={['hero__gate', so_o?.gate]}>
-									<div class={['hero__gate-run', so_o?.gateRun]} aria-hidden="true"></div>
+									<!-- The same lines twice: a phone keeps its own share for them, so only the wide ones can be moved. -->
+									<div class="hero__gate-run hero__gate-run--narrow" aria-hidden="true"></div>
+									<div class={['hero__gate-run', 'hero__gate-run--wide', so_o?.gateRun]} aria-hidden="true"></div>
 									<div class={['hero__gate-side', so_o?.gateSide, so_o?.fact, so_oi?.[fact.id]?.fact]}>
 										<p data-so-text={so_text?.('facts.label', fact.id)} class={['hero__gate-block', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</p>
 										<p data-so-text={so_text?.('facts.value', fact.id)} class={['hero__gate-words', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{fact.value}</p>
@@ -2414,9 +2416,17 @@
 		font-size: clamp(1.5rem, 4.1cqi, 3.5rem);
 		line-height: 1;
 	}
+	@media (max-width: 767.98px) {
+		.hero__gate-run:where(.hero__gate-run--wide) {
+			display: none;
+		}
+	}
 	@media (min-width: 768px) {
 		.hero__gate {
 			--hero-gate-at: var(--hero-gate-split);
+		}
+		.hero__gate-run:where(.hero__gate-run--narrow) {
+			display: none;
 		}
 	}
 	@media (min-width: 1024px) {

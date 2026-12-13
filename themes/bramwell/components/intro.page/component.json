@@ -250,6 +250,13 @@
 			"label": "Copy column beside a portrait",
 			"styleControls": []
 		},
+		"panoramaStrip": {
+			"nodeId": "panoramaStrip",
+			"label": "Picture across the top",
+			"styleControls": [
+				"height"
+			]
+		},
 		"portraitColumn": {
 			"nodeId": "portraitColumn",
 			"label": "Portrait column",

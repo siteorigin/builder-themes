@@ -748,7 +748,10 @@
 		"routeForm": {
 			"nodeId": "routeForm",
 			"label": "Lines and form",
-			"styleControls": []
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
 		},
 		"routeSteps": {
 			"nodeId": "routeSteps",
@@ -763,7 +766,10 @@
 		"cableForm": {
 			"nodeId": "cableForm",
 			"label": "Form beside the cables",
-			"styleControls": []
+			"styleControls": [
+				"paddingBlock",
+				"paddingInlineStart"
+			]
 		}
 	},
 	"examples": [
