@@ -48,6 +48,8 @@
 	const allWide = $derived(count > 0 && items.every((item) => has(item.image) && wide(item.image)));
 	/** Some cells have a photo and some do not: each photo stands as a small plate, and every cell keeps a mark box of its height. */
 	const mixed = $derived(!allWide && Array.isArray(items) && items.some((item) => has(item.image) && wide(item.image)));
+	/** The cells keep a place for a mark only when one of them has a picture or an icon. */
+	const marked = $derived(Array.isArray(items) && items.some((item) => has(item.image) || has(item.icon)));
 	/** The index reserves a column for thumbnails only when a row has a picture. */
 	const hasPictures = $derived(index && Array.isArray(items) && items.some((item) => has(item.image)));
 	const pad = (n) => String(n).padStart(2, '0');
@@ -91,20 +93,20 @@
 							{#if has(item.image)}
 								<SoImage image={item.image} sizes="auto, 6rem" class={['features__thumb', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							{/if}
-						{:else}
-							<div class={['features__mark', has(item.image) && wide(item.image) && (split || allWide) && 'features__mark--wide']}>
+						{:else if marked}
+							<div class={['features__mark', has(item.image) && wide(item.image) && (split || allWide) && 'features__mark--wide', has(item.image) && wide(item.image) && (split || allWide) && so_o?.widePicture]}>
 								{#if has(item.image)}
 									{#if wide(item.image) && (split || allWide)}
 										<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 									{:else}
 										<SoImage image={item.image} sizes="auto, 6rem" class={['features__image', wide(item.image) && 'features__image--plate', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 									{/if}
-								{:else}
+								{:else if has(item.icon)}
 									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 								{/if}
 							</div>
 						{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{#if linked && !labelled}<SoLink link={item.link} appearance="plain" class="features__link features__link--title">{item.title}</SoLink>{:else}{item.title}{/if}</svelte:element>
+						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{#if linked && !labelled}<SoLink link={item.link} appearance="plain" class="features__link features__link--title">{item.title}{#if !index}<span class="features__go" aria-hidden="true"></span>{/if}</SoLink>{:else}{item.title}{/if}</svelte:element>
 						{#if has(item.tag)}<p data-so-text={so_text?.('items.tag', item.id)} class={['features__tag', so_o?.cardTag, so_oi?.[item.id]?.cardTag]}>{item.tag}</p>{/if}
 						{#if has(item.description) || labelled}
 							<div class="features__more">
@@ -176,7 +178,6 @@
 		gap: var(--so-space-xs);
 		min-width: 0;
 	}
-	/* The gold square before the eyebrow is a mark, never text. */
 	.features__eyebrow {
 		display: flex;
 		align-items: flex-start;
@@ -189,17 +190,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.features__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.5em;
-		height: 0.5em;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 0.5em) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.features--tone-inverse) .features__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.features__heading {
@@ -254,7 +246,7 @@
 	}
 	/* What a row says is what a reader decides on, so it reads near the ink, not in the quiet colour of tags and dates. */
 	.features__text {
-		max-width: 34em;
+		max-width: 30em;
 		color: color-mix(in srgb, currentColor 86%, transparent);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -279,10 +271,11 @@
 	.features__num {
 		grid-area: num;
 		align-self: baseline;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
+		font-family: var(--so-text-numeral-family, var(--so-text-h3-family));
+		font-size: var(--so-text-numeral-size, var(--so-text-lead-size));
+		line-height: calc(var(--so-text-h3-size) * var(--so-text-h3-line-height));
+		font-weight: var(--so-text-numeral-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-numeral-tracking, normal);
 		font-variant-numeric: tabular-nums;
 		color: var(--features-quiet);
 	}
@@ -292,6 +285,7 @@
 	}
 	:where(.features--layout-index) .features__tag {
 		grid-area: tag;
+		margin-block-start: var(--so-space-2xs);
 	}
 	:where(.features--layout-index) .features__more {
 		grid-area: more;
@@ -429,13 +423,16 @@
 		border: 1px solid var(--features-rule);
 		border-radius: var(--so-radius-md);
 	}
+	/* The Wide picture part holds the shape and the picture takes it; its height is the picture's own. */
 	.features__mark--wide {
 		width: 100%;
+		height: fit-content;
+		aspect-ratio: 3 / 2;
 	}
 	:where(.features__mark) :global(.features__image--wide) {
 		width: 100%;
 		height: auto;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: inherit;
 		object-fit: cover;
 		border: 1px solid var(--features-rule);
 		border-radius: var(--so-radius-md);
@@ -505,6 +502,28 @@
 		}
 		:where(.features__grid--threes) .features__card:where(:nth-child(3n)) {
 			padding-inline-end: 0;
+		}
+	}
+	/* Across a row of cells the marks, titles, tags and texts each start on one line, whatever the others hold. */
+	@media (min-width: 640px) {
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__card {
+			display: grid;
+			grid-template-rows: subgrid;
+			grid-row: span 4;
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: start;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__mark {
+			grid-row: 1;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__title {
+			grid-row: 2;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__tag {
+			grid-row: 3;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__more {
+			grid-row: 4;
 		}
 	}
 	@media (min-width: 768px) {
@@ -631,5 +650,13 @@
 		:where(.features--layout-sticky-split) .features__intro {
 			position: static;
 		}
+	}
+	/* A cell that opens a page says so at rest, at the end of its title. */
+	.features__go::after {
+		content: '\00a0→';
+		font-weight: var(--so-text-body-weight);
+	}
+	.features__go:where(:dir(rtl))::after {
+		content: '\00a0←';
 	}
 </style>

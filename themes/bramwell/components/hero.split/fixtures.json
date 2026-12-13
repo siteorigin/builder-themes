@@ -547,5 +547,1296 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"index-full-height": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Bookkeeping",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Payroll",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Accounts and tax",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Reports you can read",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "index",
+			"layout": "column"
+		}
+	},
+	"index-along-the-foot": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Property and tenancy",
+					"value": "Buying, selling and letting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Employment",
+					"value": "For employees and employers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Wills and estates",
+					"value": "Wills, powers and probate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Business agreements",
+					"value": "Contracts and partnerships",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "index",
+			"layout": "foot"
+		}
+	},
+	"two-doors": {
+		"props": {
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "I’m hiring",
+					"value": "Brief us on the role, and we send a shortlist.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "I’m looking",
+					"value": "Send your details. We introduce you only with your agreement.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "routes",
+			"layout": "foot",
+			"tone": "inverse"
+		}
+	},
+	"picture-in-the-rail": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "",
+			"image": {
+				"assetId": "@media:rack-technician",
+				"alt": "A technician in a navy overshirt fitting a cable in a server rack"
+			},
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Managed support",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Networks",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cloud migration",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Backup and recovery",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Technology planning",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Example projects",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/6"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "index",
+			"layout": "picture-rail"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"objectPosition": "26% 50%"
+				},
+				"desktop": {
+					"objectPosition": "74% 50%"
+				}
+			}
+		}
+	},
+	"panorama-steps": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "How it begins",
+			"image": {
+				"assetId": "@media:consultation-room",
+				"alt": "Two people walking a track across open hills"
+			},
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "A first conversation",
+					"value": "What you have and what you want next."
+				},
+				{
+					"id": "item-2",
+					"label": "A written plan",
+					"value": "The options, with our reasons."
+				},
+				{
+					"id": "item-3",
+					"label": "Regular reviews",
+					"value": "At intervals you choose."
+				}
+			]
+		},
+		"variants": {
+			"panel": "steps",
+			"layout": "panorama"
+		}
+	},
+	"portraits-along-the-foot": {
+		"variants": {
+			"layout": "foot",
+			"panel": "portraits"
+		},
+		"props": {
+			"heading": "Plain legal advice from a small firm",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:p-helen-marsh",
+						"alt": "Portrait of Helen Marsh"
+					},
+					"label": "Helen Marsh",
+					"value": "Property and tenancy"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Portrait of Oluwaseun Bello"
+					},
+					"label": "Oluwaseun Bello",
+					"value": "Employment"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:p-ingrid-solberg",
+						"alt": "Portrait of Ingrid Solberg"
+					},
+					"label": "Ingrid Solberg",
+					"value": "Wills and estates"
+				}
+			]
+		}
+	},
+	"compact-index": {
+		"variants": {
+			"panel": "index",
+			"size": "compact"
+		},
+		"props": {
+			"heading": "Three kinds of business we work with",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Freelancers",
+					"value": "Records and one return a year"
+				},
+				{
+					"id": "b",
+					"label": "Owners with staff",
+					"value": "Books, payroll and accounts"
+				},
+				{
+					"id": "c",
+					"label": "New businesses",
+					"value": "Set up from the first week"
+				}
+			]
+		}
+	},
+	"compact-steps-along-the-foot": {
+		"variants": {
+			"panel": "steps",
+			"layout": "foot",
+			"size": "compact"
+		},
+		"props": {
+			"heading": "How an engagement runs",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Introduction",
+					"value": "A short call"
+				},
+				{
+					"id": "b",
+					"label": "Scope",
+					"value": "A written brief"
+				},
+				{
+					"id": "c",
+					"label": "Work",
+					"value": "Alongside your team"
+				},
+				{
+					"id": "d",
+					"label": "Handover",
+					"value": "A plan you can run"
+				}
+			]
+		}
+	},
+	"before-and-after": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "foot",
+			"panel": "compare"
+		},
+		"props": {
+			"heading": "From five ways of pricing a job to one",
+			"factsHeading": "An example engagement",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Prices",
+					"value": "Kept by each estimator",
+					"after": "One shared sheet"
+				},
+				{
+					"id": "b",
+					"label": "Sign-off",
+					"value": "Every quote",
+					"after": "Exceptions only"
+				},
+				{
+					"id": "c",
+					"label": "The owner",
+					"value": "In every decision",
+					"after": "Free to sell"
+				}
+			]
+		}
+	},
+	"before-and-after-a-stage-gone": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "foot",
+			"panel": "compare"
+		},
+		"props": {
+			"heading": "From five ways of pricing a job to one",
+			"factsHeading": "An example engagement",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Enquiry",
+					"value": "Retyped in three places",
+					"after": "Entered once"
+				},
+				{
+					"id": "b",
+					"label": "Price",
+					"value": "A sheet for every estimator",
+					"after": "One shared sheet"
+				},
+				{
+					"id": "c",
+					"label": "Sign-off",
+					"value": "Waits for the managing director",
+					"after": ""
+				},
+				{
+					"id": "d",
+					"label": "Quotation",
+					"value": "Sent",
+					"after": "Sent"
+				}
+			]
+		}
+	},
+	"plan-in-stages": {
+		"variants": {
+			"layout": "foot",
+			"panel": "cascade"
+		},
+		"props": {
+			"heading": "A plan for the years ahead",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "This year",
+					"value": "Know where you stand"
+				},
+				{
+					"id": "b",
+					"label": "Next",
+					"value": "Cut back to three days"
+				},
+				{
+					"id": "c",
+					"label": "Retirement",
+					"value": "Draw on the right pot first"
+				},
+				{
+					"id": "d",
+					"label": "Later on",
+					"value": "Keep the house, plan for care"
+				}
+			]
+		}
+	},
+	"plan-across-a-picture": {
+		"variants": {
+			"layout": "foot",
+			"panel": "cascade"
+		},
+		"props": {
+			"heading": "A plan for the years ahead",
+			"factsHeading": "An example plan",
+			"facts": [
+				{
+					"id": "a",
+					"label": "This year",
+					"value": "Know where you stand"
+				},
+				{
+					"id": "b",
+					"label": "Next",
+					"value": "Cut back to three days"
+				},
+				{
+					"id": "c",
+					"label": "Retirement",
+					"value": "Draw on the right pot first"
+				},
+				{
+					"id": "d",
+					"label": "Later on",
+					"value": "Keep the house, plan for care"
+				}
+			],
+			"image": {
+				"assetId": "@media:red-canoe",
+				"alt": "A couple carrying a red canoe down a grassy hillside towards a lake"
+			}
+		}
+	},
+	"doors-fill-the-opening": {
+		"variants": {
+			"layout": "doors",
+			"panel": "routes"
+		},
+		"props": {
+			"heading": "Recruitment for finance, technology and engineering",
+			"lead": "",
+			"factsHeading": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "I’m hiring",
+					"value": "Brief us on the role.",
+					"link": {
+						"href": "/#a"
+					}
+				},
+				{
+					"id": "b",
+					"label": "I’m looking",
+					"value": "Send us your details.",
+					"link": {
+						"href": "/#b"
+					}
+				}
+			]
+		}
+	},
+	"portraits-at-the-start": {
+		"variants": {
+			"layout": "column-end",
+			"panel": "portraits"
+		},
+		"props": {
+			"heading": "Plain legal advice from a small firm",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:p-helen-marsh",
+						"alt": "Portrait of Helen Marsh"
+					},
+					"label": "Helen Marsh",
+					"value": "Property and tenancy"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Portrait of Oluwaseun Bello"
+					},
+					"label": "Oluwaseun Bello",
+					"value": "Employment"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:p-ingrid-solberg",
+						"alt": "Portrait of Ingrid Solberg"
+					},
+					"label": "Ingrid Solberg",
+					"value": "Wills and estates"
+				}
+			]
+		}
+	},
+	"cover-ledger": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Parts made to your drawings",
+			"lead": "We machine, fabricate and inspect parts for equipment builders.",
+			"primaryLabel": "Request a quotation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"image": {
+				"assetId": "@media:silver-impeller",
+				"alt": ""
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"label": "Processes",
+					"value": "Milling, turning, welding"
+				},
+				{
+					"label": "Materials",
+					"value": "Aluminum, steels, plastics"
+				},
+				{
+					"label": "We quote from",
+					"value": "A PDF drawing"
+				}
+			]
+		},
+		"variants": {
+			"layout": "cover",
+			"panel": "ledger"
+		}
+	},
+	"patch-index": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Managed IT for businesses without an IT team",
+			"lead": "Devices, accounts, networks and backups.",
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"image": {
+				"assetId": "@media:patch-cables",
+				"alt": ""
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"label": "Managed support",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Networks",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Cloud migration",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Backup and recovery",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Technology planning",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "patch",
+			"panel": "index",
+			"tone": "muted"
+		}
+	},
+	"narrow-tall-copy": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Bookkeeping",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Payroll",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Accounts and tax",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Reports you can read",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "index",
+			"layout": "column"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:tallCopyShare": 4
+				}
+			}
+		}
+	},
+	"wide-tall-copy": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Bookkeeping",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Payroll",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Accounts and tax",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Reports you can read",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "index",
+			"layout": "column"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:tallCopyShare": 7
+				}
+			}
+		}
+	},
+	"narrow-portraits-copy": {
+		"variants": {
+			"layout": "column-end",
+			"panel": "portraits"
+		},
+		"props": {
+			"heading": "Plain legal advice from a small firm",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:p-helen-marsh",
+						"alt": "Portrait of Helen Marsh"
+					},
+					"label": "Helen Marsh",
+					"value": "Property and tenancy"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Portrait of Oluwaseun Bello"
+					},
+					"label": "Oluwaseun Bello",
+					"value": "Employment"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:p-ingrid-solberg",
+						"alt": "Portrait of Ingrid Solberg"
+					},
+					"label": "Ingrid Solberg",
+					"value": "Wills and estates"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:portraitsCopyShare": 3
+				}
+			}
+		}
+	},
+	"wide-portraits-copy": {
+		"variants": {
+			"layout": "column-end",
+			"panel": "portraits"
+		},
+		"props": {
+			"heading": "Plain legal advice from a small firm",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:p-helen-marsh",
+						"alt": "Portrait of Helen Marsh"
+					},
+					"label": "Helen Marsh",
+					"value": "Property and tenancy"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Portrait of Oluwaseun Bello"
+					},
+					"label": "Oluwaseun Bello",
+					"value": "Employment"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:p-ingrid-solberg",
+						"alt": "Portrait of Ingrid Solberg"
+					},
+					"label": "Ingrid Solberg",
+					"value": "Wills and estates"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:portraitsCopyShare": 5
+				}
+			}
+		}
+	},
+	"narrow-view-copy": {
+		"variants": {
+			"layout": "foot",
+			"panel": "cascade"
+		},
+		"props": {
+			"heading": "A plan for the years ahead",
+			"factsHeading": "An example plan",
+			"facts": [
+				{
+					"id": "a",
+					"label": "This year",
+					"value": "Know where you stand"
+				},
+				{
+					"id": "b",
+					"label": "Next",
+					"value": "Cut back to three days"
+				},
+				{
+					"id": "c",
+					"label": "Retirement",
+					"value": "Draw on the right pot first"
+				},
+				{
+					"id": "d",
+					"label": "Later on",
+					"value": "Keep the house, plan for care"
+				}
+			],
+			"image": {
+				"assetId": "@media:red-canoe",
+				"alt": "A couple carrying a red canoe down a grassy hillside towards a lake"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:vistaCopyShare": 4
+				}
+			}
+		}
+	},
+	"wide-view-copy": {
+		"variants": {
+			"layout": "foot",
+			"panel": "cascade"
+		},
+		"props": {
+			"heading": "A plan for the years ahead",
+			"factsHeading": "An example plan",
+			"facts": [
+				{
+					"id": "a",
+					"label": "This year",
+					"value": "Know where you stand"
+				},
+				{
+					"id": "b",
+					"label": "Next",
+					"value": "Cut back to three days"
+				},
+				{
+					"id": "c",
+					"label": "Retirement",
+					"value": "Draw on the right pot first"
+				},
+				{
+					"id": "d",
+					"label": "Later on",
+					"value": "Keep the house, plan for care"
+				}
+			],
+			"image": {
+				"assetId": "@media:red-canoe",
+				"alt": "A couple carrying a red canoe down a grassy hillside towards a lake"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:vistaCopyShare": 7
+				}
+			}
+		}
+	},
+	"narrow-opening-heading": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "foot",
+			"panel": "compare"
+		},
+		"props": {
+			"heading": "From five ways of pricing a job to one",
+			"factsHeading": "An example engagement",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Prices",
+					"value": "Kept by each estimator",
+					"after": "One shared sheet"
+				},
+				{
+					"id": "b",
+					"label": "Sign-off",
+					"value": "Every quote",
+					"after": "Exceptions only"
+				},
+				{
+					"id": "c",
+					"label": "The owner",
+					"value": "In every decision",
+					"after": "Free to sell"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"wide-opening-heading": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "foot",
+			"panel": "compare"
+		},
+		"props": {
+			"heading": "From five ways of pricing a job to one",
+			"factsHeading": "An example engagement",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Prices",
+					"value": "Kept by each estimator",
+					"after": "One shared sheet"
+				},
+				{
+					"id": "b",
+					"label": "Sign-off",
+					"value": "Every quote",
+					"after": "Exceptions only"
+				},
+				{
+					"id": "c",
+					"label": "The owner",
+					"value": "In every decision",
+					"after": "Free to sell"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 9
+				}
+			}
+		}
+	},
+	"narrow-closing-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Managed IT for businesses without an IT team",
+			"lead": "Devices, accounts, networks and backups.",
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"image": {
+				"assetId": "@media:patch-cables",
+				"alt": ""
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"label": "Managed support",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Networks",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Cloud migration",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Backup and recovery",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Technology planning",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "patch",
+			"panel": "index",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:patchHeadingShare": 6
+				}
+			}
+		}
+	},
+	"wide-closing-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Managed IT for businesses without an IT team",
+			"lead": "Devices, accounts, networks and backups.",
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com"
+			},
+			"image": {
+				"assetId": "@media:patch-cables",
+				"alt": ""
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"label": "Managed support",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Networks",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Cloud migration",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Backup and recovery",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				},
+				{
+					"label": "Technology planning",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "patch",
+			"panel": "index",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:patchHeadingShare": 9
+				}
+			}
+		}
+	},
+	"portraits-four": {
+		"variants": {
+			"layout": "column-end",
+			"panel": "portraits"
+		},
+		"props": {
+			"heading": "Plain legal advice from a small firm",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:p-helen-marsh",
+						"alt": "Portrait of Helen Marsh"
+					},
+					"label": "Helen Marsh",
+					"value": "Property and tenancy"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Portrait of Oluwaseun Bello"
+					},
+					"label": "Oluwaseun Bello",
+					"value": "Employment"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:p-ingrid-solberg",
+						"alt": "Portrait of Ingrid Solberg"
+					},
+					"label": "Ingrid Solberg",
+					"value": "Wills and estates"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:p-tom-ashby",
+						"alt": "Portrait of Tom Ashby"
+					},
+					"label": "Tom Ashby",
+					"value": "Business agreements"
+				}
+			]
+		}
+	},
+	"a-hold-up-cleared": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "foot",
+			"panel": "holdup"
+		},
+		"props": {
+			"heading": "Operations advice for growing businesses",
+			"lead": "One example: estimators now send quotes themselves, within agreed limits.",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Owner",
+					"value": "Every quote waits",
+					"after": "Now only exceptions do"
+				}
+			]
+		}
+	},
+	"a-hold-up-long-words": {
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"panel": "holdup"
+		},
+		"props": {
+			"heading": "One approval that stood in front of everything",
+			"factsHeading": "An example engagement",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Managing director",
+					"value": "Every purchase order waits for a signature",
+					"after": "Now only the orders above the agreed limit do"
+				}
+			]
+		}
 	}
 }

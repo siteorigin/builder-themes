@@ -41,7 +41,7 @@
 	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
 		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
 			{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel)}
-				<div class="testimonial__byline">
+				<div class={['testimonial__byline', so_o?.byline]}>
 					{#if has(portrait)}
 						<SoImage image={portrait} eager={so_eager} sizes="64px" class={['testimonial__portrait', so_o?.portrait]} />
 					{:else if has(initials)}

@@ -452,5 +452,163 @@
 				}
 			}
 		}
+	},
+	"narrow-heading": {
+		"props": {
+			"image": null,
+			"caption": "A caption that runs a little longer than usual, to show that the caption line wraps inside the frame and keeps its padding",
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the copy holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A second paragraph, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " in it."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "A first point that is long enough to wrap onto a second line on a phone and shows the row's hanging indent"
+				},
+				{
+					"id": "p2",
+					"text": "A second point"
+				},
+				{
+					"id": "p3",
+					"text": "A third point"
+				},
+				{
+					"id": "p4",
+					"text": "A fourth point"
+				},
+				{
+					"id": "p5",
+					"text": "A fifth point"
+				},
+				{
+					"id": "p6",
+					"text": "A sixth point, the most this section holds"
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"wide-heading": {
+		"props": {
+			"image": null,
+			"caption": "A caption that runs a little longer than usual, to show that the caption line wraps inside the frame and keeps its padding",
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the copy holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A second paragraph, with "
+						},
+						{
+							"text": "a link",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " in it."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "p1",
+					"text": "A first point that is long enough to wrap onto a second line on a phone and shows the row's hanging indent"
+				},
+				{
+					"id": "p2",
+					"text": "A second point"
+				},
+				{
+					"id": "p3",
+					"text": "A third point"
+				},
+				{
+					"id": "p4",
+					"text": "A fourth point"
+				},
+				{
+					"id": "p5",
+					"text": "A fifth point"
+				},
+				{
+					"id": "p6",
+					"text": "A sixth point, the most this section holds"
+				}
+			],
+			"actionLabel": "Discuss your needs",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"linkLabel": "How an engagement runs",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing ask: start-aligned copy, one primary button, a direct line such as a phone or email link, and a line of microcopy saying what happens next. A ruled white panel, the navy band, or the green band that closes a page above a navy footer.",
+	"description": "A closing ask: start-aligned copy, one primary button, a direct line such as a phone or email link, and a line of microcopy saying what happens next. A ruled white panel, the dark band, or the closing band that closes a page above a dark footer.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -105,7 +105,7 @@
 			"type": "string",
 			"label": "Note",
 			"default": "We reply by the end of the next working day.",
-			"description": "A short line under the actions saying what happens next. Leave it empty to hide it.",
+			"description": "A short line under the actions saying what happens next. Leave it empty to hide it. One line, small shows it on phones and tablets only.",
 			"group": "Actions",
 			"sampleDefault": true
 		}
@@ -285,6 +285,11 @@
 				"gap"
 			]
 		},
+		"actionsColumn": {
+			"nodeId": "actionsColumn",
+			"label": "Actions column",
+			"styleControls": []
+		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
 			"label": "Eyebrow",
@@ -315,7 +320,8 @@
 			"nodeId": "actions",
 			"label": "Buttons",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingInlineStart"
 			]
 		},
 		"action": {
@@ -407,7 +413,7 @@
 			"variable": "copyShare",
 			"between": [
 				"content",
-				"actions"
+				"actionsColumn"
 			],
 			"of": 12,
 			"sizing": "tracks"
@@ -426,10 +432,10 @@
 					"label": "Soft band"
 				},
 				"inverse": {
-					"label": "Navy band"
+					"label": "Dark band"
 				},
 				"brand": {
-					"label": "Green band"
+					"label": "Closing band"
 				}
 			}
 		},
@@ -443,6 +449,9 @@
 				},
 				"start": {
 					"label": "Actions under the copy"
+				},
+				"line": {
+					"label": "One line, small"
 				}
 			}
 		}

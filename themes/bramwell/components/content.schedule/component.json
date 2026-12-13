@@ -307,7 +307,8 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"time": {
@@ -357,7 +358,8 @@
 			"label": "Details",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"place": {

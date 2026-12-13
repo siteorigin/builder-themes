@@ -197,6 +197,56 @@
 				"gap"
 			]
 		},
+		"split": {
+			"nodeId": "split",
+			"label": "Heading and menu",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--menu-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the menu, from desktop up; the menu takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide menu"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Menu column",
+			"styleControls": []
+		},
+		"groups": {
+			"nodeId": "groups",
+			"label": "Categories",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
@@ -280,6 +330,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and menu",
+			"part": "split",
+			"variable": "headingShare",
+			"between": [
+				"rail",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

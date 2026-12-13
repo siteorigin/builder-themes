@@ -40,7 +40,7 @@
 >
 	<div class={['collection-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
-			<div class="collection-grid__intro">
+			<div class={['collection-grid__intro', so_o?.intro]}>
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}

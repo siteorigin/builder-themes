@@ -227,6 +227,13 @@
 				"maxWidth"
 			]
 		},
+		"track": {
+			"nodeId": "track",
+			"label": "Row of slides",
+			"styleControls": [
+				"columnGap"
+			]
+		},
 		"slide": {
 			"nodeId": "slide",
 			"label": "Slide",
@@ -257,6 +264,14 @@
 				"transitionEasing"
 			],
 			"list": "slides"
+		},
+		"captionBand": {
+			"nodeId": "captionBand",
+			"label": "Caption strip",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
 		},
 		"caption": {
 			"nodeId": "caption",

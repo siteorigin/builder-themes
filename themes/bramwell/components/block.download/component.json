@@ -266,6 +266,14 @@
 				"gap"
 			]
 		},
+		"row": {
+			"nodeId": "row",
+			"label": "File row",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight"
+			]
+		},
 		"tile": {
 			"nodeId": "tile",
 			"label": "File tile",

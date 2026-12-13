@@ -353,7 +353,9 @@
 			"label": "Step title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"minHeight"
 			]
 		},
 		"stepText": {
@@ -361,7 +363,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},

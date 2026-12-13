@@ -44,6 +44,9 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#snippet title()}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>{/snippet}
+{#snippet opening()}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/snippet}
+
 <!-- With nothing to list the section leaves the published page, heading and all; the editor keeps it to fill in. -->
 {#if shown.length > 0 || has(actionLabel) || so_editing}
 <section
@@ -54,10 +57,14 @@
 		{#if hasIntro}
 			<div class={['steps__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+				{#if variant_layout === 'across' && has(heading) && has(lead)}
+					<!-- Side by side the heading and the lead each fill a share of the row, and keep their own measure inside it. -->
+					<div class={['steps__title-column', so_o?.titleColumn]}>{@render title()}</div>
+					<div class={['steps__lead-column', so_o?.leadColumn]}>{@render opening()}</div>
+				{:else}
+					{#if has(heading)}{@render title()}{/if}
+					{#if has(lead)}{@render opening()}{/if}
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(shown)}
@@ -66,7 +73,7 @@
 				{#each steps ?? [] as step (step.id)}
 					{#if shown.includes(step)}
 						{@const i = shown.indexOf(step)}
-						<li class={['steps__step', has(step.outcome) && 'steps__step--meta', so_o?.step, so_oi?.[step.id]?.step]}>
+						<li class={['steps__step', has(step.outcome) && 'steps__step--meta', so_o?.step, so_oi?.[step.id]?.step]} style:--step-at={variant_layout === 'stages' ? i : undefined}>
 							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{pad(i + 1)}</span>
 							{#if has(step.title)}
 								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
@@ -127,7 +134,7 @@
 		align-content: center;
 	}
 	.steps:where(.steps--tone-inverse) {
-		--steps-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--steps-quiet: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
 	/* The Container part. Its split is how many of twelve columns the heading rail takes beside the steps, from
@@ -141,13 +148,14 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* The Intro part. Its split is how many of twelve columns the heading takes beside the lead, side by side. */
 	.steps__intro {
+		--steps-title-share: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		min-width: 0;
 	}
-	/* The gold square before the eyebrow is a mark, never text. */
 	.steps__eyebrow {
 		display: flex;
 		align-items: flex-start;
@@ -160,17 +168,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.steps__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.5em;
-		height: 0.5em;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 0.5em) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.steps--tone-inverse) .steps__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.steps__heading {
@@ -205,7 +204,7 @@
 	/* A phone row: the number in a slim gutter on the title's baseline, everything else on the text edge. */
 	.steps__step {
 		display: grid;
-		grid-template-columns: 2rem minmax(0, 1fr);
+		grid-template-columns: 1.5rem minmax(0, 1fr);
 		align-items: baseline;
 		column-gap: var(--so-space-sm);
 		min-width: 0;
@@ -215,12 +214,11 @@
 	.steps__marker {
 		grid-column: 1;
 		grid-row: 1;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		/* The small style's size with the eyebrow's weight: a mark, set firmer than the words it numbers. */
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-small-tracking);
+		font-family: var(--so-text-numeral-family, var(--so-text-h3-family));
+		font-size: var(--so-text-numeral-size, var(--so-text-lead-size));
+		line-height: calc(var(--so-text-h3-size) * var(--so-text-h3-line-height));
+		font-weight: var(--so-text-numeral-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-numeral-tracking, normal);
 		font-variant-numeric: tabular-nums;
 		color: var(--steps-quiet);
 	}
@@ -236,7 +234,7 @@
 	}
 	.steps__text {
 		grid-column: 2;
-		max-width: 34em;
+		max-width: 30em;
 		margin-block-start: var(--so-space-xs);
 		color: var(--steps-quiet);
 		font-family: var(--so-text-body-family);
@@ -294,7 +292,7 @@
 		}
 		.steps__step {
 			grid-template-columns: 2.75rem minmax(0, 1fr);
-			column-gap: var(--so-space-md);
+			column-gap: var(--so-space-lg);
 			padding-block: var(--so-space-lg);
 		}
 		.steps__step:where(.steps__step--meta) {
@@ -329,6 +327,24 @@
 			margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl));
 		}
 	}
+	/* Across the whole page the outcome stands at the middle, next to the step it belongs to, rather than at the far edge. */
+	@media (min-width: 1024px) {
+		.steps__step:where(.steps--layout-stacked .steps__step--meta) {
+			grid-template-columns: 2.75rem minmax(0, 7fr) minmax(0, 5fr);
+		}
+	}
+	/* Where no step has an outcome or a time, the title and its description stand side by side on the index's columns. */
+	@media (min-width: 1024px) {
+		:where(.steps__list:not(:has(.steps__step--meta))) > .steps__step {
+			grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.35fr);
+		}
+		:where(.steps__list:not(:has(.steps__step--meta))) .steps__text {
+			grid-column: 3;
+			grid-row: 1;
+			margin-block-start: 0;
+		}
+	}
+
 
 	/* ---- Desktop: the heading in its rail beside the ledger (the default layout) ---- */
 	@media (min-width: 1024px) {
@@ -353,5 +369,168 @@
 		:where(.steps--layout-default) .steps__list:where(:only-child) {
 			grid-column: 1 / -1;
 		}
+	}
+
+	/* ---- Side by side: each step a column under a large numeral, its outcome at the foot ---- */
+	:where(.steps--layout-across) .steps__step {
+		border-block-end: 0;
+		border-block-start: 1px solid currentColor;
+	}
+	:where(.steps--layout-across) .steps__list {
+		row-gap: var(--so-space-md);
+		border-block-start: 0;
+	}
+	:where(.steps--layout-across) .steps__marker {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 0.8);
+		line-height: 1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		color: inherit;
+	}
+	@media (max-width: 767.98px) {
+		:where(.steps--layout-across) .steps__step {
+			grid-template-columns: 3.75rem minmax(0, 1fr);
+			align-items: start;
+		}
+		:where(.steps--layout-across) .steps__marker {
+			grid-row: 1 / span 3;
+			font-size: var(--so-text-h1-size);
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.steps--layout-across) .steps__intro:where(:has(.steps__lead)) {
+			display: grid;
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--steps-title-share) / 12) minmax(0, 1fr);
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.steps--layout-across .steps__intro) .steps__eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(.steps--layout-across) .steps__list {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11rem, 18%)), 1fr));
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-xl);
+		}
+		/* Four on a tablet are two and two, never three and a last one alone. */
+		@media (max-width: 1023.98px) {
+			:where(.steps--layout-across) .steps__list:where(:has(> :nth-child(4):last-child)) {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+		}
+		/* Along a row every title, text and outcome starts on one line. */
+		:where(.steps--layout-across) .steps__step,
+		.steps__step:where(.steps--layout-across .steps__step--meta),
+		:where(.steps--layout-across .steps__list:not(:has(.steps__step--meta))) > .steps__step {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+			grid-row: span 4;
+			align-items: start;
+			row-gap: 0;
+			padding-block: var(--so-space-sm) 0;
+		}
+		:where(.steps--layout-across) .steps__marker {
+			grid-row: 1;
+			margin-block-end: var(--so-space-xl);
+		}
+		:where(.steps--layout-across) .steps__title {
+			grid-row: 2;
+			grid-column: 1;
+		}
+		:where(.steps--layout-across) .steps__text,
+		:where(.steps--layout-across .steps__list:not(:has(.steps__step--meta))) .steps__text {
+			grid-row: 3;
+			grid-column: 1;
+			margin-block-start: var(--so-space-xs);
+			padding-inline-end: var(--so-space-sm);
+		}
+		:where(.steps--layout-across) .steps__meta {
+			grid-row: 4;
+			grid-column: 1;
+			margin-block-start: var(--so-space-lg);
+			margin-inline-start: 0;
+			padding-inline-start: 0;
+			padding-block-start: var(--so-space-sm);
+			border-inline-start: 0;
+			border-block-start: 1px solid var(--steps-rule);
+		}
+	}
+	/* ---- Stages: each step a band of the strong field, a shade lighter than the one before, and what it leaves you with large ---- */
+	:where(.steps--layout-stages) .steps__list {
+		gap: 0;
+		border-block-start: 0;
+		margin-inline: calc(-1 * max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2)));
+	}
+	:where(.steps--layout-stages) .steps__step,
+	.steps__step:where(.steps--layout-stages .steps__step--meta) {
+		--steps-quiet: color-mix(in srgb, currentColor 84%, transparent);
+		--steps-rule: color-mix(in srgb, currentColor 30%, transparent);
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr);
+		align-items: start;
+		gap: var(--so-space-xs) var(--so-space-md);
+		padding-block: var(--so-space-lg);
+		padding-inline: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
+		border-block: 0;
+		background: color-mix(in srgb, var(--so-color-field, var(--so-color-inverse)) calc(100% - min(var(--step-at), 5) * 5%), var(--so-color-on-field, var(--so-color-on-inverse)));
+		color: var(--so-color-on-field, var(--so-color-on-inverse));
+	}
+	:where(.steps--layout-stages) .steps__marker {
+		grid-row: 1;
+		grid-column: 1;
+		color: inherit;
+	}
+	:where(.steps--layout-stages) .steps__title {
+		grid-row: 1;
+		grid-column: 2;
+	}
+	:where(.steps--layout-stages) .steps__text,
+	:where(.steps--layout-stages) .steps__meta {
+		grid-row: auto;
+		grid-column: 2;
+	}
+	.steps__meta:where(.steps--layout-stages .steps__meta) {
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+	.steps__meta-value:where(.steps--layout-stages .steps__meta-value) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.steps__meta-row:where(.steps--layout-stages .steps__meta-row) {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+	}
+	@media (min-width: 1024px) {
+		:where(.steps--layout-stages) .steps__step,
+		.steps__step:where(.steps--layout-stages .steps__step--meta) {
+			grid-template-columns: 2.5rem minmax(0, 5fr) minmax(0, 4fr);
+			column-gap: var(--so-grid-gutter);
+			padding-block: var(--so-space-xl);
+		}
+		:where(.steps--layout-stages) .steps__text {
+			grid-row: 2;
+			max-width: 30em;
+		}
+		:where(.steps--layout-stages) .steps__meta {
+			grid-row: 1 / span 2;
+			grid-column: 3;
+		}
+	}
+	/* The last stage meets whatever follows it. */
+	/* With no heading of their own the stages follow straight on from the page's opening. */
+	.steps:where(.steps--layout-stages:not(:has(.steps__intro))) {
+		padding-block-start: 0;
+	}
+	.steps:where(.steps--layout-stages:not(:has(:global(.steps__action)))) {
+		padding-block-end: 0;
 	}
 </style>

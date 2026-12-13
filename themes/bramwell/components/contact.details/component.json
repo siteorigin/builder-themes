@@ -430,7 +430,8 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"maxWidth"
+				"maxWidth",
+				"marginBlockStart"
 			]
 		},
 		"body": {

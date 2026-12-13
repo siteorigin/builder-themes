@@ -198,7 +198,7 @@
 				<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
 			{/if}
 			<form
-				class="site-search__form"
+				class={['site-search__form', so_o?.form]}
 				role="search"
 				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
 				aria-label={has(heading) ? undefined : text().searchLandmark}
@@ -233,13 +233,13 @@
 			{#if status === 'done' && found && shown}
 				<ol class="site-search__results" role="list" aria-label={fill(text().searchResults, { query: found.words })} data-search-ignore>
 					{#each found.results as result (result.route)}
-						<li class="site-search__result">
+						<li class={['site-search__result', so_o?.result]}>
 							<!-- A result found by a search service can open its page at the words found, which takes a fresh load. The whole row is the link. -->
 							<a class="site-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 								<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
 							</a>
 							{#if result.excerpt.length}
-								<p class="site-search__excerpt" lang={result.lang} dir={result.dir}>
+								<p class={['site-search__excerpt', so_o?.resultExcerpt]} lang={result.lang} dir={result.dir}>
 									{#each result.excerpt as part}{#if part.mark}<mark>{part.text}</mark>{:else}{part.text}{/if}{/each}
 								</p>
 							{/if}
@@ -316,15 +316,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--search-label);
 	}
-	.site-search__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 8px;
-		height: 8px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 8px) / 2);
-		background: var(--so-color-accent);
-	}
 	.site-search__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
@@ -373,13 +364,13 @@
 	.site-search__field {
 		display: flex;
 		align-items: stretch;
-		min-height: 52px;
-		border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		min-height: clamp(4rem, 6vw, 5.25rem);
+		border: 1px solid color-mix(in srgb, currentColor 62%, transparent);
 		border-radius: var(--so-radius-sm);
 		background: var(--search-field);
 	}
 	.site-search__field:where(:has(.site-search__input:focus-visible)) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.site-search__input {
@@ -390,9 +381,9 @@
 		border-radius: var(--so-radius-sm);
 		background: transparent;
 		color: inherit;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
 	}
 	.site-search__input:where(:focus-visible) {
 		outline: none;
@@ -525,7 +516,7 @@
 		}
 		.site-search__input {
 			flex-basis: 100%;
-			min-height: 52px;
+			min-height: 4rem;
 		}
 		.site-search__button {
 			flex: 1 1 auto;
@@ -561,7 +552,7 @@
 		outline: none;
 	}
 	.site-search__link:where(:focus-visible)::after {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: -2px;
 	}
 </style>

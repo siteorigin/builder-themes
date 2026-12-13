@@ -174,7 +174,6 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The gold square before the eyebrow is a mark, never text. */
 	.tour__eyebrow {
 		display: flex;
 		align-items: flex-start;
@@ -187,17 +186,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.tour__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.5em;
-		height: 0.5em;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 0.5em) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.tour--tone-inverse) .tour__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.tour__heading {
@@ -383,6 +373,11 @@
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
 			align-self: start;
+		}
+		@media (max-width: 1023.98px) {
+			.tour__layout {
+				gap: var(--so-space-lg);
+			}
 		}
 	}
 

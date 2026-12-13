@@ -15,42 +15,36 @@ export const BRAMWELL_EXAMPLES: AiExample[] = [
     id: 'hero-split-accountant',
     componentId: 'hero.split',
     keywords: ['hero', 'home', 'homepage', 'accountant', 'accounting', 'bookkeeping', 'tax', 'landing', 'site', 'website'],
-    description: 'Home page opening for an accounting practice: the heading across the top, the facts ledger beside the lead, no picture',
+    description: 'Home page opening for an accounting practice: add a picture of one real thing, such as a tin of receipts, clear at its start side',
+    variants: { layout: 'cover' },
     props: {
-      eyebrow: 'Accounting and bookkeeping',
-      heading: 'Accounting support for growing independent businesses',
+      eyebrow: '',
+      heading: 'Accounting for independent businesses',
       lead: 'We keep your books, run your payroll and prepare your accounts, so you can get on with running the business.',
       primaryLabel: 'Request a consultation',
       primaryLink: '/contact/',
       secondaryLabel: 'See our services',
       secondaryLink: '/services/',
       image: NO_IMAGE,
-      factsHeading: 'At a glance',
-      facts: [
-        { label: 'Works with', value: 'Freelancers, owner-managed businesses and new companies' },
-        { label: 'First step', value: 'A short introductory conversation' }
-      ]
+      factsHeading: '',
+      facts: []
     }
   },
   {
     id: 'hero-split-engineering',
     componentId: 'hero.split',
     keywords: ['hero', 'engineering', 'manufacturing', 'machining', 'fabrication', 'industrial', 'b2b', 'quote'],
-    description: 'Opening for a manufacturer: the proposition beside the facts a buyer scans first',
-    variant: 'muted',
+    description: 'Opening for a manufacturer: add a picture of one part, clear at its start side',
+    variants: { layout: 'cover', tone: 'muted' },
     props: {
-      eyebrow: 'Precision machining',
+      eyebrow: '',
       heading: 'Machined parts, made to your drawings',
       lead: 'Send a drawing and the quantity you need, and we reply with a quotation by email.',
       primaryLabel: 'Request a quotation',
       primaryLink: '/request-a-quote/',
       image: NO_IMAGE,
-      factsHeading: 'What we work with',
-      facts: [
-        { label: 'Materials', value: 'Aluminium, steel and engineering plastics' },
-        { label: 'Processes', value: 'CNC milling and turning, fabrication, finishing' },
-        { label: 'Order pattern', value: 'One-off prototypes through to repeat orders' }
-      ]
+      factsHeading: '',
+      facts: []
     }
   },
   {

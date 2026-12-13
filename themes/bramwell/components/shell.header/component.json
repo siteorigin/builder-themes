@@ -186,6 +186,26 @@
 				}
 			]
 		},
+		"arrangement": {
+			"type": "enum",
+			"label": "Arrangement",
+			"default": "rail",
+			"options": [
+				{
+					"value": "rail",
+					"label": "Name in the rail"
+				},
+				{
+					"value": "centered",
+					"label": "Name in the middle"
+				},
+				{
+					"value": "block",
+					"label": "Action closes the bar"
+				}
+			],
+			"description": "How the bar is laid out on a wide screen. On a phone it is always the name and the menu button."
+		},
 		"sticky": {
 			"type": "boolean",
 			"label": "Stick to top while scrolling",
@@ -204,6 +224,40 @@
 				"shadow",
 				"backdropBlur",
 				"hidden"
+			],
+			"variables": {
+				"menuFill": {
+					"css": "--header-menu-fill",
+					"kind": "number",
+					"label": "Phone menu: screen covered",
+					"description": "How much of the screen under the header the open menu covers on phones and tablets, at least. Its links share that height, and their words grow with it.",
+					"min": 0,
+					"max": 100,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "As its links need"
+						},
+						{
+							"value": 60,
+							"label": "Over half"
+						},
+						{
+							"value": 100,
+							"label": "All of it"
+						}
+					]
+				}
+			}
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"container": {
@@ -212,7 +266,16 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"maxWidth"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
 			]
 		},
 		"brand": {

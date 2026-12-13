@@ -668,5 +668,123 @@
 			]
 		},
 		"lang": "ar"
+	},
+	"narrow-heading": {
+		"props": {
+			"heading": "Sectors and specialisms across which we have advised owner-managed businesses in the last decade",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Independent professional services firms and the practices that support them",
+					"detail": "Accountants, solicitors, architects, surveyors and consultants of every size from sole practitioner upwards",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Retail and hospitality businesses with a small number of sites",
+					"detail": "Shops, cafes, restaurants and small hotels",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Construction and the specialist trades that serve it",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Supercalifragilisticexpialidocious-length-sector-name-without-spaces",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Health practices",
+					"detail": "Dental, physiotherapy and veterinary",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"wide-heading": {
+		"props": {
+			"heading": "Sectors and specialisms across which we have advised owner-managed businesses in the last decade",
+			"logos": [
+				{
+					"id": "item-1",
+					"name": "Independent professional services firms and the practices that support them",
+					"detail": "Accountants, solicitors, architects, surveyors and consultants of every size from sole practitioner upwards",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Retail and hospitality businesses with a small number of sites",
+					"detail": "Shops, cafes, restaurants and small hotels",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Construction and the specialist trades that serve it",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Supercalifragilisticexpialidocious-length-sector-name-without-spaces",
+					"detail": "",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Health practices",
+					"detail": "Dental, physiotherapy and veterinary",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }

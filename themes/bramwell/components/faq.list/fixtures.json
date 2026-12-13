@@ -452,5 +452,16 @@
 				}
 			]
 		}
+	},
+	"register-page": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Practical questions",
+			"headingLevel": "h1",
+			"lead": "What people usually ask before they get in touch."
+		},
+		"variants": {
+			"layout": "register"
+		}
 	}
 }

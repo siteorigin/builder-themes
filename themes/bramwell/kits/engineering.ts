@@ -31,6 +31,123 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
+import { wordsOnPicture } from './law-firm';
+
+/** The opening's button where it stands on the page rather than on the picture. */
+const BUTTON = { background: tok('color.text'), color: tok('color.background'), borderColor: tok('color.text') };
+
+const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+
+/** The shop by the things it makes to hold other people's parts: one pair of vise jaws, then the drawer they go back to. */
+function madeToHoldYours(b: ContentBuilder): string[] {
+  const person = (id: string, portrait: string, name: string, role: string, text: string) =>
+    b.el(id, 'div', { name, styles: { base: { customCss: 'display: grid; grid-template-columns: clamp(6rem, 12vw, 10rem) minmax(0, 1fr); column-gap: var(--so-space-lg); align-items: start' } } }, [
+      b.image(`${id}-portrait`, sampleImage(portrait), { name: 'Portrait', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '50% 20%' } } }),
+      b.el(`${id}-words`, 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+        b.text(`${id}-name`, 'h3', name, { name: 'Name', styles: { textStyle: tok('text.h3') } }),
+        b.text(`${id}-role`, 'p', role, { name: 'Role', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+        b.text(`${id}-text`, 'p', text, { name: 'What they do', styles: { textStyle: tok('text.body'), maxWidth: '28em', customCss: 'text-wrap: pretty; margin-block-start: var(--so-space-xs)' } })
+      ])
+    ]);
+  const area = (id: string, title: string, text: string) =>
+    b.el(id, 'li', { name: title, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+      b.text(`${id}-title`, 'h3', title, { name: 'Area', styles: { textStyle: tok('text.h2') } }),
+      b.text(`${id}-text`, 'p', text, { name: 'What happens there', styles: { textStyle: tok('text.lead'), maxWidth: '30em', customCss: 'text-wrap: pretty' } })
+    ]);
+  const across = { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } as const;
+  return [
+    b.el('jaws', 'section', { name: 'The jaws', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
+      b.image('jaws-picture', sampleImage('jaws'), { name: 'A pair of vise jaws', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover' }, tablet: { aspectRatio: '3/2' }, desktop: { aspectRatio: '2/1', maxHeight: '52rem' } } }),
+      b.el('jaws-words', 'div', { name: 'Introduction', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('jaws-column', 'div', { name: 'Introduction', styles: across }, [
+          b.text('jaws-title', 'h1', 'We made these to hold one housing', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+          b.text('jaws-text', 'p', 'They grip it by the side that is finished, so we can machine the other without marking it. The housing goes to you. The jaws stay here.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+        ])
+      ])
+    ]),
+    b.el('drawer', 'section', { name: 'The drawer', styles: { base: { background: tok('color.surface'), color: tok('color.text') } } }, [
+      b.image('drawer-picture', sampleImage('jaw-drawer'), { name: 'The drawer of old jaws', styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover' }, tablet: { aspectRatio: '2/1' }, desktop: { aspectRatio: '21/9' } } }),
+      b.el('drawer-words', 'div', { name: 'Who works it out', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('drawer-column', 'div', { name: 'Who works it out', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
+          b.el('drawer-head', 'div', { name: 'Who works it out', styles: across }, [
+            b.text('drawer-title', 'h2', 'Every odd shape in here was somebody’s part', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+            b.text('drawer-text', 'p', 'How to hold a part is worked out before we quote it, by the people who will see it through. If another shop would make it better, that is when we say so.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+          ]),
+          b.el('people', 'div', { name: 'People', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--so-space-xl) var(--so-grid-gutter)' } } }, [
+            person('gareth', 'p-gareth-pryce', 'Gareth Pryce', 'Production manager', 'Reads every drawing, and works out how the part will be held, in what order it is cut and when it can run.'),
+            person('lena', 'p-lena-fischer', 'Lena Fischer', 'Quality lead', 'Agrees with you how the part will be checked, measures it, and signs the report that goes in the box.')
+          ])
+        ])
+      ])
+    ]),
+    b.el('areas', 'section', { name: 'One roof', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('areas-column', 'div', { name: 'One roof', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
+        b.el('areas-list', 'ol', { name: 'Working areas', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--so-space-xl) var(--so-grid-gutter); list-style-type: none; padding-inline-start: 0' } } }, [
+          area('area-cut', 'Milled and turned', 'In the machine shop, on CNC mills and lathes.'),
+          area('area-bend', 'Cut, bent and welded', 'In the fabrication bay: the laser, the press brake, the welding bench.'),
+          area('area-fit', 'Put together', 'At the assembly bench, then packed as a kit if that is how you want it.'),
+          area('area-check', 'Measured', 'At the inspection bench, against the revision you named.')
+        ]),
+        b.text('areas-text', 'p', 'It all happens under one roof. Your drawings stay here too: we use them to quote and make your parts, and for nothing else. If you need an agreement signed first, say so when you write.', { name: 'Your drawings', styles: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' } })
+      ])
+    ])
+  ];
+}
+
+/** Three sectors by the one thing each one's part must do, and the part doing it: one drawing of a block seated in its slot, on its size, then a corner washed clean. */
+function whatThePartMustDo(b: ContentBuilder): string[] {
+  const about = (id: string, title: string, text: string) =>
+    b.el(id, 'div', { name: title, styles: { base: { layout: 'stack', gap: tok('space.xs') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+      b.text(`${id}-title`, 'h2', title, { name: 'Sector', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '5' } } }),
+      b.text(`${id}-text`, 'p', text, { name: 'What they send us', styles: { base: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '7' } } })
+    ]);
+  const plate = (id: string, css: string) => b.el(id, 'div', { name: 'The plate', styles: { base: { background: tok('color.muted'), customCss: css } } }, []);
+  const limit = (id: string, text: string) => b.text(id, 'span', text, { name: 'Limit' });
+  // Half of the dimension line: it runs from the number to the block's own edge, and stops at a tick.
+  const line = (id: string) => b.el(id, 'span', { name: 'Dimension line', styles: { base: { background: 'currentColor', customCss: 'flex: 1 1 0; height: 2px' } } }, []);
+  const tick = (id: string, css: string) => b.el(id, 'span', { name: 'Tick', styles: { base: { background: 'currentColor', customCss: `flex: none; width: 2px; height: 0.8em; ${css}` } } }, []);
+  return [
+    b.el('must', 'section', { name: 'Introduction', styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockStart: tok('space.2xl') } } }, [
+      b.el('must-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.xs') } } }, [
+        b.text('must-title', 'h1', 'What must your part do?', { name: 'Heading', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+        b.text('must-lead', 'p', 'Three kinds of equipment builder send us most of our work. Each asks for something different.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' } })
+      ])
+    ]),
+    b.el('fits', 'section', { name: 'Industrial machinery', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } }, [
+      // A block seated in a slot, half of it above the plate, with its size and limits drawn over it from edge to edge.
+      b.el('fits-joint', 'div', { name: 'A block in its slot', styles: { base: { customCss: 'display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: auto 1fr 1fr clamp(1rem, 3vw, 3rem); column-gap: 3px' } } }, [
+        b.el('size-drawing', 'p', { name: 'Its size and limits', styles: { base: { customCss: 'grid-row: 1; grid-column: 2; display: flex; align-items: center; gap: 0.35em; font-size: clamp(1.75rem, 5.4vw, 5rem); font-weight: 400; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; padding-block: 0.1em 0.35em' } } }, [
+          tick('size-tick-start', 'margin-inline-end: -0.35em'),
+          line('size-start'),
+          b.text('size-number', 'span', '40.00', { name: 'The number on the drawing' }),
+          b.el('size-limits', 'span', { name: 'Limits', styles: { base: { customCss: 'display: grid; font-size: 0.42em; line-height: 1.1; letter-spacing: -0.01em' } } }, [limit('size-over', '40.02'), limit('size-under', '39.98')]),
+          line('size-end'),
+          tick('size-tick-end', 'margin-inline-start: -0.35em')
+        ]),
+        plate('fits-left', 'grid-row: 3; grid-column: 1'),
+        b.text('fits-word', 'p', 'Fits.', { name: 'The block', styles: { background: tok('color.field'), color: tok('color.on-field'), fontWeight: '600', customCss: 'grid-row: 2 / 4; grid-column: 2; font-size: clamp(7rem, 29vw, 27rem); line-height: 0.8; letter-spacing: -0.055em; padding-block: 0.1em 0.14em; padding-inline: 0.12em 0.16em; margin-block-end: 3px' } }),
+        plate('fits-right', 'grid-row: 3; grid-column: 3'),
+        plate('fits-base', 'grid-row: 4; grid-column: 1 / 4')
+      ]),
+      b.el('fits-words', 'div', { name: 'Two kinds of equipment', styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('fits-column', 'div', { name: 'Two kinds of equipment', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
+          about('fits-about', 'Industrial machinery fits', 'Brackets, shafts, housings, fixtures and guards, in carbon steel, stainless or aluminum. They have to go together without rework, so we work from the revision you name and say before we quote if something cannot be made as drawn.'),
+          about('size-about', 'Test and measurement equipment holds its size', 'Manifolds, enclosures and mounting plates in smaller runs, in aluminum, stainless steel and plastics. In the example above, 40 millimeters may come out two hundredths over or under, and the inspection record in the box says what it measured.')
+        ])
+      ])
+    ]),
+    b.el('clean', 'section', { name: 'Food and packaging equipment', styles: { base: { paddingBlockEnd: tok('space.2xl') } } }, [
+      b.image('clean-picture', sampleImage('washed-corner'), { name: 'A corner that washes clean', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '70% 50%' }, tablet: { aspectRatio: '2/1' }, desktop: { aspectRatio: '21/9' } } }),
+      b.el('clean-words', 'div', { name: 'Food and packaging equipment', styles: { base: { paddingBlockStart: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
+        b.el('clean-column', 'div', { name: 'Food and packaging equipment', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
+          b.text('clean-line', 'p', 'Nowhere to hide', { name: 'What it must do', styles: { fontWeight: '600', customCss: 'font-size: clamp(3rem, 12.6vw, 10.5rem); line-height: 0.95; letter-spacing: -0.05em; text-wrap: balance' } }),
+          about('clean-about', 'Food and packaging equipment washes clean', 'Guards, frames and covers in stainless steel and aluminum, with the welds ground smooth so the corners wash clean. We pack them as kits, in the order the line goes together.')
+        ])
+      ])
+    ])
+  ];
+}
 
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} machines, fabricates, assembles and inspects parts for equipment builders, in metal and engineering plastics.';
@@ -56,7 +173,9 @@ const CAPABILITIES = [
     slug: 'cnc-machining',
     icon: 'settings',
     date: '2026-03-02',
-    image: 'machine-shop',
+    image: 'cut-roller',
+    instruction: 'Turn the outside to 30.',
+    pictured: 'Roller, aluminum: 30 across, 40 long, bored 8.2 for its pin. Dimensions in millimeters.',
     excerpt: 'Milling and turning of aluminum, steel, stainless and engineering plastics, from one prototype to repeat orders.',
     processes: 'CNC milling, CNC turning, drilling and tapping, deburring',
     materials: 'Aluminum alloys, carbon and stainless steels, brass and copper, engineering plastics',
@@ -78,7 +197,9 @@ const CAPABILITIES = [
     slug: 'sheet-metal-fabrication',
     icon: 'layers',
     date: '2026-03-03',
-    image: 'fabrication-bay',
+    image: 'fold-bracket',
+    instruction: 'Fold it to 42 inside.',
+    pictured: 'Bracket, 2 mm mild steel: two folds, and an opening 42 wide for a roller 40 long.',
     excerpt: 'Laser cutting, bending and welding of sheet and plate into enclosures, frames, guards and brackets.',
     processes: 'Laser cutting, press-brake forming, welding, hardware insertion, deburring',
     materials: 'Mild and stainless steel, aluminum sheet and plate',
@@ -100,7 +221,9 @@ const CAPABILITIES = [
     slug: 'assembly',
     icon: 'package',
     date: '2026-03-04',
-    image: 'shopfloor-team',
+    image: 'fit-pin',
+    instruction: 'Fit the pin. Leave 2 to move.',
+    pictured: 'The 40 roller in the 42 opening, on an 8 mm pin. The difference is what lets it turn.',
     excerpt: 'Mechanical assembly and kitting of machined, fabricated and bought-in parts, with a functional check before they ship.',
     processes: 'Mechanical assembly, kitting, fastening and torque checks, labeling, packing',
     materials: 'Our own parts, plus components you supply or we purchase to your list',
@@ -122,7 +245,9 @@ const CAPABILITIES = [
     slug: 'inspection-and-finishing',
     icon: 'ruler',
     date: '2026-03-05',
-    image: 'inspection-bench',
+    image: 'check-opening',
+    instruction: 'Coat it. Then measure it again.',
+    pictured: 'The bracket after powder coating. The opening has to finish at 42, give or take 0.2.',
     excerpt: 'Dimensional inspection against your drawing, a report you can file, and the finishing that goes with the part.',
     processes: 'Dimensional inspection, first-article reports, edge breaking, surface treatment arranged with finishing partners',
     materials: 'As the part: metals and engineering plastics',
@@ -144,72 +269,82 @@ const CAPABILITIES = [
 
 const PROJECTS = [
   {
-    title: 'A pump manifold, reworked for the machine rather than the drawing',
+    title: 'A pump manifold for repeat machining',
     slug: 'pump-manifold',
     date: '2026-04-06',
     image: 'precision-parts',
-    sector: 'Test and measurement equipment',
+    supplied: 'By the block.',
+    line: 'An aluminum block full of crossing passages, the same one every time it is ordered.',
+    stop: 'Before we cut another block, get the designer to the machine.',
+    again: 'Quote the drawing revision and the agreed inspection plan. We set up from those two, not from the last part we made.',
+    sector: 'An instrument maker',
     capabilitiesUsed: 'CNC machining, Inspection and finishing',
     scope: 'A prototype batch, then repeat orders',
-    excerpt: 'A manifold block that needed several set-ups, redrawn with its maker so it could be machined in fewer and checked the same way every time.',
+    excerpt: 'The block has to fit the existing instrument. The ports, the fittings and the sealing faces are already decided. Getting at the internal passages takes several set-ups, and each one is paid for on every block.',
     body: [
-      '## Context',
-      'An instrument maker needed a fluid manifold block in aluminum. The drawing had come from the design team and had been quoted elsewhere as it stood. The first prototypes worked, but each one took several set-ups and the cost of repeat orders worried the customer.',
-      '## The challenge',
-      'The part had to keep the same ports, the same fittings and the same sealing faces so that the instrument it went into did not change. At the same time the customer wanted a supply they could plan around. Nothing on the drawing could be moved without a design review on their side.',
-      '## Decisions',
-      'We read the drawing with the customer\'s designer before cutting. Two decisions came out of that review.',
-      'First, the faces that carried the seals stayed exactly as drawn, and we proposed changes only to the faces that did not seal: the way internal passages entered the block, and where the part was held while it was cut. Second, we agreed the inspection plan with the customer before the batch, so the same features were measured on every part and on every repeat order.',
-      '## What the work produced',
-      'A reworked drawing, issued by the customer as a new revision, that the part can be made from in fewer set-ups. An agreed inspection plan, so every batch ships with the same record and the records of one order line up with the next.',
-      '## What we took from it',
-      'Most of the improvement came from a conversation before quotation, not from the machine. We now ask for the designer on the first call when a drawing carries seals or sliding fits.'
+      '## Why stop here',
+      'The prototypes work, so nothing on the drawing is wrong. It is drawn for the instrument, though, and not for the vice. Each time the block is turned over and gripped again, there is another chance for one face to drift from the last, and another hour on the order.',
+      'We can see which passages force the extra set-ups. We cannot see which faces may move. Only the designer knows that.',
+      '## Where the jaws can go',
+      'With the designer beside the machine, the first thing to settle is what must not be touched. The faces that carry the seals stay exactly as drawn. So do the ports and the fittings, or the instrument changes too.',
+      'That leaves the faces nobody seals against. Two of them can take the jaws, if a chamfer moves.',
+      '## Getting to the passages',
+      'Then the passages. Two that entered from opposite ends can come in from one side and meet in the middle, with a plug where the drill broke through. The fluid takes the same path. The block is turned over fewer times.',
+      'The designer issues the change as a new revision. We do not work from a conversation.',
+      '## Checking the next batch',
+      'Before the batch, we agree which features are measured on every block and where the probe touches. A repeat order then carries the same record as the first, line for line, and the two can be laid side by side.'
     ].join('\n\n')
   },
   {
-    title: 'Guarding and frames for a packaging line',
+    title: 'Guards and frames for a packaging line',
     slug: 'packaging-line-guarding',
     date: '2026-04-07',
     image: 'fabrication-bay',
-    sector: 'Food and packaging equipment',
+    supplied: 'By the section.',
+    line: 'Stainless guards and frames, packed in the order the line goes together.',
+    stop: 'Before we pack anything, find out where the fitters start.',
+    again: 'Give us the line section and the part revision, both on the label inside the guard. One guard can then be replaced without measuring the line.',
+    sector: 'A packaging line builder',
     capabilitiesUsed: 'Sheet-metal fabrication, Assembly',
-    scope: 'A line of guards and frames, supplied as kits',
-    excerpt: 'Stainless guards and frames for a packaging line, made as kits labeled by line section, so the line builder can fit them in order.',
+    scope: 'Guards and frames, supplied as kits',
+    excerpt: 'There are guards, covers and welded frames for the whole length of the line, all in stainless steel. A perfectly good guard can still be a nuisance if it arrives at the wrong end.',
     body: [
-      '## Context',
-      'A line builder was assembling a packaging line and needed guards, covers and frames in stainless steel. Their previous supplier delivered parts one at a time, in different batches, and the site team spent time matching them on installation.',
-      '## The challenge',
-      'The parts had to be cleanable, so the welds and edges mattered as much as the dimensions. They also had to arrive as sets, because the installers worked line section by line section and could not wait for a missing cover.',
-      '## Decisions',
-      'We agreed a numbering scheme with the customer so that every part was labeled with the line section it belonged to. Frames were welded in fixtures so that identical frames were interchangeable, and guards were cut and formed from the same flat patterns as the frames they covered.',
-      'We also agreed that stainless parts would be handled apart from carbon steel throughout, and that welded areas would be finished smooth on the sides that faced the product.',
-      '## What the work produced',
-      'Parts packed by line section, labeled and ready to fit, so an installation team can work through the sections in order. Flat patterns and labels kept together, so when one guard changes revision, both change at once and the new part cannot be mixed with the old.',
-      '## What we took from it',
-      'Kitting by the order of use turned out to matter as much as the fabrication itself. We now offer it on every fabricated assembly.'
+      '## Why stop here',
+      'The obvious way to pack is the way the parts come off the brake: all the covers together, then all the side guards. It fills the crates neatly. It also means the fitters open every crate on the first morning to find one frame.',
+      'So the question goes to the people on site before the crates are ordered. Which end do you start at, and what has to be standing before the next piece can go on?',
+      '## Which guard goes where',
+      'The answer becomes the numbering. Each part carries the section it belongs to and its place in that section, and the first one needed is the last one into the crate.',
+      'The order works its way back into fabrication as well. Frames that look alike are welded in the same fixture, so any of them fits any bay and nobody has to find the right one.',
+      '## The side facing the product',
+      'Welds that face the product are ground smooth, so they can be washed down. The outside is left as welded where nobody needs it otherwise. That is worth agreeing too, because grinding the side nobody cleans is time on the invoice.',
+      '## One guard, two years on',
+      'A guard will be hit by a pallet truck sooner or later. Its flat pattern is kept with its label, under the same revision, so the replacement matches the one that came off.'
     ].join('\n\n')
   },
   {
     title: 'Service kits for a field team',
     slug: 'service-kits',
     date: '2026-04-08',
-    image: 'shopfloor-team',
-    sector: 'Industrial machinery',
+    image: 'kit-box',
+    supplied: 'By the visit.',
+    line: 'Machined spares, seals and fasteners for one job on site, in one box.',
+    seen: 'left-out',
+    stop: 'Before we close the lid, agree what counts as a complete visit.',
+    again: 'Give us the visit type and the kit revision. If one part in it has changed, tell us once and every kit that uses it follows.',
+    sector: 'A machine builder with engineers on the road',
     capabilitiesUsed: 'CNC machining, Assembly',
-    scope: 'Repeat kits of machined spares and fasteners',
-    excerpt: 'Machined spares, seals and fasteners packed into one kit per service visit, so an engineer opens a box and finds what the job needs.',
+    scope: 'Repeat kits, one for each kind of visit',
+    excerpt: 'The machined spares are on the bench. The seals and the fasteners have come in. There is enough here for several different kinds of service visit, and an engineer two hours from the stores will only have one box.',
     body: [
-      '## Context',
-      'A machine builder sent engineers to service equipment at customer sites. Spares came from several suppliers and were picked and packed by hand before each visit. Visits were delayed when a part was missing or the wrong revision was packed.',
-      '## The challenge',
-      'The kits had to contain machined parts, purchased seals and standard fasteners, each at the right revision, and they had to be repeatable: the same kit for the same visit, every time. The customer did not want to hold more stock than they had to.',
-      '## Decisions',
-      'We agreed one kit definition for each type of service visit, with a bill of materials and a revision for each. The machined parts were made to the customer\'s drawings. The seals and fasteners were bought to the customer\'s list and held by us against a forecast the customer agreed.',
-      'Each kit is packed in the order the engineer will use it, with part numbers and revisions on the labels and a copy of the bill of materials inside the lid.',
-      '## What the work produced',
-      'A kit for each kind of visit, built to a bill of materials. When a part changes revision the bill of materials changes with it, and old stock is kept apart from new.',
-      '## What we took from it',
-      'The kit definition, not the part list, is the thing we maintain. A customer who changes a revision tells us once, and every kit that uses the part follows.'
+      '## Why stop here',
+      'A parts list says what the machine is made of. It does not say what an engineer does on a wet Thursday with the cover off. If the visit is to change a seal, the box needs the seal, the two screws that never come out in one piece, and the spacer that falls behind the housing.',
+      'So we stop and go through the visit with somebody who has done it.',
+      '## What goes in the case',
+      'Each kind of visit becomes a kit with its own list and its own revision. The machined parts are made to your drawings. The seals and fasteners are bought to your list, and we hold them against a forecast you agree, so that you do not have to.',
+      '## What goes inside the lid',
+      'The parts are packed in the order they are used, top layer first. A copy of the list goes inside the lid, with part numbers and revisions, where it can be read with gloves on.',
+      '## When one part changes',
+      'A new revision of one spacer can touch four kits. The kit list is the thing we keep up to date, so the change is made there, and the old spacers are put aside where nobody can pack them by mistake.'
     ].join('\n\n')
   }
 ];
@@ -219,54 +354,71 @@ const RESOURCES = [
     title: 'Drawing and file requirements',
     slug: 'drawing-and-file-requirements',
     date: '2026-05-04',
-    format: 'PDF',
-    specSummary: 'How to supply drawings, models and revisions so a quotation can start without a round of questions: the file types we work from, what the title block needs to say, and how to mark the features that matter most.',
+    format: 'PDF on request',
+    image: 'roller-lifted',
+    where: 'On the drawing',
+    example: 'Roller, 40 mm long.\nClear opening in bracket, 42 mm.\nMark the opening as critical.',
+    specSummary: 'The file types we work from, what the title block needs to say, and how to mark the features that matter most.',
     // No file yet: the owner attaches their own; until then the record offers the quotation request.
     file: NO_LINK,
     body: [
-      'This note sets out what we need to quote and to make from your drawing. It is the same list we use ourselves when we check a drawing before we cut.',
-      '## Files',
-      'Send a PDF drawing and a STEP model where there is one. For sheet-metal parts, a DXF of the flat pattern helps if you have it; if not, we build one from the drawing and send it back for approval.',
-      '## The title block',
-      'The title block should give the part number, the revision, the material, the finish and the units. If a general tolerance applies, state it on the drawing.',
+      'The roller has to turn, so the opening matters more than anything else on this part. Nobody in the shop can tell that from the shape. It has to be on the drawing.',
+      '## The drawing we quote from',
+      'Send a PDF. The title block should give the part number, the revision, the material, the finish and the units. If a general tolerance applies, state it there too.',
+      '## When a model helps',
+      'A STEP model saves us drawing the part again. We still quote from the PDF, so if the two disagree, say which one is right before we find out.',
+      '## The flat pattern',
+      'For a folded part like the bracket, a DXF of the flat helps if you have it. If not, we work one out from the drawing and send it back for you to approve.',
       '## Marking what matters',
-      'Mark the features that are critical to how the part works, so we plan the inspection around them. If a feature is not critical, leaving it unmarked saves time and cost on both sides.',
-      '## Revisions',
-      'Tell us when a drawing changes. We quote and build against the revision you name, and the inspection record carries the same revision.'
+      'Mark the features the part depends on. Here it is the opening, and not the width of the base. Leaving the rest unmarked saves time and cost on both sides.',
+      '## Sending a new revision',
+      'Tell us when a drawing changes, even by a note. We make against the revision you name, and the inspection record carries the same one.'
     ].join('\n\n')
   },
   {
     title: 'Materials and finishes we work with',
     slug: 'materials-and-finishes',
     date: '2026-05-05',
-    format: 'PDF',
-    specSummary: 'The material families we machine and fabricate, the finishes we arrange with partners, and what to put on a drawing when you need one of them.',
+    format: 'PDF on request',
+    image: 'coated-fold',
+    where: 'Beside the finish',
+    example: 'Bracket: mild steel, 2 mm. Powder coat all over.\nRoller and pin: leave bare.',
+    specSummary: 'The material families we machine and fabricate, the finishes we arrange with partners, and how to call one out on a drawing.',
     // No file yet: the owner attaches their own; until then the record offers the quotation request.
     file: NO_LINK,
     body: [
-      'A list of the materials and finishes we run most often, and how to call them out so there is no doubt what you want.',
-      '## Materials',
-      'Aluminum alloys, carbon and stainless steels, brass, copper and engineering plastics. If the material you need is not on the list, ask: we will say whether we can source it and what the lead time depends on.',
-      '## Finishes',
-      'Deburring and edge breaking are done in the shop. Anodizing, plating, painting and powder coating are arranged with finishing partners and appear as their own line in the quotation.',
-      '## Calling out a finish',
-      'Name the finish and the specification you want it to meet on the drawing, and say which surfaces it applies to. Where a surface must stay bare, say so.'
+      'Coat the bracket and it will not rust. Coat the roller as well and it will not turn. One line on the drawing is the difference.',
+      '## Naming the material',
+      'We run aluminum alloys, carbon and stainless steels, brass, copper and engineering plastics. Give the grade where it matters. If what you need is not on the list, ask: we will say whether we can source it and what the lead time depends on.',
+      '## Work we do in the shop',
+      'Deburring and edge breaking are done here, and are part of making the part rather than a line on the invoice.',
+      '## Work we send to a finisher',
+      'Anodizing, plating, painting and powder coating are arranged with finishing partners and appear as their own line in the quotation.',
+      '## Surfaces to leave bare',
+      'A coating has a thickness. On the inside of the bracket it goes on twice, once on each cheek, so the opening closes up. Say whether the size on the drawing is before coating or after it.'
     ].join('\n\n')
   },
   {
     title: 'Inspection report: what it contains',
     slug: 'inspection-report-contents',
     date: '2026-05-06',
-    format: 'PDF',
-    specSummary: 'What an inspection report from us records: the drawing and revision, the features measured, what was found, and who signed it off.',
+    format: 'PDF on request',
+    image: 'gap-measured',
+    where: 'On the order',
+    example: 'Check the opening after coating.\n42 mm, 0.2 mm either way.\nRecord what you measured.',
+    specSummary: 'What a report from us records: the drawing and revision, the features measured, what was found, and who signed it off.',
     // No file: the record shows its "no file attached yet" state and offers the quotation request instead.
     file: NO_LINK,
     body: [
-      'This note describes the report that can accompany a batch.',
-      '## What the report records',
-      'The drawing number and revision, the features measured and the method, what was found against the drawing, and the date and the person who signed it off.',
-      '## First-article and repeat orders',
-      'A first-article report covers every feature on the drawing. For repeat orders, the scope is what you agreed the first time unless you change it.',
+      'A tick says that somebody looked. A number says what they saw. Ask for the number.',
+      '## Identifying the part',
+      'The report opens with the drawing number and the revision the part was made to, so it can still be matched to the part when both are in a drawer two years from now.',
+      '## Recording a measurement',
+      'For each feature you marked, it gives the size on the drawing, the size we found and how it was measured. The opening in this bracket is taken with a caliper, between the coated faces.',
+      '## First articles and repeat batches',
+      'A first-article report covers every feature on the drawing. For a repeat order we measure what you agreed the first time, unless you change it.',
+      '## Who signs it',
+      'The person who measured the part puts their name and the date on it.',
       '## Asking for one',
       'Say in the quotation request which report you need and in what format. We will confirm it in the quotation.'
     ].join('\n\n')
@@ -282,8 +434,9 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
     id: 'engineering',
     name: 'Engineering',
     description:
-      'For contract engineering and manufacturing firms selling to other businesses: leads with a capability-led hero and a capabilities index, with capabilities, example projects and technical resources (with optional downloads) as collections, the sectors served, About and a quotation request form.',
+      'For contract engineering and manufacturing firms selling to other businesses: leads with one part, half drawing and half metal, then how a job runs and a capabilities index, with capabilities, example projects and technical resources (with optional downloads) as collections, the sectors served, About and a quotation request form.',
     siteTypes: ['business'],
+    variation: 'charcoal',
     tags: ['engineering', 'manufacturing', 'machine shop', 'cnc machining', 'fabrication', 'sheet metal', 'contract manufacturing', 'industrial', 'b2b'],
     siteDescription: DESCRIPTION,
     pages: [
@@ -308,27 +461,48 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             items: RESOURCES.map((r) => ({ pageLink: collectionLink('resources'), title: r.title, description: r.specSummary, group: '', meta: r.format }))
           }
         );
-        connect(b, resources, 'resources', 'items', { pageLink: 'entryLink', title: 'title', description: 'specSummary', meta: 'field.format' });
+        connect(b, resources, 'resources', 'items', { pageLink: 'entryLink', title: 'title', description: 'field.specSummary', meta: 'field.format' });
 
         return [
-          b.place('hero.split', {
-            eyebrow: 'Contract machining and fabrication',
-            heading: 'Machined and fabricated parts, made to your drawings',
-            lead: 'We machine, fabricate, assemble and inspect parts for equipment builders, in metal and engineering plastics.',
-            primaryLabel: 'Request a quotation',
-            primaryLink: pageLink('quote'),
-            secondaryLabel: 'See our capabilities',
-            secondaryLink: collectionLink('capabilities'),
-            factsHeading: 'What we work with',
-            // Facts the owner can edit: material families and process types, and the files a quotation starts from.
-            facts: [
-              { label: 'We quote from', value: 'A PDF drawing and the quantity, with a STEP model or DXF where you have one' },
-              { label: 'Material families', value: 'Aluminum, carbon and stainless steel, engineering plastics' },
-              { label: 'Processes', value: 'CNC milling and turning, laser cutting, brake forming, welding' },
-              { label: 'Order pattern', value: 'One-off prototypes through to repeat orders' }
+          // The drawing and the part, meeting at the centre line.
+          wordsOnPicture(b, 'part', {
+            name: 'Half drawn, half made', picture: 'half-drawn', ink: '#14181D', paint: '#E4E6EB', shape: '9/5', frame: '45% 50%', crop: '87% 50%', tablet: { shape: '4/3', crop: '100% 50%' }, measure: '43.5vw', size: 'clamp(3.25rem, 6vw, 4.75rem)',
+            heading: 'Parts made to your drawings',
+            lead: 'We machine, fabricate, assemble and inspect parts for equipment builders, in metal and engineering plastics. A PDF drawing and a quantity are enough for a quotation.',
+            action: 'Request a quotation', page: 'quote', ground: { background: tok('color.background'), color: tok('color.text') },
+            // On the paper the button is the drawing's own ink, whatever the look.
+            button: { base: { background: '#14181D', color: '#F3F5F7', borderColor: '#14181D' }, tablet: BUTTON, phone: BUTTON }
+          }),
+          // The job on its way through the building, each stage with its picture: no other kit shows its process this way.
+          b.place('content.steps-media', {
+            eyebrow: 'How a job moves',
+            heading: 'From drawing to shipped parts, in one building',
+            lead: 'Four stages, in the order a job moves through the building.',
+            steps: [
+              { title: 'We read the drawing', description: 'The person who will program it and the person who will inspect it read it together, and send any questions back first. You get a quotation.', image: sampleImage('technical-drawings') },
+              { title: 'We set up and make', description: 'Machining and fabrication run in the same building. A first part is checked against the drawing before the batch is released.', image: sampleImage('first-part') },
+              { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners. Parts are packed in the order they are used.', image: sampleImage('shopfloor-team') },
+              { title: 'We inspect and ship', description: 'Measured against the drawing revision you named, with a report where you asked for one. Anything out of tolerance is reported with the batch.', image: sampleImage('inspection-bench') }
             ]
-          }, { variant: { tone: 'inverse' } }),
+          }, { overrides: { layout: { base: { 'var:stepsShare': 4 }, tablet: { 'var:stepsShare': 6 } } } }),
           rows,
+          b.place(
+            'content.media',
+            {
+              eyebrow: 'An example project',
+              heading: 'A pump manifold, reworked for the machine rather than the drawing',
+              body: [
+                'An instrument maker needed a fluid manifold block that was taking several set-ups to machine. We read the drawing with their designer, kept every sealing face as drawn, and changed only what did not seal.',
+                'We proposed the change as a new revision for their designer to approve, so the part could be made in fewer set-ups, repeated, and shipped with the same inspection record every batch.'
+              ],
+              points: [{ text: 'Machined, inspected and finished in one building' }, { text: 'A prototype batch first, then repeat orders' }, { text: 'One inspection record, the same every batch' }],
+              image: sampleImage('precision-parts'),
+              actionLabel: '',
+              linkLabel: 'See all projects',
+              link: collectionLink('projects')
+            },
+            { variant: { layout: 'media-end', tone: 'muted' } }
+          ),
           b.place(
             'logos.strip',
             {
@@ -341,44 +515,14 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             },
             muted
           ),
-          b.place('content.steps', {
-            eyebrow: 'How a job moves',
-            heading: 'From drawing to shipped parts, in one building',
-            lead: 'Four stages, in the order a job moves through the building.',
-            steps: [
-              { title: 'We read the drawing', description: 'The person who will program it and the person who will inspect it read it together, and send any questions back first.', outcome: 'A quotation' },
-              { title: 'We set up and make', description: 'Machining and fabrication run in the same building, so the first part is checked before the batch is released.', outcome: 'A first part checked against the drawing' },
-              { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners.', outcome: 'Parts packed in the order they are used' },
-              { title: 'We inspect and ship', description: 'Measured against the drawing revision you named. Anything out of tolerance is reported with the batch.', outcome: 'Inspected parts, with a report where you asked for one' }
-            ],
-            actionLabel: 'Request a quotation',
-            actionLink: pageLink('quote')
-          }),
-          b.place(
-            'content.media',
-            {
-              eyebrow: 'An example project',
-              heading: 'A pump manifold, reworked for the machine rather than the drawing',
-              body: [
-                'An instrument maker needed a fluid manifold block that was taking several set-ups to machine. We read the drawing with their designer, kept every sealing face as drawn, and changed only what did not seal.',
-                'We proposed the change as a new revision for their designer to approve, so the part could be set up once, repeated, and shipped with the same inspection record every batch.'
-              ],
-              points: [{ text: 'Machined, inspected and finished in one building' }, { text: 'A prototype batch first, then repeat orders' }, { text: 'One inspection record, the same every batch' }],
-              image: sampleImage('precision-parts'),
-              actionLabel: '',
-              linkLabel: 'See all projects',
-              link: collectionLink('projects')
-            },
-            { variant: { layout: 'media-end', tone: 'muted' } }
-          ),
           resources,
           b.place(
             'cta.banner',
             {
               note: '',
               eyebrow: 'Request a quotation',
-              heading: 'Send us the drawing and the quantity',
-              lead: 'Tell us the material, the quantity and when you need it. We reply by email, and you can send the drawings once we have.',
+              heading: 'Tell us about the part',
+              lead: 'Tell us the material, the quantity and when you need it. We reply by email, and you answer with the drawing.',
               primaryLabel: 'Request a quotation',
               primaryLink: pageLink('quote'),
               secondaryLabel: 'About the shop',
@@ -390,161 +534,36 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'sectors', title: 'Sectors', route: '/sectors/', description: 'The kinds of equipment builder we make parts for, and what each usually sends us.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Sectors',
-          heading: 'Who we make parts for',
-          lead: 'We make parts for equipment builders. These three sectors send most of our work, and each brings a different kind of drawing.'
-        }),
-        b.place('features.alternating', {
-          eyebrow: '',
-          heading: 'Three kinds of work',
-          lead: 'What each sector usually sends us, and what we do differently for it.',
-          items: [
-            {
-              eyebrow: 'Industrial machinery',
-              title: 'Parts that fit the first time',
-              text: 'Machine builders need brackets, guards, shafts, housings and fixtures that go together without rework. We work from your drawing, flag anything that cannot be made as drawn, and quote and build against the revision you name.',
-              image: sampleImage('machine-shop'),
-              side: 'end',
-              linkLabel: '',
-              link: NO_LINK
-            },
-            {
-              eyebrow: 'Test and measurement equipment',
-              title: 'Smaller runs, with the report that goes with them',
-              text: 'Instrument makers send housings, manifolds, mounting plates and enclosures in smaller runs with close attention to fit and finish. We machine and fabricate them, and issue the inspection record agreed at quotation.',
-              image: sampleImage('inspection-bench'),
-              side: 'start',
-              linkLabel: '',
-              link: NO_LINK
-            },
-            {
-              eyebrow: 'Food and packaging equipment',
-              title: 'Guards and frames you can clean',
-              text: 'Line builders need guards, frames and covers in stainless steel and aluminum, with welds and edges finished so they can be cleaned. We fabricate and pack them as kits in the order the line is installed.',
-              image: sampleImage('fabrication-bay'),
-              side: 'end',
-              linkLabel: '',
-              link: NO_LINK
-            }
-          ]
-        }),
-        b.place(
-          'data.table',
-          {
-            eyebrow: 'At a glance',
-            heading: 'What each sector usually sends us',
-            lead: 'A summary of the work, not a limit on it. If your parts are not described here, ask.',
-            caption: '',
-            rowHeaders: true,
-            table: {
-              columns: [
-                { id: 'col_sector', label: 'Sector' },
-                { id: 'col_parts', label: 'Typical parts' },
-                { id: 'col_materials', label: 'Common materials' }
-              ],
-              rows: [
-                {
-                  id: 'row_machinery',
-                  cells: {
-                    col_sector: [{ text: 'Industrial machinery' }],
-                    col_parts: [{ text: 'Brackets, shafts, housings, fixtures, guards' }],
-                    col_materials: [{ text: 'Carbon and stainless steel, aluminum' }]
-                  }
-                },
-                {
-                  id: 'row_instruments',
-                  cells: {
-                    col_sector: [{ text: 'Test and measurement equipment' }],
-                    col_parts: [{ text: 'Manifolds, enclosures, mounting plates' }],
-                    col_materials: [{ text: 'Aluminum alloys, stainless steel, plastics' }]
-                  }
-                },
-                {
-                  id: 'row_packaging',
-                  cells: {
-                    col_sector: [{ text: 'Food and packaging equipment' }],
-                    col_parts: [{ text: 'Guards, frames, covers, kits' }],
-                    col_materials: [{ text: 'Stainless steel, aluminum' }]
-                  }
-                }
-              ]
-            }
-          },
-          muted
-        ),
+        ...whatThePartMustDo(b),
         b.place('cta.banner', { note: '', eyebrow: '', heading: 'Not sure which sector you fit?', lead: 'Describe the part and what it goes into. We will tell you whether we are the right shop for it.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The shop, the way we work with drawings and revisions, and the people who answer your quotation request.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'About',
-          heading: 'A machine shop and fabrication bay under one roof',
-          lead: '{siteName} makes parts to your drawings. Machining, fabrication, assembly and inspection happen in one building, so the people who quote a job are the people who see it through.'
-        }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'The shop',
-            heading: 'Four working areas',
-            body: [
-              'The shop is organized around the path a part takes. Raw material comes in at one end and finished, inspected parts go out of the other.',
-              'The areas below are what we run today. If your part needs something that is not on the list, ask us before you look elsewhere: we will say whether we can do it, partner for it or point you to someone who can.'
-            ],
-            points: [
-              { text: 'Machining area: CNC milling and turning centers' },
-              { text: 'Fabrication bay: laser cutting, press-brake forming and welding' },
-              { text: 'Assembly bench: mechanical assembly, kitting and packing' },
-              { text: 'Inspection bench: dimensional inspection and reports' }
-            ],
-            image: sampleImage('machine-shop')
-          },
-          { variant: { layout: 'media-end', ratio: 'three-two' } }
-        ),
-        b.place(
-          'content.text',
-          {
-            eyebrow: 'How we work',
-            heading: 'Drawings, revisions and plain answers',
-            body: [
-              '**We work from your drawing.** We quote and build against the revision you name, and the inspection record carries the same revision. If a drawing changes, tell us and we will confirm what changes in the quotation.',
-              '**We say what we cannot do.** If a part is better made elsewhere, or by a process we do not run, we tell you at quotation rather than after the first batch.',
-              '**We keep your drawings confidential.** Drawings and specifications are used only to prepare your quotation and make your parts. If you need an agreement signed first, say so in your request.'
-            ]
-          },
-          muted
-        ),
-        b.place('team.grid', {
-          eyebrow: 'People',
-          heading: 'Who answers your request',
-          lead: 'Quotation requests are read by the people who will run the job.',
-          people: [
-            { portrait: sampleImage('p-gareth-pryce', 'Portrait of Gareth Pryce'), name: 'Gareth Pryce', role: 'Production manager', specialism: 'Machining and scheduling', bio: 'Reads every drawing before it is quoted and decides how the job will run through the shop.', link: NO_LINK },
-            { portrait: sampleImage('p-lena-fischer', 'Portrait of Lena Fischer'), name: 'Lena Fischer', role: 'Quality lead', specialism: 'Inspection and reports', bio: 'Agrees the inspection plan with you at quotation and signs off the report that goes with the batch.', link: NO_LINK }
-          ]
-        }),
-        b.place('cta.banner', { note: '', eyebrow: '', heading: 'Have a part in mind?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
+        ...madeToHoldYours(b),
+        b.place('cta.banner', { note: '', eyebrow: '', heading: 'What shape is yours?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
       ]),
 
       kitPage({ key: 'quote', title: 'Request a quotation', route: '/request-a-quote/', description: 'Tell us the part, the material, the quantity and when you need it. We reply by email.', inMenu: false }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Request a quotation',
-          heading: 'Tell us about the part',
-          lead: 'The part, the material, the quantity and when you need it: the more we know, the closer the first quotation will be.'
+        // The shop works from drawings, so the page opens on one: a flanged hub in three views that agree with each other.
+        b.image('quote-drawing', sampleImage('flanged-hub'), {
+          name: 'Drawing',
+          styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover', objectPosition: '55% 50%' }, tablet: { aspectRatio: '24/7' }, desktop: { aspectRatio: '24/7' } }
         }),
         b.place(
           'contact.form',
           {
             eyebrow: '',
-            heading: 'Quotation request',
+            heading: 'Specify the part',
+            headingLevel: 'h1',
             lead: 'Have the part’s material, the quantity and when you need it to hand. This form does not take files: send drawings with your reply to our first email.',
+            stepsHeading: 'From request to quotation',
             steps: [
               { title: 'We reply by email', text: 'With any questions about the part, the material or the quantity.' },
               { title: 'You send the drawings', text: 'With your reply. Say if you need an agreement signed first.' },
               { title: 'A quotation in writing', text: 'For the part, the material, the quantity and the timescale you gave.' }
             ],
             contacts: [
-              { icon: 'mail', label: 'Quotations', value: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } },
+              { icon: 'mail', label: 'Quotations', value: 'quotes@stonebridge.example', link: { type: 'email', target: 'quotes@stonebridge.example' } },
               { icon: 'phone', label: 'Phone', value: '+1 555 0100', link: { type: 'tel', target: '+15550100' } },
               { icon: 'file-text', label: 'Documents', value: 'Request a technical document', link: { ...pageLink('quote'), anchor: 'documents' } }
             ],
@@ -554,10 +573,6 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             accessKey: '',
             submitLabel: 'Send the request',
             fields: [
-              { group: 'Your details', label: 'Company', name: 'company', type: 'text', required: true, placeholder: '' },
-              { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-              { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional.' },
               {
                 group: 'The part',
                 label: 'Capability of interest',
@@ -574,7 +589,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
                 ]
               },
               { label: 'Material', name: 'material', type: 'text', required: false, placeholder: '', hint: 'For example: aluminum, stainless steel, a plastic. Say if it is supplied by you.' },
-              { label: 'Quantity or volume', name: 'quantity', type: 'text', required: false, placeholder: '', hint: 'For example: a prototype batch, then repeat orders each quarter.' },
+              { label: 'Notes', name: 'notes', type: 'textarea', required: false, placeholder: '', hint: 'The part, what it goes into, finish, reports you need, anything that makes the job unusual.' },
+              { group: 'How many, and when', label: 'Quantity or volume', name: 'quantity', type: 'text', required: false, placeholder: '', hint: 'For example: a prototype batch, then repeat orders each quarter.' },
               {
                 label: 'Timescale',
                 name: 'timescale',
@@ -588,13 +604,15 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
                   { id: 't4', label: 'No fixed date yet', value: 'none' }
                 ]
               },
-              { label: 'Notes', name: 'notes', type: 'textarea', required: false, placeholder: '', hint: 'The part, what it goes into, finish, reports you need, anything that makes the job unusual.' }
+              { group: 'Where the quotation goes', label: 'Company', name: 'company', type: 'text', required: true, placeholder: '' },
+              { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional.' }
             ],
             privacyNotice: ['Drawings and specifications you send us are treated as confidential and used only to prepare your quotation. If you need an agreement signed first, say so in the notes.'],
             whatNext: 'We reply by email.'
           },
-          { anchor: 'quotation' }
-        ),
+          { variant: { layout: 'sheet' }, anchor: 'quotation' }),
         // A resource with no file attached asks for it here: a short form of its own, so asking for a document never
         // means describing a part.
         b.place(
@@ -604,7 +622,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             heading: 'Request a document',
             lead: 'Name the document and we send the current revision by email.',
             contactsHeading: 'Or ask by email',
-            contacts: [{ icon: 'mail', label: 'Documents', value: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } }],
+            contacts: [{ icon: 'mail', label: 'Documents', value: 'quotes@stonebridge.example', link: { type: 'email', target: 'quotes@stonebridge.example' } }],
             formName: 'document-request',
             endpoint: '',
             accessKey: '',
@@ -645,6 +663,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           kind: 'structured',
           description: 'CNC machining, sheet-metal fabrication, assembly, and inspection and finishing.',
           fields: {
+            instruction: text('The instruction', { description: 'What is being done in the picture, as it would be said on the shop floor. Set large under it.' }),
+            pictured: text('What is in the picture', { multiline: true }),
             processes: text('Processes'),
             materials: text('Materials'),
             suitedTo: text('Suited to'),
@@ -664,7 +684,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           draft: false,
           excerpt: c.excerpt,
           featuredImage: sampleRef(c.image),
-          values: { processes: c.processes, materials: c.materials, suitedTo: c.suitedTo },
+          values: { instruction: c.instruction, pictured: c.pictured, processes: c.processes, materials: c.materials, suitedTo: c.suitedTo },
           body: c.body
         }))
       },
@@ -675,8 +695,13 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/projects/',
           kind: 'structured',
-          description: 'Illustrative projects, each told as the situation, the problem, the decisions made and what the work produced.',
+          description: 'Example projects, each told from the point where the shop would stop and agree something before going on.',
           fields: {
+            supplied: text('How it is supplied', { description: 'The unit the customer needs it in: “By the block.” Set large on the projects index.' }),
+            line: text('In a sentence', { multiline: true, description: 'Beside it on the projects index.' }),
+            seen: { type: 'image', label: 'What stopped it', default: { assetId: null, alt: '' }, description: 'A wide picture over the stripes: the part, the box or the machine as it stood when the job stopped.' },
+            stop: text('Where we stop', { multiline: true, description: 'The sentence that stops the job until something is agreed. Set large across its page.' }),
+            again: text('Ordering it again', { multiline: true, description: 'What the customer should quote next time.' }),
             sector: text('Sector'),
             capabilitiesUsed: text('Capabilities used'),
             scope: text('Scope')
@@ -694,7 +719,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           draft: false,
           excerpt: p.excerpt,
           featuredImage: sampleRef(p.image),
-          values: { sector: p.sector, capabilitiesUsed: p.capabilitiesUsed, scope: p.scope },
+          values: { ...('seen' in p ? { seen: sampleRef(p.seen as string) } : {}), supplied: p.supplied, line: p.line, stop: p.stop, again: p.again, sector: p.sector, capabilitiesUsed: p.capabilitiesUsed, scope: p.scope },
           body: p.body
         }))
       },
@@ -708,6 +733,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           description: 'Specifications and technical notes that make a drawing easier to quote.',
           fields: {
             format: text('Format'),
+            where: text('Where it is written', { description: '“On the drawing”. Over the words themselves.' }),
+            example: text('What you would write', { multiline: true, description: 'The words about the part in the picture, a line to each. Set large under it.' }),
             specSummary: text('Specification summary', { multiline: true }),
             // The document itself. Empty: the entry page and the list row leave the download out.
             file: { type: 'link', label: 'File', description: 'Where the document is. Leave empty until there is one: the download button is left out while it is.', default: NO_LINK }
@@ -724,7 +751,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           publishedAt: r.date,
           draft: false,
           excerpt: r.specSummary,
-          values: { format: r.format, specSummary: r.specSummary, file: r.file },
+          featuredImage: sampleRef(r.image),
+          values: { where: r.where, example: r.example, format: r.format, specSummary: r.specSummary, file: r.file },
           body: r.body
         }))
       }
@@ -733,7 +761,9 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
+        arrangement: 'block',
         siteName: '{siteName}',
+        ctaStyle: 'secondary',
         links: [
           { label: 'Capabilities', link: collectionLink('capabilities') },
           { label: 'Sectors', link: pageLink('sectors') },
@@ -757,11 +787,11 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
           { label: 'Resources', link: collectionLink('resources'), column: '2' },
           { label: 'About', link: pageLink('about'), column: '2' },
-          { label: 'Request a quotation', link: pageLink('quote'), column: '2' }
+          { label: 'Quotations', link: pageLink('quote'), column: '2' }
         ],
         contactHeading: 'Quotations',
         contact: [
-          { term: 'Email', label: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } },
+          { term: 'Email', label: 'quotes@stonebridge.example', link: { type: 'email', target: 'quotes@stonebridge.example' } },
           { term: 'Phone', label: '+1 555 0100', link: { type: 'tel', target: '+15550100' } }
         ],
         copyright: '© {year} {siteName}.',

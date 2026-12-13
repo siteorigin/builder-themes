@@ -340,8 +340,34 @@
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--team-title-share",
+					"kind": "number",
+					"label": "Title width",
+					"description": "How many of twelve columns the heading takes beside the lead, from desktop up, where the people run across the page.",
+					"min": 4,
+					"max": 9,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						},
+						{
+							"value": 8,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -352,6 +378,11 @@
 				"maxWidth"
 			]
 		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Title column",
+			"styleControls": []
+		},
 		"lead": {
 			"nodeId": "lead",
 			"label": "Supporting text",
@@ -360,6 +391,11 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
 		},
 		"grid": {
 			"nodeId": "grid",
@@ -370,8 +406,34 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"gap"
-			]
+				"columnGap"
+			],
+			"variables": {
+				"portraitShare": {
+					"css": "--team-portrait-share",
+					"kind": "number",
+					"label": "Portrait width",
+					"description": "How many of twelve columns each portrait takes beside the person’s words, from tablet up, where each person has a row.",
+					"min": 3,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide biography"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -383,7 +445,6 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
 				"translateX",
 				"translateY",
 				"scale",
@@ -433,6 +494,16 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Biography",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "people"
 		}
 	},
 	"handles": [
@@ -444,6 +515,18 @@
 			"between": [
 				"intro",
 				"grid"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Title and lead",
+			"part": "intro",
+			"variable": "titleShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
 			],
 			"of": 12,
 			"sizing": "tracks"
@@ -463,6 +546,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Beside the heading"
+				},
+				"wide": {
+					"label": "Large portraits across (with portraits)"
+				},
+				"rows": {
+					"label": "One person to a row (with portraits)"
 				}
 			}
 		}

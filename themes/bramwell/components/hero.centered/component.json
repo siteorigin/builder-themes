@@ -306,8 +306,14 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"textAlign"
+				"textAlign",
+				"maxWidth"
 			]
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column",
+			"styleControls": []
 		},
 		"copy": {
 			"nodeId": "copy",
@@ -408,7 +414,7 @@
 			"part": "content",
 			"variable": "headingShare",
 			"between": [
-				"heading",
+				"titleColumn",
 				"copy"
 			],
 			"of": 12,

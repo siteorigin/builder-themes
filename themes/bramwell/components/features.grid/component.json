@@ -77,7 +77,7 @@
 				"icon": {
 					"type": "icon",
 					"label": "Icon",
-					"default": "sparkles",
+					"default": "",
 					"description": "Shown above the title in the grid layouts. The service index shows a number instead."
 				},
 				"image": {
@@ -464,6 +464,13 @@
 				"height"
 			],
 			"list": "items"
+		},
+		"widePicture": {
+			"nodeId": "widePicture",
+			"label": "Wide picture",
+			"styleControls": [
+				"aspectRatio"
+			]
 		},
 		"cardIcon": {
 			"nodeId": "cardIcon",

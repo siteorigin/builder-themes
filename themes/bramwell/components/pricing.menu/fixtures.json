@@ -380,5 +380,87 @@
 				}
 			]
 		}
+	},
+	"narrow-heading": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"note": "A longer note under the list, to show how small print wraps after a long schedule and that it never outgrows the column it hangs in. Prices exclude taxes.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "An item with a rather long name that runs over two lines on a phone",
+					"price": "$12,250 plus expenses at cost",
+					"description": "A longer description that runs to three or four sentences, to show how a row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"tags": "First badge, Second badge, A longer third badge, 45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "A category with a rather long name",
+					"name": "Second item",
+					"price": "From $85",
+					"description": "A sentence or two about the second item.",
+					"tags": "Online"
+				},
+				{
+					"id": "item-3",
+					"category": "A category with a rather long name",
+					"name": "Third item",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				}
+			]
+		},
+		"overrides": {
+			"split": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"wide-heading": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"note": "A longer note under the list, to show how small print wraps after a long schedule and that it never outgrows the column it hangs in. Prices exclude taxes.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "An item with a rather long name that runs over two lines on a phone",
+					"price": "$12,250 plus expenses at cost",
+					"description": "A longer description that runs to three or four sentences, to show how a row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"tags": "First badge, Second badge, A longer third badge, 45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "A category with a rather long name",
+					"name": "Second item",
+					"price": "From $85",
+					"description": "A sentence or two about the second item.",
+					"tags": "Online"
+				},
+				{
+					"id": "item-3",
+					"category": "A category with a rather long name",
+					"name": "Third item",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				}
+			]
+		},
+		"overrides": {
+			"split": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }

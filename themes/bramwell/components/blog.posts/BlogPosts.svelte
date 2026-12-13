@@ -90,7 +90,7 @@
 				{#each entries as item, index (item.id)}
 					{@const first = variant_layout === 'featured' && index === 0}
 					{@const image = pictured && has(item.image)}
-					<li class={['posts__item', first && 'posts__item--lead']}>
+					<li class={['posts__item', first && 'posts__item--lead', variant_layout === 'masonry' && so_o?.entry]}>
 						<article
 							class={[
 								'posts__card',
@@ -211,18 +211,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	/* The gold mark: a small square before the eyebrow, decoration only. */
-	.posts__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 7px) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.posts--tone-inverse) .posts__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.posts__heading {
@@ -246,7 +236,11 @@
 	}
 
 	/* The entries. Rows hang from one ink rule with a hairline under each; columns give each entry a rule of its own. */
+	/* The List part. Its shares are how many of twelve columns a picture takes beside its words: in every entry of the
+	   picture layouts, and in the first entry of the Featured one. */
 	.posts__list {
+		--posts-picture-share: 5;
+		--posts-featured-picture-share: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
@@ -279,8 +273,16 @@
 		row-gap: var(--so-space-md);
 		padding-block: var(--so-space-lg);
 	}
+	/* Side by side, the cards of a row share one height, and their last lines one baseline. */
 	:where(.posts--columns) .posts__card {
-		align-content: start;
+		height: 100%;
+		grid-template-rows: minmax(0, 1fr);
+	}
+	:where(.posts--columns) .posts__card--pictured {
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+	:where(.posts--columns) .posts__more {
+		margin-block-start: auto;
 	}
 	.posts__media {
 		min-width: 0;
@@ -310,7 +312,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	/* On a dark ground the category takes the ground's own ink; gold stays the eyebrow square's alone. */
+	/* On a dark ground the category takes the ground's own ink. */
 	:where(.posts--tone-inverse) .posts__category {
 		color: inherit;
 	}
@@ -418,7 +420,7 @@
 		}
 		:where(.posts--layout-standard, .posts--layout-text) :where(.posts__card--meta) .posts__body {
 			display: grid;
-			grid-template-columns: 8rem minmax(0, 1fr);
+			grid-template-columns: 10rem minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 			row-gap: var(--so-space-xs);
 			align-items: start;
@@ -437,13 +439,13 @@
 
 		/* Picture beside the words: a share of the row each way. */
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--pictured {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--posts-picture-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 			align-items: start;
 		}
 		:where(.posts--layout-image-right) .posts__card--pictured,
 		:where(.posts--layout-alternating) .posts__card--flip {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-lg)) * var(--posts-picture-share) / 12);
 		}
 		:where(.posts--layout-image-right) .posts__media,
 		:where(.posts--layout-alternating .posts__card--flip) .posts__media {
@@ -466,7 +468,7 @@
 			grid-column: 1 / -1;
 		}
 		:where(.posts--layout-featured) .posts__card--split {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--posts-featured-picture-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 			align-items: center;
 		}

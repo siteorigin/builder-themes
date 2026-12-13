@@ -23,14 +23,168 @@
  * The enquiry form never asks for passwords, identity numbers or financial records.
  */
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { entryTitle } from '../collections/entry';
+import { wordsOnPicture } from './law-firm';
 
 /** A link to a section of the Who we help page. */
 const clientLink = (anchor: string) => ({ ...pageLink('who-we-help'), anchor });
 
 /** The rows of a collection's entries as the items of a list, each linking to its page. */
 const ROWS = { title: 'title', tag: 'field.rhythm', description: 'excerpt', link: 'entryLink' };
+
+const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+
+const ON_FIELD = { background: tok('color.on-field'), color: tok('color.field'), borderColor: tok('color.on-field') };
+
+/** The four services as one large numbered index, each a way into its own page. */
+function theIndex(b: ContentBuilder): string {
+  const service = (id: string, number: string, title: string, entryId: string) =>
+    b.el(id, 'div', { name: title, link: entry(entryId) as never, interactionGroup: true, styles: { base: { color: 'inherit', textDecorationLine: 'none', borderBlockEnd: tok('border.default'), customCss: 'display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: baseline; padding-block: 1.25rem' } } }, [
+      b.text(`${id}-number`, 'span', number, { name: 'Number', styles: { textStyle: tok('text.body'), fontWeight: '600' } }),
+      b.text(`${id}-title`, 'h2', title, { name: 'Service', styles: entryTitle({ textStyle: tok('text.h2') }) })
+    ]);
+  return b.el('index', 'section', { name: 'The services', styles: { base: { background: tok('color.surface'), color: tok('color.text'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('index-column', 'div', { name: 'The services', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter)' }, phone: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' } } }, [
+      service('index-books', '01', 'Bookkeeping', 'en_bookkeeping'),
+      service('index-accounts', '02', 'Accounts and tax', 'en_accounts'),
+      service('index-payroll', '03', 'Payroll', 'en_payroll'),
+      service('index-reports', '04', 'Reports you can read', 'en_reports')
+    ])
+  ]);
+}
+
+/** The three kinds of client by the first thing a bookkeeper asks: who gets paid? Each answer is as large as its band. */
+function whoGetsPaid(b: ContentBuilder): string[] {
+  const about = (id: string, title: string, text: string, ink?: ReturnType<typeof tok>) =>
+    b.el(`${id}-about`, 'div', { name: title, styles: { base: { layout: 'stack', gap: tok('space.sm') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+      b.text(`${id}-title`, 'h2', title, { name: 'Kind of business', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '4' } } }),
+      b.el(`${id}-words`, 'div', { name: 'What we do', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' }, desktop: { columnSpan: '8' } } }, [
+        b.text(`${id}-text`, 'p', text, { name: 'What we do', styles: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' } }),
+        b.link(`${id}-link`, collectionLink('services') as never, 'What each service covers', 'text', { name: 'More', icon: 'arrow-right', ...(ink ? { styles: { color: ink } } : {}) })
+      ])
+    ]);
+  const band = (id: string, name: string, anchor: string | undefined, styles: Record<string, unknown>, children: string[]) =>
+    b.el(id, 'section', { name, ...(anchor ? { anchor } : {}), styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), ...styles }, desktop: { paddingBlock: tok('space.2xl') } } }, [b.el(`${id}-column`, 'div', { name, styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, children)]);
+  return [
+    b.el('paid', 'section', { name: 'Introduction', styles: { base: { background: tok('color.field'), color: tok('color.on-field'), paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('paid-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.xs') } } }, [
+        b.text('paid-title', 'h1', 'Who gets paid?', { name: 'Heading', styles: { textStyle: tok('text.h1') } }),
+        b.text('paid-lead', 'p', 'We ask this first. The answer decides most of the work.', { name: 'Lead', styles: { textStyle: tok('text.lead') } })
+      ])
+    ]),
+    band('you', 'Freelancers and sole proprietors', 'freelancers', { background: tok('color.field'), color: tok('color.on-field') }, [
+      b.text('you-answer', 'p', 'You.', { name: 'Answer', styles: { fontWeight: '700', customCss: 'font-size: clamp(9rem, 40vw, 34rem); line-height: 0.74; letter-spacing: -0.065em; padding-block: 0.04em 0.12em' } }),
+      about('you', 'Freelancers and sole proprietors', 'You do the work, send the invoices and, at some point in the year, face the tax return. We keep your records tidy, prepare and file the return from them, and show you where each figure came from.', tok('color.on-field'))
+    ]),
+    band('staff', 'Owner-managed businesses with staff', 'owner-managed', { background: tok('color.inverse'), color: tok('color.on-inverse') }, [
+      b.el('staff-answer', 'p', { name: 'Answer', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(2.75rem, 8.6vw, 7.5rem); line-height: 1; text-wrap: pretty' } } }, [
+        b.text('staff-names', 'span', 'Ana, Ben, Carys, Dev, Elin, Femi, Grace, Hugo, Iris, Jon and Kit.', { name: 'Everybody' }),
+        b.text('staff-you', 'span', 'Then you.', { name: 'The owner', styles: { color: tok('color.accent'), customCss: 'display: block' } })
+      ]),
+      about('staff', 'Owner-managed businesses with staff', 'Once people rely on you for their wages, the routine matters. We run the payroll to a calendar agreed with you, keep the books and the year-end accounts, and send a report each month that you can read over coffee.', tok('color.on-inverse'))
+    ]),
+    band('new', 'New and first‑year businesses', 'new-businesses', { background: tok('color.surface-alt'), color: tok('color.text') }, [
+      b.text('new-answer', 'p', 'Nobody, yet.', { name: 'Answer', styles: { fontWeight: '300', customCss: 'font-size: clamp(3.75rem, 17vw, 15rem); line-height: 0.95; letter-spacing: -0.055em; margin-inline-start: -0.03em' } }),
+      about('new', 'New and first‑year businesses', 'Which software, where the receipts go, when to set money aside for tax: all easier to decide now than to fix later. We set up a routine you can keep to, look after the first year’s books and prepare your first accounts, explaining each step.')
+    ])
+  ];
+}
+
+/** Becoming a client, told by the letter in the middle of it: what will be done, how often, what it costs, and the line it waits for. */
+function theEngagementLetter(b: ContentBuilder): string[] {
+  const clause = (id: string, title: string, example: string) =>
+    b.el(id, 'div', { name: title, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+      b.text(`${id}-title`, 'h3', title, { name: 'Clause', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+      b.text(`${id}-example`, 'p', example, { name: 'Example', styles: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' } })
+    ]);
+  return [
+    b.el('talk', 'section', { name: 'First, we talk', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('talk-column', 'div', { name: 'First, we talk', styles: { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+        b.text('talk-title', 'h1', 'First, we talk', { name: 'Heading', styles: { base: { textStyle: tok('text.display') }, desktop: { columnSpan: '7' } } }),
+        b.text('talk-text', 'p', 'About half an hour, by phone or video. How the business runs, how you keep your records now, any dates coming up. If we are not the right firm, we say so.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+      ])
+    ]),
+    b.el('letter', 'section', { name: 'Then we write it down', styles: { base: { background: tok('color.field'), color: tok('color.on-field'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), overflow: 'hidden' }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('letter-column', 'div', { name: 'Then we write it down', styles: { base: { ...COLUMN, gap: tok('space.xl') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+        b.el('letter-words', 'div', { name: 'Introduction', styles: { base: { layout: 'stack', gap: tok('space.sm') }, desktop: { columnSpan: '4' } } }, [
+          b.text('letter-title', 'h2', 'Then we write it down', { name: 'Heading', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+          b.text('letter-text', 'p', 'It is called an engagement letter. A page or two, in plain words. Take it away and read it twice.', { name: 'Text', styles: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } })
+        ]),
+        b.el('letter-sheets', 'div', { name: 'The letter', styles: { base: { background: tok('color.surface-alt'), customCss: 'rotate: 1.6deg; box-shadow: 0 1px 2px rgb(0 0 0 / 20%)' }, desktop: { columnSpan: '8' } } }, [
+          b.el('letter-sheet', 'div', { name: 'First page', styles: { base: { background: tok('color.background'), color: tok('color.text'), layout: 'stack', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), customCss: 'rotate: -2.4deg; box-shadow: 0 1px 3px rgb(0 0 0 / 22%), 0 18px 40px rgb(0 0 0 / 12%)' }, desktop: { paddingBlockStart: tok('space.2xl'), gap: tok('space.xl') } } }, [
+            b.el('letter-clauses', 'div', { name: 'What it says', styles: { base: { layout: 'stack', gap: tok('space.lg'), paddingInline: tok('space.md') }, desktop: { gap: tok('space.xl'), paddingInline: tok('space.2xl') } } }, [
+              b.text('letter-example', 'p', 'An example: a café with six staff', { name: 'Whose letter', styles: { textStyle: tok('text.body'), fontWeight: '600' } }),
+              clause('letter-what', 'What we will do', 'Keep your books, pay your staff and prepare the accounts at the end of the year.'),
+              clause('letter-often', 'How often', 'Books every month. Payroll every fortnight. Accounts once a year.'),
+              clause('letter-cost', 'What it will cost', 'One amount, written here in figures, with anything that would change it.')
+            ]),
+            b.text('letter-yes', 'p', 'Nothing starts until you say yes.', { name: 'What it waits for', styles: { base: { background: tok('color.accent'), color: tok('color.inverse'), textStyle: tok('text.h1'), paddingBlock: tok('space.md'), paddingInline: tok('space.md'), customCss: 'text-wrap: balance' }, desktop: { paddingBlock: tok('space.lg'), paddingInline: tok('space.2xl') } } })
+          ])
+        ])
+      ])
+    ]),
+    b.el('month', 'section', { name: 'Then one month together', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
+      b.el('month-column', 'div', { name: 'Then one month together', styles: { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+        b.text('month-title', 'h2', 'Then one month, side by side', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+        b.text('month-text', 'p', 'We set up the software, agree how your records reach us and take on the first month together. If some part of the routine does not suit you, this is when we change it.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+      ])
+    ]),
+    b.el('keep', 'section', { name: 'What not to send', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('keep-column', 'div', { name: 'What not to send', styles: { base: { ...COLUMN } } }, [
+        b.text('keep-text', 'p', 'Until then, keep your account numbers, passwords and identity numbers to yourself. You do not need to send any of them to ask us a question.', { name: 'Text', styles: { textStyle: tok('text.h3'), fontWeight: '400', maxWidth: '38em', customCss: 'line-height: 1.45; text-wrap: pretty' } })
+      ])
+    ])
+  ];
+}
+
+/** The team as the answer to "who do I ask?": a face in the line like a word, and the question to bring
+ * them. Each line is a block, not a paragraph: the Builder keeps pictures out of paragraphs. */
+function whoToAsk(b: ContentBuilder): string[] {
+  const ask = (id: string, picture: string, name: string, question: string) =>
+    b.el(id, 'div', { name, styles: { base: { customCss: 'display: block; text-wrap: pretty' } } }, [
+      b.text(`${id}-ask`, 'span', 'Ask', { name: 'Ask' }),
+      b.el(`${id}-who`, 'div', { name, styles: { base: { customCss: 'display: inline; white-space: nowrap' } } }, [
+        // The name follows in the same line, so the picture says nothing of its own.
+        b.image(`${id}-face`, { ...sampleImage(picture), decorative: true }, { name: 'Face', styles: { base: { objectFit: 'cover', objectPosition: '50% 18%', customCss: 'display: inline-block; width: 1.5em; height: 1.18em; vertical-align: -0.24em; margin-inline: 0.04em 0' } } }),
+        b.text(`${id}-name`, 'span', name, { name: 'Name' })
+      ]),
+      b.text(`${id}-question`, 'span', question, { name: 'What to ask' })
+    ]);
+  const does = (id: string, name: string, role: string, text: string) =>
+    b.el(id, 'div', { name, styles: { base: { layout: 'stack', gap: tok('space.2xs') }, desktop: { columnSpan: '4' } } }, [
+      b.text(`${id}-name`, 'h3', name, { name: 'Name', styles: { textStyle: tok('text.h2') } }),
+      b.text(`${id}-role`, 'p', role, { name: 'Role', styles: { textStyle: tok('text.lead'), fontWeight: '600' } }),
+      b.text(`${id}-text`, 'p', text, { name: 'What they do', styles: { textStyle: tok('text.lead'), maxWidth: '32em', marginBlockStart: tok('space.xs'), customCss: 'text-wrap: pretty' } })
+    ]);
+  return [
+    b.el('ask', 'section', { name: 'Who to ask', styles: { base: { background: tok('color.field'), color: tok('color.on-field'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('ask-column', 'div', { name: 'Who to ask', styles: { base: { ...COLUMN, gap: tok('space.lg') } } }, [
+        b.text('ask-title', 'h1', 'Who do I ask?', { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
+        b.el('ask-lines', 'div', { name: 'Ask one of us', styles: { base: { textStyle: tok('text.display'), layout: 'stack', gap: '0.42em', customCss: 'font-size: clamp(2.5rem, 7vw, 5.6rem); line-height: 1.2; text-wrap: pretty' } } }, [
+          ask('ask-mei', 'p-mei-tanaka', 'Mei', 'what you earned last month.'),
+          ask('ask-james', 'p-james-whitlow', 'James', 'whether to buy the van now or in April.'),
+          ask('ask-priya', 'p-priya-nair', 'Priya', 'how to stop typing everything twice.')
+        ])
+      ])
+    ]),
+    b.el('yours', 'section', { name: 'One of us is yours', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('yours-column', 'div', { name: 'One of us is yours', styles: { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+        b.text('yours-title', 'h2', 'Or ask the one who is yours', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+        b.text('yours-text', 'p', 'Every client has one of us who knows the business and answers for the work. If that person is away, somebody else has been told enough to cover.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+      ])
+    ]),
+    b.el('desks', 'section', { name: 'What each of us does', styles: { base: { background: tok('color.surface-alt'), color: tok('color.text'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('desks-column', 'div', { name: 'What each of us does', styles: { base: { ...COLUMN, gap: tok('space.xl') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+        does('desk-mei', 'Mei Tanaka', 'Bookkeeping lead', 'Runs the monthly books and the payroll. If a figure looks wrong, Mei rings you that week, not at the year end.'),
+        does('desk-james', 'James Whitlow', 'Partner, accounts and tax', 'Prepares the year-end accounts and tax returns, and has the first conversation with most new clients.'),
+        does('desk-priya', 'Priya Nair', 'Client onboarding manager', 'Looks after your first month: the software, the routine, and how a receipt gets from your pocket to us.')
+      ])
+    ])
+  ];
+}
 
 /** Places a component whose `items` list shows a collection's published entries, so a new entry reaches the page by itself. */
 function connected(b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], collectionId: string): string {
@@ -47,7 +201,19 @@ const SERVICE_FIELDS = {
     itemLabel: 'Fact',
     titleField: 'label',
     fields: { label: { type: 'string', label: 'Label', required: true }, value: { type: 'string', label: 'Value' } }
-  }
+  },
+  exampleTitle: { type: 'string', label: 'What the worked example is' },
+  example: {
+    type: 'list',
+    label: 'Worked example',
+    itemLabel: 'Line',
+    titleField: 'label',
+    description: 'The sum the page opens with, one line at a time. Leave it empty and the page opens with the name alone.',
+    fields: { label: { type: 'string', label: 'What it is', required: true }, amount: { type: 'string', label: 'Amount' } }
+  },
+  resultLabel: { type: 'string', label: 'What the total is' },
+  result: { type: 'string', label: 'Total' },
+  exampleNote: { type: 'string', label: 'What you do with it', multiline: true }
 };
 
 const PEOPLE = [
@@ -65,32 +231,33 @@ const QUESTIONS = [
   { question: 'Can you help if my bookkeeping or filings are behind?', answer: 'Often, yes. Tell us roughly how far behind you are, and we will explain how we would catch up, what we would need from you and how long it is likely to take, before any work begins.' }
 ];
 
+/** A link straight to one entry: a row that names a service opens that service. */
+const entry = (entryId: string) => ({ type: 'entry', target: entryId });
+/** An entry with an ID of its own, so that a row on Home can name it. The kit type leaves `entryId` out. */
+type KitEntry = NonNullable<SiteKit['collections']>[number]['entries'][number];
+const known = (entryId: string, fields: KitEntry): KitEntry => ({ ...fields, entryId }) as KitEntry;
+
 export const ACCOUNTANT_KIT: SiteKit = siteKit(
   {
     id: 'accountant',
     name: 'Accountant',
     description:
-      'For accountants and bookkeepers who serve freelancers and small businesses: leads with a service-led hero, routes by kind of client straight after it, then a services index with services as a collection, a three-stage onboarding, the team, FAQs and a consultation request form.',
+      'For accountants and bookkeepers who serve freelancers and small businesses: leads with a year of receipts in a biscuit tin and an index of the services, then routes by kind of client, with services as a collection, a three-stage onboarding, the team, FAQs and a consultation request form.',
     siteTypes: ['business'],
+    variation: 'ledger',
     tags: ['accountant', 'accounting firm', 'bookkeeping', 'bookkeeper', 'tax returns', 'payroll', 'small business', 'professional services'],
     siteDescription: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.' }, (b) => [
-        b.place('hero.split', {
-          eyebrow: 'Accounting and bookkeeping',
-          heading: 'Accounting\u00a0support for growing independent businesses',
-          lead: 'We keep your books, run your payroll, prepare your accounts and tax returns, and explain what the numbers mean, so you can get on with running the business.',
-          primaryLabel: 'Request a consultation',
-          primaryLink: pageLink('contact'),
-          secondaryLabel: 'See our services',
-          secondaryLink: collectionLink('services'),
-          factsHeading: 'How it starts',
-          facts: [
-            { label: 'Works with', value: 'Freelancers, small firms and businesses in their first year' },
-            { label: 'First conversation', value: 'About half an hour on how the business runs and what you need' },
-            { label: 'Then', value: 'An agreement in writing: what we do, how often and what it costs' }
-          ]
+        // The kit opens on what most people bring: a year of receipts in a tin.
+        wordsOnPicture(b, 'tin', {
+          name: 'A year in a biscuit tin', picture: 'receipt-tin', ink: '#17160F', paint: '#FFD03A', shape: '9/5', frame: '100% 60%', crop: '92% 50%', measure: '51vw', size: 'clamp(3.25rem, 6vw, 5.25rem)',
+          heading: 'Accounting for independent businesses',
+          lead: 'We keep the books, run the payroll, file what is due and explain what the numbers mean. Freelancers are welcome too.',
+          action: 'Request a consultation', page: 'contact', ground: { background: tok('color.field'), color: tok('color.on-field') },
+          button: { base: { background: '#17160F', color: '#FFFFFF', borderColor: '#17160F' }, tablet: ON_FIELD, phone: ON_FIELD }
         }),
+        theIndex(b),
         // The kit routes by kind of client first: three cells across straight under the hero, on the muted ground, before
         // the numbered services index.
         b.place('features.grid', {
@@ -100,37 +267,30 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           items: [
             { icon: 'user', title: 'Freelancers and sole proprietors', tag: 'Bookkeeping, tax returns', description: 'Records, tax returns and a clear view of what you can take out of the business.', linkLabel: 'How we help', link: clientLink('freelancers') },
             { icon: 'users', title: 'Owner-managed businesses with staff', tag: 'Bookkeeping, payroll, accounts, reports', description: 'Monthly books, payroll, year-end accounts and a regular look at the numbers.', linkLabel: 'How we help', link: clientLink('owner-managed') },
-            { icon: 'sprout', title: 'New and first-year businesses', tag: 'Set-up, bookkeeping, first accounts', description: 'Setting up your records properly from the start, and knowing what the first year asks of you.', linkLabel: 'How we help', link: clientLink('new-businesses') }
+            { icon: 'sprout', title: 'New and first‑year businesses', tag: 'Set-up, bookkeeping, first accounts', description: 'Setting up your records properly from the start, and knowing what the first year asks of you.', linkLabel: 'How we help', link: clientLink('new-businesses') }
           ]
         }, { variant: { layout: 'default', tone: 'muted' } }),
-        connected(
-          b,
-          'features.grid',
-          { eyebrow: 'Services', heading: 'What we do for you', lead: 'Take one, or take them together. Each is agreed in writing before work starts.' },
-          { variant: { layout: 'index' } },
-          'services'
-        ),
+        b.place('team.grid', {
+          eyebrow: '',
+          heading: 'The people who will look after your books',
+          lead: 'You will know who to ask, and they will know your business.',
+          people: PEOPLE
+        }, { variant: { layout: 'wide' } }),
         b.place('content.steps', {
-          eyebrow: 'Getting started',
+          eyebrow: '',
           heading: 'Three stages from first call to a regular routine',
           lead: '',
           steps: [
             { title: 'A first conversation', description: 'About half an hour. We ask how the business runs and what you need, and you ask us anything.', outcome: 'Whether we can help, and how' },
-            { title: 'An agreement in writing', description: 'What we will do, how often, who does what, and what it will cost. You read it and decide.', outcome: 'A written agreement to read and decide on' },
+            { title: 'The engagement letter', description: 'What we will do, how often, who does what, and what it will cost. You read it and decide.', outcome: 'A letter to read and sign, or not' },
             { title: 'Setting up and settling in', description: 'We set up software and routines, take on the first month’s records, and check that everything works for you.', outcome: 'Software and a routine set up with you' }
           ],
           actionLabel: 'How getting started works',
           actionStyle: 'secondary',
           actionLink: pageLink('getting-started')
-        }, { variant: { tone: 'inverse' } }),
-        b.place('team.grid', {
-          eyebrow: 'The team',
-          heading: 'The people who will look after your books',
-          lead: 'You will know who to ask, and they will know your business.',
-          people: PEOPLE
-        }),
+        }, { variant: { tone: 'inverse', layout: 'across' } }),
         b.place('faq.list', {
-          eyebrow: 'Practical questions',
+          eyebrow: '',
           heading: 'Before you get in touch',
           lead: '',
           items: QUESTIONS.slice(0, 4)
@@ -147,134 +307,40 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'who-we-help', title: 'Who we help', route: '/who-we-help/', description: 'The kinds of business {siteName} works with: freelancers, owner-managed businesses with staff, and new businesses.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Who we help', heading: 'Three kinds of business we work with', lead: 'Most of our clients fit one of these. If yours does not, ask: we will say whether we are the right firm.' }),
-        b.place('content.media', {
-          eyebrow: 'Freelancers and sole proprietors',
-          heading: 'You are the business, and the paperwork is yours too',
-          body: [
-            'You do the work, send the invoices and, at some point in the year, deal with the tax return. What you want is for the records to be straightforward and the deadlines not to surprise you.',
-            'We keep your records tidy, prepare your tax return from them, and explain in plain words where the figures come from.'
-          ],
-          points: [{ text: 'Regular bookkeeping, monthly or quarterly' }, { text: 'Tax return prepared and filed on your behalf' }, { text: 'A clear picture of what the business has earned' }],
-          image: sampleImage('home-study'),
-          actionLabel: '',
-          linkLabel: 'What each service covers',
-          link: collectionLink('services')
-        }, { anchor: 'freelancers', variant: { layout: 'media-end' } }),
-        b.place('content.media', {
-          eyebrow: 'Owner-managed businesses with staff',
-          heading: 'Payroll, books and accounts that run to a routine',
-          body: [
-            'Once you have people on the payroll, the routine matters. Someone has to run the pay, keep the books and prepare the accounts, and you need to see the numbers without chasing them.',
-            'We agree a calendar with you, run it, and send a short report each month so that you know where things stand.'
-          ],
-          points: [{ text: 'Monthly bookkeeping and payroll' }, { text: 'Year-end accounts and tax returns' }, { text: 'A regular, plain-language report on the numbers' }],
-          image: sampleImage('working-hands'),
-          actionLabel: '',
-          linkLabel: 'What each service covers',
-          link: collectionLink('services')
-        }, { anchor: 'owner-managed', variant: { tone: 'muted' } }),
-        b.place('content.media', {
-          eyebrow: 'New and first-year businesses',
-          heading: 'Set up the records properly once',
-          body: [
-            'The first year sets the habits. Which software, how you keep receipts, when you set money aside for tax: these are easier to decide at the start than to fix later.',
-            'We help you set up a simple routine, keep the first year’s books, and prepare your first accounts, explaining each step as we go.'
-          ],
-          points: [{ text: 'Choosing and setting up accounting software' }, { text: 'A routine you can keep to' }, { text: 'First-year bookkeeping and accounts' }],
-          image: sampleImage('ledger-desk'),
-          actionLabel: '',
-          linkLabel: 'What each service covers',
-          link: collectionLink('services')
-        }, { anchor: 'new-businesses', variant: { layout: 'media-end' } }),
+        ...whoGetsPaid(b),
         b.place('cta.banner', { eyebrow: '', heading: 'Not sure which one you are?', lead: 'Tell us how the business works now and we will say which kind of help fits.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'getting-started', title: 'Getting started', route: '/getting-started/', description: 'How becoming a client of {siteName} works, in three stages.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Getting started', heading: 'How becoming a client works', lead: 'Three stages, with nothing agreed until you have read it.' }),
-        b.place('content.steps', {
-          eyebrow: '',
-          heading: 'Three stages',
-          lead: 'From the first call to a routine that runs on the dates we agree.',
-          steps: [
-            { title: 'A first conversation', description: 'We talk by phone or video. We ask how the business runs, how you keep your records now and what is worrying you. If we can help, we say what we would do. If we are not the right firm, we say that too.', outcome: 'Whether we can help, and how', duration: 'About half an hour' },
-            { title: 'An agreement in writing', description: 'We send you a short agreement: the work we will do, how often, who does what, and what it will cost. Take your time. Nothing starts until you have said yes.', outcome: 'A written agreement to read and decide on' },
-            { title: 'Setting up and settling in', description: 'We set up the software and agree how records reach us. We take on the first month together and check that the routine suits you. After that, you hear from us on the dates we agreed.', outcome: 'Software and a routine set up with you', duration: 'The first month' }
-          ],
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' }
-        }),
-        b.place(
-          'layout.split',
-          {},
-          {
-            variant: { tone: 'muted' },
-            name: 'Before the first conversation',
-            slots: {
-              primary: [
-                b.place('block.facts', {
-                  heading: 'Useful to have to hand at the first conversation',
-                  items: [
-                    { label: 'The business', value: 'What it does, and whether it is a sole proprietorship, partnership or company' },
-                    { label: 'Your records', value: 'How you keep them now, and which software you use, if any' },
-                    { label: 'What is coming up', value: 'Any filing deadlines or payroll dates in the next few months' },
-                    { label: 'What you want help with', value: 'Bookkeeping, payroll, accounts, tax returns, reports, or not sure yet' }
-                  ]
-                })
-              ],
-              secondary: [
-                b.place('block.callout', {
-                  eyebrow: '',
-                  heading: 'Please keep sensitive details to yourself for now',
-                  text: 'You do not need to send financial records, account numbers, passwords or identity numbers to make an enquiry. We will agree a secure way to share records once you are a client.',
-                  actionLabel: ''
-                })
-              ]
-            }
-          }
-        ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Ready for the first conversation?', lead: 'Request a consultation and tell us a little about the business. The conversation is where stage one begins.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        ...theEngagementLetter(b),
+        b.place('cta.banner', { eyebrow: '', heading: 'Ready for the first conversation?', lead: 'Request a consultation and tell us a little about the business. That half hour is where it all starts.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'team', title: 'Team', route: '/team/', description: 'The people at {siteName} who will look after your books.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Team', heading: 'The people who look after your books', lead: 'A small practice, so you know who you are dealing with.' }),
-        b.place('team.grid', { eyebrow: 'People', heading: 'Who you will work with', lead: '', people: PEOPLE }),
-        b.place('content.text', {
-          eyebrow: 'How we work',
-          heading: 'One named person for each client',
-          body: [
-            'Every client has one person who knows the business and answers the questions. If that person is away, someone else on the team is briefed to cover.',
-            'We explain what we are doing and why, in plain words, and we tell you early if something looks wrong.'
-          ]
-        }, { variant: { tone: 'muted' } }),
+        ...whoToAsk(b),
         b.place('cta.banner', { eyebrow: '', heading: 'Meet us for a conversation', lead: 'Request a consultation and tell us about the business.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Practical questions about working with {siteName}: who we help, how the first conversation works, pricing and documents.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Practical questions', lead: 'What people usually ask before they get in touch.' }),
-        b.place('faq.list', { eyebrow: '', heading: 'Working with us', lead: '', items: QUESTIONS }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Ask it when you request a consultation, or tell us in the form.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        b.place('faq.list', { eyebrow: '', heading: 'Practical questions', headingLevel: 'h1', lead: 'What people usually ask before they get in touch.', items: QUESTIONS }, { variant: { layout: 'register' } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Ask it when you request a consultation, or tell us in the form.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'inverse', layout: 'line' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request a consultation with {siteName}: tell us which service you need and how big the business is.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Request a consultation', lead: 'Tell us which service you are interested in and a little about the business.' }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Your request',
-          lead: 'We only need enough to arrange a conversation. Please do not include account numbers, passwords or identity numbers.',
+          heading: 'Request a consultation',
+          headingLevel: 'h1',
+          lead: 'Start with the work, then tell us who you are. Please do not include account numbers, passwords or identity numbers.',
+          stepsHeading: 'From tick to first month',
           steps: [
             { title: 'We reply by email', text: 'To arrange a first conversation at a time that suits you.' },
             { title: 'A first conversation', text: 'About half an hour, by phone or video. We ask how the business runs and what you need, and you ask us anything.' },
-            { title: 'An agreement in writing', text: 'What we will do, how often and what it will cost. Nothing starts until you have said yes.' }
+            { title: 'The engagement letter', text: 'What we will do, how often and what it will cost. Nothing starts until you have said yes.' }
           ],
           contacts: [
             { icon: 'mail', label: 'Email', value: 'hello@clearbrook.example', link: { type: 'email', target: 'hello@clearbrook.example' } },
             { icon: 'phone', label: 'Phone', value: '+1 555 0172', link: { type: 'tel', target: '+15550172' } }
           ],
           fields: [
-            { group: 'Your details', label: 'Name', name: 'name', type: 'text', required: true },
-            { label: 'Email', name: 'email', type: 'email', required: true },
-            { label: 'Phone', name: 'phone', type: 'tel', required: false },
-            { label: 'Business name', name: 'business', type: 'text', required: false },
             {
-              group: 'What you need',
-              label: 'Which services interest you?',
+              label: 'Tick what you want to hand\u00a0over',
               name: 'services',
               type: 'checkboxes',
               required: true,
@@ -286,6 +352,10 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
                 { label: 'Not sure yet', value: 'not-sure' }
               ]
             },
+            { group: 'Your details', label: 'Name', name: 'name', type: 'text', required: true },
+            { label: 'Email', name: 'email', type: 'email', required: true },
+            { label: 'Phone', name: 'phone', type: 'tel', required: false },
+            { label: 'Business name', name: 'business', type: 'text', required: false },
             {
               label: 'How many people work in the business?',
               name: 'size',
@@ -319,7 +389,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. We have your request and will reply by email to arrange a conversation.',
           errorMessage: 'Your request did not send. Please try again, or email us directly.',
           privacyNotice: ['We use these details only to reply to your request. Our privacy notice, linked in the footer, says more.']
-        })
+        }, { variant: { layout: 'guided' } })
       ]),
       kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
@@ -353,7 +423,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
         archiveLayout: 'accountant-service-archive',
         inMenu: false,
         entries: [
-          {
+          known('en_bookkeeping', {
             title: 'Bookkeeping',
             slug: 'bookkeeping',
             draft: false,
@@ -361,10 +431,20 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             excerpt: 'Regular, accurate records kept up to date, so you can see where the business stands without waiting for year end.',
             values: {
               rhythm: 'Monthly or quarterly',
+              exampleTitle: 'An example: one bank account, one month.',
+              example: [
+                { label: 'What your books say you have', amount: '7,068.20' },
+                { label: 'The van’s service, paid and never written down', amount: '−600.00' },
+                { label: 'A card payment with no receipt', amount: '−48.00' },
+                { label: 'Bank charges', amount: '−12.00' }
+              ],
+              resultLabel: 'What the bank says',
+              result: '6,408.20',
+              exampleNote: 'We find the difference, then ask you about the receipt.',
               facts: [
-                { label: 'Suited to', value: 'Businesses with regular transactions and nobody to keep the books' },
+                { label: 'Suited to', value: 'Anyone with regular transactions and nobody to write them down' },
                 { label: 'Recurring support', value: 'Available monthly or quarterly' },
-                { label: 'Useful for the first conversation', value: 'How you keep records now, the software you use, and a rough idea of monthly transactions' }
+                { label: 'Bring this to the first conversation', value: 'How you keep records now, the software you use, and a rough idea of monthly transactions' }
               ]
             },
             body: [
@@ -378,8 +458,8 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
               '## What it does not include',
               'Payroll, year-end accounts and tax returns are separate services, though many clients take them together. If you are behind with your bookkeeping, tell us at the first conversation and we will explain how we would catch up.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_accounts', {
             title: 'Annual accounts and tax returns',
             slug: 'accounts-and-tax-returns',
             draft: false,
@@ -387,10 +467,20 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             excerpt: 'Year-end accounts and tax returns prepared from your records and filed on time, with questions asked early rather than late.',
             values: {
               rhythm: 'Once a year',
+              exampleTitle: 'An example: a small company’s year.',
+              example: [
+                { label: 'Sales', amount: '148,200' },
+                { label: 'What it cost to make them', amount: '−61,350' },
+                { label: 'Wages', amount: '−38,400' },
+                { label: 'Rent, van and everything else', amount: '−21,050' }
+              ],
+              resultLabel: 'Profit, before tax',
+              result: '27,400',
+              exampleNote: 'You read every line of this before any of it is filed.',
               facts: [
                 { label: 'Suited to', value: 'Sole proprietors, partnerships and owner-managed companies' },
                 { label: 'Recurring support', value: 'Available as a yearly service, with or without bookkeeping' },
-                { label: 'Useful for the first conversation', value: 'Your year-end date, the type of business, and whether the last filing is complete' }
+                { label: 'Bring this to the first conversation', value: 'Your year-end date, the type of business, and whether the last filing is complete' }
               ]
             },
             body: [
@@ -403,8 +493,8 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
               '## If your records are incomplete',
               'We tell you what is missing and agree how to fill the gaps. You always see the accounts before they are filed.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_payroll', {
             title: 'Payroll',
             slug: 'payroll',
             draft: false,
@@ -412,10 +502,20 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             excerpt: 'Running payroll for you: pay runs, payslips and the filings that go with them, on the schedule you pay your people.',
             values: {
               rhythm: 'Every pay run',
+              exampleTitle: 'An example: one person, one month.',
+              example: [
+                { label: 'Basic pay', amount: '2,400.00' },
+                { label: 'An extra shift', amount: '120.00' },
+                { label: 'A day’s unpaid leave', amount: '−100.00' },
+                { label: 'Tax and other deductions', amount: '−410.00' }
+              ],
+              resultLabel: 'In the bank on Friday',
+              result: '2,010.00',
+              exampleNote: 'You approve the run before anybody is paid.',
               facts: [
-                { label: 'Suited to', value: 'Businesses with employees, from the first hire' },
+                { label: 'Suited to', value: 'Anyone with staff, from the first hire' },
                 { label: 'Recurring support', value: 'Available weekly, every two weeks or monthly' },
-                { label: 'Useful for the first conversation', value: 'How many people you pay, how often, and what you use for payroll now' }
+                { label: 'Bring this to the first conversation', value: 'How many people you pay, how often, and what you use for payroll now' }
               ]
             },
             body: [
@@ -428,19 +528,29 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
               '## Where it stops',
               'We do the calculations and filings from the information you give us. Decisions about contracts and employment terms stay with you, and for legal questions about employment we suggest you speak to an employment lawyer.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_reports', {
             title: 'Management reports and planning',
             slug: 'management-reports',
             draft: false,
             publishedAt: '2026-09-04',
-            excerpt: 'A regular, plain-language report on the numbers, and a conversation about what they mean for the next few months.',
+            excerpt: 'A monthly report on the numbers, and a conversation about what they mean for the next few months.',
             values: {
               rhythm: 'Monthly',
+              exampleTitle: 'An example: one month at a small bakery.',
+              example: [
+                { label: 'What you planned to make', amount: '4,200' },
+                { label: 'Better sales than you planned', amount: '1,350' },
+                { label: 'Flour went up', amount: '−620' },
+                { label: 'Overtime', amount: '−480' }
+              ],
+              resultLabel: 'What you made',
+              result: '4,450',
+              exampleNote: 'Then we ring you, and talk about the flour.',
               facts: [
                 { label: 'Suited to', value: 'Owners who want to see the numbers regularly and talk them through' },
                 { label: 'Recurring support', value: 'Available monthly or quarterly, alongside bookkeeping' },
-                { label: 'Useful for the first conversation', value: 'The questions you would like the numbers to answer' }
+                { label: 'Bring this to the first conversation', value: 'The questions you would like the numbers to answer' }
               ]
             },
             body: [
@@ -451,7 +561,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
               '## What it is not',
               'It is not a forecast for lenders or investors, and it does not replace your own judgment about the business. It is a clear, regular view of where you are.'
             ].join('\n\n')
-          }
+          })
         ]
       }
     ]
@@ -460,6 +570,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        ctaStyle: 'secondary',
         links: [
           { label: 'Services', link: collectionLink('services') },
           { label: 'Who we help', link: pageLink('who-we-help') },

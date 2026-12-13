@@ -2,7 +2,7 @@
 	/**
 	 * Pricing with a billing switch: the ruled plan rows of Pricing plans, with a square segmented Monthly / Annual
 	 * switch in the heading rail that swaps every price and its billing note at once. The recommended plan sits on the
-	 * navy ground. Without scripts every price shows with its own note and the switch is left out, and a printed page
+	 * dark ground. Without scripts every price shows with its own note and the switch is left out, and a printed page
 	 * shows the period chosen.
 	 *
 	 * The switch is a pair of toggle buttons (aria-pressed) in a named group. The prices of the period not chosen stay
@@ -59,7 +59,8 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['billing__inner', so_o?.container]}>
-		<div class="billing__rail">
+		<div class={['billing__split', so_o?.split]}>
+		<div class={['billing__rail', so_o?.rail]}>
 			{#if hasIntro}
 				<div class={['billing__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="billing__eyebrow">{eyebrow}</p>{/if}
@@ -116,6 +117,7 @@
 				{/each}
 			</ul>
 		{/if}
+		</div>
 	</div>
 </section>
 
@@ -141,12 +143,20 @@
 		align-content: center;
 	}
 	.billing__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* The heading and the plans: how many of twelve columns the heading takes, from desktop up. The space between them
+	   is the container's. */
+	.billing__split {
+		--billing-heading-share: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
 	}
 
 	/* The rail. */
@@ -174,17 +184,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.billing__eyebrow::before {
-		content: '';
-		flex: none;
-		width: var(--so-space-xs);
-		height: var(--so-space-xs);
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - var(--so-space-xs)) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.billing--tone-inverse) .billing__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.billing__heading {
@@ -231,7 +232,7 @@
 		}
 	}
 
-	/* The recommended plan: the navy ground, set a step out so its text keeps the rows' edge. On a navy section it is
+	/* The recommended plan: the dark ground, set a step out so its text keeps the rows' edge. On a dark section it is
 	   white instead, and its buttons take the white ground's colours through so-surface. */
 	.billing__plan:where(.billing__plan--featured:not(.so-surface)) {
 		--so-surface-ink: var(--so-color-on-inverse);
@@ -274,7 +275,7 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
-	/* The badge reads above the name, as a small label: gold on the navy ground, the brand colour on the light ones. */
+	/* The badge reads above the name, as a small label: gold on the dark ground, the brand colour on the light ones. */
 	.billing__badge {
 		order: -1;
 		font-family: var(--so-text-eyebrow-family);
@@ -373,16 +374,20 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
-	/* From desktop the rail takes four of twelve columns and the plans the wide column beside it. */
+	/* From desktop the heading takes its share of twelve columns (four by default) and the rest stands beside it; with no
+	   heading it keeps to the container. */
 	@media (min-width: 1024px) {
-		.billing__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			column-gap: var(--so-space-2xl);
-			align-items: start;
+		.billing__split:where(:has(> .billing__rail + *)) {
+			flex-direction: row;
+			align-items: flex-start;
 		}
-		/* Plans with no rail keep to the container rather than the wide column. */
-		.billing__inner:where(.billing__inner--bare) {
-			grid-template-columns: minmax(0, 1fr);
+		.billing__rail:where(:not(:only-child)) {
+			flex: var(--billing-heading-share) 1 0;
+			min-width: 0;
+		}
+		:where(.billing__rail) + .billing__plans {
+			flex: calc(12 - var(--billing-heading-share)) 1 0;
+			min-width: 0;
 		}
 	}
 </style>

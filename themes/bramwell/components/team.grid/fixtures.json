@@ -915,5 +915,131 @@
 				}
 			]
 		}
+	},
+	"narrow-title": {
+		"props": {
+			"heading": "A much longer heading that runs over several lines on a phone to show how the section holds it",
+			"lead": "A longer passage of three or four sentences to show how the rail holds more text than its default. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Oluwaseun Adebayo-Montgomery-Richardson"
+					},
+					"name": "Oluwaseun Adebayo-Montgomery-Richardson",
+					"role": "Senior adviser, owner-managed business and family enterprise succession",
+					"specialism": "Strategy, succession planning, governance and the long conversations about who runs what and when",
+					"bio": "A longer passage that runs to three or four sentences to show how a person’s entry holds more text than its defaults give. Nothing here describes a real person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": "@media:p-tom-ashby",
+						"alt": "Tom Ashby"
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Priya Nair"
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow, reporting and the finance function",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wide"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 4
+				}
+			}
+		}
+	},
+	"wide-title": {
+		"props": {
+			"heading": "A much longer heading that runs over several lines on a phone to show how the section holds it",
+			"lead": "A longer passage of three or four sentences to show how the rail holds more text than its default. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"people": [
+				{
+					"id": "t1",
+					"portrait": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Oluwaseun Adebayo-Montgomery-Richardson"
+					},
+					"name": "Oluwaseun Adebayo-Montgomery-Richardson",
+					"role": "Senior adviser, owner-managed business and family enterprise succession",
+					"specialism": "Strategy, succession planning, governance and the long conversations about who runs what and when",
+					"bio": "A longer passage that runs to three or four sentences to show how a person’s entry holds more text than its defaults give. Nothing here describes a real person.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"portrait": {
+						"assetId": "@media:p-tom-ashby",
+						"alt": "Tom Ashby"
+					},
+					"name": "Tom Ashby",
+					"role": "Adviser, operations",
+					"specialism": "Process, capacity and delivery",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"portrait": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Priya Nair"
+					},
+					"name": "Priya Nair",
+					"role": "Adviser, finance",
+					"specialism": "Cash flow, reporting and the finance function",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "wide"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 9
+				}
+			}
+		}
 	}
 }

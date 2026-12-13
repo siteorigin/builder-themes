@@ -258,5 +258,17 @@
 				}
 			}
 		}
+	},
+	"layout-line-closing": {
+		"variants": {
+			"layout": "line",
+			"tone": "brand"
+		},
+		"props": {
+			"heading": "Not sure which one fits?",
+			"lead": "Most engagements begin with a conversation about the problem, not a choice from a list.",
+			"primaryLabel": "Discuss your needs",
+			"secondaryLabel": ""
+		}
 	}
 }

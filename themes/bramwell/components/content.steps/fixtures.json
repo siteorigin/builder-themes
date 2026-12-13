@@ -618,5 +618,125 @@
 				}
 			]
 		}
+	},
+	"stages-page": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "Four steps, each with something to show for it",
+			"lead": "Every engagement follows the same order, so you know what happens next and what you will have at each stage.",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "Discuss",
+					"description": "A conversation about where the business is and what is getting in the way. Either of us can decide it is not a fit.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s2",
+					"title": "Diagnose",
+					"description": "We read your numbers, talk to the people who run the work and write down what we found.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s3",
+					"title": "Plan",
+					"description": "Together we choose the few changes worth making first and agree who owns each one.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s4",
+					"title": "Support",
+					"description": "We stay close while the changes settle in, then step back.",
+					"duration": "",
+					"outcome": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "stages"
+		}
+	},
+	"narrow-heading": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "A much longer step title that runs over two or three lines on a phone",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+					"duration": "Between one and a half and three weeks, depending on the size of the team",
+					"outcome": "A written findings note of between ten and twenty pages"
+				},
+				{
+					"id": "s2",
+					"title": "Short",
+					"description": "Short.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s3",
+					"title": "Third step",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+					"duration": "",
+					"outcome": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "across"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 4
+				}
+			}
+		}
+	},
+	"wide-heading": {
+		"props": {
+			"eyebrow": "How an engagement runs",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+			"steps": [
+				{
+					"id": "s1",
+					"title": "A much longer step title that runs over two or three lines on a phone",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+					"duration": "Between one and a half and three weeks, depending on the size of the team",
+					"outcome": "A written findings note of between ten and twenty pages"
+				},
+				{
+					"id": "s2",
+					"title": "Short",
+					"description": "Short.",
+					"duration": "",
+					"outcome": ""
+				},
+				{
+					"id": "s3",
+					"title": "Third step",
+					"description": "A longer passage that runs to three or four sentences, to show how a step holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+					"duration": "",
+					"outcome": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "across"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 8
+				}
+			}
+		}
 	}
 }

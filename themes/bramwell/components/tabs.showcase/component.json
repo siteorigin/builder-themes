@@ -464,6 +464,22 @@
 				}
 			}
 		},
+		"panelCopy": {
+			"nodeId": "panelCopy",
+			"label": "Panel copy",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"panelText": {
+			"nodeId": "panelText",
+			"label": "Panel text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Picture frame",

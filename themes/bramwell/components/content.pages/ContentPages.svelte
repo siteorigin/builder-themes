@@ -83,7 +83,7 @@
 			</div>
 		{/if}
 		{#if filtering || cards.length > 0}
-			<div class="page-list__main">
+			<div class={['page-list__main', so_o?.main]}>
 				{#if filtering}
 					<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
 						<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
@@ -109,7 +109,7 @@
 										</div>
 									{/if}
 									{#if has(item.image)}
-										<div class="page-list__thumb">
+										<div class={['page-list__thumb', so_o?.thumbnail, so_oi?.[item.id]?.thumbnail]}>
 											<SoImage image={item.image} sizes="160px" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 										</div>
 									{/if}
@@ -175,17 +175,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.page-list__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 7px) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.page-list--tone-inverse) .page-list__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.page-list__heading {
@@ -477,6 +468,7 @@
 			max-width: none;
 		}
 		.page-list__main {
+			container-type: inline-size;
 			grid-column: var(--pl-line) / -1;
 			grid-row: 1;
 		}
@@ -488,6 +480,29 @@
 		:where(.page-list--bare) .page-list__inner {
 			display: flex;
 			align-items: stretch;
+		}
+	}
+
+	/* Beside a wide intro the rows have no room for the small print and a picture as columns of their own: the small
+	   print goes under the description, where a phone has it. */
+	@media (min-width: 1024px) {
+		@container (max-width: 35rem) {
+			.page-list__card:where(.page-list--layout-default .page-list__grid--meta .page-list__card) {
+				grid-template-columns: 3rem minmax(0, 1fr) 1.5rem;
+				grid-template-areas: 'num body arrow' '. meta arrow';
+			}
+			.page-list__card:where(.page-list--layout-choices .page-list__grid--meta .page-list__card) {
+				grid-template-columns: minmax(0, 1fr) 1.5rem;
+				grid-template-areas: 'body arrow' 'meta arrow';
+			}
+			.page-list__card:where(.page-list--layout-default .page-list__grid--meta.page-list__grid--image .page-list__card) {
+				grid-template-columns: 3rem minmax(0, 1fr) 6rem 1.5rem;
+				grid-template-areas: 'num body thumb arrow' '. meta thumb arrow';
+			}
+			.page-list__card:where(.page-list--layout-choices .page-list__grid--meta.page-list__grid--image .page-list__card) {
+				grid-template-columns: minmax(0, 1fr) 6rem 1.5rem;
+				grid-template-areas: 'body thumb arrow' 'meta thumb arrow';
+			}
 		}
 	}
 </style>

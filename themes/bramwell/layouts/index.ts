@@ -17,7 +17,7 @@ import { defaultItems, enquiryRail, teamWithPortraits } from '../defaults';
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
 
 const muted = { variant: { tone: 'muted' } };
-/** The page's closing ask: the green band, set apart from the navy footer under it. */
+/** The page's closing ask: the closing band, set apart from the dark footer under it. */
 const closingBand = { variant: { tone: 'brand' as const } };
 
 /**
@@ -106,29 +106,24 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
 
   // One piece of work, told as the situation, the work and what changed: no figures, no named client.
   pageLayout(
-    { id: 'case-study', name: 'Case study', description: 'One project told as the situation, the work and what changed: a summary beside a picture, the account in a reading column beside the key facts, and an enquiry banner.', category: 'portfolio', tags: ['case study', 'project', 'work', 'portfolio', 'example'] },
+    { id: 'case-study', name: 'Case study', description: 'One project told as the situation, the work and what changed: a summary beside a picture, the account in a reading column, and an enquiry banner.', category: 'portfolio', tags: ['case study', 'project', 'work', 'portfolio', 'example'] },
     (b) => {
-      const account = b.place(
-        'content.text',
-        {
-          eyebrow: '',
-          heading: '',
-          body: [
-            '## The situation',
-            'Say who the client was (without naming them unless they agreed) and what was happening when they came to you.',
-            '## The work',
-            'Describe what you did and why, in the order it happened. Name the decisions that mattered.',
-            '## What changed',
-            'Say what was different afterwards in plain words. Leave out any figure you cannot show.'
-          ].join('\n\n')
-        },
-        { variant: { layout: 'stacked' } }
-      );
-      const facts = b.place('block.facts', { heading: 'The project' });
       return [
         intro(b, { eyebrow: 'Case study' }),
-        b.place('content.media', { eyebrow: 'Summary', image: sampleImage('strategy-desk'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end', ratio: 'three-two' } }),
-        b.place('layout.split', {}, { slots: { primary: [account], secondary: [facts] } }),
+        b.place('content.media', { eyebrow: 'Summary', heading: 'From enquiry to quote in one place', image: sampleImage('strategy-desk'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end', ratio: 'three-two' } }),
+        b.place(
+          'content.text',
+          {
+            eyebrow: '',
+            heading: 'How the work went',
+            body: [
+              'The firm priced every job from memory and three spreadsheets. Quotes went out late, two people could price the same work differently, and the owner checked each one before it left.',
+              'We followed recent enquiries from first call to sent quote, then agreed one set of prices and a short checklist for site visits with the people who use them. The team tried both on live enquiries and we changed what did not work.',
+              'Estimators now price from the same sheet, every enquiry has a name against it, and the owner sees only the quotes that fall outside agreed limits.'
+            ]
+          },
+          muted
+        ),
         b.place('cta.banner', { ...ctaLinks, secondaryLabel: 'See more work', secondaryLink: pageLink('case-studies') }, closingBand)
       ];
     }
@@ -139,14 +134,17 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
     { id: 'resources', name: 'Resources', description: 'An introduction, a ruled list of guides and notes, downloads, and a banner for what is not covered.', category: 'other', tags: ['resources', 'guides', 'downloads', 'library', 'insights'] },
     (b) => [
       intro(b),
-      b.place('content.pages', {
+      b.place('features.grid', {
+        eyebrow: '',
+        heading: 'Guides and notes',
+        lead: '',
         items: [
-          { title: 'A guide to working with us', description: 'What a first conversation covers, what we ask you to bring and what you receive afterwards.', group: '', meta: 'Guide' },
-          { title: 'A short glossary', description: 'The terms we use most, in plain words.', group: '', meta: 'Note' },
-          { title: 'Preparing for a review', description: 'A checklist of what to gather so the first meeting is spent on decisions.', group: '', meta: 'Checklist' }
+          { icon: 'file-text', title: 'A guide to working with us', description: 'What a first conversation covers, what we ask you to bring and what you receive afterwards.', tag: 'Guide' },
+          { icon: 'file-text', title: 'A short glossary', description: 'The terms we use most, in plain words.', tag: 'Note' },
+          { icon: 'check', title: 'Preparing for a review', description: 'A checklist of what to gather so the first meeting is spent on decisions.', tag: 'Checklist' }
         ]
       }),
-      b.place('block.download', {}, muted),
+      b.place('layout.section', {}, { ...muted, slots: { content: [b.place('block.download', {})] } }),
       b.place('cta.banner', { ...ctaLinks, heading: 'Cannot find what you need?', lead: 'Tell us what you are looking for and we will point you to it, or write it.', secondaryLabel: '' }, closingBand)
     ]
   ),

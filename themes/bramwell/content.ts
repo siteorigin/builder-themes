@@ -20,6 +20,6 @@ export const BRAMWELL_CONTENT: Omit<ThemeContent, 'media'> & { media: PackMediaS
   collectionLayouts: BRAMWELL_COLLECTION_LAYOUTS,
   media: BRAMWELL_MEDIA,
   // What a new project or collection starts with when nobody chooses: the site kit New project selects first, the
-  // entry layout a new blog starts with (the editorial one of the law kit), and Bramwell's quiet fade-in entrance.
-  defaults: { siteKit: 'consultant', entryLayout: 'law-firm-insight-entry', motion: { entrance: 'fade', speed: 'standard' } }
+  // entry layout a new blog starts with, and Bramwell's quiet fade-in entrance.
+  defaults: { siteKit: 'consultant', entryLayout: 'article-entry', motion: { entrance: 'fade', speed: 'standard' } }
 };

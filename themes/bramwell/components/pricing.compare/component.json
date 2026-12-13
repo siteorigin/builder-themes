@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Pricing comparison",
-	"description": "A ruled comparison table of up to four plans: each plan’s name, price and period over a row for each feature (a check, a dash or a short note), the plans’ actions underneath and a note after it. The recommended plan’s column is set on the navy ground. On a phone the table stacks.",
+	"description": "A ruled comparison table of up to four plans: each plan’s name, price and period over a row for each feature (a check, a dash or a short note), the plans’ actions underneath and a note after it. The recommended plan’s column is set on the dark ground. On a phone the table stacks.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -637,6 +637,49 @@
 				"gap"
 			]
 		},
+		"split": {
+			"nodeId": "split",
+			"label": "Heading and comparison",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--compare-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the comparison, from desktop up; the comparison takes the rest.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide comparison"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 5,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Comparison column",
+			"styleControls": []
+		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
@@ -730,6 +773,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and comparison",
+			"part": "split",
+			"variable": "headingShare",
+			"between": [
+				"rail",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

@@ -229,6 +229,15 @@
 				"gap"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"paddingBlockStart"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -245,6 +254,20 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"filtersColumn": {
+			"nodeId": "filtersColumn",
+			"label": "Filters column",
+			"styleControls": [
+				"width"
+			]
+		},
+		"main": {
+			"nodeId": "main",
+			"label": "Products and status",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"grid": {

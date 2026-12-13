@@ -64,7 +64,7 @@
 				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
 					<div class={['bento__body', 'bento__body--featured', so_o?.featuredBody]}>
 						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title bento__title--featured">{featured.title}</svelte:element>{/if}
-						{#if has(featured?.description)}<p class="bento__text bento__text--featured">{@render prose(featured.description)}</p>{/if}
+						{#if has(featured?.description)}<p class={['bento__text', 'bento__text--featured', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
 						{#if has(featured?.linkLabel)}
 							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 						{/if}
@@ -78,7 +78,7 @@
 					{/if}
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
 						{/if}
@@ -128,7 +128,6 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The gold square before the eyebrow is a mark, never text. */
 	.bento__eyebrow {
 		display: flex;
 		align-items: flex-start;
@@ -141,17 +140,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.bento__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.5em;
-		height: 0.5em;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 0.5em) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.bento--tone-inverse) .bento__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.bento__heading {
@@ -178,8 +168,8 @@
 	/* The grid: one strong rule across its top (drawn over the first row's hairlines), then a hairline over every cell. */
 	.bento__grid {
 		position: relative;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		column-gap: var(--so-space-xl);
 	}
 	.bento__grid::before {
@@ -244,6 +234,8 @@
 
 	@media (min-width: 768px) {
 		.bento__grid {
+			display: grid;
+			grid-auto-flow: dense;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-space-2xl);
 		}
@@ -263,7 +255,6 @@
 		}
 		:where(.bento--layout-featured-end) .bento__featured {
 			grid-column: 2 / span 2;
-			grid-row: 1 / span 2;
 		}
 	}
 </style>

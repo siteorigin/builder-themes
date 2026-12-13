@@ -949,5 +949,97 @@
 				}
 			}
 		}
+	},
+	"narrow-rail": {
+		"props": {
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "A much longer page title that runs over two or three lines on a phone, to show how the row holds it",
+					"description": "A longer description that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": ""
+					},
+					"group": "A long category name",
+					"meta": "A long meta line that wraps"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Short title",
+					"description": "Short.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"meta": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:railShare": 3
+				}
+			}
+		}
+	},
+	"wide-rail": {
+		"props": {
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p1"
+					},
+					"title": "A much longer page title that runs over two or three lines on a phone, to show how the row holds it",
+					"description": "A longer description that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": ""
+					},
+					"group": "A long category name",
+					"meta": "A long meta line that wraps"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/p2"
+					},
+					"title": "Short title",
+					"description": "Short.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "",
+					"meta": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:railShare": 6
+				}
+			}
+		}
 	}
 }
