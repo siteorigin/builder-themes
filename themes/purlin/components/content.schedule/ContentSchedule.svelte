@@ -194,7 +194,12 @@
 	:where(.schedule__title) :global(.schedule__link) { color: inherit; text-underline-offset: 0.18em; }
 	:where(.schedule__title) :global(.schedule__link)::after { content: ''; position: absolute; inset: 0; }
 	:where(.schedule__item) :global(.schedule__link:where(:focus-visible)) { outline: none; }
-	.schedule__item:where(:has(:global(.schedule__link:focus-visible))) { outline: 2px solid currentColor; outline-offset: 3px; }
+	:where(.schedule__title) :global(.schedule__link:where(:focus-visible))::after {
+		inset-block: min(4px, var(--so-space-xs));
+		inset-inline: calc(-1 * var(--so-space-xs));
+		outline: 2px solid currentColor;
+		outline-offset: -2px;
+	}
 	.schedule__details {
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
