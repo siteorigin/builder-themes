@@ -139,7 +139,7 @@
 	},
 	"portrait-picture": {
 		"props": {
-			"heading": "A portrait picture",
+			"heading": "An afternoon in the reading room",
 			"items": [
 				{
 					"id": "post-2",
@@ -151,7 +151,7 @@
 					"date": "2023-10-02",
 					"dateLabel": "2023",
 					"byline": "Mira Field",
-					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"excerpt": "He has read by this window for thirty years. We made six pictures before the tea went cold.",
 					"image": {
 						"assetId": "@media:ph-chapter-1",
 						"alt": "A man in a knitted cardigan holding a mug by the window"
@@ -451,6 +451,106 @@
 					"maxWidth": "24em"
 				}
 			}
+		}
+	},
+	"whole-picture": {
+		"variants": {
+			"layout": "image-right",
+			"tone": "muted",
+			"fit": "contain"
+		},
+		"props": {
+			"heading": "An afternoon in the reading room",
+			"items": [
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter, an afternoon at home",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "He has read by this window for thirty years. We made six pictures before the tea went cold.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "A man in a knitted cardigan holding a mug by the window"
+					},
+					"category": "Portraits"
+				}
+			],
+			"showCategories": false,
+			"showDate": false,
+			"showAuthor": false
+		}
+	},
+	"title-alone": {
+		"variants": {
+			"layout": "standard"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "A baker kneads dough on a floury bench beside a window"
+					},
+					"category": "Documentary"
+				}
+			],
+			"showExcerpt": false,
+			"showAuthor": false,
+			"showCategories": false,
+			"showDate": false
+		}
+	},
+	"byline-only": {
+		"variants": {
+			"layout": "image-right",
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "A baker kneads dough on a floury bench beside a window"
+					},
+					"category": "Documentary"
+				}
+			],
+			"showDate": false,
+			"showCategories": false,
+			"showExcerpt": false
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"items": []
 		}
 	}
 }
