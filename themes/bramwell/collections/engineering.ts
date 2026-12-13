@@ -107,6 +107,7 @@ const STOP_GROUND = { background: tok('color.accent'), color: tok('color.inverse
 /** The job in hand, then the one sentence that stops it: where a shop that knows its trade puts the part down and asks. */
 function whereWeStop(b: B): string[] {
   return [
+    b.image('seen', field('seen') as never, { name: 'What stopped it', when: field('seen') as never, styles: { base: { width: 'fill', aspectRatio: '16/9', objectFit: 'cover', objectPosition: '62% 40%', customCss: 'display: block' }, tablet: { aspectRatio: '2/1' }, desktop: { aspectRatio: '5/2', maxHeight: '44rem' } } }),
     b.el('header', 'header', { name: 'The job in hand', styles: { base: { ...INTRO_GROUND, paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('header-column', 'div', { name: 'The job in hand', styles: { base: column({ gap: tok('space.md') }) } }, [
         b.el('header-name', 'div', { name: 'Name', styles: { base: { layout: 'row', wrap: true, align: 'center', justify: 'between', columnGap: tok('space.lg') } } }, [

@@ -2,7 +2,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import { eq, tok } from '@catalogue/dsl';
-import { closingBand, column, each, entryLayout, FIELD_GROUND, OTHERS, QUIET, ENTRY_LINK, entryTitle, RING_INSIDE, type B } from './entry';
+import { closingBand, column, each, entryLayout, FIELD_GROUND, OTHERS, QUIET, ENTRY_LINK, entryTitle, RING_INSIDE, wayBack, type B } from './entry';
 
 const CASE_ROWS = { title: 'title', tag: 'field.sector', description: 'excerpt', link: 'entryLink' };
 const field = (key: string) => ({ $entry: `field.${key}` });
@@ -241,19 +241,42 @@ export const CONSULTANT_SERVICE_ARCHIVE = collectionLayout({
   ];
 });
 
+/** The one thing that happened in this job: its picture from edge to edge, then the sentence, then whose job it was. */
+function whatHappened(b: B): string[] {
+  return [
+    b.el('header', 'header', { name: 'What happened', styles: { base: { layout: 'stack', ...FIELD_GROUND }, desktop: { customCss: 'display: grid; grid-template-columns: 56vw minmax(0, 1fr)' } } }, [
+      b.image('moment', field('moment') as never, { name: 'What happened', when: field('moment') as never, styles: { base: { width: 'fill', aspectRatio: '5/4', objectFit: 'cover', customCss: 'display: block' }, tablet: { aspectRatio: '3/2' }, desktop: { aspectRatio: '3/2', customCss: 'display: block; min-height: 100%; max-height: 50rem' } } }),
+      b.el('header-words', 'div', { name: 'Words', styles: { base: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.xl'), customCss: 'padding-inline-end: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2)); display: grid' } } }, [
+        b.el('header-column', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.lg'), justify: 'space-between' } } }, [
+          b.text('happened', 'p', field('happened') as never, { name: 'What happened', when: field('happened') as never, styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: clamp(2.5rem, 4.6vw, 3.9rem); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance' } } }),
+          b.el('header-job', 'div', { name: 'The job', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+            b.el('header-title', 'div', { name: 'Title', styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+              // Said on the page, so no owner publishes the example as their own result by accident.
+              b.text('kicker', 'p', 'Example engagement', { name: 'Example', styles: { textStyle: tok('text.small'), customCss: QUIET } }),
+              b.text('title', 'h1', { $entry: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } }),
+              wayBack(b, 'case-studies', 'All case studies')
+            ]),
+            b.text('excerpt', 'p', { $entry: 'excerpt' } as never, { name: 'Summary', when: { $entry: 'excerpt' } as never, styles: { base: { textStyle: tok('text.body'), maxWidth: '32em', customCss: 'text-wrap: pretty' } } })
+          ])
+        ])
+      ])
+    ])
+  ];
+}
+
 export const CONSULTANT_CASE_ENTRY = entryLayout({
   id: 'consultant-case-entry',
   prose: { as: 'chapters' },
   name: 'Case study',
-  description: 'A case study in the theme\'s record grammar: the title beside its picture, what changed in ruled pairs of before and after on the strong field, the engagement at a glance beside the account, other case studies and an enquiry invitation.',
+  description: 'A case study opened on the one thing that happened in it, as a wide picture and a large sentence, then the title and summary; what changed in ruled pairs of before and after on the strong field, the engagement at a glance beside the account, other case studies and an enquiry invitation.',
   tags: ['case study', 'project', 'consulting'],
   // An example engagement, said so above the title, so no owner publishes it as their own result by accident.
   kicker: 'Example engagement',
-  opening: 'picture',
+  head: whatHappened,
+  keepRail: true,
   compare: { field: 'field.changes', heading: 'What changed', before: 'How it was', after: 'How it runs now' },
   back: { label: 'All case studies', collection: 'case-studies' },
   rail: { heading: 'The engagement', factList: 'field.facts', actions: (b) => [b.link('enquire', pageLink('contact'), 'Discuss your needs', 'primary', { name: 'Enquiry' })] },
-  picture: true,
   related: { eyebrow: 'More work', heading: 'Other case studies', fields: CASE_ROWS, direction: 'desc' },
   close: {
     heading: 'Facing something similar?',

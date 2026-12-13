@@ -154,6 +154,8 @@ export interface EntryOptions {
   excerpt?: string | false;
   /** An opening of the kit's own in place of the theme's: it holds the one h1, the facts and the record's action. */
   head?: (b: B) => string[];
+  /** With a `head` of its own: the rail still stands beside the text, where the opening does not hold the facts. */
+  keepRail?: boolean;
   /** The kit's own sections in place of the rail and text: the record's own words are among them. */
   main?: (b: B) => string[];
   /** The kit's own way on to the other entries, in place of the theme's. */
@@ -552,7 +554,7 @@ export function entryLayout(o: EntryOptions): CollectionLayout {
   return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: o.tags, target: 'entry', kind: o.kind ?? 'structured' }, (b) => {
     const across = o.facts === 'across';
     // The opening already holds the facts, so nothing stands beside the text but what the layout asks for.
-    const held = Boolean(o.head) || o.opening === 'ledger';
+    const held = (Boolean(o.head) && !o.keepRail) || o.opening === 'ledger';
     const asked = !o.main && (across || held) && o.ask ? [askBeside(b, o)] : [];
     const columns = o.main ? [] : across || held ? (o.ask?.first ? [...asked, text(b, o)] : [text(b, o), ...asked]) : [rail(b, o.rail, o.facts), text(b, o)];
     const main = o.main ? [] : [b.el(

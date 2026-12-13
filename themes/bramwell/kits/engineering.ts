@@ -328,6 +328,7 @@ const PROJECTS = [
     image: 'kit-box',
     supplied: 'By the visit.',
     line: 'Machined spares, seals and fasteners for one job on site, in one box.',
+    seen: 'left-out',
     stop: 'Before we close the lid, agree what counts as a complete visit.',
     again: 'Give us the visit type and the kit revision. If one part in it has changed, tell us once and every kit that uses it follows.',
     sector: 'A machine builder with engineers on the road',
@@ -698,6 +699,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           fields: {
             supplied: text('How it is supplied', { description: 'The unit the customer needs it in: “By the block.” Set large on the projects index.' }),
             line: text('In a sentence', { multiline: true, description: 'Beside it on the projects index.' }),
+            seen: { type: 'image', label: 'What stopped it', default: { assetId: null, alt: '' }, description: 'A wide picture over the stripes: the part, the box or the machine as it stood when the job stopped.' },
             stop: text('Where we stop', { multiline: true, description: 'The sentence that stops the job until something is agreed. Set large across its page.' }),
             again: text('Ordering it again', { multiline: true, description: 'What the customer should quote next time.' }),
             sector: text('Sector'),
@@ -717,7 +719,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           draft: false,
           excerpt: p.excerpt,
           featuredImage: sampleRef(p.image),
-          values: { supplied: p.supplied, line: p.line, stop: p.stop, again: p.again, sector: p.sector, capabilitiesUsed: p.capabilitiesUsed, scope: p.scope },
+          values: { ...('seen' in p ? { seen: sampleRef(p.seen as string) } : {}), supplied: p.supplied, line: p.line, stop: p.stop, again: p.again, sector: p.sector, capabilitiesUsed: p.capabilitiesUsed, scope: p.scope },
           body: p.body
         }))
       },

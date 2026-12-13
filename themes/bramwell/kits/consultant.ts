@@ -81,6 +81,8 @@ const SERVICE_FIELDS = {
 
 const CASE_FIELDS = {
   sector: { type: 'string', label: 'Sector' },
+  moment: { type: 'image', label: 'The thing that happened', default: { assetId: null, alt: '' }, description: 'A wide picture that opens the case study.' },
+  happened: { type: 'string', label: 'What happened, in a sentence', default: '', description: 'Set large under the picture.' },
   facts: {
     type: 'list',
     label: 'The engagement',
@@ -563,6 +565,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             excerpt: 'A regional installation firm was losing days between enquiry and quote. We rebuilt the process around the way its estimators actually worked.',
             featuredImage: sampleRef('case-notebook'),
             values: {
+              moment: sampleRef('lost-quote'),
+              happened: 'One quote went missing. After that, the owner read them all.',
               sector: 'Construction and trades',
               facts: [
                 { label: 'Example client', value: 'A regional heating and ventilation installer' },
@@ -599,6 +603,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             excerpt: 'As a design agency grew past its founders, decisions stalled. We helped the leadership team write down who decides what, and how they review.',
             featuredImage: sampleRef('case-keys'),
             values: {
+              moment: sampleRef('last-biscuit'),
+              happened: 'Everybody waited for somebody else to say yes.',
               sector: 'Creative and design agencies',
               facts: [
                 { label: 'Example client', value: 'A design agency' },
@@ -628,6 +634,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             excerpt: 'A family-owned distributor had three possible directions and capacity for one. We helped the owners compare them and choose.',
             featuredImage: sampleRef('case-switches'),
             values: {
+              moment: sampleRef('one-trolley'),
+              happened: 'Three good ideas, and hands for one.',
               sector: 'Wholesale and distribution',
               facts: [
                 { label: 'Example client', value: 'A family-owned distributor' },
