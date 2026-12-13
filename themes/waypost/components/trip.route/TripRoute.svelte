@@ -399,6 +399,7 @@
 		object-fit: cover;
 	}
 	.route__intro {
+		container-type: inline-size;
 		display: grid;
 		position: relative;
 		align-content: center;
@@ -413,7 +414,7 @@
 	}
 	.route__heading {
 		font-family: var(--so-text-display-family);
-		font-size: var(--so-text-display-size);
+		font-size: min(var(--so-text-display-size), max(var(--so-text-h2-size), 21cqi));
 		font-weight: var(--so-text-display-weight);
 		line-height: var(--so-text-display-line-height);
 		letter-spacing: var(--so-text-display-tracking);
@@ -653,7 +654,7 @@
 		.route__field {
 			--route-view: min(
 				calc(var(--route-cover-width) * 1% - var(--route-edge) * 0.3),
-				calc(100% - var(--route-edge) - 18rem)
+				max(28%, calc(100% - var(--route-edge) - var(--so-space-xl) - 19rem))
 			);
 		}
 		.route__field:where(.route__field--long:not(.route__field--bare), :not(:has(.route__intro))) {

@@ -500,7 +500,13 @@
 			margin-block-start: var(--so-space-sm);
 		}
 	}
-	@media (min-width: 1024px) {
+	/* The names share the drawing's width, which varies independently of the page. */
+	@container (width < 15rem) {
+		.plans__names {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	@container (min-width: 32rem) {
 		.plans__names {
 			grid-template-columns: repeat(var(--plans-across), minmax(0, 1fr));
 		}
