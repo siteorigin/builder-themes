@@ -280,5 +280,41 @@
 				"target": "https://example.com/"
 			}
 		}
+	},
+	"before-and-after": {
+		"variants": {
+			"layout": "match"
+		},
+		"props": {
+			"heading": "One wall",
+			"image": {
+				"assetId": "@media:in-wall-1",
+				"alt": "Tired wallpaper behind a low armchair, a lamp and a bentwood chair"
+			},
+			"firstNote": "Before",
+			"nextImage": {
+				"assetId": "@media:in-wall-4",
+				"alt": "One shelf and the bentwood chair against a blue wall"
+			},
+			"nextNote": "After",
+			"note": "A reading corner, concept study"
+		}
+	},
+	"compare-no-picture": {
+		"variants": {
+			"layout": "match",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Before and after",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"nextImage": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
 	}
 }

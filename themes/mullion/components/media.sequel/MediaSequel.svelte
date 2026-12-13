@@ -190,12 +190,12 @@
 	}
 	@container sequel (min-width: 42rem) {
 		/* No taller than a screen, however upright the two are. */
-		.sequel__pair:where(.sequel--layout-default *) {
+		.sequel__pair:where(.sequel--layout-default *, .sequel--layout-match *) {
 			flex-direction: row;
 			column-gap: var(--so-grid-gutter);
 			max-width: calc(var(--sequel-shapes) * 42rem);
 		}
-		.sequel__moment:where(.sequel--layout-default *) {
+		.sequel__moment:where(.sequel--layout-default *, .sequel--layout-match *) {
 			flex: var(--sequel-shape) 1 0;
 		}
 	}

@@ -2,7 +2,7 @@
 	"componentId": "media.sequel",
 	"contractVersion": 1,
 	"name": "Two moments",
-	"description": "The pose and the moment after it. Show two whole pictures at one height, with a caption for each and a single link to their story.",
+	"description": "Two whole pictures at one height with a single link to their story. On a phone the first can run smaller, or both can fill the column for before and after views.",
 	"category": "media",
 	"tags": [
 		"photographer",
@@ -214,7 +214,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Together"
+					"label": "Together, small first frame on phones"
+				},
+				"match": {
+					"label": "Together, full frames on phones"
 				},
 				"stack": {
 					"label": "One above the other"
