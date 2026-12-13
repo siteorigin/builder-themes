@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading beside (or above) rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+	"description": "Long text with a heading in either margin or above the words. Set a reading width, pin the heading, add a source or a link, or use a stepped statement for a short introduction.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -67,7 +67,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "We keep the studio deliberately small, so the designer you meet at the first workshop is the one who sees your project through to launch."
+							"text": "The designer at your first workshop stays with the project through to launch. You’ll have their direct number and a standing appointment every Thursday."
 						}
 					]
 				},
@@ -75,7 +75,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Every project follows the same rhythm: listen, sketch, build, hand over. Along the way you will always know what happens next, what it costs and why."
+							"text": "We start with a proof the size of the real thing. A label goes on a bottle, a sign goes in the window and the smallest type goes on a phone. That’s usually when the useful questions come up."
 						}
 					]
 				},
@@ -83,19 +83,60 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Most identities take six to ten weeks from the first workshop to final files."
+							"text": "Most identities take six to ten weeks from the workshop to the final files."
 						}
 					]
 				}
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the heading",
+			"default": "",
+			"description": "A credit, publication date or short note for the reader.",
+			"multiline": true,
+			"group": "Text"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"maxLength": 100,
+			"group": "Actions"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"showRule": {
+			"type": "boolean",
+			"label": "Opening rule",
+			"default": true,
+			"group": "Layout",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "statement"
+					},
+					"value": false
+				}
+			]
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"body"
+		"body",
+		"note",
+		"actionLabel"
 	],
 	"outline": {
 		"root": {
@@ -133,6 +174,31 @@
 									"when": {
 										"$prop": "heading"
 									}
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"link": {
+										"$prop": "actionLink"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "actionLabel"
+									}
 								}
 							]
 						},
@@ -165,7 +231,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"paddingInline",
+				"color"
 			]
 		},
 		"container": {
@@ -228,7 +296,33 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"variables": {
+				"measure": {
+					"css": "--text-measure",
+					"kind": "number",
+					"label": "Reading width",
+					"description": "Maximum line length in em. A narrow column takes only the space it has.",
+					"min": 22,
+					"max": 46,
+					"step": 1,
+					"default": 34,
+					"presets": [
+						{
+							"value": 24,
+							"label": "Short lines"
+						},
+						{
+							"value": 34,
+							"label": "Reading"
+						},
+						{
+							"value": 44,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"body": {
 			"nodeId": "body",
@@ -237,6 +331,23 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link",
+			"styleControls": [
+				"color",
+				"minHeight"
 			]
 		}
 	},
@@ -281,6 +392,25 @@
 				},
 				"stacked": {
 					"label": "Heading above text"
+				},
+				"end": {
+					"label": "Heading at the end side"
+				},
+				"statement": {
+					"label": "Stepped statement"
+				}
+			}
+		},
+		"sticky": {
+			"label": "Side heading",
+			"prop": "variant_sticky",
+			"default": "pin",
+			"options": {
+				"pin": {
+					"label": "Keep in view"
+				},
+				"flow": {
+					"label": "Scroll with the text"
 				}
 			}
 		}
@@ -337,15 +467,7 @@
 								],
 								"rules": {
 									"base": {
-										"textStyle": "text.eyebrow",
-										"color": {
-											"token": "color.brand"
-										}
-									},
-									"tone-inverse": {
-										"color": {
-											"token": "color.accent"
-										}
+										"textStyle": "text.eyebrow"
 									}
 								},
 								"text": {
@@ -367,8 +489,41 @@
 									"prop": "heading",
 									"tagProp": "headingLevel"
 								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"text__note"
+								],
+								"part": "note",
+								"text": {
+									"prop": "note"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								}
 							}
-						]
+						],
+						"rules": {
+							"layout-default+sticky-pin@desktop": {
+								"position": "sticky",
+								"top": "calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg))"
+							},
+							"layout-end+sticky-pin@desktop": {
+								"position": "sticky",
+								"top": "calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg))"
+							}
+						}
 					},
 					{
 						"tag": "div",
@@ -386,6 +541,9 @@
 								"rules": {
 									"base": {
 										"textStyle": "text.body"
+									},
+									"layout-statement": {
+										"textStyle": "text.h3"
 									}
 								},
 								"text": {
@@ -408,5 +566,17 @@
 				"body": "Every pound buys food at wholesale prices from two local suppliers.\n\nOur rent and vans are covered by a grant from the council, so **nothing you give** pays for them."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"action"
+				]
+			]
+		}
+	}
 }
