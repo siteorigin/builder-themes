@@ -71,6 +71,26 @@
 			"label": "Caption",
 			"default": "",
 			"maxLength": 300
+		},
+		"mapShape": {
+			"type": "enum",
+			"label": "Map shape",
+			"default": "standard",
+			"options": [
+				{
+					"value": "standard",
+					"label": "Standard (16:10)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (2:1)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				}
+			],
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -124,5 +144,63 @@
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"map-block"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "figcaption",
+				"classes": [
+					"map-block__caption"
+				],
+				"part": "caption",
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				},
+				"text": {
+					"prop": "caption"
+				}
+			}
+		]
 	}
 }

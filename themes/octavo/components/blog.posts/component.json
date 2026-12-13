@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Lead story (one dominant story, two supporting and a ruled “latest” rail), Story rows, Ledger (an archive with the date first), Grid of 3:2 covers or Headlines only. Each entry shows its title (its link) and, as you choose, its category, deck, author, date and picture; every layout is complete with no picture. Choose a category or tag, and how many to show. Use for the home page's latest stories, a topic or blog index, an edition archive or “Related reading”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related reading”. For a podcast or a numbered series, Numbers takes the number a title starts with (\"6. The notebook\") and sets it large beside the story, with a drawn waveform over the large story.",
+	"description": "List the latest entries from a collection, category or tag. Lead story opens with a cover, two supporting stories and a rail. Feature pairs one story with a rail. Use rows, a ledger or headlines for an archive, a grid for book jackets, or a chequerboard for an illustrated issue. Drafts and the current entry stay out. Numbered titles such as “6. The notebook” can carry a separate number and a decorative waveform.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -34,7 +34,7 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Field Notes Quarterly",
 			"sampleDefault": true
 		},
@@ -77,21 +77,53 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "",
 			"multiline": true
 		},
 		"railLabel": {
 			"type": "string",
-			"label": "Latest rail label",
+			"label": "Other stories label",
 			"default": "Latest",
-			"description": "The small heading over the rail of compact rows in the Lead story layout."
+			"description": "The small heading over the rail of compact rows in the Lead story layout.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "lead"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "feature"
+					}
+				}
+			]
 		},
 		"leadLabel": {
 			"type": "string",
 			"label": "Large story label",
 			"default": "",
-			"description": "A short label over the large story in the Lead and Feature layouts, such as “Latest episode”. Empty shows none."
+			"description": "A short label over the large story in the Lead and Feature layouts, such as “Latest episode”. Empty shows none.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "lead"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "feature"
+					}
+				}
+			]
 		},
 		"collection": {
 			"type": "string",
@@ -116,11 +148,11 @@
 		},
 		"count": {
 			"type": "number",
-			"label": "Number of entries",
+			"label": "Entries to fetch",
 			"default": 6,
 			"min": 1,
 			"max": 24,
-			"description": "The most entries shown, newest first.",
+			"description": "How many entries to take from the collection, newest first. Include any entries you plan to skip.",
 			"group": "Entries shown"
 		},
 		"skip": {
@@ -128,17 +160,17 @@
 			"label": "Leave out the newest",
 			"default": 0,
 			"min": 0,
-			"max": 6,
-			"description": "How many of the newest entries to leave out, for a list under a section that already features them. They are left out of the number shown, so raise it by the same amount.",
+			"max": 23,
+			"description": "Skip entries you have already shown higher up the page. To show the next three after a lead group of seven, fetch ten and skip seven.",
 			"group": "Entries shown"
 		},
 		"limit": {
 			"type": "number",
-			"label": "Most shown",
+			"label": "Maximum to show",
 			"default": 0,
 			"min": 0,
 			"max": 24,
-			"description": "The most entries shown after any left out, for a list that asks for a few more than it shows. 0: every entry the list has.",
+			"description": "Cap the list after skipping and excluding entries. Set to zero to show everything left.",
 			"group": "Entries shown"
 		},
 		"leaveOut": {
@@ -173,7 +205,16 @@
 			"label": "Empty message",
 			"default": "Nothing has been published here yet.",
 			"description": "Shown in the list's place while it has no entries (unless it is hidden when empty). In the Lead layout with no heading of its own it takes the heading level, so the page keeps its main heading.",
-			"group": "Entries shown"
+			"group": "Entries shown",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "hideWhenEmpty",
+						"equals": false
+					}
+				}
+			]
 		},
 		"columns": {
 			"type": "enum",
@@ -190,13 +231,120 @@
 				}
 			],
 			"description": "How many columns of covers on a wide screen, for Grid. Fewer where the section is narrow.",
-			"group": "Layout options"
+			"group": "Layout options",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				}
+			]
+		},
+		"showImage": {
+			"type": "boolean",
+			"label": "Picture",
+			"default": true,
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
+		},
+		"showWholeImages": {
+			"type": "boolean",
+			"label": "Fit pictures inside their frames",
+			"default": false,
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showImage",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			],
+			"description": "Keep every edge of a jacket or drawing. The section colour may show around it."
 		},
 		"showExcerpt": {
 			"type": "boolean",
 			"label": "Excerpt",
 			"default": true,
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
+		},
+		"fullExcerpts": {
+			"type": "boolean",
+			"label": "Let excerpts run in full",
+			"default": false,
+			"group": "Each entry shows",
+			"description": "Keep the entire excerpt where the layout shows one, even in a narrow rail or a grid.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showExcerpt",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
 		},
 		"showDate": {
 			"type": "boolean",
@@ -214,20 +362,119 @@
 			"type": "boolean",
 			"label": "Categories",
 			"default": true,
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
+		},
+		"showWaveform": {
+			"type": "boolean",
+			"label": "Draw a waveform",
+			"default": true,
+			"group": "Each entry shows",
+			"description": "A decorative drawing beside the opening number of a podcast. Turn it off for numbered essays or letters.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "numbers",
+						"equals": "title"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "rows"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "board"
+					}
+				}
+			]
 		},
 		"showReadMore": {
 			"type": "boolean",
 			"label": "Read more",
 			"default": false,
-			"description": "A “Read more” link under each entry, to the same page as its title.",
-			"group": "Each entry shows"
+			"description": "An underlined cue inside each full story card. The title and cue open the same page.",
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
 		},
 		"readMoreLabel": {
 			"type": "string",
 			"label": "Read more wording",
 			"default": "Read more",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "ledger"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					}
+				}
+			]
 		},
 		"actionLabel": {
 			"type": "string",
@@ -312,7 +559,8 @@
 		"readMoreLabel",
 		"emptyText",
 		"actionLabel",
-		"leadLabel"
+		"leadLabel",
+		"railLabel"
 	],
 	"outline": {
 		"root": {
@@ -535,6 +783,15 @@
 				"rowGap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -702,6 +959,14 @@
 				"rowGap"
 			]
 		},
+		"railLabel": {
+			"nodeId": "railLabel",
+			"label": "Other stories label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"railList": {
 			"nodeId": "railList",
 			"label": "Other stories list",
@@ -864,7 +1129,7 @@
 			}
 		},
 		"thumbnail": {
-			"label": "Pictures",
+			"label": "Picture shape",
 			"prop": "variant_thumbnail",
 			"default": "landscape",
 			"options": {
@@ -923,7 +1188,7 @@
 					"label": "None"
 				},
 				"title": {
-					"label": "From the titles, with a waveform"
+					"label": "From the titles"
 				}
 			}
 		},
@@ -1002,5 +1267,156 @@
 			"of": 12,
 			"sizing": "tracks"
 		}
-	]
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"posts",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"posts__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"posts__head"
+						],
+						"part": "headingRail",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"posts__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"posts__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"posts__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.74
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"shownWhen": {
+		"leadLabel": {
+			"variant": {
+				"layout": [
+					"lead",
+					"feature"
+				]
+			}
+		},
+		"railLabel": {
+			"variant": {
+				"layout": [
+					"lead",
+					"feature"
+				]
+			},
+			"parts": [
+				[
+					"root",
+					"container",
+					"stories",
+					"rail",
+					"railLabel"
+				]
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"emptyText": {
+			"lacks": [
+				"hideWhenEmpty"
+			]
+		}
+	}
 }

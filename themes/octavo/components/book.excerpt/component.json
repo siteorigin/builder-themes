@@ -1,0 +1,1160 @@
+{
+	"componentId": "book.excerpt",
+	"contractVersion": 1,
+	"name": "Book excerpt",
+	"description": "A sample chapter or short story set like the book. Let readers turn pages or read straight through. The complete passage prints and reads without scripts.",
+	"category": "content",
+	"tags": [
+		"author",
+		"novel",
+		"sample",
+		"excerpt",
+		"chapter",
+		"pages",
+		"book",
+		"story",
+		"fiction",
+		"poetry",
+		"reading",
+		"reader"
+	],
+	"icon": "book-open",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Kicker",
+			"default": "A sample chapter",
+			"sampleDefault": true,
+			"maxLength": 80
+		},
+		"heading": {
+			"type": "string",
+			"label": "Book title",
+			"default": "The Salt Ledger",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Deck",
+			"default": "A novel by Mara Linden",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"pages": {
+			"type": "list",
+			"label": "Pages",
+			"itemLabel": "Page",
+			"titleField": "chapter",
+			"fields": {
+				"chapter": {
+					"type": "string",
+					"label": "Chapter or section",
+					"default": "",
+					"description": "Print a heading on this page only.",
+					"maxLength": 160
+				},
+				"body": {
+					"type": "richtext",
+					"label": "Page text",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The tables came due in October, as they always had."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks",
+					"sampleDefault": true,
+					"required": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Footnote",
+					"default": "",
+					"multiline": true,
+					"description": "Optional. Set below a short rule at the foot of this page."
+				}
+			},
+			"default": [
+				{
+					"id": "leaf-1",
+					"chapter": "One",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-2",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You’ve stopped,” her brother said. He had coal on his hands and did not come in past the door."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“I’m thinking.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“You never used to think. You used to copy.”"
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Outside, the boats had begun to lean, the way they did before the mud took them, one after another, as though someone were walking along the harbour and telling them the news."
+								}
+							]
+						}
+					],
+					"note": ""
+				},
+				{
+					"id": "leaf-3",
+					"chapter": "",
+					"body": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "She wrote the date. She wrote the hour of the high water and blotted it. Then she put the cap back on the pen, turned the ledger round so that he could see the column for himself, and waited."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Her brother came as far as the table. A little coal fell out of his cuff."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "“How long have we got?” he said."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "That was the question. On any other day she could have told him to the minute."
+								}
+							]
+						}
+					],
+					"note": ""
+				}
+			],
+			"max": 24,
+			"sampleDefault": true,
+			"description": "One page per item. Start at a paragraph break. An empty page is skipped."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"group": "After reading",
+			"description": "A link to the book, an order page or a reading guide.",
+			"maxLength": 96
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "After reading"
+		},
+		"runningHead": {
+			"type": "string",
+			"label": "Running head",
+			"default": "The Salt Ledger",
+			"group": "On the page",
+			"sampleDefault": true,
+			"description": "A short title, chapter or author at the head of the page.",
+			"maxLength": 96
+		},
+		"showFolios": {
+			"type": "boolean",
+			"label": "Print page numbers",
+			"default": true,
+			"group": "On the page",
+			"description": "Number each printed page. With page turning on, the chooser always shows page numbers."
+		},
+		"firstPage": {
+			"type": "number",
+			"label": "First page",
+			"default": 1,
+			"min": 1,
+			"max": 9999,
+			"group": "On the page",
+			"description": "The first printed page number in the sample. Empty pages never advance the number."
+		},
+		"indent": {
+			"type": "boolean",
+			"label": "Indent paragraphs",
+			"default": true,
+			"group": "On the page",
+			"description": "Run consecutive paragraphs together with an indented first line. Turn off for spaced paragraphs."
+		},
+		"showBookmark": {
+			"type": "boolean",
+			"label": "Print a bookmark",
+			"default": false,
+			"group": "On the page",
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "rail"
+					},
+					"value": true
+				}
+			],
+			"description": "A short ink ribbon at the top of the sample."
+		},
+		"bookmarkColor": {
+			"type": "token",
+			"label": "Bookmark colour",
+			"default": {
+				"token": "color.brand"
+			},
+			"tokenGroup": "color",
+			"group": "On the page",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showBookmark",
+						"equals": true
+					}
+				}
+			]
+		},
+		"pageLabel": {
+			"type": "string",
+			"label": "Page label",
+			"default": "Page",
+			"group": "Page controls",
+			"maxLength": 40,
+			"description": "Printed beside the page number. Short labels fit inside the page chooser."
+		},
+		"previousLabel": {
+			"type": "string",
+			"label": "Previous page",
+			"default": "Previous",
+			"group": "Page controls",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "flow",
+						"equals": "pages"
+					}
+				}
+			],
+			"maxLength": 56
+		},
+		"nextLabel": {
+			"type": "string",
+			"label": "Next page",
+			"default": "Next",
+			"group": "Page controls",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "flow",
+						"equals": "pages"
+					}
+				}
+			],
+			"maxLength": 56
+		},
+		"allLabel": {
+			"type": "string",
+			"label": "Show the whole sample",
+			"default": "All pages",
+			"group": "Page controls",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "flow",
+						"equals": "pages"
+					}
+				}
+			],
+			"maxLength": 18
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"runningHead",
+		"pages.chapter",
+		"pages.body",
+		"pages.note",
+		"actionLabel"
+	],
+	"shownWhen": {
+		"runningHead": {
+			"has": [
+				"pages"
+			]
+		},
+		"pages.chapter": {
+			"has": [
+				"pages.body"
+			]
+		},
+		"pages.note": {
+			"has": [
+				"pages.body"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--excerpt-share",
+					"kind": "number",
+					"label": "Title column",
+					"description": "Share of the twelve-column grid beside the pages.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 5,
+							"label": "Wide"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Book title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Deck",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Link",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"marginBlockStart"
+			]
+		},
+		"paper": {
+			"nodeId": "paper",
+			"label": "Paper",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"variables": {
+				"measure": {
+					"css": "--excerpt-measure",
+					"kind": "number",
+					"label": "Line length",
+					"description": "Maximum line length, measured in the width of the digit 0.",
+					"min": 40,
+					"max": 78,
+					"step": 2,
+					"default": 62,
+					"presets": [
+						{
+							"value": 44,
+							"label": "Poetry"
+						},
+						{
+							"value": 54,
+							"label": "Novella"
+						},
+						{
+							"value": 62,
+							"label": "Novel"
+						},
+						{
+							"value": 72,
+							"label": "Essay"
+						}
+					]
+				}
+			}
+		},
+		"runningHead": {
+			"nodeId": "runningHead",
+			"label": "Running head",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"folio": {
+			"nodeId": "folio",
+			"label": "Page number",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"page": {
+			"nodeId": "page",
+			"label": "Page",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			],
+			"list": "pages"
+		},
+		"chapter": {
+			"nodeId": "chapter",
+			"label": "Chapter heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "pages"
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Page text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "pages"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Footnote",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"marginBlockStart"
+			],
+			"list": "pages"
+		},
+		"controls": {
+			"nodeId": "controls",
+			"label": "Page controls",
+			"styleControls": [
+				"marginBlockStart",
+				"paddingBlock"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Title and page",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"paper"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Title beside the page"
+				},
+				"stacked": {
+					"label": "Title above the page"
+				}
+			}
+		},
+		"flow": {
+			"label": "Reading",
+			"prop": "variant_flow",
+			"default": "pages",
+			"options": {
+				"pages": {
+					"label": "Turn pages"
+				},
+				"continuous": {
+					"label": "Read straight through"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				},
+				"cover": {
+					"label": "Cover ink 1"
+				},
+				"cover-2": {
+					"label": "Cover ink 2"
+				},
+				"cover-3": {
+					"label": "Cover ink 3"
+				}
+			}
+		}
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "header",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "paper",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "runningHead",
+							"tag": "span",
+							"text": {
+								"$prop": "runningHead"
+							},
+							"when": {
+								"$prop": "runningHead"
+							}
+						},
+						{
+							"kind": "repeat",
+							"id": "md-pages",
+							"list": "pages",
+							"children": [
+								{
+									"kind": "element",
+									"id": "page",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "chapter",
+											"tag": "h3",
+											"text": {
+												"$item": "chapter"
+											},
+											"when": {
+												"$item": "chapter"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "rich",
+											"id": "body",
+											"text": {
+												"$item": "body"
+											},
+											"when": {
+												"$item": "body"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "note",
+											"tag": "p",
+											"text": {
+												"$item": "note"
+											},
+											"when": {
+												"$item": "note"
+											}
+										}
+									],
+									"when": {
+										"$item": "body"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"excerpt",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-cover": {
+				"background": {
+					"token": "color.cover"
+				},
+				"color": {
+					"token": "color.on-cover"
+				}
+			},
+			"tone-cover-2": {
+				"background": {
+					"token": "color.cover-2"
+				},
+				"color": {
+					"token": "color.on-cover-2"
+				}
+			},
+			"tone-cover-3": {
+				"background": {
+					"token": "color.cover-3"
+				},
+				"color": {
+					"token": "color.on-cover-3"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"excerpt__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "header",
+						"classes": [
+							"excerpt__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"excerpt__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									},
+									"tone-cover": {
+										"color": {
+											"token": "color.on-cover"
+										}
+									},
+									"tone-cover-2": {
+										"color": {
+											"token": "color.on-cover-2"
+										}
+									},
+									"tone-cover-3": {
+										"color": {
+											"token": "color.on-cover-3"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"excerpt__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.display"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"excerpt__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"excerpt__paper",
+							"so-surface"
+						],
+						"part": "paper",
+						"rules": {
+							"base": {
+								"background": {
+									"token": "color.surface"
+								},
+								"color": {
+									"token": "color.text"
+								}
+							}
+						},
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"excerpt__running"
+								],
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"excerpt__title"
+										],
+										"part": "runningHead",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"prop": "runningHead"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"excerpt__folio"
+										],
+										"part": "folio",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow"
+											}
+										},
+										"text": {
+											"prop": "pageLabel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"excerpt__page"
+								],
+								"part": "page",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"excerpt__chapter"
+										],
+										"part": "chapter",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "chapter",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"excerpt__body"
+										],
+										"part": "body",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"field": "body",
+											"rich": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"excerpt__note"
+										],
+										"part": "note",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"field": "note"
+										}
+									}
+								],
+								"each": "pages"
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "The first pages of a novel. The heading on the first page opens the chapter.",
+			"props": {
+				"eyebrow": "A sample chapter",
+				"heading": "The Salt Ledger",
+				"lead": "A novel by Mara Linden",
+				"pages": [
+					{
+						"id": "leaf-1",
+						"chapter": "One",
+						"body": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice."
+									}
+								]
+							},
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather."
+									}
+								]
+							}
+						],
+						"note": ""
+					},
+					{
+						"id": "leaf-2",
+						"chapter": "",
+						"body": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "“You’ve stopped,” her brother said. He had coal on his hands and did not come in past the door."
+									}
+								]
+							},
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "“I’m thinking.”"
+									}
+								]
+							},
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "“You never used to think. You used to copy.”"
+									}
+								]
+							},
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Outside, the boats had begun to lean, the way they did before the mud took them, one after another, as though someone were walking along the harbour and telling them the news."
+									}
+								]
+							}
+						],
+						"note": ""
+					},
+					{
+						"id": "leaf-3",
+						"chapter": "",
+						"body": [
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "She wrote the date. She wrote the hour of the high water and blotted it. Then she put the cap back on the pen, turned the ledger round so that he could see the column for himself, and waited."
+									}
+								]
+							},
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "Her brother came as far as the table. A little coal fell out of his cuff."
+									}
+								]
+							},
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "“How long have we got?” he said."
+									}
+								]
+							},
+							{
+								"type": "p",
+								"spans": [
+									{
+										"text": "That was the question. On any other day she could have told him to the minute."
+									}
+								]
+							}
+						],
+						"note": ""
+					}
+				],
+				"runningHead": "The Salt Ledger"
+			}
+		}
+	]
+}

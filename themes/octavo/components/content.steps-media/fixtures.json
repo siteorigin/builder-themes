@@ -9,31 +9,31 @@
 					"description": "A longer passage that runs to three or four sentences, to show how a step holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
 					"image": {
 						"assetId": "@media:bus-shelter",
-						"alt": ""
+						"alt": "A passenger waiting at a red bus shelter at dusk"
 					}
 				},
 				{
 					"id": "item-2",
 					"title": "Step 2",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
 					"image": {
 						"assetId": "@media:door-handles",
-						"alt": ""
+						"alt": "A brass door handle and a row of different keys"
 					}
 				},
 				{
 					"id": "item-3",
 					"title": "Step 3",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
 					"image": {
 						"assetId": "@media:map-desk",
-						"alt": ""
+						"alt": "A folded map laid across a desk"
 					}
 				},
 				{
 					"id": "item-4",
 					"title": "Step 4",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
 					"image": {
 						"assetId": "@media:market-morning",
 						"alt": ""
@@ -42,7 +42,7 @@
 				{
 					"id": "item-5",
 					"title": "Step 5",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
 					"image": {
 						"assetId": "@media:bus-shelter",
 						"alt": ""
@@ -51,16 +51,16 @@
 				{
 					"id": "item-6",
 					"title": "Step 6",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
 					"image": {
 						"assetId": "@media:door-handles",
-						"alt": ""
+						"alt": "A brass door handle and a row of different keys"
 					}
 				},
 				{
 					"id": "item-7",
 					"title": "Step 7",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
 					"image": {
 						"assetId": "@media:map-desk",
 						"alt": ""
@@ -69,7 +69,7 @@
 				{
 					"id": "item-8",
 					"title": "Step 8",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
 					"image": {
 						"assetId": "@media:market-morning",
 						"alt": ""
@@ -84,28 +84,28 @@
 				{
 					"id": "item-1",
 					"title": "The long read",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
 					"image": {
 						"assetId": "@media:bus-shelter",
-						"alt": ""
+						"alt": "A passenger waiting at a red bus shelter at dusk"
 					}
 				},
 				{
 					"id": "item-2",
 					"title": "Field notes",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
 					"image": {
 						"assetId": "@media:door-handles",
-						"alt": ""
+						"alt": "A brass door handle and a row of different keys"
 					}
 				},
 				{
 					"id": "item-3",
 					"title": "The reading list",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
 					"image": {
 						"assetId": "@media:map-desk",
-						"alt": ""
+						"alt": "A folded map laid across a desk"
 					}
 				}
 			]
@@ -117,19 +117,19 @@
 				{
 					"id": "item-1",
 					"title": "The long read",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
 					"image": {
 						"assetId": "@media:bus-shelter",
-						"alt": ""
+						"alt": "A passenger waiting at a red bus shelter at dusk"
 					}
 				},
 				{
 					"id": "item-2",
 					"title": "Field notes",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
 					"image": {
 						"assetId": "@media:door-handles",
-						"alt": ""
+						"alt": "A brass door handle and a row of different keys"
 					}
 				}
 			]
@@ -144,19 +144,19 @@
 				{
 					"id": "item-1",
 					"title": "The long read",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
 					"image": {
 						"assetId": "@media:bus-shelter",
-						"alt": ""
+						"alt": "A passenger waiting at a red bus shelter at dusk"
 					}
 				},
 				{
 					"id": "item-2",
 					"title": "Field notes",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
 					"image": {
 						"assetId": "@media:door-handles",
-						"alt": ""
+						"alt": "A brass door handle and a row of different keys"
 					}
 				}
 			]
@@ -175,19 +175,19 @@
 				{
 					"id": "item-1",
 					"title": "The long read",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
 					"image": {
 						"assetId": "@media:bus-shelter",
-						"alt": ""
+						"alt": "A passenger waiting at a red bus shelter at dusk"
 					}
 				},
 				{
 					"id": "item-2",
 					"title": "Field notes",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
 					"image": {
 						"assetId": "@media:door-handles",
-						"alt": ""
+						"alt": "A brass door handle and a row of different keys"
 					}
 				}
 			]
@@ -206,10 +206,10 @@
 				{
 					"id": "item-1",
 					"title": "The long read",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
 					"image": {
 						"assetId": "@media:bus-shelter",
-						"alt": ""
+						"alt": "A passenger waiting at a red bus shelter at dusk"
 					}
 				}
 			]
@@ -221,19 +221,19 @@
 				{
 					"id": "item-1",
 					"title": "The long read",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
 					"image": {
 						"assetId": "@media:bus-shelter",
-						"alt": ""
+						"alt": "A passenger waiting at a red bus shelter at dusk"
 					}
 				},
 				{
 					"id": "item-2",
 					"title": "Field notes",
-					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column.",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
 					"image": {
 						"assetId": "@media:door-handles",
-						"alt": ""
+						"alt": "A brass door handle and a row of different keys"
 					}
 				}
 			]
@@ -260,7 +260,7 @@
 					"description": "كل عدد يبدأ بقطعة واحدة مكتوبة بعد تقصٍّ.",
 					"image": {
 						"assetId": "@media:bus-shelter",
-						"alt": ""
+						"alt": "A passenger waiting at a red bus shelter at dusk"
 					}
 				},
 				{
@@ -269,10 +269,467 @@
 					"description": "قطع قصيرة من المساهمين.",
 					"image": {
 						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				}
+			]
+		}
+	},
+	"last-open": {
+		"props": {
+			"steps": [
+				{
+					"id": "n1",
+					"title": "Issue 1",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					}
+				},
+				{
+					"id": "n2",
+					"title": "Issue 2",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				},
+				{
+					"id": "n3",
+					"title": "Issue 3",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					}
+				},
+				{
+					"id": "n4",
+					"title": "Issue 4",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					}
+				},
+				{
+					"id": "n5",
+					"title": "Issue 5",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				},
+				{
+					"id": "n6",
+					"title": "Issue 6",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					}
+				},
+				{
+					"id": "n7",
+					"title": "Issue 7",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					}
+				},
+				{
+					"id": "n8",
+					"title": "Issue 8",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				}
+			],
+			"firstStep": 8
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"all-open": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The reading list",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					}
+				}
+			],
+			"showAll": true
+		},
+		"variants": {
+			"layout": "inline"
+		}
+	},
+	"second-open": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The reading list",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					}
+				}
+			],
+			"firstStep": 2
+		},
+		"variants": {
+			"layout": "media-first",
+			"tone": "inverse"
+		}
+	},
+	"no-art": {
+		"props": {
+			"firstStep": 3
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"some-art": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The reading list",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"firstStep": 2
+		}
+	},
+	"inside": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The reading list",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					}
+				}
+			],
+			"imageShape": "square"
+		},
+		"variants": {
+			"layout": "inline"
+		}
+	},
+	"portrait": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:book-salt-ledger",
+						"alt": "The Salt Ledger by Mara Linden"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				}
+			],
+			"imageShape": "portrait",
+			"showWholeImage": true
+		}
+	},
+	"original": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The reading list",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					}
+				}
+			],
+			"imageShape": "original"
+		},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"landscape": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The reading list",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					}
+				}
+			],
+			"imageShape": "landscape",
+			"firstStep": 2
+		}
+	},
+	"titles-only": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The reading list",
+					"description": "",
+					"image": {
+						"assetId": null,
 						"alt": ""
 					}
 				}
 			]
+		}
+	},
+	"no-title": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": "A brass door handle and a row of different keys"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The reading list",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": "A folded map laid across a desk"
+					}
+				}
+			],
+			"firstStep": 8
+		}
+	},
+	"one-picture": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "The long read",
+					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": "A passenger waiting at a red bus shelter at dusk"
+					}
+				}
+			]
+		}
+	},
+	"missing": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Field notes",
+					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "The reading list",
+					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": []
 		}
 	}
 }

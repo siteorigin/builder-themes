@@ -42,7 +42,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Headline",
-			"default": "How to read a lease in ten minutes",
+			"default": "Which key opens the blue door?",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -75,12 +75,12 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "The sample’s headline. If both the promise and the sample are page titles, the sample uses Heading 2."
 		},
 		"lead": {
 			"type": "string",
 			"label": "Deck",
-			"default": "Five clauses carry most of the risk. Find them first, read them twice, and leave the rest for the weekend.",
+			"default": "A drawer full of keys, a roll of paper tape and a wet Saturday afternoon.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -92,7 +92,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Most leases run to thirty pages, and most of those pages say the same thing. The five clauses that decide whether it is a good tenancy are short, and they are rarely where you expect them to be."
+							"text": "The first time I got locked out, I took the spare key from the little blue tin at my sister’s house. It opened the front door of the flat I left six years ago."
 						}
 					]
 				},
@@ -100,7 +100,7 @@
 					"type": "h3",
 					"spans": [
 						{
-							"text": "Start with the money"
+							"text": "A walk around the house"
 						}
 					]
 				},
@@ -108,7 +108,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Find the rent, the deposit and the notice period, and read the sentence around each one twice. Then look for the words “at the landlord’s discretion”: every one is a place where the answer could change after you sign."
+							"text": "On Saturday I put every loose key in a bowl by the front door. I started there and worked my way through the house, trying every key that looked likely."
 						}
 					]
 				},
@@ -116,14 +116,14 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "The rest can wait until the weekend. Here is the order I read them in, and the question I ask of each."
+							"text": "A strip of paper tape bent around the head of each one gave me just enough room to write a name. By lunchtime the bowl held three keys and one small mystery."
 						}
 					]
 				}
 			],
 			"codeForm": "blocks",
 			"sampleDefault": true,
-			"description": "The start of the edition, ending on a whole sentence; the link to the full edition follows it."
+			"description": "The beginning of the edition. End on a whole sentence before linking to the rest."
 		},
 		"actionLabel": {
 			"type": "string",
@@ -151,29 +151,107 @@
 			"label": "Promise kicker",
 			"default": "",
 			"group": "Opening",
-			"description": "Shown only in the Opening layout: a few words over the promise, such as “A free weekly email”."
+			"description": "A few words above the promise, such as “A free weekly email”.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "opening"
+					}
+				}
+			]
 		},
 		"promise": {
 			"type": "string",
 			"label": "Promise",
 			"default": "",
 			"group": "Opening",
-			"description": "Shown only in the Opening layout, as the page’s Heading 1: what a reader gets and how often, in under ten words."
+			"description": "What readers get and how often, ideally in under ten words.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "opening"
+					}
+				}
+			]
+		},
+		"promiseLevel": {
+			"type": "enum",
+			"label": "Promise heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Use Heading 1 when this promise is the page title. Use a lower level for an opening inside a page.",
+			"group": "Opening",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "opening"
+					}
+				}
+			]
 		},
 		"promiseLead": {
 			"type": "string",
 			"label": "Promise deck",
 			"default": "",
 			"group": "Opening",
-			"description": "Shown only in the Opening layout: one sentence under the promise.",
-			"multiline": true
+			"description": "One sentence below the promise.",
+			"multiline": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "opening"
+					}
+				}
+			]
 		},
 		"promiseLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
 			"group": "Opening",
-			"description": "Shown only in the Opening layout: the one action, such as “Get the Friday email”."
+			"description": "The main action, such as “Get the Friday email”. Shown with a link.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "opening"
+					}
+				}
+			]
 		},
 		"promiseLink": {
 			"type": "link",
@@ -182,15 +260,33 @@
 				"type": "none",
 				"target": ""
 			},
-			"group": "Opening"
+			"group": "Opening",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "opening"
+					}
+				}
+			]
 		},
 		"promiseNote": {
 			"type": "string",
 			"label": "Promise note",
 			"default": "",
 			"group": "Opening",
-			"description": "Shown only in the Opening layout: a short line of reassurance under the button.",
-			"multiline": true
+			"description": "A short line below the button, such as how to leave the list.",
+			"multiline": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "opening"
+					}
+				}
+			]
 		},
 		"promiseImage": {
 			"type": "image",
@@ -200,7 +296,48 @@
 				"alt": ""
 			},
 			"group": "Opening",
-			"description": "Shown only in the Opening layout: a picture that runs off the page’s edge under the promise. It looks best drawn on the field’s own colour."
+			"description": "A picture to go under the promise. Transparent artwork lets the ink show through.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "opening"
+					}
+				}
+			]
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Show the whole illustration",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "opening"
+					}
+				}
+			],
+			"group": "Opening",
+			"description": "Fit the whole drawing on small screens. Portraits always fit."
+		},
+		"pinPromise": {
+			"type": "boolean",
+			"label": "Keep the promise in view",
+			"default": true,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "opening"
+					}
+				}
+			],
+			"group": "Opening",
+			"description": "Without an illustration, keep the opening beside the letter while readers scroll on a large screen."
 		}
 	},
 	"copyFields": [
@@ -244,7 +381,9 @@
 						{
 							"kind": "text",
 							"id": "promiseHeading",
-							"tag": "h1",
+							"tag": {
+								"$prop": "promiseLevel"
+							},
 							"text": {
 								"$prop": "promise"
 							},
@@ -446,7 +585,7 @@
 					"token": "color.on-cover"
 				}
 			},
-			"ink-second": {
+			"layout-opening+ink-second": {
 				"background": {
 					"token": "color.cover-2"
 				},
@@ -454,7 +593,7 @@
 					"token": "color.on-cover-2"
 				}
 			},
-			"ink-third": {
+			"layout-opening+ink-third": {
 				"background": {
 					"token": "color.cover-3"
 				},
@@ -489,7 +628,8 @@
 								},
 								"text": {
 									"prop": "promiseKicker"
-								}
+								},
+								"part": "promiseKicker"
 							},
 							{
 								"tag": "h1",
@@ -503,7 +643,8 @@
 									}
 								},
 								"text": {
-									"prop": "promise"
+									"prop": "promise",
+									"tagProp": "promiseLevel"
 								}
 							},
 							{
@@ -533,184 +674,223 @@
 								},
 								"text": {
 									"prop": "promiseNote"
-								}
+								},
+								"part": "promiseNote"
 							}
 						]
 					},
 					{
-						"tag": "article",
+						"tag": "div",
 						"classes": [
-							"edition__sheet"
+							"edition__letter"
 						],
-						"part": "sheet",
-						"rules": {
-							"layout-sheet": {
-								"background": {
-									"token": "color.surface"
-								},
-								"color": {
-									"token": "color.text"
-								}
-							},
-							"layout-opening": {
-								"background": {
-									"token": "color.surface"
-								},
-								"color": {
-									"token": "color.text"
-								}
-							}
-						},
+						"part": "letterColumn",
 						"children": [
 							{
-								"tag": "header",
+								"tag": "article",
 								"classes": [
-									"edition__masthead"
+									"edition__sheet"
 								],
-								"part": "masthead",
-								"children": [
-									{
-										"tag": "p",
-										"classes": [
-											"edition__eyebrow"
-										],
-										"rules": {
-											"base": {
-												"textStyle": "text.eyebrow",
-												"color": {
-													"token": "color.brand"
-												}
-											}
+								"part": "sheet",
+								"rules": {
+									"layout-sheet": {
+										"background": {
+											"token": "color.surface"
 										},
-										"text": {
-											"prop": "eyebrow"
+										"color": {
+											"token": "color.text"
 										}
 									},
-									{
-										"tag": "p",
-										"classes": [
-											"edition__issue"
-										],
-										"rules": {
-											"base": {
-												"textStyle": "text.small",
-												"color": {
-													"token": "color.muted"
-												}
-											}
+									"layout-opening": {
+										"background": {
+											"token": "color.surface"
 										},
-										"children": [
-											{
-												"tag": "span",
-												"classes": [
-													"edition__number"
-												],
-												"rules": {
-													"base": {
-														"color": {
-															"token": "color.text"
-														}
-													}
-												},
-												"text": {
-													"prop": "issue"
-												}
-											},
-											{
-												"tag": "span",
-												"classes": [
-													"edition__date"
-												],
-												"text": {
-													"prop": "date"
-												}
-											}
-										]
-									}
-								]
-							},
-							{
-								"tag": "h2",
-								"classes": [
-									"edition__heading"
-								],
-								"part": "heading",
-								"rules": {
-									"base": {
-										"textStyle": "text.h2"
-									}
-								},
-								"text": {
-									"prop": "heading",
-									"tagProp": "headingLevel"
-								}
-							},
-							{
-								"tag": "p",
-								"classes": [
-									"edition__lead"
-								],
-								"part": "lead",
-								"rules": {
-									"base": {
-										"textStyle": "text.lead",
 										"color": {
 											"token": "color.text"
 										}
 									}
 								},
-								"text": {
-									"prop": "lead"
-								}
-							},
-							{
-								"tag": "div",
-								"classes": [
-									"edition__excerpt"
-								],
 								"children": [
+									{
+										"tag": "header",
+										"classes": [
+											"edition__masthead"
+										],
+										"part": "masthead",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"edition__eyebrow"
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"layout-open+tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"prop": "eyebrow"
+												},
+												"part": "eyebrow"
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"edition__issue"
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"layout-open+tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.74
+													}
+												},
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"edition__number"
+														],
+														"rules": {
+															"base": {
+																"color": {
+																	"token": "color.text"
+																}
+															},
+															"layout-open+tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																}
+															}
+														},
+														"text": {
+															"prop": "issue"
+														},
+														"part": "issue"
+													},
+													{
+														"tag": "span",
+														"classes": [
+															"edition__date"
+														],
+														"text": {
+															"prop": "date"
+														},
+														"part": "date"
+													}
+												]
+											}
+										]
+									},
 									{
 										"tag": "div",
 										"classes": [
-											"edition__body"
+											"edition__copy"
 										],
-										"part": "body",
-										"rules": {
-											"base": {
-												"textStyle": "text.body",
-												"color": {
-													"token": "color.text"
+										"part": "sheetCopy",
+										"children": [
+											{
+												"tag": "h2",
+												"classes": [
+													"edition__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.h2"
+													}
+												},
+												"text": {
+													"prop": "heading",
+													"tagProp": "headingLevel"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"edition__lead"
+												],
+												"part": "lead",
+												"rules": {
+													"base": {
+														"textStyle": "text.lead"
+													}
+												},
+												"text": {
+													"prop": "lead"
+												}
+											},
+											{
+												"tag": "div",
+												"classes": [
+													"edition__excerpt"
+												],
+												"children": [
+													{
+														"tag": "div",
+														"classes": [
+															"edition__body"
+														],
+														"part": "body",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"prop": "body",
+															"rich": true
+														}
+													}
+												]
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"edition__note"
+												],
+												"part": "note",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"layout-open+tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.74
+													}
+												},
+												"text": {
+													"prop": "note"
 												}
 											}
-										},
-										"text": {
-											"prop": "body",
-											"rich": true
-										}
+										]
 									}
 								]
-							},
-							{
-								"tag": "p",
-								"classes": [
-									"edition__note"
-								],
-								"part": "note",
-								"rules": {
-									"base": {
-										"textStyle": "text.small",
-										"color": {
-											"token": "color.muted"
-										}
-									}
-								},
-								"text": {
-									"prop": "note"
-								}
 							}
 						]
 					}
-				]
+				],
+				"part": "container"
 			}
 		]
 	},
@@ -836,6 +1016,30 @@
 				"gap"
 			]
 		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"issue": {
+			"nodeId": "issue",
+			"label": "Issue",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"sheetCopy": {
 			"nodeId": "sheetCopy",
 			"label": "Page text"
@@ -895,6 +1099,23 @@
 			"label": "Promise",
 			"styleControls": [
 				"rowGap"
+			]
+		},
+		"promiseKicker": {
+			"nodeId": "promiseKicker",
+			"label": "Promise kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"promiseNote": {
+			"nodeId": "promiseNote",
+			"label": "Promise note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"promiseHeading": {
@@ -995,14 +1216,14 @@
 				"eyebrow": "Sample edition",
 				"issue": "No. 14",
 				"date": "4 December 2026",
-				"heading": "How to read a lease in ten minutes",
-				"lead": "Five clauses carry most of the risk. Find them first, read them twice, and leave the rest for the weekend.",
+				"heading": "Which key opens the blue door?",
+				"lead": "A drawer full of keys, a roll of paper tape and a wet Saturday afternoon.",
 				"body": [
 					{
 						"type": "p",
 						"spans": [
 							{
-								"text": "Most leases run to thirty pages, and most of those pages say the same thing. The five clauses that decide whether it is a good tenancy are short, and they are rarely where you expect them to be."
+								"text": "The first time I got locked out, I took the spare key from the little blue tin at my sister’s house. It opened the front door of the flat I left six years ago."
 							}
 						]
 					},
@@ -1010,7 +1231,7 @@
 						"type": "h3",
 						"spans": [
 							{
-								"text": "Start with the money"
+								"text": "A walk around the house"
 							}
 						]
 					},
@@ -1018,7 +1239,7 @@
 						"type": "p",
 						"spans": [
 							{
-								"text": "Find the rent, the deposit and the notice period, and read the sentence around each one twice. Then look for the words “at the landlord’s discretion”: every one is a place where the answer could change after you sign."
+								"text": "On Saturday I put every loose key in a bowl by the front door. I started there and worked my way through the house, trying every key that looked likely."
 							}
 						]
 					},
@@ -1026,7 +1247,7 @@
 						"type": "p",
 						"spans": [
 							{
-								"text": "The rest can wait until the weekend. Here is the order I read them in, and the question I ask of each."
+								"text": "A strip of paper tape bent around the head of each one gave me just enough room to write a name. By lunchtime the bowl held three keys and one small mystery."
 							}
 						]
 					}
@@ -1108,5 +1329,50 @@
 			"of": 12,
 			"sizing": "tracks"
 		}
-	]
+	],
+	"shownWhen": {
+		"promise": {
+			"variant": {
+				"layout": [
+					"opening"
+				]
+			}
+		},
+		"promiseKicker": {
+			"variant": {
+				"layout": [
+					"opening"
+				]
+			}
+		},
+		"promiseLead": {
+			"variant": {
+				"layout": [
+					"opening"
+				]
+			}
+		},
+		"promiseNote": {
+			"variant": {
+				"layout": [
+					"opening"
+				]
+			}
+		},
+		"promiseLabel": {
+			"variant": {
+				"layout": [
+					"opening"
+				]
+			},
+			"has": [
+				"promiseLink"
+			]
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

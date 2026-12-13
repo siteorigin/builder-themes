@@ -17,9 +17,14 @@
 		heading = 'What the bus shelter taught the town',
 		headingLevel = 'h2',
 		body = [],
+		opening = 'plain',
+		endMark = false,
+		noteLabel = '',
+		note = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_ink = 'first',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -27,28 +32,59 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	const headed = $derived(has(eyebrow) || has(heading));
+	const written = $derived(has(body));
+	const special = $derived(variant_layout === 'conversation' || variant_layout === 'lines');
+	// Keep names, linked openings and joined scripts intact. The initial remains in its paragraph.
+	const paragraph = $derived(typeof body?.[0] === 'string'
+		? [{ text: body[0] }]
+		: body?.[0]?.type === 'p' ? body[0].spans : null);
+	const first = $derived(paragraph?.find((span) => has(span.text)));
+	const drop = $derived(!special && opening === 'initial' && !first?.link &&
+		paragraph?.map((span) => span.text).join('').trim().length >= 24 &&
+		/^[\p{Script=Latin}\p{Script=Cyrillic}\p{Script=Greek}]/u.test(first?.text?.trim() ?? ''));
 </script>
 
-<section
-	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, (variant_layout === 'letter' || variant_layout === 'conversation') && `text--ink-${variant_ink} text--spacing-none`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['text__inner', variant_layout === 'letter' && 'so-surface', so_o?.container]}>
-		{#if has(eyebrow) || has(heading)}
-			<div class={['text__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-			</div>
-		{/if}
-		{#if has(body)}
-			<div class={['text__content', so_o?.content]}>
-				<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />
-			</div>
-		{/if}
-	</div>
-</section>
+{#if headed || written || has(note) || so_editing}
+	<section
+		class={[
+			'text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`,
+			(variant_layout === 'letter' || variant_layout === 'conversation') && `text--ink-${variant_ink} text--spacing-none`,
+			headed && written && 'text--paired',
+			written && has(note) && 'text--annotated',
+			!special && opening === 'lead' && 'text--lead',
+			drop && 'text--initial',
+			endMark && 'text--signed',
+			so_o?.root, className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['text__inner', variant_layout === 'letter' && 'so-surface', so_o?.container]}>
+			{#if headed}
+				<div class={['text__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+				</div>
+			{/if}
+			{#if written}
+				<div class={['text__content', so_o?.content]}>
+					<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />
+				</div>
+			{/if}
+			{#if has(note)}
+				<div class={['text__margin', so_o?.margin]}>
+					{#if has(noteLabel)}<p data-so-text={so_text?.('noteLabel')} class={['text__label', so_o?.noteLabel]}>{noteLabel}</p>{/if}
+					<SoRichText data-so-text={so_text?.('note')} value={note} class={['text__note', so_o?.note]} />
+				</div>
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* design-lint-allow-component spacing-budget: a long-form typesetting component sets the rhythm of every kind of block rich text can hold (table, code, figure, quote), each its own */
@@ -68,6 +104,7 @@
 
 	/* The section is the container its split answers to, measured inside the page's gutters, as every headed band's is. */
 	.text {
+		overflow-wrap: anywhere;
 		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
@@ -111,6 +148,7 @@
 		text-wrap: balance;
 	}
 	.text__content {
+		--text-reading-size: 100;
 		--text-letter-inset: 9;
 		--text-name-share: 3;
 		--text-answer-scale: 100;
@@ -125,7 +163,7 @@
 	 * scaled to the site's own column count. The text's first line sits level with the kicker under the rail's rule.
 	 */
 	@container (min-width: 56rem) {
-		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation, .text--layout-lines)) .text__inner {
+		:where(.text--layout-default.text--paired) .text__inner {
 			--text-columns: max(2, var(--so-grid-columns));
 			--text-rail: round(max(1, min(var(--text-columns) - 1, var(--text-columns) * var(--text-split) / 12)), 1);
 			display: grid;
@@ -133,13 +171,13 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation, .text--layout-lines)) .text__intro {
+		:where(.text--layout-default.text--paired) .text__intro {
 			grid-column: 1 / span var(--text-rail);
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation, .text--layout-lines)) .text__content {
+		:where(.text--layout-default.text--paired) .text__content {
 			grid-column: calc(var(--text-rail) + 1) / -1;
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation, .text--layout-lines) .text__intro + .text__content) {
+		:where(.text--layout-default.text--paired .text__intro + .text__content) {
 			padding-block-start: calc(var(--so-space-sm) + 1px);
 		}
 	}
@@ -148,13 +186,13 @@
 	:where(.text__content) :global(.text__body) {
 		max-inline-size: min(100%, var(--so-container-reading), 40em);
 		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
+		font-size: calc(var(--so-text-body-size) * var(--text-reading-size) / 100);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	/* Beside a heading the text is a short passage, not a reading page: a measure of about seventy characters. */
-	:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter, .text--layout-conversation, .text--layout-lines) .text__content) :global(.text__body) {
+	:where(.text--layout-default.text--paired .text__content) :global(.text__body) {
 		max-inline-size: min(100%, 32em);
 	}
 
@@ -301,7 +339,7 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
 	}
-	:where(.text--tone-inverse) :global(.so-rich__figure figcaption) {
+	:where(.text--tone-inverse, .text--layout-conversation) :global(.so-rich__figure figcaption) {
 		color: inherit;
 	}
 
@@ -339,7 +377,7 @@
 	}
 	:where(.text--layout-letter) .text__heading {
 		font-family: var(--so-text-display-family);
-		font-size: min(calc(var(--so-text-display-size) * 1.06), 10.5cqi);
+		font-size: min(calc(var(--so-text-display-size) * 1.06), max(var(--so-text-h3-size), 10.5cqi));
 		line-height: var(--so-text-display-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -376,7 +414,7 @@
 		--so-surface-ink-text: var(--text-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--text-on-field) 86%, var(--text-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	.text__intro:where(.text--layout-conversation .text__intro) {
 		flex-flow: row wrap;
@@ -417,7 +455,7 @@
 		max-inline-size: none;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-display-family);
-		font-size: calc(1.72em * var(--text-answer-scale) / 100);
+		font-size: clamp(1em, calc(1.72em * var(--text-answer-scale) / 100), 11cqi);
 		line-height: 1.08;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -469,7 +507,7 @@
 	:where(.text--layout-lines .text__content) :global(.text__body) {
 		max-inline-size: 100%;
 		font-family: var(--so-text-display-family);
-		font-size: calc(min(var(--so-text-display-size) * 1.75, 9.4cqi) * var(--text-lines-scale) / 100);
+		font-size: max(var(--so-text-body-size), calc(min(var(--so-text-display-size) * 1.75, 9.4cqi) * var(--text-lines-scale) / 100));
 		line-height: 1.1;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -492,5 +530,100 @@
 		:where(.text--layout-lines .text__content) :global(.text__body a:where(:hover)) {
 			text-decoration: underline 0.08em currentColor;
 		}
+	}
+
+	/* Essay: one reading measure, with the sources or a correction in the outer margin.
+	   In the document the note always follows the text, including in a narrow column. */
+	:where(.text--layout-essay) .text__inner {
+		max-inline-size: var(--so-container-reading);
+	}
+	:where(.text--layout-essay) .text__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	:where(.text--layout-essay .text__content) :global(.text__body > p) {
+		text-wrap: pretty;
+	}
+	.text__margin {
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-xs);
+		max-inline-size: 32rem;
+		min-inline-size: 0;
+		padding-block: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
+	}
+	.text__label {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.text__margin) :global(.text__note) {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	@container (min-width: 56rem) {
+		:where(.text--layout-essay.text--annotated) .text__inner {
+			display: grid;
+			align-items: start;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+			max-inline-size: min(var(--so-container-content), calc(1.5 * var(--so-container-reading) + var(--so-space-2xl)));
+		}
+		:where(.text--layout-essay) .text__intro {
+			grid-column: 1 / -1;
+		}
+		:where(.text--layout-default.text--paired) .text__margin {
+			grid-column: calc(var(--text-rail) + 1) / -1;
+		}
+	}
+
+	:where(.text--layout-default:not(.text--paired)) .text__inner {
+		max-inline-size: var(--so-container-reading);
+	}
+
+	/* A large opening stays in the body face. The drop cap uses the browser’s own
+	   line metrics, so even a one-word paragraph cannot run into the next one. */
+	:where(.text--lead .text__content) :global(.text__body > p:where(:first-child)) {
+		font-size: 1.21em;
+		line-height: var(--so-text-lead-line-height);
+		text-wrap: pretty;
+	}
+	:where(.text--initial .text__content) :global(.text__body > p:where(:first-child))::first-letter {
+		-webkit-initial-letter: 2;
+		initial-letter: 2;
+		margin-inline-end: 0.08em;
+		font-weight: var(--so-text-h3-weight);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.text--signed .text__content) :global(.text__body > p:where(:last-child))::after {
+		content: '';
+		display: inline-block;
+		inline-size: 0.48em;
+		block-size: 0.48em;
+		margin-inline-start: 0.4em;
+		background-color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.text--signed .text__content) :global(.text__body:where(:not(:has(> p:last-child))))::after {
+		content: '';
+		display: block;
+		inline-size: 0.48em;
+		block-size: 0.48em;
+		margin-block-start: var(--so-space-md);
+		background-color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	:where(.text--layout-conversation .text__content) :global(.text__body > p > strong:where(:first-child:has(+ br))) {
+		padding-inline-end: var(--so-space-xs);
+		vertical-align: top;
 	}
 </style>

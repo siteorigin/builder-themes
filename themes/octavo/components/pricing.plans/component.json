@@ -2,7 +2,7 @@
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
 	"name": "Ruled plans",
-	"description": "Simple static plans as hairline columns with features and a button, the recommended plan marked by its label and a heavier rule. Rows align across plans. There is no checkout.",
+	"description": "Compare membership levels in ruled columns or rows. Give each a short description, price, billing note, list of benefits and a link. A badge sets a level on cover ink.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -16,14 +16,15 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Membership",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Three ways to support the magazine",
+			"default": "Support the magazine",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -60,8 +61,8 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
-			"default": "Membership pays for the reporting, the printing and the postage. Join at the level that suits you, and change it whenever you like.",
+			"label": "Deck",
+			"default": "Membership pays for reporting, printing and postage. These sample plans show what each reader receives.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -74,25 +75,30 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Plan name",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Give each level a name. A plan without a name is omitted.",
+					"maxLength": 100
 				},
 				"pricePrefix": {
 					"type": "string",
 					"label": "Before the price",
 					"default": "",
-					"description": "A word before the amount, such as From, for a price that starts there."
+					"description": "A word before the amount, such as From, for a price that starts there.",
+					"maxLength": 48
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "$0",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 64
 				},
 				"period": {
 					"type": "string",
 					"label": "Period",
 					"default": "",
-					"description": "What the price covers, such as per month or one visit."
+					"description": "What the price covers, such as per month or one visit.",
+					"maxLength": 100
 				},
 				"priceNote": {
 					"type": "string",
@@ -110,7 +116,8 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as “Recommended”. A plan with a label is the recommended one: it takes the heavier rule and the primary button."
+					"description": "Use a short label such as “Print included”. A labelled plan stands on cover ink unless you choose Rule only.",
+					"maxLength": 60
 				},
 				"features": {
 					"type": "richtext",
@@ -134,7 +141,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 100
 				},
 				"actionLink": {
 					"type": "link",
@@ -175,10 +183,10 @@
 							]
 						}
 					],
-					"actionLabel": "Start reading",
+					"actionLabel": "Ask for a reading list",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
 					},
 					"pricePrefix": "",
 					"priceNote": ""
@@ -220,7 +228,7 @@
 					"actionLabel": "Become a member",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
 					},
 					"pricePrefix": "",
 					"priceNote": ""
@@ -257,7 +265,7 @@
 					"actionLabel": "Become a patron",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
 					},
 					"pricePrefix": "",
 					"priceNote": ""
@@ -266,6 +274,30 @@
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Emphasise the plan with a badge"
+				},
+				{
+					"value": "primary",
+					"label": "Filled buttons"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline buttons"
+				},
+				{
+					"value": "text",
+					"label": "Text links"
+				}
+			],
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -279,7 +311,8 @@
 		"plans.priceNote",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"plans.badge"
 	],
 	"outline": {
 		"root": {
@@ -393,7 +426,10 @@
 														"$item": "priceNote"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "price"
+											}
 										},
 										{
 											"kind": "rich",
@@ -403,20 +439,33 @@
 											}
 										},
 										{
-											"kind": "link",
-											"id": "md-action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "secondary",
+											"kind": "element",
+											"id": "md-destination",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-action",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$item": "actionLabel"
+													}
+												}
+											],
 											"when": {
-												"$item": "actionLabel"
+												"$item": "actionLink"
 											}
 										}
-									]
+									],
+									"when": {
+										"$item": "name"
+									}
 								}
 							]
 						}
@@ -462,7 +511,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -478,17 +527,43 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns"
-			]
+			],
+			"variables": {
+				"priceScale": {
+					"css": "--pricing-scale",
+					"kind": "number",
+					"label": "Price size (%)",
+					"description": "The size of the amount. Long prices step down to the size of a heading.",
+					"min": 65,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan card",
+			"label": "Membership level",
 			"styleControls": [
 				"background",
 				"border",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",
@@ -502,6 +577,8 @@
 			"nodeId": "description",
 			"label": "Description",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			],
 			"list": "plans"
@@ -524,6 +601,68 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Billing period",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"features": {
+			"nodeId": "features",
+			"label": "Benefits",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"prefix": {
+			"nodeId": "prefix",
+			"label": "Price prefix",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -542,6 +681,347 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "columns",
+			"options": {
+				"columns": {
+					"label": "Compare columns"
+				},
+				"rows": {
+					"label": "One level per row"
+				}
+			}
+		},
+		"ink": {
+			"label": "Plan with a badge",
+			"prop": "variant_ink",
+			"default": "first",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
+				},
+				"rule": {
+					"label": "Rule only"
+				}
+			}
 		}
+	},
+	"shownWhen": {
+		"plans.actionLabel": {
+			"has": [
+				"plans.name",
+				"plans.actionLink"
+			]
+		},
+		"plans.period": {
+			"has": [
+				"plans.price"
+			]
+		},
+		"plans.pricePrefix": {
+			"has": [
+				"plans.price"
+			]
+		},
+		"plans.priceNote": {
+			"has": [
+				"plans.price"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"pricing",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"pricing__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"pricing__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"pricing__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"pricing__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"pricing__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"pricing__plans"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"pricing__plan"
+								],
+								"part": "plan",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"pricing__name"
+										],
+										"part": "name",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "name",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"pricing__badge"
+										],
+										"part": "badge",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "badge"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"pricing__description"
+										],
+										"part": "description",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "description"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"pricing__prefix"
+										],
+										"part": "prefix",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "pricePrefix"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"pricing__price"
+										],
+										"part": "price",
+										"rules": {
+											"base": {
+												"textStyle": "text.stat"
+											}
+										},
+										"text": {
+											"field": "price"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"pricing__period"
+										],
+										"part": "period",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "period"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"pricing__price-note"
+										],
+										"part": "priceNote",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "priceNote"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"pricing__benefits"
+										],
+										"part": "features",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"field": "features",
+											"rich": true
+										}
+									}
+								],
+								"each": "plans"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

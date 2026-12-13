@@ -10,16 +10,20 @@
 	 * comma or full stop, at the size of a headline beside a large portrait, and the rest of it follows at reading size.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'What readers write back',
+		heading = 'Lines from the magazine',
 		headingLevel = 'h2',
-		lead = 'Sample quotes: replace them with your readers’ own words, used with their permission.',
+		lead = 'Five passages the editors marked in the margins of the print edition.',
 		items,
+		opening = 'phrase',
+		marks = true,
 		variant_tone = 'muted',
 		variant_layout = 'grid',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -30,56 +34,84 @@
 		class: className = ''
 	} = $props();
 
-	// The opening phrase of an answer, with its mark, and what follows it. One with no early mark to stop at stays whole.
+	const quotes = $derived(Array.isArray(items) && items.some((item) => has(item.quote)));
+	const firstPortrait = $derived(quotes && items.find((item) => has(item.quote) && has(item.portrait)));
+
+	const longest = (first) => Math.max(1, ...first.split(/\s+/u).map((word) => Array.from(word).length));
+
+	// Keep every character of the original in one paragraph. A punctuation
+	// mark can end a phrase even without a space in Chinese or Japanese.
 	function opened(quote) {
-		const [first] = /^.{1,24}?[,.;:!?…](?=\s|$)/u.exec(quote) ?? [''];
-		return [first, quote.slice(first.length)];
+		const [phrase] = /^.{1,24}?(?:[,.;:!?…،؟؛](?=\s|$)|[、。，！？])/u.exec(quote) ?? [''];
+		const count = { word: 1, two: 2, three: 3 }[opening];
+		if (!count) return [phrase, quote.slice(phrase.length)];
+
+		const words = Array.from(quote.matchAll(/\S+/gu));
+		const last = words[Math.min(count, words.length) - 1];
+		const end = last ? last.index + last[0].length : 0;
+		return end && end <= 32 ? [quote.slice(0, end), quote.slice(end)] : ['', quote];
 	}
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, `testimonials--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['testimonials__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['testimonials__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="testimonials__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['testimonials__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['testimonials__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(items)}
-			<ul class={['testimonials__grid', so_o?.grid]}>
-				{#each items as item (item.id)}
-					<li
-						class={[
-							'testimonials__card',
-							item.featured && 'testimonials__card--featured',
-							!has(item.portrait) && 'testimonials__card--plain',
-							item.featured ? so_o?.featuredCard : so_o?.card,
-							item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
-						]}
-					>
-						<blockquote class={['testimonials__blockquote', so_o?.quoteBlock]}>
-							<p
-								data-so-text={so_text?.('items.quote', item.id)}
+{#if hasIntro || quotes || so_editing}
+	<section class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, `testimonials--layout-${variant_layout}`, !marks && 'testimonials--plain', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		<div class={['testimonials__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['testimonials__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['testimonials__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['testimonials__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['testimonials__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if quotes}
+				<ul role="list" class={['testimonials__grid', so_o?.grid]}>
+					{#each items as item (item.id)}
+						{#if has(item.quote)}
+							<li
 								class={[
-									'testimonials__quote',
-									item.featured ? so_o?.featuredQuote : so_o?.quote,
-									item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote
+									'testimonials__card',
+									variant_layout !== 'answers' && item.featured && 'testimonials__card--featured',
+									!has(item.portrait) && 'testimonials__card--plain',
+									so_o?.card, so_oi?.[item.id]?.card
 								]}
-							>{#if variant_layout === 'answers'}{@const [first, rest] = opened(item.quote)}{#if first}<span class="testimonials__opening">{first}</span>{/if}{rest}{:else}{item.quote}{/if}</p>
-						</blockquote>
-						{#if has(item.portrait)}<SoImage image={item.portrait} eager={so_eager && variant_layout === 'answers'} sizes={variant_layout === 'answers' ? '(min-width: 1400px) 240px, 17vw' : 'auto, 100vw'} class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
-						{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</p>{/if}
-						{#if has(item.role)}<p data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</p>{/if}
-						{#if has(item.source)}<p data-so-text={so_text?.('items.source', item.id)} class="testimonials__source">{item.source}</p>{/if}
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+							>
+								<blockquote class={['testimonials__blockquote', so_o?.quoteBlock]}>
+									<p
+										data-so-text={so_text?.('items.quote', item.id)}
+										class={[
+											'testimonials__quote',
+											so_o?.quote, so_oi?.[item.id]?.quote
+										]}
+									>{#if variant_layout === 'answers'}
+										{@const [first, rest] = opened(item.quote)}
+										{#if first}<span class="testimonials__opening" style:--testimonials-letters={longest(first)}>{first}</span>{/if}{rest}
+									{:else}{item.quote}{/if}</p>
+								</blockquote>
+								{#if has(item.portrait)}<SoImage image={item.portrait} eager={so_eager && firstPortrait === item} sizes={variant_layout === 'answers' ? '(min-width: 1400px) 240px, 17vw' : '3.5rem'} class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
+								{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['testimonials__name', so_o?.name, so_oi?.[item.id]?.name]}>{item.name}</p>{/if}
+								{#if has(item.role)}<p data-so-text={so_text?.('items.role', item.id)} class={['testimonials__role', so_o?.role, so_oi?.[item.id]?.role]}>{item.role}</p>{/if}
+								{#if has(item.source)}
+									<p class={['testimonials__source', so_o?.source, so_oi?.[item.id]?.source]}>
+										{#if has(item.sourceLink)}
+											<SoLink data-so-text={so_text?.('items.source', item.id)} link={item.sourceLink} appearance="link" class="testimonials__link">{item.source}</SoLink>
+										{:else}
+											<span data-so-text={so_text?.('items.source', item.id)}>{item.source}</span>
+										{/if}
+									</p>
+								{/if}
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* Each tone paints its ground and sets the rule, muted-text and kicker colours the rest of the block reads. */
@@ -106,6 +138,8 @@
 	}
 
 	.testimonials {
+		container-type: inline-size;
+		overflow-wrap: anywhere;
 		align-content: center;
 		padding-block: var(--so-space-section);
 	}
@@ -152,13 +186,17 @@
 
 	.testimonials__grid {
 		--testimonials-opening: 100;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-wrap: wrap;
+		padding: 0;
+		margin: 0;
+		list-style: none;
 		column-gap: var(--so-grid-gutter);
 		row-gap: var(--so-space-xl);
 	}
 	/* The portrait, where there is one, takes the first column beside the name, role and source. */
 	.testimonials__card {
+		flex: 1 1 100%;
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);
 		column-gap: var(--so-space-md);
@@ -167,12 +205,12 @@
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid currentColor;
 	}
-	:where(.testimonials__card--plain) {
+	.testimonials__card--plain {
 		grid-template-columns: minmax(0, 1fr);
 	}
 	.testimonials__blockquote {
 		grid-column: 1 / -1;
-		margin-block-end: var(--so-space-md);
+		margin: 0 0 var(--so-space-md);
 	}
 	:where(.testimonials__card--plain) > :is(.testimonials__name, .testimonials__role, .testimonials__source) {
 		grid-column: 1;
@@ -212,7 +250,6 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		font-weight: var(--so-text-h3-weight);
 	}
@@ -225,27 +262,27 @@
 		color: var(--testimonials-muted);
 	}
 
-	@media (min-width: 768px) {
-		.testimonials__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		.testimonials__card--featured {
-			grid-column: 1 / -1;
+	/* Fill the last line and the space before any wide quote in source order. */
+	@container (min-width: 48rem) {
+		.testimonials__card:where(:not(.testimonials__card--featured)) {
+			flex-basis: calc((100% - var(--so-grid-gutter)) / 2);
 		}
 	}
-	@media (min-width: 1024px) {
-		.testimonials__grid {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+	@container (min-width: 64rem) {
+		.testimonials__card {
+			flex-basis: calc((100% - var(--so-grid-gutter) * 2) / 3);
 		}
 		.testimonials__card--featured {
-			grid-column: span 2;
+			flex-basis: calc((200% - var(--so-grid-gutter)) / 3);
 		}
 	}
-
+	:where(.testimonials__source) :global(.testimonials__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		max-inline-size: 100%;
+	}
 	/* First words large: one answer to a row at every width, the portrait at its start as tall as the words beside it. */
-	.testimonials:where(.testimonials--layout-answers) {
-		container-type: inline-size;
-	}
 	.testimonials__inner:where(.testimonials--layout-answers *) {
 		row-gap: var(--so-space-xl);
 	}
@@ -253,11 +290,11 @@
 		max-width: 56rem;
 	}
 	.testimonials__grid:where(.testimonials--layout-answers *) {
+		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-lg);
+		row-gap: var(--so-space-xl);
 	}
 	.testimonials__card:where(.testimonials--layout-answers *) {
-		grid-column: auto;
 		grid-template-columns: clamp(5rem, 17cqi, 15rem) minmax(0, 1fr);
 		column-gap: clamp(1rem, 3cqi, 3rem);
 		align-items: start;
@@ -270,6 +307,7 @@
 	.testimonials__blockquote:where(.testimonials--layout-answers *) {
 		grid-column: -2 / -1;
 		margin-block-end: var(--so-space-sm);
+		container-type: inline-size;
 	}
 	:where(.testimonials--layout-answers .testimonials__card) :global(.testimonials__portrait) {
 		grid-column: 1;
@@ -281,19 +319,28 @@
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 	}
+	.testimonials__quote:where(.testimonials--plain *)::before,
+	.testimonials__quote:where(.testimonials--plain *)::after,
 	.testimonials__quote:where(.testimonials--layout-answers *)::before,
 	.testimonials__quote:where(.testimonials--layout-answers *)::after {
 		content: none;
 	}
 	.testimonials__opening {
 		display: block;
-		margin-block: -0.1em 0.12em;
-		margin-inline-start: -0.04em;
+		margin-block-end: var(--so-space-xs);
 		font-family: var(--so-text-display-family);
-		font-size: calc(min(var(--so-text-display-size) * 2, 17cqi - var(--so-space-xs)) * var(--testimonials-opening) / 100);
+		/* Keep a long opening word within the answer column. */
+		--testimonials-size: calc(min(var(--so-text-display-size) * 2, 21cqi) * var(--testimonials-opening) / 100);
+		font-size: max(var(--so-text-lead-size), min(var(--testimonials-size), 142cqi / var(--testimonials-letters)));
+		text-wrap: balance;
 		line-height: 0.95;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		color: var(--testimonials-kicker);
+	}
+
+	.testimonials__opening:where(:lang(ar), :lang(fa), :lang(ur), :lang(hi), :lang(bn)) {
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: normal;
 	}
 </style>

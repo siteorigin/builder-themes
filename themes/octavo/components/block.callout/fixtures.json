@@ -23,13 +23,20 @@
   },
   "no-icon": {
     "props": {
-      "icon": "",
-      "eyebrow": "Short label"
+      "showIcon": false,
+      "eyebrow": "A word from the editor"
     }
   },
   "empty": {
     "props": {
-      "text": ""
+      "eyebrow": "",
+      "heading": "",
+      "text": "",
+      "actionLabel": "",
+      "actionLink": {
+        "type": "none",
+        "target": ""
+      }
     }
   },
   "muted-action": {
@@ -55,6 +62,100 @@
         "type": "url",
         "target": "https://example.com/editor"
       }
+    }
+  },
+  "short": {
+    "props": {
+      "text": ""
+    }
+  },
+  "unlinked-action": {
+    "props": {
+      "actionLabel": "Get in touch",
+      "actionLink": {
+        "type": "none",
+        "target": ""
+      }
+    }
+  },
+  "missing-label": {
+    "props": {
+      "actionLabel": "",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/read"
+      }
+    }
+  },
+  "no-heading": {
+    "props": {
+      "eyebrow": "Letters",
+      "heading": "",
+      "text": "Put the issue number in the subject line."
+    }
+  },
+  "text-link": {
+    "props": {
+      "eyebrow": "The archive",
+      "actionStyle": "text",
+      "actionLabel": "Look up a correction",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/notes"
+      }
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "secondary": {
+    "props": {
+      "actionStyle": "secondary",
+      "actionLabel": "Read the correction in full",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/notes"
+      }
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "من المحرر",
+      "heading": "رسالة قصيرة للقارئ",
+      "text": "ننشر التصحيحات في العدد التالي ونضيفها إلى نهاية المقال.",
+      "actionLabel": "اقرأ العدد",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/issue"
+      }
+    }
+  },
+  "quote": {
+    "props": {
+      "icon": "quote",
+      "heading": "",
+      "text": "On the short route I could get all the way to my front door without saying a word.",
+      "actionLabel": "Read the editor’s letter",
+      "actionStyle": "text",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/letter"
+      }
+    }
+  },
+  "text-only": {
+    "props": {
+      "showIcon": false,
+      "heading": "",
+      "eyebrow": "",
+      "text": "Our first edition put the stop outside number 34. The bench is outside number 43."
+    },
+    "variants": {
+      "tone": "inverse"
     }
   }
 }

@@ -6,6 +6,7 @@
 	 * The move: sort and filter groups hung from a hairline, side by side where there is room, under kicker
 	 * legends, with tabular counts.
 	 */
+	import { has } from '../runtime/util.js';
 	import ShopFilters from '../runtime/ShopFilters.svelte';
 	import ShopHint from '../runtime/ShopHint.svelte';
 	import { gridAround } from '../runtime/shop.svelte.js';
@@ -13,6 +14,9 @@
 	let {
 		showSort = true,
 		showFilters = true,
+		label = '',
+		variant_layout = 'row',
+		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		class: className = ''
@@ -21,13 +25,20 @@
 	const grid = gridAround();
 </script>
 
-<div class={['collection-filters', so_o?.root, className]} id={so_id}>
-	{#if grid?.canSort}
-		<ShopFilters {showSort} {showFilters} rootClass={so_o?.filters} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} sortClass={so_o?.sort} clearClass={so_o?.clear} />
-	{:else}
-		<ShopHint needs="Product grid (showing a collection)" />
-	{/if}
-</div>
+{#if showSort || showFilters}
+	<div class={['collection-filters', variant_layout === 'stacked' && 'collection-filters--stacked', so_o?.root, className]} id={so_id}>
+		{#if grid?.canSort}
+			{#if has(label)}
+				<p data-so-text={so_text?.('label')} class={['collection-filters__label', so_o?.label]}>{label}</p>
+			{/if}
+			<ShopFilters {showSort} {showFilters} rootClass={so_o?.filters} groupClass={so_o?.group} legendClass={so_o?.legend} optionClass={so_o?.option} sortClass={so_o?.sort} clearClass={so_o?.clear} />
+		{:else}
+			<ShopHint needs="Product grid (showing a collection)" />
+		{/if}
+	</div>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* The filters hang from a hairline, groups side by side where there is room. */
@@ -47,9 +58,8 @@
 		width: auto;
 		min-width: min(100%, 12rem);
 	}
-	/* Muted from the ground's own ink, so the labels hold their contrast on a dark product grid as on paper. */
 	.collection-filters :global(.shop-filters__legend) {
-		color: color-mix(in srgb, currentColor 74%, transparent);
+		color: inherit;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -58,7 +68,7 @@
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.collection-filters :global(.shop-filters__sort label) {
-		color: color-mix(in srgb, currentColor 74%, transparent);
+		color: inherit;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -67,7 +77,8 @@
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.collection-filters :global(.shop-filters__option) {
-		min-height: 44px;
+		min-block-size: 2.75rem;
+		cursor: pointer;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -78,22 +89,68 @@
 		width: 1.25rem;
 		height: 1.25rem;
 		margin: 0;
-		accent-color: var(--so-color-brand);
+		accent-color: currentColor;
+		cursor: inherit;
+		flex: none;
 	}
 	.collection-filters :global(.shop-filters__count) {
 		font-variant-numeric: tabular-nums;
 	}
 	.collection-filters :global(.shop-filters__price input),
 	.collection-filters :global(.shop-filters__sort select) {
+		max-inline-size: 100%;
+		min-block-size: 2.75rem;
 		border-radius: var(--so-radius-sm);
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
+		border-color: currentColor;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
 	}
 	.collection-filters :global(.shop-filters__price label) {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
+	}
+
+	.collection-filters {
+		min-inline-size: 0;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	.collection-filters:where(:empty),
+	.collection-filters:where(:has(:global(.shop-filters:empty))) {
+		display: none;
+	}
+	.collection-filters__label {
+		margin-block-end: var(--so-space-md);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.collection-filters:where(.collection-filters--stacked) :global(.shop-filters) {
+		flex-direction: column;
+	}
+	.collection-filters :global(.shop-filters__option),
+	.collection-filters :global(.shop-filters__legend),
+	.collection-filters :global(.shop-filters__group),
+	.collection-filters :global(.shop-filters__sort),
+	.collection-filters :global(.shop-filters__price label) {
+		max-inline-size: 100%;
+	}
+	.collection-filters :global(.shop-filters__sort option) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.collection-filters :global(.shop-filters__count) {
+		color: inherit;
+	}
+	.collection-filters :global(input:focus-visible),
+	.collection-filters :global(select:focus-visible) {
+		outline: 2px solid currentColor;
+		outline-offset: var(--so-space-2xs);
 	}
 </style>

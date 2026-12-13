@@ -22,11 +22,20 @@
 		category = '',
 		tag = '',
 		entry = '',
+		hideWhenEmpty = false,
+		showImage = true,
+		showWholeImage = false,
+		showExcerpt = true,
+		showDate = true,
+		showAuthor = true,
+		showCategories = true,
 		readMoreLabel = '',
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'image-left',
 		variant_picture = 'landscape',
+		so_editing,
+		so_eager,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -36,59 +45,78 @@
 	} = $props();
 
 	const uid = $props.id();
-	const entries = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
+	const entries = $derived((items ?? []).filter((item) => has(item.pageLink) && has(item.title)));
 	const headed = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** The story's headline sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const sleeve = $derived(variant_picture !== 'landscape');
 	// One level below the section's heading, or the heading's own level when none is shown, so the outline skips none.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 </script>
 
-<section
-	class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, `featured-post--picture-${variant_picture}`, headed && 'featured-post--headed', entries.length === 0 && 'featured-post--empty', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['featured-post__inner', so_o?.container]}>
-		{#if headed}
-			<div class={['featured-post__head', so_o?.masthead]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#each entries as item (item.id)}
-			{@const picture = has(item.image)}
-			{@const dated = has(item.dateLabel)}
-			{@const authored = has(item.byline)}
-			<article class={['featured-post__card', picture && 'featured-post__card--pictured', so_o?.card]}>
-				{#if picture}<SoImage image={item.image} sizes={variant_picture === 'square' ? '(min-width: 48rem) 25vw, 20rem' : '(min-width: 48rem) 50vw, 100vw'} class={['featured-post__image', so_o?.cardImage]} />{/if}
-				<div class={['featured-post__body', so_o?.cardBody]}>
-					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-					<svelte:element this={itemHeading} class={['featured-post__headline', so_o?.headline]}>
-						<SoLink link={item.pageLink} appearance="plain" aria-describedby={has(readMoreLabel) ? `${uid}-more-${item.id}` : undefined} class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
-					</svelte:element>
-					{#if has(item.excerpt) || dated || authored || has(readMoreLabel)}
-					<div class="featured-post__copy">
-						{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-						{#if dated || authored}
-							<p class={['featured-post__meta', so_o?.cardMeta]}>
-								{#if authored}<span class={['featured-post__byline', dated && 'featured-post__byline--then']}>{item.byline}</span>{/if}
-								{#if dated}
-									{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+{#if entries.length > 0 || (headed && !hideWhenEmpty) || so_editing}
+	<section
+		class={[
+			'featured-post', 'so-section',
+			`featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, `featured-post--picture-${variant_picture}`,
+			variant_layout !== 'standard' && 'featured-post--side', sleeve && 'featured-post--sleeve',
+			showWholeImage && 'featured-post--whole', headed && 'featured-post--headed',
+			so_o?.root, className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['featured-post__inner', so_o?.container]}>
+			{#if headed}
+				<div class={['featured-post__head', so_o?.masthead]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['featured-post__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['featured-post__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#each entries as item (item.id)}
+				{@const picture = showImage && has(item.image)}
+				{@const dated = showDate && has(item.dateLabel)}
+				{@const authored = showAuthor && has(item.byline)}
+				{@const excerpt = showExcerpt && has(item.excerpt)}
+				{@const copy = excerpt || dated || authored || has(readMoreLabel)}
+				<article class={['featured-post__card', picture && 'featured-post__card--pictured', copy && 'featured-post__card--copy', so_o?.card]}>
+					{#if picture}
+						<SoImage
+							image={item.image}
+							eager={so_eager}
+							sizes={sleeve ? '(min-width: 42rem) 50vw, 15rem' : '(min-width: 48rem) 50vw, 100vw'}
+							class={['featured-post__image', so_o?.cardImage]}
+						/>
+					{/if}
+					<div class={['featured-post__body', so_o?.cardBody]}>
+						{#if showCategories && has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+						<svelte:element this={itemHeading} class={['featured-post__headline', so_o?.headline]}>
+							<SoLink link={item.pageLink} appearance="plain" aria-describedby={has(readMoreLabel) ? `${uid}-more-${item.id}` : undefined} class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+						</svelte:element>
+						{#if copy}
+							<div class="featured-post__copy">
+								{#if excerpt}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+								{#if dated || authored}
+									<p class={['featured-post__meta', so_o?.cardMeta]}>
+										{#if authored}<span class={['featured-post__byline', dated && 'featured-post__byline--then']}>{item.byline}</span>{/if}
+										{#if dated}
+											{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+										{/if}
+									</p>
 								{/if}
-							</p>
-						{/if}
-						{#if has(readMoreLabel)}
-							<span id="{uid}-more-{item.id}" class="so-btn so-btn--text featured-post__more">{readMoreLabel}</span>
+								{#if has(readMoreLabel)}
+									<span id="{uid}-more-{item.id}" data-so-text={so_text?.('readMoreLabel')} class={['so-btn', 'so-btn--text', 'featured-post__more', so_o?.cardReadMore]}>{readMoreLabel}</span>
+								{/if}
+							</div>
 						{/if}
 					</div>
-					{/if}
-				</div>
-			</article>
-		{/each}
-	</div>
-</section>
+				</article>
+			{/each}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/*
@@ -130,10 +158,6 @@
 	}
 
 	/* The section head: a strong rule, then the kicker, the heading and the deck. */
-	/* With no story to feature and nothing said above it, the section gives back its space on the page. */
-	.featured-post:where(.featured-post--empty:not(.featured-post--headed)) {
-		padding-block: 0;
-	}
 	.featured-post__head {
 		display: grid;
 		row-gap: var(--so-space-xs);
@@ -176,6 +200,10 @@
 	.featured-post__card {
 		--featured-split: 6;
 		--featured-sleeve: 6;
+		--featured-columns: max(2, var(--so-grid-columns));
+		--featured-span: round(max(1, min(var(--featured-columns) - 1, var(--featured-columns) * var(--featured-split) / 12)), 1);
+		--picture-column: 1 / span var(--featured-span);
+		--text-column: calc(var(--featured-span) + 1) / -1;
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -183,6 +211,10 @@
 		row-gap: var(--so-space-md);
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--featured-rule);
+	}
+	.featured-post__card:where(.featured-post--layout-image-right .featured-post__card) {
+		--picture-column: calc(var(--featured-columns) - var(--featured-span) + 1) / -1;
+		--text-column: 1 / calc(var(--featured-columns) - var(--featured-span) + 1);
 	}
 	:where(.featured-post:not(.featured-post--headed)) .featured-post__card {
 		border-block-start-color: currentColor;
@@ -205,9 +237,16 @@
 		border-radius: var(--so-radius-sm);
 	}
 	/* Square art keeps its own shape, and on a narrow screen a size that leaves the story in view. */
-	:where(.featured-post--picture-square .featured-post__card) :global(.featured-post__image) {
+	:where(.featured-post--sleeve .featured-post__card) :global(.featured-post__image) {
 		aspect-ratio: 1;
 		max-inline-size: 15rem;
+	}
+	:where(.featured-post--picture-portrait .featured-post__card) :global(.featured-post__image) {
+		aspect-ratio: 2 / 3;
+	}
+	:where(.featured-post--whole .featured-post__card) :global(.featured-post__image) {
+		object-fit: contain;
+		object-position: top;
 	}
 
 	.featured-post__headline {
@@ -255,6 +294,9 @@
 	}
 	:where(.featured-post__card) :global(.featured-post__title:where(:focus-visible)) {
 		outline: none;
+		text-decoration: underline;
+		text-decoration-thickness: max(1px, 0.0625em);
+		text-underline-offset: 0.16em;
 	}
 	.featured-post__more:where(.featured-post__card:has(:focus-visible) .featured-post__more) {
 		text-decoration: underline;
@@ -297,30 +339,29 @@
 	}
 
 	/*
-	 * Narrower than the side-by-side layout, Image left puts the story's headline, deck and cue first and a cover after
-	 * them (below 48 rem). Square art below 42 rem stays first but small, a sleeve as an episode's own page sets it, so
-	 * the show is known at a glance and the headline is still on the first screen.
+	 * Below 48 rem a landscape cover follows the story. Below 42 rem a jacket or
+	 * sleeve sits below the title so the headline stays on the first screen.
 	 */
 	@container featured (max-width: 47.99rem) {
-		:where(.featured-post--layout-image-left.featured-post--picture-landscape .featured-post__card) :global(.featured-post__image) {
+		:where(.featured-post--side.featured-post--picture-landscape .featured-post__card) :global(.featured-post__image) {
 			order: 1;
 		}
 	}
 	@container featured (max-width: 41.99rem) {
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card) :global(.featured-post__image) {
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card) :global(.featured-post__image) {
 			max-inline-size: calc(var(--featured-sleeve) * 1rem);
 		}
 	}
 	/* The narrowest phones keep the title first too: the sleeve follows it, above the deck. */
-	@container featured (max-width: 20.99rem) {
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__body {
+	@container featured (max-width: 18.99rem) {
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) .featured-post__body {
 			display: contents;
 			gap: var(--so-space-md);
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :global(.featured-post__image) {
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) :global(.featured-post__image) {
 			order: 1;
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__copy {
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) .featured-post__copy {
 			display: flex;
 			flex-direction: column;
 			gap: inherit;
@@ -336,7 +377,7 @@
 	 * reads as the label it is and the two never compete.
 	 */
 	@container featured (max-width: 41.99rem) {
-		:where(.featured-post--layout-image-left.featured-post--picture-square:has(.featured-post__card)) .featured-post__heading {
+		:where(.featured-post--side.featured-post--sleeve:has(.featured-post__card)) .featured-post__heading {
 			font-family: var(--so-text-h3-family);
 			font-size: var(--so-text-h3-size);
 			line-height: var(--so-text-h3-line-height);
@@ -344,29 +385,29 @@
 			letter-spacing: var(--so-text-h3-tracking);
 		}
 	}
-	@container featured (min-width: 21rem) and (max-width: 41.99rem) {
-		:where(.featured-post--layout-image-left.featured-post--picture-square) .featured-post__card:where(.featured-post__card--pictured) {
-			grid-template-columns: calc(var(--featured-sleeve) * 1rem) minmax(0, 1fr);
+	@container featured (min-width: 19rem) and (max-width: 41.99rem) {
+		:where(.featured-post--side.featured-post--sleeve) .featured-post__card:where(.featured-post__card--pictured) {
+			grid-template-columns: min(32cqi, var(--featured-sleeve) * 1rem) minmax(0, 1fr);
 			column-gap: var(--so-space-md);
 			row-gap: var(--so-space-sm);
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__body {
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) .featured-post__body {
 			display: contents;
 			gap: var(--so-space-sm);
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :is(.featured-post__category, .featured-post__headline) {
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) :is(.featured-post__category, .featured-post__headline) {
 			grid-column: 1 / -1;
 			margin: 0;
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__headline {
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) .featured-post__headline {
 			text-wrap: balance;
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :global(.featured-post__image) {
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) :global(.featured-post__image) {
 			grid-column: 1;
 			align-self: start;
 			order: 1;
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__copy {
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) .featured-post__copy {
 			grid-column: 2;
 			display: flex;
 			flex-direction: column;
@@ -378,64 +419,65 @@
 		}
 	}
 
-	/* From 42 rem the square cover and story share the site grid. */
+	/* From 42 rem a jacket or square cover and story share the site grid. */
 	@container featured (min-width: 42rem) {
-		.featured-post__card:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) {
-			--featured-columns: max(2, var(--so-grid-columns));
-			--featured-span: round(max(1, min(var(--featured-columns) - 1, var(--featured-columns) * var(--featured-split) / 12)), 1);
+		.featured-post__card:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) {
 			display: grid;
 			grid-template-columns: repeat(var(--featured-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :global(.featured-post__image) {
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) :global(.featured-post__image) {
 			grid-row: 1;
-			grid-column: 1 / span var(--featured-span);
+			grid-column: var(--picture-column);
 			max-inline-size: none;
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) > .featured-post__body {
+		/* A wide picture column can still hold an upright jacket in one screen. */
+		:where(.featured-post--side.featured-post--picture-portrait .featured-post__card--pictured) :global(.featured-post__image) {
+			max-inline-size: min(100%, clamp(15rem, 48svh, 30rem));
+			justify-self: center;
+		}
+		:where(.featured-post--side.featured-post--sleeve .featured-post__card--pictured) > .featured-post__body {
 			grid-row: 1;
-			grid-column: calc(var(--featured-span) + 1) / -1;
+			grid-column: var(--text-column);
 		}
 	}
 
 	/*
-	 * From 48 rem, Image left puts a cover and the text side by side on the site's columns and gutter, the cover on the
+	 * From 48 rem, a side layout puts a cover and the text side by side on the site's columns and gutter, the cover on the
 	 * card's own share of them (half by default). The byline stays under the deck it belongs to.
 	 */
 	@container featured (min-width: 48rem) {
-		.featured-post__card:where(.featured-post--layout-image-left.featured-post--picture-landscape .featured-post__card--pictured) {
-			--featured-columns: max(2, var(--so-grid-columns));
-			--featured-span: round(max(1, min(var(--featured-columns) - 1, var(--featured-columns) * var(--featured-split) / 12)), 1);
+		.featured-post__card:where(.featured-post--side.featured-post--picture-landscape .featured-post__card--pictured) {
 			display: grid;
 			grid-template-columns: repeat(var(--featured-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-landscape .featured-post__card--pictured) :global(.featured-post__image) {
+		:where(.featured-post--side.featured-post--picture-landscape .featured-post__card--pictured) :global(.featured-post__image) {
 			grid-row: 1;
-			grid-column: 1 / span var(--featured-span);
+			grid-column: var(--picture-column);
 		}
-		:where(.featured-post--layout-image-left.featured-post--picture-landscape .featured-post__card--pictured) > .featured-post__body {
+		:where(.featured-post--side.featured-post--picture-landscape .featured-post__card--pictured) > .featured-post__body {
 			grid-row: 1;
-			grid-column: calc(var(--featured-span) + 1) / -1;
+			grid-column: var(--text-column);
 		}
 		/* A story with no picture: the headline at the start, its deck, byline and cue together at the end, under the rule. */
-		.featured-post__body:where(.featured-post__card:not(.featured-post__card--pictured) > .featured-post__body) {
+		.featured-post__body:where(.featured-post__card--copy:not(.featured-post__card--pictured) > .featured-post__body) {
 			display: grid;
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-space-xl);
 			align-content: start;
 			max-width: none;
 		}
-		.featured-post__category:where(.featured-post__card:not(.featured-post__card--pictured) .featured-post__category) {
+		.featured-post__category:where(.featured-post__card--copy:not(.featured-post__card--pictured) .featured-post__category) {
 			grid-column: 1 / -1;
 		}
-		.featured-post__headline:where(.featured-post__card:not(.featured-post__card--pictured) .featured-post__headline) {
+		.featured-post__headline:where(.featured-post__card--copy:not(.featured-post__card--pictured) .featured-post__headline) {
 			grid-column: 1;
 			grid-row: span 3;
 		}
-		:where(.featured-post__card:not(.featured-post__card--pictured)) :is(.featured-post__text, .featured-post__meta, .featured-post__more) {
+		:where(.featured-post__card--copy:not(.featured-post__card--pictured)) :is(.featured-post__text, .featured-post__meta, .featured-post__more) {
 			grid-column: 2;
 		}
 	}

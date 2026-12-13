@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Ruled rate card",
-	"description": "A price list as ruled rows: each category hangs from a strong rule, rows carry a name, a short description, small plain badges and a price aligned in one right-hand column. Use it for subscriptions, back issues, services or any list of priced things.",
+	"description": "A ruled rate card for issues, subscriptions or services. Keep prices on the outside edge or under each name, with optional links for orders and enquiries.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -24,9 +24,10 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Subscribe",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -68,8 +69,8 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
-			"default": "Every price includes postage. These are sample prices to replace with your own.",
+			"label": "Deck",
+			"default": "Choose a year of the magazine or pick a single issue. Print subscriptions include postage.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -82,20 +83,23 @@
 					"type": "string",
 					"label": "Course or category",
 					"default": "",
-					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first.",
+					"maxLength": 100
 				},
 				"name": {
 					"type": "string",
 					"label": "Name",
 					"default": "Item name",
-					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Give the row a name to show it.",
+					"maxLength": 160
 				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none.",
+					"maxLength": 112
 				},
 				"description": {
 					"type": "string",
@@ -107,7 +111,17 @@
 					"type": "string",
 					"label": "Badges",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Separate brief labels with commas, such as Print, Digital or Members only.",
+					"maxLength": 160
+				},
+				"link": {
+					"type": "link",
+					"label": "Order or details link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Optional. The whole row opens this destination."
 				}
 			},
 			"default": [
@@ -117,7 +131,11 @@
 					"name": "One year, digital",
 					"price": "$24",
 					"description": "Four issues and the Friday letter, as web pages and a download.",
-					"tags": "Digital"
+					"tags": "Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
@@ -125,7 +143,11 @@
 					"name": "One year, print and digital",
 					"price": "$48",
 					"description": "Four printed issues posted to you, with everything in the digital year.",
-					"tags": "Print, Digital"
+					"tags": "Print, Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
@@ -133,7 +155,11 @@
 					"name": "Two years, print and digital",
 					"price": "$88",
 					"description": "Eight printed issues, and two years of the Friday letter.",
-					"tags": "Print, Digital"
+					"tags": "Print, Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
@@ -141,7 +167,11 @@
 					"name": "Single issue, print",
 					"price": "$14",
 					"description": "Posted within a week, while stocks last.",
-					"tags": "Print"
+					"tags": "Print",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-5",
@@ -149,7 +179,11 @@
 					"name": "Single issue, digital",
 					"price": "$6",
 					"description": "A download link by email, in a few minutes.",
-					"tags": "Digital"
+					"tags": "Digital",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 100,
@@ -159,7 +193,7 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "Sample prices only.",
+			"default": "These are sample prices. For a gift subscription, include the first issue you want to send.",
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
 			"sampleDefault": true
@@ -172,7 +206,9 @@
 		"note",
 		"items.name",
 		"items.price",
-		"items.description"
+		"items.description",
+		"items.category",
+		"items.tags"
 	],
 	"parts": {
 		"root": {
@@ -237,7 +273,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -298,6 +334,22 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"tags": {
+			"nodeId": "tags",
+			"label": "Badges",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -327,8 +379,417 @@
 				},
 				"columns": {
 					"label": "Two columns"
+				},
+				"stacked": {
+					"label": "Categories above"
 				}
 			}
+		},
+		"prices": {
+			"label": "Prices",
+			"prop": "variant_prices",
+			"default": "edge",
+			"options": {
+				"edge": {
+					"label": "Outside edge for short prices"
+				},
+				"below": {
+					"label": "Below the name"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"menu",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"menu__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"menu__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"menu__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"menu__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"menu__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"menu__group"
+						],
+						"children": [
+							{
+								"tag": "ul",
+								"classes": [
+									"menu__items"
+								],
+								"part": "items",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"menu__item"
+										],
+										"part": "item",
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"menu__name"
+												],
+												"part": "name",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "name"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"menu__price"
+												],
+												"part": "price",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													},
+													"prices-below": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.brand"
+														}
+													},
+													"prices-below+tone-inverse": {
+														"color": {
+															"token": "color.accent"
+														}
+													}
+												},
+												"text": {
+													"field": "price"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"menu__description"
+												],
+												"part": "description",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"menu__badges"
+												],
+												"part": "tags",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"text": {
+													"field": "tags"
+												}
+											}
+										],
+										"each": "items"
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"menu__note"
+						],
+						"part": "note",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "note"
+						}
+					}
+				]
+			}
+		]
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "items",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-rate-card",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-category",
+											"tag": "p",
+											"text": {
+												"$item": "category"
+											},
+											"when": {
+												"$item": "category"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-name",
+											"tag": "p",
+											"text": {
+												"$item": "name"
+											},
+											"when": {
+												"$item": "name"
+											},
+											"unless": {
+												"$item": "link"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "md-order",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "name"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "link"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-price",
+											"tag": "p",
+											"text": {
+												"$item": "price"
+											},
+											"when": {
+												"$item": "price"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											},
+											"when": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-tags",
+											"tag": "p",
+											"text": {
+												"$item": "tags"
+											},
+											"when": {
+												"$item": "tags"
+											}
+										}
+									],
+									"when": {
+										"$item": "name"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
 		}
 	}
 }

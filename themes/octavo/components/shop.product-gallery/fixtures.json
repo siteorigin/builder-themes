@@ -11,5 +11,56 @@
 		"variants": {
 			"thumbnails": "beside"
 		}
+	},
+	"shape-book": {
+		"props": {
+			"imageShape": "book"
+		}
+	},
+	"shape-portrait": {
+		"props": {
+			"imageShape": "portrait"
+		}
+	},
+	"shape-landscape": {
+		"props": {
+			"imageShape": "landscape"
+		}
+	},
+	"shape-square": {
+		"props": {
+			"imageShape": "square"
+		}
+	},
+	"shape-original": {
+		"props": {
+			"imageShape": "original"
+		}
+	},
+	"beside-whole": {
+		"props": {
+			"imageShape": "book"
+		},
+		"variants": {
+			"thumbnails": "beside"
+		}
+	},
+	"wide-rail": {
+		"lang": "ar",
+		"props": {
+			"imageShape": "landscape"
+		},
+		"variants": {
+			"thumbnails": "beside"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"imageShape": "original"
+		},
+		"variants": {
+			"thumbnails": "below"
+		}
 	}
 }

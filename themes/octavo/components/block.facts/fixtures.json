@@ -51,7 +51,9 @@
   "empty": {
     "props": {
       "heading": "",
-      "items": []
+      "items": [],
+      "missingValue": "",
+      "note": ""
     }
   },
   "linked": {
@@ -111,6 +113,352 @@
           }
         }
       ]
+    }
+  },
+  "short": {
+    "props": {
+      "heading": "",
+      "items": []
+    }
+  },
+  "labels-1": {
+    "props": {},
+    "overrides": {
+      "list": {
+        "base": {
+          "var:labelShare": 1
+        }
+      }
+    }
+  },
+  "labels-3": {
+    "props": {},
+    "overrides": {
+      "list": {
+        "base": {
+          "var:labelShare": 3
+        }
+      }
+    }
+  },
+  "no-heading": {
+    "props": {
+      "heading": "",
+      "note": "For the first print edition only."
+    },
+    "variants": {
+      "layout": "grid",
+      "tone": "inverse"
+    }
+  },
+  "max-items": {
+    "props": {
+      "items": [
+        {
+          "id": "f1",
+          "label": "Chapter 1",
+          "value": "Page 13",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f2",
+          "label": "Chapter 2",
+          "value": "Page 25",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f3",
+          "label": "Chapter 3",
+          "value": "Page 37",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f4",
+          "label": "Chapter 4",
+          "value": "Page 49",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f5",
+          "label": "Chapter 5",
+          "value": "Page 61",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f6",
+          "label": "Chapter 6",
+          "value": "Page 73",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f7",
+          "label": "Chapter 7",
+          "value": "Page 85",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f8",
+          "label": "Chapter 8",
+          "value": "Page 97",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f9",
+          "label": "Chapter 9",
+          "value": "Page 109",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f10",
+          "label": "Chapter 10",
+          "value": "Page 121",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f11",
+          "label": "Chapter 11",
+          "value": "Page 133",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f12",
+          "label": "Chapter 12",
+          "value": "Page 145",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f13",
+          "label": "Chapter 13",
+          "value": "Page 157",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f14",
+          "label": "Chapter 14",
+          "value": "Page 169",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f15",
+          "label": "Chapter 15",
+          "value": "Page 181",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f16",
+          "label": "Chapter 16",
+          "value": "Page 193",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "grid"
+    }
+  },
+  "no-value": {
+    "props": {
+      "items": [
+        {
+          "id": "item-1",
+          "label": "Format",
+          "value": "Paperback, 288 pages",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f1",
+          "label": "Pages",
+          "value": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f2",
+          "label": "Audio",
+          "value": "",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/audio"
+          }
+        }
+      ],
+      "missingValue": "To be confirmed"
+    }
+  },
+  "skip-missing": {
+    "props": {
+      "items": [
+        {
+          "id": "item-2",
+          "label": "Published",
+          "value": "April 2027",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f1",
+          "label": "Available",
+          "value": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f2",
+          "label": "",
+          "value": "The new edition",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ],
+      "missingValue": ""
+    }
+  },
+  "blank-only": {
+    "props": {
+      "heading": "",
+      "items": [
+        {
+          "id": "f1",
+          "label": "  ",
+          "value": "Never published",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "word-breaks": {
+    "props": {
+      "items": [
+        {
+          "id": "f1",
+          "label": "Publisher",
+          "value": "Wochenendausgabenjahresabonnement",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/archive"
+          }
+        },
+        {
+          "id": "f2",
+          "label": "Desk",
+          "value": "letters-to-the-editor@fieldnotes.example",
+          "link": {
+            "type": "email",
+            "target": "letters-to-the-editor@fieldnotes.example"
+          }
+        },
+        {
+          "id": "f3",
+          "label": "No.",
+          "value": "1",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/one"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "default",
+      "tone": "inverse"
+    }
+  },
+  "note-only": {
+    "props": {
+      "heading": "",
+      "items": [],
+      "note": "The next edition is still at the printer."
+    }
+  },
+  "phone": {
+    "props": {
+      "items": [
+        {
+          "id": "f1",
+          "label": "Hours",
+          "value": "09:00–17:00",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "f2",
+          "label": "Call",
+          "value": "+1 202 555 0146",
+          "link": {
+            "type": "tel",
+            "target": "+12025550146"
+          }
+        }
+      ],
+      "note": "Weekdays only."
+    },
+    "variants": {
+      "layout": "stacked",
+      "tone": "muted"
     }
   }
 }

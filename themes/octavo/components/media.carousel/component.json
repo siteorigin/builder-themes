@@ -2,7 +2,7 @@
   "componentId": "media.carousel",
   "contractVersion": 1,
   "name": "Carousel",
-  "description": "Images with optional captions in a row that scrolls sideways a slide at a time, by swiping or with Previous and Next buttons. Each slide can link to a page, such as a case study. Shows one, two or three slides at once on a desktop. Use for a portfolio, a product tour or the photos of one project.",
+  "description": "A strip of pictures and captions with swipe and keyboard controls. Show one, two or three at once. Open full pictures in the viewer, link to a page or leave them as illustrations.",
   "category": "media",
   "tags": [
     "carousel",
@@ -22,9 +22,10 @@
   "properties": {
     "eyebrow": {
       "type": "string",
-      "label": "Eyebrow",
+      "label": "Kicker",
       "default": "Photo essay",
-      "sampleDefault": true
+      "sampleDefault": true,
+      "maxLength": 96
     },
     "heading": {
       "type": "string",
@@ -66,7 +67,7 @@
     },
     "lead": {
       "type": "string",
-      "label": "Supporting text",
+      "label": "Deck",
       "default": "Six photographs from the stop, taken on Friday mornings between December and February.",
       "multiline": true,
       "sampleDefault": true
@@ -89,6 +90,25 @@
           "label": "Caption",
           "default": ""
         },
+        "action": {
+          "type": "enum",
+          "label": "When clicked",
+          "default": "image",
+          "options": [
+            {
+              "value": "none",
+              "label": "Nothing"
+            },
+            {
+              "value": "image",
+              "label": "Show full image"
+            },
+            {
+              "value": "link",
+              "label": "Follow link"
+            }
+          ]
+        },
         "link": {
           "type": "link",
           "label": "Link",
@@ -109,7 +129,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-2",
@@ -121,7 +142,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-3",
@@ -133,7 +155,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-4",
@@ -145,7 +168,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-5",
@@ -157,7 +181,8 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         },
         {
           "id": "item-6",
@@ -169,12 +194,73 @@
           "link": {
             "type": "none",
             "target": ""
-          }
+          },
+          "action": "image"
         }
       ],
       "max": 24,
       "titleField": "caption",
       "sampleDefault": true
+    },
+    "peek": {
+      "type": "boolean",
+      "label": "Show the next edge on phones",
+      "default": true,
+      "group": "Layout"
+    },
+    "imageShape": {
+      "type": "enum",
+      "label": "Picture shape",
+      "default": "landscape",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "Landscape (3:2)"
+        },
+        {
+          "value": "wide",
+          "label": "Wide (16:9)"
+        },
+        {
+          "value": "square",
+          "label": "Square"
+        },
+        {
+          "value": "portrait",
+          "label": "Portrait (4:5)"
+        },
+        {
+          "value": "book",
+          "label": "Book cover (2:3)"
+        },
+        {
+          "value": "original",
+          "label": "Original proportions"
+        }
+      ],
+      "group": "Media"
+    },
+    "showWholeImage": {
+      "type": "boolean",
+      "label": "Show whole pictures",
+      "default": false,
+      "group": "Media",
+      "rules": [
+        {
+          "effect": "hide",
+          "when": {
+            "prop": "imageShape",
+            "equals": "original"
+          }
+        }
+      ]
+    },
+    "showNumbers": {
+      "type": "boolean",
+      "label": "Number the captions",
+      "default": false,
+      "group": "Layout",
+      "description": "Keep numbers in reading order when you rearrange pictures. A caption without a picture always takes a number."
     }
   },
   "copyFields": [
@@ -230,13 +316,13 @@
               "children": [
                 {
                   "kind": "element",
-                  "id": "md-item",
+                  "id": "slide",
                   "tag": "li",
                   "children": [
                     {
                       "kind": "element",
-                      "id": "slide",
-                      "tag": "div",
+                      "id": "slideContent",
+                      "tag": "figure",
                       "link": {
                         "$item": "link"
                       },
@@ -249,7 +335,10 @@
                             "$item": "caption"
                           }
                         }
-                      ]
+                      ],
+                      "action": {
+                        "$item": "action"
+                      }
                     }
                   ]
                 }
@@ -327,7 +416,7 @@
     },
     "lead": {
       "nodeId": "lead",
-      "label": "Lead",
+      "label": "Deck",
       "styleControls": [
         "textStyle",
         "color",
@@ -350,21 +439,23 @@
         "transition",
         "transitionDuration",
         "transitionEasing"
-      ]
+      ],
+      "list": "slides"
     },
     "slideContent": {
       "nodeId": "slideContent",
       "label": "Picture and caption",
       "styleControls": [
         "rowGap"
-      ]
+      ],
+      "list": "slides"
     },
     "image": {
       "nodeId": "image",
       "label": "Image",
       "styleControls": [
         "aspectRatio",
-        "radius",
+        "objectPosition",
         "scale",
         "transition",
         "transitionDuration",
@@ -375,6 +466,15 @@
     "caption": {
       "nodeId": "caption",
       "label": "Caption",
+      "styleControls": [
+        "textStyle",
+        "color"
+      ],
+      "list": "slides"
+    },
+    "eyebrow": {
+      "nodeId": "eyebrow",
+      "label": "Kicker",
       "styleControls": [
         "textStyle",
         "color"
@@ -414,5 +514,163 @@
         }
       }
     }
+  },
+  "clippedPictures": [
+    "image"
+  ],
+  "paint": {
+    "tag": "section",
+    "classes": [
+      "carousel",
+      "so-section"
+    ],
+    "part": "root",
+    "rules": {
+      "base": {
+        "background": {
+          "token": "color.background"
+        },
+        "color": {
+          "token": "color.text"
+        }
+      },
+      "tone-muted": {
+        "background": {
+          "token": "color.surface-alt"
+        }
+      },
+      "tone-inverse": {
+        "background": {
+          "token": "color.inverse"
+        },
+        "color": {
+          "token": "color.on-inverse"
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "div",
+        "classes": [
+          "carousel__inner"
+        ],
+        "part": "container",
+        "children": [
+          {
+            "tag": "div",
+            "classes": [
+              "carousel__intro"
+            ],
+            "part": "intro",
+            "children": [
+              {
+                "tag": "p",
+                "classes": [
+                  "carousel__eyebrow"
+                ],
+                "part": "eyebrow",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.eyebrow",
+                    "color": {
+                      "token": "color.brand"
+                    }
+                  },
+                  "tone-inverse": {
+                    "color": {
+                      "token": "color.on-inverse"
+                    }
+                  }
+                },
+                "text": {
+                  "prop": "eyebrow"
+                }
+              },
+              {
+                "tag": "h2",
+                "classes": [
+                  "carousel__heading"
+                ],
+                "part": "heading",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.h2"
+                  }
+                },
+                "text": {
+                  "prop": "heading",
+                  "tagProp": "headingLevel"
+                }
+              },
+              {
+                "tag": "p",
+                "classes": [
+                  "carousel__lead"
+                ],
+                "part": "lead",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.lead"
+                  }
+                },
+                "text": {
+                  "prop": "lead"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "ul",
+            "classes": [
+              "carousel__track"
+            ],
+            "children": [
+              {
+                "tag": "li",
+                "classes": [
+                  "carousel__slide"
+                ],
+                "part": "slide",
+                "children": [
+                  {
+                    "tag": "figure",
+                    "classes": [
+                      "carousel__figure"
+                    ],
+                    "part": "slideContent",
+                    "children": [
+                      {
+                        "tag": "figcaption",
+                        "classes": [
+                          "carousel__caption"
+                        ],
+                        "part": "caption",
+                        "rules": {
+                          "base": {
+                            "textStyle": "text.small",
+                            "color": {
+                              "token": "color.muted"
+                            }
+                          },
+                          "tone-inverse": {
+                            "color": {
+                              "token": "color.on-inverse"
+                            }
+                          }
+                        },
+                        "text": {
+                          "field": "caption"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "each": "slides"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

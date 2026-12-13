@@ -19,10 +19,11 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "A walk through one issue",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -66,8 +67,8 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
-			"default": "Every issue is built in the same order. Choose a part to see what it holds and why it sits where it does.",
+			"label": "Deck",
+			"default": "From the long read to the back page, here’s what goes into each issue.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -95,7 +96,7 @@
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
 				}
 			},
@@ -106,7 +107,7 @@
 					"description": "Each issue opens with one reported piece of about four thousand words. Read it first, or keep it for the weekend.",
 					"image": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
 				},
 				{
@@ -115,7 +116,7 @@
 					"description": "Short pieces from contributors follow, each under four hundred words, in the order they were written.",
 					"image": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
 				},
 				{
@@ -124,13 +125,72 @@
 					"description": "The issue closes with books, essays and maps chosen by the person who wrote the lead.",
 					"image": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
 				}
 			],
 			"max": 8,
 			"titleField": "title",
 			"sampleDefault": true
+		},
+		"showAll": {
+			"type": "boolean",
+			"label": "Open every step",
+			"default": false,
+			"group": "Steps",
+			"description": "Show the full sequence with pictures below their descriptions."
+		},
+		"firstStep": {
+			"type": "number",
+			"label": "First open step",
+			"default": 1,
+			"min": 1,
+			"max": 8,
+			"group": "Steps",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showAll",
+						"equals": false
+					}
+				}
+			]
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Follow layout"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Media"
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Show whole picture",
+			"default": false,
+			"group": "Media",
+			"description": "Keep the edges of a diagram or book jacket inside the frame."
 		}
 	},
 	"copyFields": [
@@ -233,7 +293,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -255,7 +315,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -319,7 +379,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -341,8 +402,17 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
 				"radius",
 				"shadow"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -387,9 +457,175 @@
 				},
 				"media-first": {
 					"label": "Picture first"
+				},
+				"inline": {
+					"label": "Pictures inside the list"
 				}
 			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"tour",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"tour__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"tour__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"tour__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"tour__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"tour__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"tour__layout"
+						],
+						"part": "layout",
+						"children": [
+							{
+								"tag": "ol",
+								"classes": [
+									"tour__steps"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "li",
+										"classes": [
+											"tour__step"
+										],
+										"part": "step",
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"tour__trigger"
+												],
+												"part": "stepTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title"
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"tour__text"
+												],
+												"part": "stepText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										],
+										"each": "steps"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

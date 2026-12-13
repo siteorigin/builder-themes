@@ -747,8 +747,10 @@
 						"target": "https://example.com/privacy"
 					}
 				}
-			]
-		}
+			],
+			"contactHeading": "تواصل معنا"
+		},
+		"lang": "ar"
 	},
 	"empty": {
 		"props": {
@@ -998,6 +1000,598 @@
 				}
 			],
 			"copyright": "© {year} Useful on Fridays"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 5
+				}
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"links": [],
+			"contact": [],
+			"social": [],
+			"legal": [],
+			"copyright": "",
+			"tagline": "",
+			"siteName": ""
+		}
+	},
+	"policies-only": {
+		"props": {
+			"links": [],
+			"contact": [],
+			"social": [],
+			"legal": [
+				{
+					"id": "item-1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					}
+				}
+			],
+			"copyright": "",
+			"tagline": "",
+			"siteName": ""
+		}
+	},
+	"contact-only": {
+		"props": {
+			"links": [],
+			"contact": [
+				{
+					"id": "item-1",
+					"label": "editors@astudiowithaverylongname.example",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					}
+				}
+			],
+			"social": [],
+			"legal": [],
+			"copyright": "",
+			"tagline": "",
+			"siteName": ""
+		}
+	},
+	"logo-only": {
+		"props": {
+			"links": [],
+			"contact": [],
+			"social": [],
+			"legal": [],
+			"copyright": "",
+			"tagline": "",
+			"siteName": "Field Notes Quarterly",
+			"showLogo": true,
+			"logo": {
+				"assetId": "@media:shelter-life",
+				"alt": "Field Notes Quarterly"
+			},
+			"showSiteName": false
+		}
+	},
+	"logo-and-name": {
+		"props": {
+			"showLogo": true,
+			"logo": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "The Salt Ledger"
+			}
+		}
+	},
+	"blank-rows": {
+		"props": {
+			"links": [
+				{
+					"id": "item-1",
+					"label": " ",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-2",
+					"label": "Notes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"column": "1"
+				}
+			],
+			"contact": [
+				{
+					"id": "item-1",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"label": "Instagram",
+					"icon": "instagram",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "item-1",
+					"label": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					}
+				}
+			],
+			"copyright": "",
+			"tagline": "",
+			"siteName": "Night Shift"
+		}
+	},
+	"with-newsletter": {
+		"props": {
+			"links": [],
+			"contact": [],
+			"social": [],
+			"legal": [],
+			"copyright": "© {year} Mara Linden",
+			"tagline": "",
+			"siteName": "Letters from the island"
+		},
+		"variants": {
+			"layout": "minimal",
+			"tone": "light"
+		},
+		"slots": {
+			"newsletter": [
+				{
+					"component": "block.signup",
+					"props": {
+						"heading": "A letter every other Sunday",
+						"lead": "Notes on writing and the places behind the book.",
+						"eyebrow": ""
+					},
+					"variants": {
+						"frame": "band"
+					}
+				}
+			]
+		}
+	},
+	"full-directory": {
+		"props": {
+			"links": [
+				{
+					"id": "item-0",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/0"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-2",
+					"label": "Nature",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-3",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-4",
+					"label": "Maps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/4"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-5",
+					"label": "Weather",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/5"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-6",
+					"label": "Landscapes",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/6"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-7",
+					"label": "Letters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/7"
+					},
+					"column": "1"
+				},
+				{
+					"id": "item-8",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/8"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-9",
+					"label": "Masthead",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/9"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-10",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/10"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-11",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/11"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-12",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/12"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-13",
+					"label": "Dispatches",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/13"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-14",
+					"label": "Photography",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/14"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-15",
+					"label": "Podcast",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/15"
+					},
+					"column": "2"
+				},
+				{
+					"id": "item-16",
+					"label": "Exhibitions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/16"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-17",
+					"label": "Workshops",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/17"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-18",
+					"label": "Readings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/18"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-19",
+					"label": "Tours",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/19"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-20",
+					"label": "Meetups",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/20"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-21",
+					"label": "Residencies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/21"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-22",
+					"label": "Talks",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/22"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-23",
+					"label": "Calendar",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/23"
+					},
+					"column": "3"
+				},
+				{
+					"id": "item-24",
+					"label": "Membership",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/24"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-25",
+					"label": "Subscriptions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/25"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-26",
+					"label": "Library",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/26"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-27",
+					"label": "Newsletters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/27"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-28",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/28"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-29",
+					"label": "Guidelines",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/29"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-30",
+					"label": "Corrections",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/30"
+					},
+					"column": "4"
+				},
+				{
+					"id": "item-31",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/31"
+					},
+					"column": "4"
+				}
+			],
+			"links3Heading": "Events",
+			"links4Heading": "Reader services",
+			"legal": [
+				{
+					"id": "item-0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/0"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Permissions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/5"
+					}
+				}
+			],
+			"contact": [
+				{
+					"id": "item-0",
+					"label": "Editorial desk",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/0"
+					}
+				},
+				{
+					"id": "item-1",
+					"label": "Submit a letter",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Send a pitch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Editions",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Stockists",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Advertise",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/5"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Rights",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/6"
+					}
+				},
+				{
+					"id": "item-7",
+					"label": "Member support",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/journal/7"
+					}
+				}
+			]
 		},
 		"overrides": {
 			"columns": {

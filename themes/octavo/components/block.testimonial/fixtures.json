@@ -19,13 +19,25 @@
   },
   "empty": {
     "props": {
+      "quote": "",
+      "name": "",
       "role": "",
+      "portrait": {
+        "assetId": null,
+        "alt": ""
+      },
+      "initials": "",
+      "sourceLabel": "",
+      "sourceLink": {
+        "type": "none",
+        "target": ""
+      },
       "disclosure": ""
     }
   },
   "portrait": {
     "props": {
-      "quote": "You can put a blank surface wherever people wait, but it only becomes a noticeboard if the bus is late often enough to matter.",
+      "quote": "A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.",
       "name": "Nell Okafor",
       "role": "Contributor, “What the bus shelter taught the town”",
       "portrait": {
@@ -38,7 +50,7 @@
         "type": "url",
         "target": "https://example.com/essay"
       },
-      "disclosure": "Shortened from the original."
+      "disclosure": ""
     }
   },
   "featured-portrait": {
@@ -46,7 +58,7 @@
       "size": "featured"
     },
     "props": {
-      "quote": "A shelter that is given over to whatever people want to put on it soon has nobody standing in it.",
+      "quote": "A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.",
       "name": "Nell Okafor",
       "role": "Contributor",
       "portrait": {
@@ -58,7 +70,8 @@
       "sourceLink": {
         "type": "url",
         "target": "https://example.com/essay"
-      }
+      },
+      "disclosure": ""
     }
   },
   "no-source": {
@@ -75,6 +88,66 @@
       "name": "ملاحظات ميدانية",
       "role": "من مقال محطة الحافلات",
       "initials": "م"
+    }
+  },
+  "short": {
+    "props": {
+      "role": "",
+      "disclosure": ""
+    }
+  },
+  "quote-only": {
+    "props": {
+      "name": "",
+      "role": "",
+      "initials": ""
+    },
+    "variants": {
+      "size": "featured",
+      "tone": "inverse"
+    }
+  },
+  "unlinked-source": {
+    "props": {
+      "sourceLabel": "Read more",
+      "sourceLink": {
+        "type": "none",
+        "target": ""
+      }
+    }
+  },
+  "missing-quote": {
+    "props": {
+      "quote": ""
+    }
+  },
+  "source-only": {
+    "props": {
+      "name": "",
+      "role": "",
+      "initials": "",
+      "sourceLabel": "Read the essay",
+      "sourceLink": {
+        "type": "url",
+        "target": "https://example.com/essay"
+      }
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "source-and-note": {
+    "props": {
+      "initials": "",
+      "sourceLabel": "Read the essay",
+      "sourceLink": {
+        "type": "url",
+        "target": "https://example.com/essay"
+      },
+      "disclosure": "From the winter issue."
+    },
+    "variants": {
+      "tone": "inverse"
     }
   }
 }

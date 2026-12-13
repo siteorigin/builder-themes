@@ -10,8 +10,10 @@ const md = (...blocks: string[]) => blocks.join('\n\n');
 
 /** The lead story's own ID, so the About page can open it. */
 export const SHELTER_STORY = 'en_octavoshelterstory';
-/** The stories the Search page names in a reader's words, each with an ID of its own. */
+/** Targets for the issue index and the illustrated search page. */
 export const STORIES = {
+  map: 'en_octavomap',
+  bench: 'en_octavobench',
   handles: 'en_octavohandles',
   drawer: 'en_octavodrawer',
   keys: 'en_octavokeys',
@@ -64,7 +66,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           '## What a lamp is for',
           'The lamp was an accident of the electrical supply. It also made the shelter the one place on the road where you could read a page at five in the afternoon in November, and people did.',
           'A bench is the same argument at a smaller scale: it asks nothing of you, which is why it is rare. [More from Streets](/articles/category/streets/) looks at benches, markets and window frames.',
-          'This is not an argument for more furniture. It is an argument for noticing which small additions carry the most weight, and for asking the people who stand there before taking them away.'
+          'Before the town takes the next bench away, I hope someone will stand at that stop for an hour and ask the people there what they would miss.'
         )
       }),
       entry(STORIES.handles, {
@@ -73,12 +75,12 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-11-06',
         draft: false,
         authors: [{ credit: 'Tomas Reyes' }],
-        excerpt: 'Three kinds of handle, one carried bag and an afternoon of opening the same door. A field test with a table.',
+        excerpt: 'Three kinds of handle, one bag of shopping and an afternoon of opening the same door. A field test with a table.',
         featuredImage: sampleRef('door-handles'),
         body: md(
-          'A door handle is the part of a building you touch most often and think about least. This is a test of three of them, done the slow way: one door, one carried bag, forty openings each.',
+          'A door handle is the part of a building you touch most often and think about least. This is a test of three of them, done the slow way: one door, a bag of shopping and forty openings each.',
           '## How we tested',
-          'We fitted each handle to the same unlatched door and opened it with a full shopping bag in one hand and a cold wrist in the other. Afterwards we wrote down what we noticed, in order:',
+          'We fitted each handle to the same unlatched door and opened it while carrying a full shopping bag. On every tenth turn we tried with both hands full. Here is what we wrote down.',
           '- Whether the hand found the handle without looking.',
           '- Whether it could be worked with an elbow.',
           '- Whether it felt warm or cold when first touched.',
@@ -90,7 +92,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           'None of this is a rule. It is a reminder that a handle is judged by the forty-first opening, not the first.'
         )
       }),
-      {
+      entry(STORIES.map, {
         title: 'A map you are allowed to write on',
         terms: { categories: ['objects'], tags: ['dara-quill'] },
         publishedAt: '2026-10-23',
@@ -105,8 +107,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           '## Start with three marks',
           'Mark where you live, mark one place you go every week and mark one place you have always meant to visit. The rest will follow, and you will find that the map is better when it is a little untidy.'
         )
-      },
-      {
+      }),
+      entry(STORIES.bench, {
         title: 'The quiet argument for benches',
         terms: { categories: ['streets'], tags: ['tomas-reyes'] },
         publishedAt: '2026-10-09',
@@ -119,7 +121,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           'Walk any high street and count the places where you can sit for ten minutes without a purchase. In most towns the answer is a handful, and they are often angled to face the traffic rather than each other.',
           'The best benches I know share three things: a back to lean on, a view of something that changes, and a neighbour within speaking distance. Take away any of them and the seat is for waiting, not for being.'
         )
-      },
+      }),
       entry(STORIES.drawer, {
         title: 'Why every kitchen has a drawer nobody planned',
         terms: { categories: ['rooms'], tags: ['dara-quill'] },
@@ -181,7 +183,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         values: { later: sampleImage('pencil-stub', 'The same notebook with its lines crossed out and rubbed away, and the pencil worn down to a stub') },
         body: md(
           'Look under the sofa cushions of almost any house and you will find a pencil. It is the most frequently lost and most reliably replaced object in domestic life.',
-          'What it offers is permission to be wrong. A pen commits; a pencil says you may change your mind.'
+          'What it offers is permission to be wrong. A pen commits. A pencil says you may change your mind.'
         )
       }),
       entry(STORIES.market, {
@@ -276,10 +278,10 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Writes short notes about rooms, drawers and the things households keep.',
         featuredImage: sampleRef('portrait-dara'),
-        values: { line: 'A pen commits; a pencil says you may change your mind.', role: 'opens the drawers' },
+        values: { line: 'A pen commits. A pencil says you may change your mind.', role: 'opens the drawers' },
         body: md(
           'From [The pencil on the desk](/articles/the-pencil-on-the-desk/)',
-          '> A pen commits; a pencil says you may change your mind.'
+          '> A pen commits. A pencil says you may change your mind.'
         )
       }
     ]

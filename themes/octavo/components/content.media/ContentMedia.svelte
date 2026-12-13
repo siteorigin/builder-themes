@@ -23,16 +23,20 @@
 		headingLevel = 'h2',
 		body = [],
 		points,
+		pointStyle = 'check',
 		printed = [],
 		image = { src: null, alt: '' },
-		caption = 'The stop on Mill Road, a little before eight on a Friday morning.',
-		credit = 'Photograph: Field Notes Quarterly',
+		imageShape = 'auto',
+		showWholeImage = false,
+		caption = 'The stop on Mill Road as the last stalls pack up.',
+		credit = 'Illustration by Field Notes Quarterly',
 		actionLabel = '',
 		actionLink = null,
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -44,22 +48,28 @@
 	} = $props();
 
 	// A site shows no empty frame where an owner has chosen no picture; the editor does, so there is one to choose.
-	const picture = $derived(has(image) || !!so_text);
+	const picture = $derived(has(image) || so_editing);
 	const poster = $derived(variant_layout.startsWith('poster'));
 	const nameplate = $derived(variant_layout === 'nameplate');
 	// The heading comes before the words' column, across the page, in these two.
 	const across = $derived(nameplate || variant_layout === 'spread');
 	// The form's lines: its title, the names of the boxes the words stand in, the names of those left empty, its instruction.
 	const verso = $derived(variant_layout === 'verso');
-	const lines = $derived(verso ? (printed ?? []).map((line) => String(line?.text ?? '')).filter(Boolean) : []);
+	const lines = $derived(verso ? (printed ?? []).map((line) => String(line?.text ?? '').trim()).filter(Boolean) : []);
 	const boxes = $derived(lines.slice(1, -1));
-	const words = $derived(has(body) || has(points) || has(actionLabel) || has(linkLabel));
+	const action = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const more = $derived(has(linkLabel) && (has(link) || so_editing));
+	const titled = $derived(has(eyebrow) || has(heading));
+	const details = $derived(Array.isArray(points) ? points.filter((point) => has(point?.text)) : []);
+	const words = $derived(has(body) || details.length || action || more);
+	const shape = $derived(poster || variant_layout === 'spread' ? 'auto' : imageShape);
+	const alone = $derived(picture && !words && (!titled || across || verso));
 </script>
 
 {#snippet titleBlock()}
-	{#if has(eyebrow) || has(heading)}
+	{#if titled}
 		<div class="media__title" data-line={boxes[0]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['media__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}
 				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
@@ -67,62 +77,79 @@
 	{/if}
 {/snippet}
 
-<section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, poster && 'media--spacing-none', nameplate && String(heading ?? '').length > 24 && 'media--long', !picture && 'media--text-only', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['media__inner', so_o?.container]}>
-		<!-- As the back of a form this is the form. What is printed on the other side is part of the paper: drawn from its
-		     attributes and never read out. -->
-		{#if lines.length}<div class="media__line" data-line={lines[0]} aria-hidden="true"></div>{/if}
-		{#if across || verso}{@render titleBlock()}{/if}
-		{#if boxes.length > 3}
-			<div class={['media__boxes', so_o?.print]} aria-hidden="true">
-				{#each boxes.slice(3) as name, i (i)}<div class="media__box" data-line={name}></div>{/each}
-			</div>
-		{/if}
-		{#if words || !(across || verso)}<div data-line={boxes[1]} class={['media__content', poster ? so_o?.posterContent : variant_layout === 'spread' ? so_o?.spreadContent : so_o?.content]}>
-			{#if !(across || verso)}{@render titleBlock()}{/if}
-			{#if words}
-				<div class={['media__text', so_o?.copyText]}>
-					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-					{#if has(points)}
-						<ul class={['media__points', so_o?.points]}>
-							{#each points as point (point.id)}
-								<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
-									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-								</li>
-							{/each}
-						</ul>
-					{/if}
-					{#if has(actionLabel) || has(linkLabel)}
-						<div class={['media__actions', so_o?.actions]}>
-							{#if has(actionLabel)}
-								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+{#if titled || words || picture || so_editing}
+	<section
+		class={[
+			'media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`,
+			`media--shape-${shape}`, `media--points-${pointStyle}`,
+			poster && 'media--spacing-none', nameplate && String(heading ?? '').length > 24 && 'media--long',
+			!picture && 'media--text-only', alone && 'media--alone', showWholeImage && 'media--whole', so_o?.root, className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['media__inner', so_o?.container]}>
+			<!-- As the back of a form this is the form. What is printed on the other side is part of the paper: drawn from its
+			     attributes and never read out. -->
+			{#if lines.length}<div class="media__line" data-line={lines[0]} aria-hidden="true"></div>{/if}
+			{#if across || verso}{@render titleBlock()}{/if}
+			{#if boxes.length > 3}
+				<div class={['media__boxes', so_o?.print]} aria-hidden="true">
+					{#each boxes.slice(3) as name, i (i)}<div class="media__box" data-line={name}></div>{/each}
+				</div>
+			{/if}
+			{#if words || (titled && !(across || verso))}
+				<div data-line={boxes[1]} class={['media__content', poster ? so_o?.posterContent : variant_layout === 'spread' ? so_o?.spreadContent : so_o?.content]}>
+					{#if !(across || verso)}{@render titleBlock()}{/if}
+					{#if words}
+						<div class={['media__text', so_o?.copyText]}>
+							{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+							{#if details.length}
+								<ul class={['media__points', so_o?.points]} role="list">
+									{#each points as point (point.id)}
+										{#if has(point?.text)}
+											<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
+												{#if pointStyle !== 'none'}
+													<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true">
+														{#if pointStyle === 'number'}{String(details.indexOf(point) + 1).padStart(2, '0')}{:else}<SoIcon name="check" />{/if}
+													</span>
+												{/if}
+												<span class={['media__detail', so_o?.pointText, so_oi?.[point.id]?.pointText]} data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+											</li>
+										{/if}
+									{/each}
+								</ul>
 							{/if}
-							{#if has(linkLabel)}
-								<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+							{#if action || more}
+								<div class={['media__actions', so_o?.actions]}>
+									{#if action}
+										<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+									{/if}
+									{#if more}
+										<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+									{/if}
+								</div>
 							{/if}
 						</div>
 					{/if}
 				</div>
 			{/if}
-		</div>{/if}
-		{#if picture}
-			<figure data-line={boxes[2]} class={['media__frame', so_o?.frame]}>
-				<SoImage {image} eager={so_eager} sizes={variant_layout === 'spread' ? '(min-width: 64rem) 66vw, 100vw' : '(min-width: 64rem) 34vw, 100vw'} class={['media__image', so_o?.media, poster && so_o?.posterMedia]} />
-				{#if has(caption) || has(credit)}
-					<figcaption class={['media__caption', so_o?.caption]}>
-						{#if has(caption)}<span data-so-text={so_text?.('caption')} class="media__note">{caption}</span>{/if}
-						{#if has(credit)}<span data-so-text={so_text?.('credit')} class="media__credit">{credit}</span>{/if}
-					</figcaption>
-				{/if}
-			</figure>
-		{/if}
-		{#if lines.length > 1}<div class="media__line" data-line={lines.at(-1)} aria-hidden="true"></div>{/if}
-	</div>
-</section>
+			{#if picture}
+				<figure data-line={boxes[2]} class={['media__frame', so_o?.frame]}>
+					<SoImage {image} eager={so_eager} sizes={alone ? '100vw' : variant_layout === 'spread' || poster ? '(min-width: 48rem) 66vw, 100vw' : '(min-width: 48rem) 42vw, 100vw'} class={['media__image', so_o?.media, poster && so_o?.posterMedia]} />
+					{#if has(caption) || has(credit)}
+						<figcaption class={['media__caption', so_o?.caption]}>
+							{#if has(caption)}<span data-so-text={so_text?.('caption')} class="media__note">{caption}</span>{/if}
+							{#if has(credit)}<span data-so-text={so_text?.('credit')} class="media__credit">{credit}</span>{/if}
+						</figcaption>
+					{/if}
+				</figure>
+			{/if}
+			{#if lines.length > 1}<div class="media__line" data-line={lines.at(-1)} aria-hidden="true"></div>{/if}
+		</div>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens; the base stylesheet gives links and buttons that ground's colours. */
@@ -143,6 +170,7 @@
 	.media {
 		align-content: center;
 		container-type: inline-size;
+		overflow-wrap: anywhere;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 	}
@@ -246,6 +274,8 @@
 		font-weight: var(--so-text-body-weight);
 	}
 	.media__points {
+		padding: 0;
+		list-style: none;
 		display: grid;
 		inline-size: 100%;
 		margin-block-start: var(--so-space-lg);
@@ -259,6 +289,16 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+	}
+	:where(.media--points-none) .media__point {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	:where(.media--points-number) .media__mark {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		font-variant-numeric: tabular-nums;
+		align-self: baseline;
 	}
 	.media__point:where(:last-child) {
 		border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
@@ -275,6 +315,7 @@
 	}
 	/* The button and the text link share a baseline, so the link's words sit level with the button's label. */
 	.media__actions {
+		max-inline-size: 100%;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -615,7 +656,7 @@
 	.media__heading:where(.media--layout-verso .media__heading) {
 		max-width: none;
 		/* Room for the letters' own height past their lines, in step with their size. */
-		padding-block: 0.22em 0.2em;
+		padding-block: clamp(var(--so-space-xs), 0.2em, var(--so-space-lg));
 		font-family: var(--so-text-display-family);
 		font-size: min(calc(var(--so-text-display-size) * 2.1), 12.5cqi);
 		line-height: 0.96;
@@ -665,5 +706,43 @@
 		:where(.media--layout-verso .media__frame) :global(.media__image) {
 			max-width: none;
 		}
+	}
+
+	:where(.media--shape-portrait .media__frame) :global(.media__image) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.media--shape-square .media__frame) :global(.media__image) {
+		aspect-ratio: 1;
+	}
+	:where(.media--shape-landscape .media__frame) :global(.media__image) {
+		aspect-ratio: 3 / 2;
+	}
+	:where(.media--shape-original .media__frame) :global(.media__image) {
+		aspect-ratio: auto;
+		max-block-size: var(--so-container-reading);
+		object-fit: contain;
+	}
+	:where(.media--whole .media__frame) :global(.media__image) {
+		object-fit: contain;
+	}
+
+	/* A figure on its own keeps a reading column. A poster still meets both page edges. */
+	:where(.media--alone) .media__frame {
+		grid-column: 1 / -1;
+		grid-row: auto;
+		inline-size: 100%;
+		max-inline-size: var(--so-container-reading);
+		margin-inline: auto;
+	}
+	:where(.media--alone:is(.media--layout-poster, .media--layout-poster-end)) .media__frame {
+		inline-size: auto;
+		max-inline-size: none;
+		margin-inline: calc(-1 * var(--media-bleed, var(--so-container-gutter)));
+	}
+	:where(.media--text-only:is(.media--layout-nameplate, .media--layout-spread)) .media__content {
+		grid-column: 1 / -1;
+	}
+	:where(.media--text-only) .media__text:where(:only-child) {
+		grid-column: 1 / -1;
 	}
 </style>

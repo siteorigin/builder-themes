@@ -2,7 +2,7 @@
 	"componentId": "layout.split",
 	"contractVersion": 1,
 	"name": "Split layout",
-	"description": "A section with two side-by-side areas, Primary and Secondary, optionally parted by a hairline. Add headings, text, images, buttons and components to each, such as an article beside a newsletter sign-up or callout. Primary takes a share of twelve columns on wider screens (half by default, from a quarter to three quarters; drag the divider between the two or set Primary width) and Secondary the rest, whichever side Primary takes: the first column, or the second. Secondary can stay in view while a longer Primary scrolls. Phones always show Primary above Secondary, so alternating rows of picture and text read the same way on a phone.",
+	"description": "A story and an aside with an optional hairline. Drag the boundary to change their widths. The aside can stay in view while a reader scrolls. In a narrow space the story comes first. A single column takes the whole width.",
 	"category": "layout",
 	"tags": [
 		"split",
@@ -39,7 +39,7 @@
 					"css": "--split-share",
 					"kind": "number",
 					"label": "Primary width",
-					"description": "How many of twelve columns Primary takes beside Secondary, from tablet up; Secondary takes the rest.",
+					"description": "How many of twelve columns the primary content takes when both columns fit.",
 					"min": 3,
 					"max": 9,
 					"step": 1,
@@ -113,11 +113,11 @@
 	"slots": {
 		"primary": {
 			"label": "Primary",
-			"description": "The first column, or the second when Primary column says so, and on top on phones."
+			"description": "The story, picture or main group of blocks. This comes first on a phone."
 		},
 		"secondary": {
 			"label": "Secondary",
-			"description": "The other column, and underneath on phones."
+			"description": "A related column for notes, a fact sheet or a sign-up form. On a phone it follows the main column."
 		}
 	},
 	"variantAxes": {
@@ -175,7 +175,84 @@
 					"label": "Second on wide screens"
 				}
 			}
+		},
+		"spacing": {
+			"label": "Spacing",
+			"prop": "variant_spacing",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				},
+				"spacious": {
+					"label": "Spacious"
+				},
+				"none": {
+					"label": "None"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"split",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"split__container"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"split__primary"
+						],
+						"part": "primary",
+						"slot": "primary"
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"split__secondary"
+						],
+						"part": "secondary",
+						"slot": "secondary"
+					}
+				]
+			}
+		]
+	}
 }

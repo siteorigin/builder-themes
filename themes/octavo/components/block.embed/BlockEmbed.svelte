@@ -21,6 +21,7 @@
 		clickToLoad = true,
 		caption = '',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -31,18 +32,28 @@
 
 	// Settings with nothing to load show nothing to visitors, caption and tone's box included; Edit keeps the box and its note.
 	const empty = $derived(!parseEmbedUrl(url));
+
+	// The notice can outgrow this minimum. The runtime sizes the live frame.
+	const floor = $derived(size === 'fixed'
+		? `${Math.max(100, Math.min(1600, Number(height) || 480))}px`
+		: size === '1:1' ? '100cqi' : size === '4:3' ? '75cqi' : '56.25cqi');
 </script>
 
-<figure class={['embed-block', `embed-block--tone-${variant_tone}`, empty && `embed-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={so_o?.frame} />
-	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['embed-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-</figure>
+{#if !empty || so_editing}
+	<figure style:--embed-floor={floor} class={['embed-block', `embed-block--tone-${variant_tone}`, size === 'fixed' && height <= 200 && 'embed-block--compact', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={so_o?.frame} />
+		{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['embed-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+	</figure>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	:where(.embed-block) {
 		--embed-block-muted: var(--so-color-muted);
 	}
 	.embed-block {
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -130,9 +141,25 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
-	   placement's own layout would otherwise bring the box back. */
-	:global(:where(html:not([data-so-editing]))) .embed-block--empty {
-		display: none !important;
+
+	/* The runtime sets an inline ratio or height for the embedded page.
+	   Only its notice gets a flexible height, until the visitor loads it. */
+	@media screen {
+		.embed-block :global(.so-embed) {
+			container-type: inline-size;
+		}
+		.embed-block :global(.so-embed__frame:has(> .so-embed__show)) {
+			container-type: normal;
+			aspect-ratio: auto !important;
+			height: auto !important;
+			min-block-size: max(100px, var(--embed-floor));
+		}
+		.embed-block:where(.embed-block--compact) :global(.so-embed__show) {
+			padding: var(--so-space-2xs) var(--so-space-sm);
+			gap: var(--so-space-2xs);
+		}
+		.embed-block:where(.embed-block--compact) :global(.so-embed__icon) {
+			display: none;
+		}
 	}
 </style>

@@ -2,7 +2,7 @@
 	"componentId": "features.bento",
 	"contractVersion": 1,
 	"name": "Ruled matrix",
-	"description": "An asymmetric ruled grid: one large featured cell and up to eight single cells, each a title, a few lines of text and an optional link or picture. Complete with no pictures.",
+	"description": "A magazine page of features separated by fine rules. Begin with a large story on either side, or give all notes equal weight. Each takes a picture, title, description and link.",
 	"category": "content",
 	"tags": [
 		"bento",
@@ -19,10 +19,11 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "How we work",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -66,70 +67,16 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "Four issues a year, each planned for about ten weeks and written by people who went to the place they describe.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
 		},
-		"featured": {
-			"type": "object",
-			"label": "Large cell",
-			"fields": {
-				"title": {
-					"type": "string",
-					"label": "Title",
-					"default": "Written on location",
-					"sampleDefault": true
-				},
-				"description": {
-					"type": "string",
-					"label": "Description",
-					"default": "Contributors go to the place they write about and say how long they stayed.",
-					"multiline": true,
-					"sampleDefault": true
-				},
-				"image": {
-					"type": "image",
-					"label": "Picture",
-					"default": {
-						"assetId": null,
-						"alt": ""
-					}
-				},
-				"linkLabel": {
-					"type": "string",
-					"label": "Link label",
-					"default": ""
-				},
-				"link": {
-					"type": "link",
-					"label": "Link",
-					"default": {
-						"type": "none",
-						"target": ""
-					}
-				}
-			},
-			"default": {
-				"title": "Written on location",
-				"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
-				"image": {
-					"assetId": null,
-					"alt": ""
-				},
-				"linkLabel": "",
-				"link": {
-					"type": "none",
-					"target": ""
-				}
-			},
-			"description": "The large cell the section leads with, before the others. A picture sits at its foot."
-		},
 		"items": {
 			"type": "list",
-			"label": "Cells",
-			"itemLabel": "Cell",
+			"label": "Features",
+			"itemLabel": "Feature",
 			"fields": {
 				"title": {
 					"type": "string",
@@ -155,7 +102,8 @@
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"link": {
 					"type": "link",
@@ -167,6 +115,20 @@
 				}
 			},
 			"default": [
+				{
+					"title": "Written on location",
+					"description": "Contributors go to the place they write about and say how long they stayed. Every piece in the magazine begins that way, and the time spent is printed under the headline.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "lead"
+				},
 				{
 					"id": "item-1",
 					"title": "Four issues a year",
@@ -238,10 +200,42 @@
 					}
 				}
 			],
-			"max": 8,
+			"max": 9,
 			"titleField": "title",
-			"min": 2,
-			"sampleDefault": true
+			"min": 1,
+			"sampleDefault": true,
+			"description": "Drag any feature to the top to give it the large cell. Empty features close up."
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Show whole pictures",
+			"default": false,
+			"group": "Media",
+			"description": "Keep all four edges inside each frame. Useful for book covers and diagrams."
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Small picture shape",
+			"default": "landscape",
+			"options": [
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "wide",
+					"label": "Wide (16:9)"
+				}
+			],
+			"group": "Media"
 		}
 	},
 	"copyFields": [
@@ -293,49 +287,6 @@
 					"id": "grid",
 					"tag": "ul",
 					"children": [
-						{
-							"kind": "element",
-							"id": "featured",
-							"tag": "li",
-							"children": [
-								{
-									"kind": "text",
-									"id": "md-featured-title",
-									"tag": "h3",
-									"text": {
-										"$prop": "featured",
-										"field": "title"
-									},
-									"itemHeading": true
-								},
-								{
-									"kind": "text",
-									"id": "md-featured-description",
-									"tag": "p",
-									"text": {
-										"$prop": "featured",
-										"field": "description"
-									}
-								},
-								{
-									"kind": "link",
-									"id": "md-featured-link",
-									"link": {
-										"$prop": "featured",
-										"field": "link"
-									},
-									"label": {
-										"$prop": "featured",
-										"field": "linkLabel"
-									},
-									"appearance": "text",
-									"when": {
-										"$prop": "featured",
-										"field": "linkLabel"
-									}
-								}
-							]
-						},
 						{
 							"kind": "repeat",
 							"id": "md-items",
@@ -423,7 +374,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -433,52 +384,12 @@
 		"grid": {
 			"nodeId": "grid",
 			"label": "Ruled grid",
-			"styleControls": [
-				"columns",
-				"gridAutoFlow"
-			]
-		},
-		"featured": {
-			"nodeId": "featured",
-			"label": "Large cell",
-			"styleControls": [
-				"background",
-				"border",
-				"translateX",
-				"translateY",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing",
-				"rowSpan"
-			]
-		},
-		"featuredBody": {
-			"nodeId": "featuredBody",
-			"label": "Large cell text",
-			"styleControls": [
-				"paddingBlock",
-				"paddingInline",
-				"rowGap"
-			]
-		},
-		"featuredImage": {
-			"nodeId": "featuredImage",
-			"label": "Large cell picture",
-			"styleControls": [
-				"objectPosition",
-				"scale",
-				"transition",
-				"transitionDuration",
-				"transitionEasing",
-				"minHeight"
-			]
+			"styleControls": []
 		},
 		"card": {
 			"nodeId": "card",
 			"label": "Cell",
 			"styleControls": [
-				"rowSpan",
 				"background",
 				"border",
 				"translateX",
@@ -521,6 +432,33 @@
 				"transitionEasing"
 			],
 			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Feature description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Feature link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -550,8 +488,185 @@
 				},
 				"featured-end": {
 					"label": "Large cell on the end side"
+				},
+				"equal": {
+					"label": "Equal cells"
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"items.linkLabel": {
+			"has": [
+				"items.link"
+			]
+		}
+	},
+	"clippedPictures": [
+		"cardImage"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"bento",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"bento__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"bento__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"bento__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"bento__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"bento__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"bento__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"bento__card"
+								],
+								"part": "card",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"bento__body"
+										],
+										"part": "cardBody",
+										"children": [
+											{
+												"tag": "h3",
+												"classes": [
+													"bento__title"
+												],
+												"part": "cardTitle",
+												"rules": {
+													"base": {
+														"textStyle": "text.h3"
+													}
+												},
+												"text": {
+													"field": "title",
+													"itemHeading": true
+												}
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"bento__text"
+												],
+												"part": "cardText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										]
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

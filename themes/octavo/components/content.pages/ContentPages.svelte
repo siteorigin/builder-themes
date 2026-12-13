@@ -23,8 +23,13 @@
 		headingLevel = 'h2',
 		lead = '',
 		items = [],
+		showDescriptions = true,
+		imageShape = 'landscape',
+		showNumbers = false,
+		showFilters = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
+		so_editing,
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -35,18 +40,18 @@
 	} = $props();
 
 	const text = visitorText();
-	const headed = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// One level below the section's heading, or the heading's own level when none is shown, so the outline skips none.
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
-	const cards = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
+	const listed = (item) => has(item.pageLink) && has(item.title);
+	const cards = $derived(items.filter(listed));
 	// Once any row has a picture, every row keeps its place for one, so the titles line up.
-	const thumbs = $derived(cards.some((item) => has(item.image)));
+	const thumbs = $derived(imageShape !== 'none' && cards.some((item) => has(item.image)));
 
 	// The category filter, shown once the cards name two categories or more.
 	let chosen = $state(null);
 	const categories = $derived(filterCategories(cards, 'group'));
-	const filtering = $derived(categories.length > 1);
+	const filtering = $derived(showFilters && categories.length > 1);
 	const active = $derived(filtering && categories.some((c) => c.key === chosen) ? chosen : null);
 	const shown = $derived(active === null ? cards.length : cards.filter((item) => filterKey(item.group) === active).length);
 	// Back and Forward bring the category back as the visitor left it in that history entry; a fresh visit begins at All.
@@ -69,54 +74,63 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<section
-	class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, headed && 'page-list--headed', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['page-list__inner', so_o?.container]}>
-		{#if headed}
-			<div class={['page-list__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="page-list__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['page-list__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		<div class={['page-list__body', so_o?.body]}>
-			{#if filtering}
-				<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
-					<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
-					{#each categories as category (category.key)}
-						<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
-					{/each}
-					<p class="so-visually-hidden" role="status">{fill(shown === 1 ? text().filterOne : text().filterMany, { count: shown })}</p>
+{#if hasIntro || cards.length || so_editing}
+	<section
+		class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, `page-list--shape-${imageShape}`, hasIntro && cards.length && 'page-list--headed', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['page-list__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['page-list__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['page-list__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['page-list__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
-			{#if cards.length > 0}
-				<ul class={['page-list__cards', thumbs && 'page-list__cards--thumbs', so_o?.grid]}>
-					{#each items as item (item.id)}
-						{#if has(item.pageLink) && has(item.title)}
-							{@const pictured = has(item.image)}
-							<li class={['page-list__card', pictured && 'page-list__card--pictured', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
-								{#if pictured}
-									<SoImage image={item.image} sizes="8rem" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-								{/if}
-								<div class={['page-list__copy', so_o?.cardCopy]}>
-									<svelte:element this={itemHeading} class="page-list__headline">
-										<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
-									</svelte:element>
-									{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
-								</div>
-								<span class="page-list__arrow" aria-hidden="true"><SoIcon name="arrow-right" /></span>
-							</li>
-						{/if}
-					{/each}
-				</ul>
+			{#if cards.length}
+				<div class={['page-list__body', so_o?.body]}>
+					{#if filtering}
+						<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
+							<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
+							{#each categories as category (category.key)}
+								<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
+							{/each}
+							<p class="so-visually-hidden" role="status">{fill(shown === 1 ? text().filterOne : text().filterMany, { count: shown })}</p>
+						</div>
+					{/if}
+					<ul role="list" class={['page-list__cards', shown === 1 && 'page-list__cards--single', thumbs && 'page-list__cards--thumbs', so_o?.grid]}>
+						{#each items as item (item.id)}
+							{#if listed(item)}
+								{@const pictured = thumbs && has(item.image)}
+								<li class={['page-list__card', pictured && 'page-list__card--pictured', so_o?.card, so_oi?.[item.id]?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
+									{#if pictured}
+										<div class="page-list__frame">
+											<SoImage image={item.image} sizes="9rem" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+										</div>
+									{/if}
+									<div class={['page-list__copy', so_o?.cardCopy, so_oi?.[item.id]?.cardCopy]}>
+										{#if showNumbers}
+											<span class="page-list__number" aria-hidden="true">{String(cards.indexOf(item) + 1).padStart(2, '0')}</span>
+										{/if}
+										<svelte:element this={itemHeading} class="page-list__headline">
+											<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</SoLink>
+										</svelte:element>
+										{#if showDescriptions && has(item.description)}<p class={['page-list__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+									</div>
+									<span class="page-list__arrow" aria-hidden="true"><SoIcon name="arrow-right" /></span>
+								</li>
+							{/if}
+						{/each}
+					</ul>
+				</div>
 			{/if}
 		</div>
-	</div>
-</section>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/*
@@ -124,6 +138,7 @@
 	 * reads: the rule, the muted text and the arrow.
 	 */
 	.page-list {
+		overflow-wrap: anywhere;
 		align-content: center;
 		container: pages / inline-size;
 		padding-block: var(--so-space-section);
@@ -145,8 +160,8 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		--pages-rule: color-mix(in srgb, currentColor 26%, transparent);
-		--pages-muted: color-mix(in srgb, currentColor 74%, transparent);
-		--pages-kicker: var(--so-color-accent);
+		--pages-muted: var(--so-color-on-inverse);
+		--pages-kicker: var(--so-color-on-inverse);
 	}
 
 	.page-list__inner {
@@ -218,7 +233,7 @@
 		border-block-start: 1px solid var(--pages-rule);
 	}
 	.page-list__card:where(.page-list__cards--thumbs .page-list__card) {
-		grid-template-columns: calc(5.5rem * var(--pages-thumbnail-scale) / 100) minmax(0, 1fr) auto;
+		grid-template-columns: min(24%, calc(5.5rem * var(--pages-thumbnail-scale) / 100)) minmax(0, 1fr) auto;
 	}
 	.page-list__copy:where(.page-list__cards--thumbs .page-list__card:not(.page-list__card--pictured) .page-list__copy) {
 		grid-column: 2;
@@ -296,11 +311,11 @@
 
 	/* From tablet up, the two-column layout; from desktop, the heading hung beside a one-column list. */
 	@container pages (min-width: 40rem) {
-		.page-list__cards:where(.page-list--layout-two-columns .page-list__cards) {
+		.page-list__cards:where(.page-list--layout-two-columns .page-list__cards:not(.page-list__cards--single)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.page-list__card:where(.page-list__cards--thumbs .page-list__card) {
-			grid-template-columns: calc(7rem * var(--pages-thumbnail-scale) / 100) minmax(0, 1fr) auto;
+			grid-template-columns: min(25%, calc(7rem * var(--pages-thumbnail-scale) / 100)) minmax(0, 1fr) auto;
 		}
 	}
 	/*
@@ -321,6 +336,48 @@
 		}
 		:where(.page-list--headed.page-list--layout-default .page-list__inner) > :not(.page-list__intro) {
 			grid-column: calc(var(--pages-rail) + 1) / -1;
+		}
+	}
+
+	.page-list__frame {
+		overflow: hidden;
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.page-list--shape-square) :global(.page-list__image) {
+		aspect-ratio: 1;
+	}
+	:where(.page-list--shape-book) :global(.page-list__image) {
+		aspect-ratio: 2 / 3;
+		object-fit: contain;
+	}
+	:where(.page-list--shape-original) :global(.page-list__image) {
+		aspect-ratio: auto;
+	}
+	.page-list__number {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		font-variant-numeric: tabular-nums;
+		color: var(--pages-kicker);
+	}
+	:where(.page-list__filter) .so-filter__pill {
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
+	}
+	:where(.page-list__filter) .so-filter__pill:where([aria-pressed='true']) {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+	@media (scripting: none), print {
+		.page-list__filter {
+			display: none;
+		}
+	}
+	@container pages (width < 30rem) {
+		.page-list__card {
+			column-gap: var(--so-space-sm);
 		}
 	}
 </style>

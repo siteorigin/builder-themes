@@ -6,7 +6,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -21,7 +21,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -36,7 +36,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -51,7 +51,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -66,7 +66,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -87,7 +87,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -108,7 +108,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -123,7 +123,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -138,7 +138,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -153,7 +153,7 @@
 				},
 				{
 					"id": "item-4",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -168,7 +168,7 @@
 				},
 				{
 					"id": "item-5",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -183,7 +183,7 @@
 				},
 				{
 					"id": "item-6",
-					"icon": "",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -198,7 +198,7 @@
 				},
 				{
 					"id": "item-7",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -213,7 +213,7 @@
 				},
 				{
 					"id": "item-8",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -228,7 +228,7 @@
 				},
 				{
 					"id": "item-9",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -243,7 +243,7 @@
 				},
 				{
 					"id": "item-10",
-					"icon": "",
+					"icon": "mail",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -258,7 +258,7 @@
 				},
 				{
 					"id": "item-11",
-					"icon": "",
+					"icon": "file-text",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -273,7 +273,7 @@
 				},
 				{
 					"id": "item-12",
-					"icon": "",
+					"icon": "clock",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -289,12 +289,6 @@
 			]
 		}
 	},
-	"empty": {
-		"props": {
-			"lead": "",
-			"items": []
-		}
-	},
 	"no-intro": {
 		"props": {
 			"eyebrow": "",
@@ -307,7 +301,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": "@media:bus-shelter",
 						"alt": ""
@@ -322,7 +316,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": "@media:door-handles",
 						"alt": ""
@@ -337,7 +331,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": "@media:map-desk",
 						"alt": ""
@@ -401,7 +395,8 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"markers": "auto"
 		}
 	},
 	"rtl": {
@@ -413,7 +408,7 @@
 			"items": [
 				{
 					"id": "item-1",
-					"icon": "",
+					"icon": "book-open",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -428,7 +423,7 @@
 				},
 				{
 					"id": "item-2",
-					"icon": "",
+					"icon": "pencil",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -443,7 +438,7 @@
 				},
 				{
 					"id": "item-3",
-					"icon": "",
+					"icon": "book",
 					"image": {
 						"assetId": null,
 						"alt": ""
@@ -455,6 +450,782 @@
 						"type": "none",
 						"target": ""
 					}
+				}
+			]
+		}
+	},
+	"intro-only": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"gaps": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "One reported piece of about four thousand words on a single object, sign or place.",
+					"linkLabel": "Read the print edition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/print"
+					}
+				},
+				{
+					"id": "empty",
+					"icon": "pencil",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"linkLabel": "Orphan",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "book",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Back issues",
+					"description": "Every earlier issue stays online and free to read.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"art-alone": {
+		"props": {
+			"items": [
+				{
+					"id": "empty",
+					"icon": "book-open",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"title": "",
+					"description": "",
+					"linkLabel": "Orphan",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A long read",
+					"description": "One reported piece of about four thousand words on a single object, sign or place.",
+					"linkLabel": "Read the print edition",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "pencil",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Field notes",
+					"description": "Short observations from contributors, each under four hundred words.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "book",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A reading list",
+					"description": "Books, essays and maps chosen by the person who wrote the piece.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "mail",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The Friday letter",
+					"description": "One email a week with a new note and a link worth following.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "file-text",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "An index",
+					"description": "Every piece is filed by place and by object, so you can find it again.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "clock",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Back issues",
+					"description": "Every earlier issue stays online and free to read.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A long read",
+					"description": "One reported piece of about four thousand words on a single object, sign or place.",
+					"linkLabel": "Read the print edition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/print"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "pencil",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Field notes",
+					"description": "Short observations from contributors, each under four hundred words.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "book",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A reading list",
+					"description": "Books, essays and maps chosen by the person who wrote the piece.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "mail",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The Friday letter",
+					"description": "One email a week with a new note and a link worth following.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "file-text",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "An index",
+					"description": "Every piece is filed by place and by object, so you can find it again.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "clock",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Back issues",
+					"description": "Every earlier issue stays online and free to read.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-label": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A long read",
+					"description": "One reported piece of about four thousand words on a single object, sign or place.",
+					"linkLabel": "Thelatestreportonchangesinthewaywethinkaboutthehistoryofoursmallmagazine",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/print"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "pencil",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Field notes",
+					"description": "Short observations from contributors, each under four hundred words.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "book",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A reading list",
+					"description": "Books, essays and maps chosen by the person who wrote the piece.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "mail",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The Friday letter",
+					"description": "One email a week with a new note and a link worth following.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "file-text",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "An index",
+					"description": "Every piece is filed by place and by object, so you can find it again.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "clock",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Back issues",
+					"description": "Every earlier issue stays online and free to read.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"numbers": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Read",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "headphones",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Listen",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "pen-tool",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Write",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"markers": "numbers"
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"plain": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"title": "The bus shelter",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "pencil",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"title": "Door handles",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "book",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"title": "A map on a desk",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				}
+			],
+			"markers": "none",
+			"imageShape": "original"
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"two-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"title": "The bus shelter",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "pencil",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"title": "Door handles",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				}
+			],
+			"imageShape": "square"
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"sticky-portrait": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"title": "The bus shelter",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "pencil",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"title": "Door handles",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "book",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"title": "A map on a desk",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				}
+			],
+			"imageShape": "portrait",
+			"showWholeImage": true
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"sticky-no-intro": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"title": "The bus shelter",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "pencil",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"title": "Door handles",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "book",
+					"image": {
+						"assetId": "@media:map-desk",
+						"alt": ""
+					},
+					"title": "A map on a desk",
+					"description": "A sentence or two about this part of the issue.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/note"
+					}
+				}
+			],
+			"imageShape": "wide",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "sticky-split"
+		}
+	},
+	"pinned-narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A long read",
+					"description": "One reported piece of about four thousand words on a single object, sign or place.",
+					"linkLabel": "Read the print edition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/print"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "pencil",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Field notes",
+					"description": "Short observations from contributors, each under four hundred words.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "book",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A reading list",
+					"description": "Books, essays and maps chosen by the person who wrote the piece.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "mail",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The Friday letter",
+					"description": "One email a week with a new note and a link worth following.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "file-text",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "An index",
+					"description": "Every piece is filed by place and by object, so you can find it again.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "clock",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Back issues",
+					"description": "Every earlier issue stays online and free to read.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"icon-fallback": {
+		"props": {
+			"markers": "auto",
+			"items": [
+				{
+					"id": "a",
+					"title": "Field notes",
+					"icon": "pencil"
+				},
+				{
+					"id": "b",
+					"title": "No assigned icon"
 				}
 			]
 		}

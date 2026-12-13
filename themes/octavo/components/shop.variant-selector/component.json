@@ -2,7 +2,7 @@
 	"componentId": "shop.variant-selector",
 	"contractVersion": 1,
 	"name": "Variant selector",
-	"description": "The options of the product in the Product details section around it, as buttons, dropdowns or swatches. Sold-out and unavailable choices say so.",
+	"description": "Options for the current product, as buttons, swatches or dropdowns. Add a short explanation of the editions or a link to a size guide. Use inside Product details.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -16,7 +16,31 @@
 	],
 	"icon": "list-checks",
 	"insertAs": "element",
-	"properties": {},
+	"properties": {
+		"hint": {
+			"type": "string",
+			"label": "Option note",
+			"default": "",
+			"description": "A short note to help readers choose a format, size or edition.",
+			"multiline": true,
+			"maxLength": 300
+		},
+		"guideLabel": {
+			"type": "string",
+			"label": "Guide label",
+			"default": "",
+			"maxLength": 96
+		},
+		"guideLink": {
+			"type": "link",
+			"label": "Guide link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Show a link below the options when both a destination and label are set."
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -75,6 +99,23 @@
 				"width",
 				"height"
 			]
+		},
+		"hint": {
+			"nodeId": "hint",
+			"label": "Option note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"guide": {
+			"nodeId": "guide",
+			"label": "Guide link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -93,6 +134,41 @@
 					"label": "Swatches"
 				}
 			}
+		}
+	},
+	"copyFields": [
+		"hint",
+		"guideLabel"
+	],
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"variant-selector"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"variant-selector__hint"
+				],
+				"part": "hint",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "hint"
+				}
+			}
+		]
+	},
+	"shownWhen": {
+		"guideLabel": {
+			"has": [
+				"guideLink"
+			]
 		}
 	}
 }

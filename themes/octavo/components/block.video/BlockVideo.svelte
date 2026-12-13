@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Video.
-	 * The move: a quiet player, a fixed 16:9 dark frame with square corners and a plain play mark (a hairline
+	 * The move: a quiet player, a 16:9 dark frame with square corners and a plain play mark (a hairline
 	 * square, no circle), with the caption under it in muted small sans. Its tone is a modifier class: the card
 	 * and dark tones pad and frame the figure.
 	 *
@@ -10,6 +10,7 @@
 	 * player, with controls or as a muted loop. With no video, or one it cannot play, nothing shows.
 	 */
 	import { has } from '../runtime/util.js';
+	import { visitorText } from '../runtime/visitor-text.js';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 	import { parseVideoUrl } from '../runtime/video.js';
 
@@ -19,7 +20,9 @@
 		poster = { src: null, alt: '' },
 		playback = 'controls',
 		caption = '',
+		frameShape = 'wide',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,19 +32,27 @@
 	} = $props();
 
 	// Settings with nothing to load show nothing to visitors, caption and tone's box included; Edit keeps the box and its note.
-	const empty = $derived(!parseVideoUrl(url));
+	const video = $derived(parseVideoUrl(url));
+	const empty = $derived(!video);
+	const text = visitorText();
+	const accessibleTitle = $derived(video?.provider !== 'file' || has(title) ? title : has(caption) ? caption : text().videoPlay);
 </script>
 
-<figure class={['video-block', `video-block--tone-${variant_tone}`, empty && `video-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
-	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['video-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-</figure>
+{#if !empty || so_editing}
+	<figure class={['video-block', `video-block--tone-${variant_tone}`, `video-block--shape-${frameShape}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		<VideoPlayer {url} title={accessibleTitle} {poster} {playback} class={so_o?.player} />
+		{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['video-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+	</figure>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	:where(.video-block) {
 		--video-block-muted: var(--so-color-muted);
 	}
 	.video-block {
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -73,24 +84,23 @@
 	/* design-lint-allow-component selector-weight: the runtime's frame rules weigh two classes (its own and Svelte's scope), so the skin that restyles them weighs three; a placement's styles on a part are important and still win */
 
 	.video-block :global(.so-video) {
-		aspect-ratio: 16 / 9;
+		aspect-ratio: var(--octavo-video-ratio, 16 / 9);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/* The box owns its shape; what the runtime holds it open with keeps the least height a host's controls need. */
-	.video-block :global(.so-video)::before {
+	/* Reserve the poster with the runtime's grid spacer. Its neighbouring
+	   button can then grow taller than the ratio in a narrow column. */
+	.video-block :global(.so-video:has(> .so-video__play)) {
 		aspect-ratio: auto;
 	}
-	/* While its button shows, a long title makes the box taller than its shape, so no words are cut off. */
-	.video-block :global(.so-video.so-video:has(> .so-video__play)) {
-		min-height: auto;
-		overflow: clip;
+	.video-block :global(.so-video)::before {
+		aspect-ratio: var(--octavo-video-ratio, 16 / 9);
 	}
 	.video-block :global(.so-video__icon) {
 		width: 3rem;
 		height: 3rem;
-		padding: 0.85rem;
+		padding: var(--so-space-sm);
 		border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
 		border-radius: 0;
 		background: transparent;
@@ -136,9 +146,24 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 	}
-	/* Nothing to show: nothing at all outside Edit, where the box and its note stay for the author. Important, since a
-	   placement's own layout would otherwise bring the box back. */
-	:global(:where(html:not([data-so-editing]))) .video-block--empty {
-		display: none !important;
+
+	:where(.video-block--shape-standard) {
+		--octavo-video-ratio: 4 / 3;
+	}
+	:where(.video-block--shape-square) {
+		--octavo-video-ratio: 1;
+	}
+	:where(.video-block--shape-vertical) {
+		--octavo-video-ratio: 9 / 16;
+	}
+	.video-block:where(.video-block--shape-vertical) :global(.so-video) {
+		max-inline-size: min(100%, 25rem);
+	}
+	/* A pale poster still needs a dark enough ground under the host notice. */
+	.video-block :global(.so-video.so-video--poster .so-video__play) {
+		background: color-mix(in srgb, var(--so-color-inverse) 78%, transparent);
+	}
+	.video-block :global(.so-video--poster .so-video__note) {
+		color: var(--so-color-on-inverse);
 	}
 </style>

@@ -9,9 +9,11 @@
 	let {
 		value = '4',
 		unit = 'a year',
+		unitPosition = 'after',
 		label = 'Issues of Field Notes Quarterly',
 		footnote = 'One for each season, on a single theme.',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -21,31 +23,35 @@
 	} = $props();
 </script>
 
-<div class={['stat', `stat--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<!-- A figure with a label is a term and its description; without one, the figure stands alone. The value and unit
-	     are written out in each (not a snippet), so the assistant finds their text from a selected part. -->
-	{#if has(label)}
-		<dl class={['stat__figure', so_o?.figure]}>
-			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
-			<dd class="stat__reading">
-				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
-				{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
-			</dd>
-		</dl>
-	{:else}
-		<p class={['stat__figure', 'stat__reading', so_o?.figure]}>
-			<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{value}</span>
-			{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}>{unit}</span>{/if}
-		</p>
-	{/if}
-	{#if has(footnote)}<p data-so-text={so_text?.('footnote')} class={['stat__footnote', so_o?.footnote]}>{footnote}</p>{/if}
-</div>
+{#if has(value) || so_editing}
+	<div class={['stat', `stat--tone-${variant_tone}`, `stat--unit-${unitPosition}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		<!-- A figure with a label is a term and its description. Without one, it stands alone. -->
+		{#if has(label)}
+			<dl class={['stat__figure', so_o?.figure]}>
+				<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
+				<dd class="stat__reading">
+					<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}><bdi>{value}</bdi></span>
+					{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}><bdi>{unit}</bdi></span>{/if}
+				</dd>
+			</dl>
+		{:else}
+			<p class={['stat__figure', 'stat__reading', so_o?.figure]}>
+				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}><bdi>{value}</bdi></span>
+				{#if has(unit)}<span data-so-text={so_text?.('unit')} class={['stat__unit', so_o?.unit]}><bdi>{unit}</bdi></span>{/if}
+			</p>
+		{/if}
+		{#if has(footnote)}<p data-so-text={so_text?.('footnote')} class={['stat__footnote', so_o?.footnote]}>{footnote}</p>{/if}
+	</div>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	:where(.stat) {
 		--stat-muted: var(--so-color-muted);
 	}
 	.stat {
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -112,5 +118,13 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	:where(.stat--unit-before) .stat__unit {
+		order: -1;
+	}
+	:where(.stat--unit-below) .stat__unit {
+		flex-basis: 100%;
+		margin-block-start: var(--so-space-2xs);
 	}
 </style>

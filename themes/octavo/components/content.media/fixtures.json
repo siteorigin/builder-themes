@@ -14,7 +14,8 @@
 			"link": {
 				"type": "url",
 				"target": "https://example.com/counts"
-			}
+			},
+			"caption": "The stop on Mill Road as the last stalls pack up."
 		}
 	},
 	"picture-media-end": {
@@ -193,7 +194,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:bus-shelter",
-				"alt": "An illustration of a red-framed bus shelter on a quiet street at dusk"
+				"alt": "محطة الحافلات عند الغروب"
 			},
 			"heading": "لماذا تتأخر الحافلة 14 دائمًا أيام الجمعة",
 			"body": [
@@ -206,8 +207,19 @@
 					]
 				}
 			],
-			"caption": "المحطة في شارع المطحنة قبيل الثامنة صباحًا.",
-			"credit": "تصوير: ملاحظات ميدانية"
+			"caption": "المحطة مساء الجمعة",
+			"credit": "رسم من أرشيف المجلة",
+			"eyebrow": "تقرير ميداني",
+			"points": [
+				{
+					"id": "first",
+					"text": "موعد وصول الحافلة"
+				},
+				{
+					"id": "second",
+					"text": "الوقت على ساعة المخبز"
+				}
+			]
 		}
 	},
 	"poster": {
@@ -218,7 +230,19 @@
 				"assetId": "@media:portrait-host",
 				"alt": "Portrait of Ellis Marlow"
 			},
-			"points": []
+			"points": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Ellis interviews people at work, from the first notebook sketch to the final proof."
+						}
+					]
+				}
+			],
+			"caption": "Ellis Marlow in the studio.",
+			"credit": "Illustration by Working Notes"
 		},
 		"variants": {
 			"layout": "poster"
@@ -226,13 +250,25 @@
 	},
 	"poster-end": {
 		"props": {
-			"eyebrow": "The author",
-			"heading": "About Mara",
+			"eyebrow": "Your host",
+			"heading": "Ellis Marlow",
 			"image": {
-				"assetId": "@media:portrait-mara",
-				"alt": "Portrait of Mara Linden"
+				"assetId": "@media:portrait-host",
+				"alt": "Portrait of Ellis Marlow"
 			},
-			"points": []
+			"points": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Ellis interviews people at work, from the first notebook sketch to the final proof."
+						}
+					]
+				}
+			],
+			"caption": "Ellis Marlow in the studio.",
+			"credit": "Illustration by Working Notes"
 		},
 		"variants": {
 			"layout": "poster-end",
@@ -360,7 +396,7 @@
 		"props": {
 			"image": {
 				"assetId": "@media:bus-shelter",
-				"alt": "An illustration of a red-framed bus shelter on a quiet street at dusk"
+				"alt": "محطة الحافلات عند الغروب"
 			},
 			"heading": "لماذا تتأخر الحافلة 14 دائمًا أيام الجمعة",
 			"body": [
@@ -373,8 +409,19 @@
 					]
 				}
 			],
-			"caption": "المحطة في شارع المطحنة قبيل الثامنة صباحًا.",
-			"credit": "تصوير: ملاحظات ميدانية"
+			"caption": "المحطة مساء الجمعة",
+			"credit": "رسم من أرشيف المجلة",
+			"eyebrow": "تقرير ميداني",
+			"points": [
+				{
+					"id": "first",
+					"text": "موعد وصول الحافلة"
+				},
+				{
+					"id": "second",
+					"text": "الوقت على ساعة المخبز"
+				}
+			]
 		},
 		"variants": {
 			"layout": "nameplate"
@@ -723,6 +770,625 @@
 		},
 		"variants": {
 			"layout": "verso"
+		}
+	},
+	"portrait": {
+		"props": {
+			"eyebrow": "Your host",
+			"heading": "Ellis Marlow",
+			"image": {
+				"assetId": "@media:portrait-host",
+				"alt": "Portrait of Ellis Marlow"
+			},
+			"points": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Ellis interviews people at work, from the first notebook sketch to the final proof."
+						}
+					]
+				}
+			],
+			"caption": "Ellis Marlow in the studio.",
+			"credit": "Illustration by Working Notes",
+			"imageShape": "portrait"
+		}
+	},
+	"portrait-square": {
+		"props": {
+			"eyebrow": "Your host",
+			"heading": "Ellis Marlow",
+			"image": {
+				"assetId": "@media:portrait-host",
+				"alt": "Portrait of Ellis Marlow"
+			},
+			"points": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Ellis interviews people at work, from the first notebook sketch to the final proof."
+						}
+					]
+				}
+			],
+			"caption": "Ellis Marlow in the studio.",
+			"credit": "Illustration by Working Notes",
+			"imageShape": "square"
+		},
+		"variants": {
+			"layout": "media-end"
+		}
+	},
+	"jacket": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The Salt Ledger",
+			"body": [],
+			"points": [],
+			"printed": [],
+			"image": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "The Salt Ledger, a river at low tide"
+			},
+			"caption": "",
+			"credit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"imageShape": "original"
+		}
+	},
+	"contain": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The Salt Ledger",
+			"body": [],
+			"points": [],
+			"printed": [],
+			"image": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "The Salt Ledger, a river at low tide"
+			},
+			"caption": "",
+			"credit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"imageShape": "landscape",
+			"showWholeImage": true
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	},
+	"no-crop-poster": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Mara Linden",
+			"body": [],
+			"points": [],
+			"printed": [],
+			"image": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "The Salt Ledger, a river at low tide"
+			},
+			"caption": "",
+			"credit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"showWholeImage": true
+		},
+		"variants": {
+			"layout": "poster-end",
+			"tone": "inverse"
+		}
+	},
+	"landscape": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A harbour at low tide",
+			"body": [],
+			"points": [],
+			"printed": [],
+			"image": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A red boat in a winding channel between salt marshes"
+			},
+			"caption": "",
+			"credit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"imageShape": "landscape"
+		},
+		"variants": {
+			"layout": "nameplate"
+		}
+	},
+	"numbered": {
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "An illustration of a red-framed bus shelter on a quiet street at dusk"
+			},
+			"actionLabel": "Read the field report",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/report"
+			},
+			"linkLabel": "See the counts",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/counts"
+			},
+			"points": [
+				{
+					"id": "p0",
+					"text": "First bus from the market"
+				},
+				{
+					"id": "p1",
+					"text": "Time by the station clock"
+				},
+				{
+					"id": "p2",
+					"text": "Time by the bakery clock"
+				},
+				{
+					"id": "p3",
+					"text": "Market closing time"
+				},
+				{
+					"id": "p4",
+					"text": "Last stallholder across the road"
+				},
+				{
+					"id": "p5",
+					"text": "Last bus of the day"
+				}
+			],
+			"pointStyle": "number"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-markers": {
+		"props": {
+			"points": [
+				{
+					"id": "p0",
+					"text": "First bus from the market"
+				},
+				{
+					"id": "p1",
+					"text": "Time by the station clock"
+				},
+				{
+					"id": "p2",
+					"text": "Time by the bakery clock"
+				},
+				{
+					"id": "p3",
+					"text": "Market closing time"
+				},
+				{
+					"id": "p4",
+					"text": "Last stallholder across the road"
+				},
+				{
+					"id": "p5",
+					"text": "Last bus of the day"
+				}
+			],
+			"pointStyle": "none"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"gaps": {
+		"props": {
+			"points": [
+				{
+					"id": "p0",
+					"text": "First bus from the market"
+				},
+				{
+					"id": "gap",
+					"text": " "
+				},
+				{
+					"id": "p1",
+					"text": "Time by the station clock"
+				}
+			],
+			"pointStyle": "number"
+		}
+	},
+	"image-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"printed": [],
+			"image": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A red boat in a winding channel between salt marshes"
+			},
+			"caption": "",
+			"credit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"imageShape": "original"
+		}
+	},
+	"poster-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [],
+			"points": [],
+			"printed": [],
+			"image": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A red boat in a winding channel between salt marshes"
+			},
+			"caption": "",
+			"credit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "poster"
+		}
+	},
+	"no-text": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Mara Linden",
+			"body": [],
+			"points": [],
+			"printed": [],
+			"image": {
+				"assetId": "@media:portrait-mara",
+				"alt": "Portrait of Mara Linden"
+			},
+			"caption": "",
+			"credit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "verso",
+			"tone": "muted"
+		}
+	},
+	"spread-no-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "spread",
+			"tone": "muted"
+		}
+	},
+	"poster-no-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "poster-end"
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Words without pictures",
+			"body": [],
+			"points": [],
+			"printed": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "",
+			"credit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"body-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We took a clipboard on the 14 every Friday for a winter. Just before our stop, the street market packs up. The driver waits for the last stallholder to cross."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "One afternoon the driver pointed to the clock above the bakery. It was six minutes slow. So was every watch in the market."
+						}
+					]
+				}
+			],
+			"points": [],
+			"printed": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "",
+			"credit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "Read the article",
+			"linkLabel": "Get the figures",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"cover-and-portrait": {
+		"props": {
+			"eyebrow": "Your host",
+			"heading": "Ellis Marlow",
+			"image": {
+				"assetId": "@media:portrait-host",
+				"alt": "Portrait of Ellis Marlow"
+			},
+			"points": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Ellis interviews people at work, from the first notebook sketch to the final proof."
+						}
+					]
+				}
+			],
+			"caption": "Ellis Marlow in the studio.",
+			"credit": "Illustration by Working Notes",
+			"imageShape": "portrait",
+			"showWholeImage": true,
+			"printed": [
+				{
+					"id": "pr0",
+					"text": "Record number 1"
+				},
+				{
+					"id": "pr1",
+					"text": "Record number 2"
+				},
+				{
+					"id": "pr2",
+					"text": "Record number 3"
+				},
+				{
+					"id": "pr3",
+					"text": "Record number 4"
+				},
+				{
+					"id": "pr4",
+					"text": "Record number 5"
+				},
+				{
+					"id": "pr5",
+					"text": "Record number 6"
+				},
+				{
+					"id": "pr6",
+					"text": "Record number 7"
+				},
+				{
+					"id": "pr7",
+					"text": "Record number 8"
+				},
+				{
+					"id": "pr8",
+					"text": "Record number 9"
+				},
+				{
+					"id": "pr9",
+					"text": "Record number 10"
+				},
+				{
+					"id": "pr10",
+					"text": "Record number 11"
+				},
+				{
+					"id": "pr11",
+					"text": "Record number 12"
+				},
+				{
+					"id": "pr12",
+					"text": "Record number 13"
+				},
+				{
+					"id": "pr13",
+					"text": "Record number 14"
+				}
+			]
+		},
+		"variants": {
+			"layout": "verso"
+		}
+	},
+	"rtl-poster": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "محطة الحافلات عند الغروب"
+			},
+			"heading": "لماذا تتأخر الحافلة 14 دائمًا أيام الجمعة",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ركبناها كل جمعة طوال شتاء كامل ومعنا لوح كتابة. الحافلة ليست بطيئة؛ المحطة التي قبل محطتنا هي مكان إقامة السوق."
+						}
+					]
+				}
+			],
+			"caption": "المحطة مساء الجمعة",
+			"credit": "رسم من أرشيف المجلة",
+			"pointStyle": "number",
+			"eyebrow": "تقرير ميداني",
+			"points": [
+				{
+					"id": "first",
+					"text": "موعد وصول الحافلة"
+				},
+				{
+					"id": "second",
+					"text": "الوقت على ساعة المخبز"
+				}
+			]
+		},
+		"variants": {
+			"layout": "poster-end",
+			"tone": "inverse"
+		}
+	},
+	"missing-labels": {
+		"props": {
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/report"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/counts"
+			},
+			"actionLabel": "",
+			"linkLabel": ""
+		}
+	},
+	"jacket-spread": {
+		"props": {
+			"image": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "The Salt Ledger by Mara Linden"
+			},
+			"heading": "The winter Ines stopped writing",
+			"eyebrow": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Ines has been copying tide tables all her life. One winter she puts the cap on her pen and leaves a column blank."
+						}
+					]
+				}
+			],
+			"caption": "",
+			"credit": "",
+			"points": []
+		},
+		"variants": {
+			"layout": "spread"
 		}
 	}
 }

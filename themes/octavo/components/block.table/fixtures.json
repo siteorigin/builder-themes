@@ -11,63 +11,63 @@
       "table": {
         "columns": [
           {
-            "id": "c0",
+            "id": "col_c0",
             "label": "Essay"
           },
           {
-            "id": "c1",
+            "id": "col_c1",
             "label": "Topic"
           },
           {
-            "id": "c2",
+            "id": "col_c2",
             "label": "Words",
             "align": "end"
           },
           {
-            "id": "c3",
+            "id": "col_c3",
             "label": "Reads",
             "align": "end"
           },
           {
-            "id": "c4",
+            "id": "col_c4",
             "label": "Contributor"
           },
           {
-            "id": "c5",
+            "id": "col_c5",
             "label": "Minutes to read",
             "align": "end"
           }
         ],
         "rows": [
           {
-            "id": "r0",
+            "id": "row_r0",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "What the bus shelter taught the town"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Streets"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "3,040"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "1,204"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Dara Quill"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "14"
                 }
@@ -75,34 +75,34 @@
             }
           },
           {
-            "id": "r1",
+            "id": "row_r1",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "Why the 14 is always late on Fridays"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Streets"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "1,120"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "2,310"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Tomas Reyes"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "6"
                 }
@@ -110,34 +110,34 @@
             }
           },
           {
-            "id": "r2",
+            "id": "row_r2",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "The handles in the shop on Cross Lane"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Objects"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "2,480"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "860"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Nell Okafor"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "11"
                 }
@@ -145,34 +145,34 @@
             }
           },
           {
-            "id": "r3",
+            "id": "row_r3",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "A map you are meant to get wrong"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Places"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "1,960"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "1,455"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Dara Quill"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "9"
                 }
@@ -188,63 +188,63 @@
       "table": {
         "columns": [
           {
-            "id": "c0",
+            "id": "col_c0",
             "label": "Essay"
           },
           {
-            "id": "c1",
+            "id": "col_c1",
             "label": "Topic"
           },
           {
-            "id": "c2",
+            "id": "col_c2",
             "label": "Words",
             "align": "end"
           },
           {
-            "id": "c3",
+            "id": "col_c3",
             "label": "Reads",
             "align": "end"
           },
           {
-            "id": "c4",
+            "id": "col_c4",
             "label": "Contributor"
           },
           {
-            "id": "c5",
+            "id": "col_c5",
             "label": "Minutes to read",
             "align": "end"
           }
         ],
         "rows": [
           {
-            "id": "r0",
+            "id": "row_r0",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "What the bus shelter taught the town"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Streets"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "3,040"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "1,204"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Dara Quill"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "14"
                 }
@@ -252,34 +252,34 @@
             }
           },
           {
-            "id": "r1",
+            "id": "row_r1",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "Why the 14 is always late on Fridays"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Streets"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "1,120"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "2,310"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Tomas Reyes"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "6"
                 }
@@ -287,34 +287,34 @@
             }
           },
           {
-            "id": "r2",
+            "id": "row_r2",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "The handles in the shop on Cross Lane"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Objects"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "2,480"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "860"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Nell Okafor"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "11"
                 }
@@ -322,34 +322,34 @@
             }
           },
           {
-            "id": "r3",
+            "id": "row_r3",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "A map you are meant to get wrong"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Places"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "1,960"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "1,455"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Dara Quill"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "9"
                 }
@@ -369,63 +369,63 @@
       "table": {
         "columns": [
           {
-            "id": "c0",
+            "id": "col_c0",
             "label": "Essay"
           },
           {
-            "id": "c1",
+            "id": "col_c1",
             "label": "Topic"
           },
           {
-            "id": "c2",
+            "id": "col_c2",
             "label": "Words",
             "align": "end"
           },
           {
-            "id": "c3",
+            "id": "col_c3",
             "label": "Reads",
             "align": "end"
           },
           {
-            "id": "c4",
+            "id": "col_c4",
             "label": "Contributor"
           },
           {
-            "id": "c5",
+            "id": "col_c5",
             "label": "Minutes to read",
             "align": "end"
           }
         ],
         "rows": [
           {
-            "id": "r0",
+            "id": "row_r0",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "What the bus shelter taught the town"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Streets"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "3,040"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "1,204"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Dara Quill"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "14"
                 }
@@ -433,34 +433,34 @@
             }
           },
           {
-            "id": "r1",
+            "id": "row_r1",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "Why the 14 is always late on Fridays"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Streets"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "1,120"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "2,310"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Tomas Reyes"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "6"
                 }
@@ -468,34 +468,34 @@
             }
           },
           {
-            "id": "r2",
+            "id": "row_r2",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "The handles in the shop on Cross Lane"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Objects"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "2,480"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "860"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Nell Okafor"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "11"
                 }
@@ -503,34 +503,34 @@
             }
           },
           {
-            "id": "r3",
+            "id": "row_r3",
             "cells": {
-              "c0": [
+              "col_c0": [
                 {
                   "text": "A map you are meant to get wrong"
                 }
               ],
-              "c1": [
+              "col_c1": [
                 {
                   "text": "Places"
                 }
               ],
-              "c2": [
+              "col_c2": [
                 {
                   "text": "1,960"
                 }
               ],
-              "c3": [
+              "col_c3": [
                 {
                   "text": "1,455"
                 }
               ],
-              "c4": [
+              "col_c4": [
                 {
                   "text": "Dara Quill"
                 }
               ],
-              "c5": [
+              "col_c5": [
                 {
                   "text": "9"
                 }
@@ -548,34 +548,34 @@
       "table": {
         "columns": [
           {
-            "id": "a",
+            "id": "col_a",
             "label": "العدد"
           },
           {
-            "id": "b",
+            "id": "col_b",
             "label": "الشهر"
           },
           {
-            "id": "c",
+            "id": "col_c",
             "label": "الصفحات",
             "align": "end"
           }
         ],
         "rows": [
           {
-            "id": "r1",
+            "id": "row_r1",
             "cells": {
-              "a": [
+              "col_a": [
                 {
                   "text": "الربيع"
                 }
               ],
-              "b": [
+              "col_b": [
                 {
                   "text": "مارس"
                 }
               ],
-              "c": [
+              "col_c": [
                 {
                   "text": "96"
                 }
@@ -583,19 +583,19 @@
             }
           },
           {
-            "id": "r2",
+            "id": "row_r2",
             "cells": {
-              "a": [
+              "col_a": [
                 {
                   "text": "الصيف"
                 }
               ],
-              "b": [
+              "col_b": [
                 {
                   "text": "يونيو"
                 }
               ],
-              "c": [
+              "col_c": [
                 {
                   "text": "104"
                 }
@@ -606,5 +606,2022 @@
       }
     }
   },
-  "standard": {}
+  "standard": {},
+  "grouped": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_name",
+            "label": "Issue"
+          },
+          {
+            "id": "col_1",
+            "label": "Format",
+            "align": "center"
+          },
+          {
+            "id": "col_2",
+            "label": "Pages",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Volume One"
+                }
+              ]
+            },
+            "groupColumnId": "col_name"
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Waiting",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/waiting"
+                  }
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "Print"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "96"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Doors",
+                  "em": true
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "Digital"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "104"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_4",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Volume Two"
+                }
+              ]
+            },
+            "groupColumnId": "col_name"
+          },
+          {
+            "id": "row_5",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Maps",
+                  "strong": true
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "Print"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "96"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_6",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "The night shift"
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "Digital"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "112"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "caption": "From the back catalogue",
+      "rowHeaders": true,
+      "source": "See the full archive",
+      "sourceLink": {
+        "type": "url",
+        "target": "https://example.com/archive"
+      }
+    },
+    "variants": {
+      "density": "default"
+    }
+  },
+  "grouped-inverse": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_name",
+            "label": "Issue"
+          },
+          {
+            "id": "col_1",
+            "label": "Format",
+            "align": "center"
+          },
+          {
+            "id": "col_2",
+            "label": "Pages",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Volume One"
+                }
+              ]
+            },
+            "groupColumnId": "col_name"
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Waiting",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/waiting"
+                  }
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "Print"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "96"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Doors",
+                  "em": true
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "Digital"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "104"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_4",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Volume Two"
+                }
+              ]
+            },
+            "groupColumnId": "col_name"
+          },
+          {
+            "id": "row_5",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Maps",
+                  "strong": true
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "Print"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "96"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_6",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "The night shift"
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "Digital"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "112"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "caption": "Editions and page counts",
+      "rowHeaders": true,
+      "source": "An index of the first two volumes."
+    },
+    "variants": {
+      "density": "open"
+    }
+  },
+  "max-columns": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_name",
+            "label": "Issue"
+          },
+          {
+            "id": "col_1",
+            "label": "Week 1",
+            "align": "end"
+          },
+          {
+            "id": "col_2",
+            "label": "Week 2",
+            "align": "end"
+          },
+          {
+            "id": "col_3",
+            "label": "Week 3",
+            "align": "end"
+          },
+          {
+            "id": "col_4",
+            "label": "Week 4",
+            "align": "end"
+          },
+          {
+            "id": "col_5",
+            "label": "Week 5",
+            "align": "end"
+          },
+          {
+            "id": "col_6",
+            "label": "Week 6",
+            "align": "end"
+          },
+          {
+            "id": "col_7",
+            "label": "Week 7",
+            "align": "end"
+          },
+          {
+            "id": "col_8",
+            "label": "Week 8",
+            "align": "end"
+          },
+          {
+            "id": "col_9",
+            "label": "Week 9",
+            "align": "end"
+          },
+          {
+            "id": "col_10",
+            "label": "Week 10",
+            "align": "end"
+          },
+          {
+            "id": "col_11",
+            "label": "Week 11",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Volume 1"
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "4"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "6"
+                }
+              ],
+              "col_3": [
+                {
+                  "text": "8"
+                }
+              ],
+              "col_4": [
+                {
+                  "text": "10"
+                }
+              ],
+              "col_5": [
+                {
+                  "text": "12"
+                }
+              ],
+              "col_6": [
+                {
+                  "text": "14"
+                }
+              ],
+              "col_7": [
+                {
+                  "text": "16"
+                }
+              ],
+              "col_8": [
+                {
+                  "text": "18"
+                }
+              ],
+              "col_9": [
+                {
+                  "text": "20"
+                }
+              ],
+              "col_10": [
+                {
+                  "text": "22"
+                }
+              ],
+              "col_11": [
+                {
+                  "text": "24"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Volume 2"
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "6"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "8"
+                }
+              ],
+              "col_3": [
+                {
+                  "text": "10"
+                }
+              ],
+              "col_4": [
+                {
+                  "text": "12"
+                }
+              ],
+              "col_5": [
+                {
+                  "text": "14"
+                }
+              ],
+              "col_6": [
+                {
+                  "text": "16"
+                }
+              ],
+              "col_7": [
+                {
+                  "text": "18"
+                }
+              ],
+              "col_8": [
+                {
+                  "text": "20"
+                }
+              ],
+              "col_9": [
+                {
+                  "text": "22"
+                }
+              ],
+              "col_10": [
+                {
+                  "text": "24"
+                }
+              ],
+              "col_11": [
+                {
+                  "text": "26"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Volume 3"
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "8"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "10"
+                }
+              ],
+              "col_3": [
+                {
+                  "text": "12"
+                }
+              ],
+              "col_4": [
+                {
+                  "text": "14"
+                }
+              ],
+              "col_5": [
+                {
+                  "text": "16"
+                }
+              ],
+              "col_6": [
+                {
+                  "text": "18"
+                }
+              ],
+              "col_7": [
+                {
+                  "text": "20"
+                }
+              ],
+              "col_8": [
+                {
+                  "text": "22"
+                }
+              ],
+              "col_9": [
+                {
+                  "text": "24"
+                }
+              ],
+              "col_10": [
+                {
+                  "text": "26"
+                }
+              ],
+              "col_11": [
+                {
+                  "text": "28"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "caption": "Weekly copies by issue",
+      "rowHeaders": true
+    },
+    "variants": {
+      "density": "default"
+    }
+  },
+  "wide-scroll": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_name",
+            "label": "Issue"
+          },
+          {
+            "id": "col_1",
+            "label": "Week 1",
+            "align": "end"
+          },
+          {
+            "id": "col_2",
+            "label": "Week 2",
+            "align": "end"
+          },
+          {
+            "id": "col_3",
+            "label": "Week 3",
+            "align": "end"
+          },
+          {
+            "id": "col_4",
+            "label": "Week 4",
+            "align": "end"
+          },
+          {
+            "id": "col_5",
+            "label": "Week 5",
+            "align": "end"
+          },
+          {
+            "id": "col_6",
+            "label": "Week 6",
+            "align": "end"
+          },
+          {
+            "id": "col_7",
+            "label": "Week 7",
+            "align": "end"
+          },
+          {
+            "id": "col_8",
+            "label": "Week 8",
+            "align": "end"
+          },
+          {
+            "id": "col_9",
+            "label": "Week 9",
+            "align": "end"
+          },
+          {
+            "id": "col_10",
+            "label": "Week 10",
+            "align": "end"
+          },
+          {
+            "id": "col_11",
+            "label": "Week 11",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Volume 1"
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "4"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "6"
+                }
+              ],
+              "col_3": [
+                {
+                  "text": "8"
+                }
+              ],
+              "col_4": [
+                {
+                  "text": "10"
+                }
+              ],
+              "col_5": [
+                {
+                  "text": "12"
+                }
+              ],
+              "col_6": [
+                {
+                  "text": "14"
+                }
+              ],
+              "col_7": [
+                {
+                  "text": "16"
+                }
+              ],
+              "col_8": [
+                {
+                  "text": "18"
+                }
+              ],
+              "col_9": [
+                {
+                  "text": "20"
+                }
+              ],
+              "col_10": [
+                {
+                  "text": "22"
+                }
+              ],
+              "col_11": [
+                {
+                  "text": "24"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Volume 2"
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "6"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "8"
+                }
+              ],
+              "col_3": [
+                {
+                  "text": "10"
+                }
+              ],
+              "col_4": [
+                {
+                  "text": "12"
+                }
+              ],
+              "col_5": [
+                {
+                  "text": "14"
+                }
+              ],
+              "col_6": [
+                {
+                  "text": "16"
+                }
+              ],
+              "col_7": [
+                {
+                  "text": "18"
+                }
+              ],
+              "col_8": [
+                {
+                  "text": "20"
+                }
+              ],
+              "col_9": [
+                {
+                  "text": "22"
+                }
+              ],
+              "col_10": [
+                {
+                  "text": "24"
+                }
+              ],
+              "col_11": [
+                {
+                  "text": "26"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Volume 3"
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "8"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "10"
+                }
+              ],
+              "col_3": [
+                {
+                  "text": "12"
+                }
+              ],
+              "col_4": [
+                {
+                  "text": "14"
+                }
+              ],
+              "col_5": [
+                {
+                  "text": "16"
+                }
+              ],
+              "col_6": [
+                {
+                  "text": "18"
+                }
+              ],
+              "col_7": [
+                {
+                  "text": "20"
+                }
+              ],
+              "col_8": [
+                {
+                  "text": "22"
+                }
+              ],
+              "col_9": [
+                {
+                  "text": "24"
+                }
+              ],
+              "col_10": [
+                {
+                  "text": "26"
+                }
+              ],
+              "col_11": [
+                {
+                  "text": "28"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "caption": "Weekly copies by issue",
+      "rowHeaders": false
+    },
+    "variants": {
+      "density": "compact"
+    }
+  },
+  "max-rows": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_name",
+            "label": "Issue"
+          },
+          {
+            "id": "col_2",
+            "label": "Pages",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 1"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "73"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 2"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "74"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 3"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "75"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_4",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 4"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "76"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_5",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 5"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "77"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_6",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 6"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "78"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_7",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 7"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "79"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_8",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 8"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "80"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_9",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 9"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "81"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_10",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 10"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "82"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_11",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 11"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "83"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_12",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 12"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "84"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_13",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 13"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "85"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_14",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 14"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "86"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_15",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 15"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "87"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_16",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 16"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "88"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_17",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 17"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "89"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_18",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 18"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "90"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_19",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 19"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "91"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_20",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 20"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "92"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_21",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 21"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "93"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_22",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 22"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "94"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_23",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 23"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "95"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_24",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 24"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "96"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_25",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 25"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "97"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_26",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 26"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "98"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_27",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 27"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "99"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_28",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 28"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "100"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_29",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 29"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "101"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_30",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 30"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "102"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_31",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 31"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "103"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_32",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 32"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "104"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_33",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 33"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "105"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_34",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 34"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "106"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_35",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 35"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "107"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_36",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 36"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "108"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_37",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 37"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "109"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_38",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 38"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "110"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_39",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 39"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "111"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_40",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 40"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "112"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_41",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 41"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "113"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_42",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 42"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "114"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_43",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 43"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "115"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_44",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 44"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "116"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_45",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 45"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "117"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_46",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 46"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "118"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_47",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 47"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "119"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_48",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 48"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "120"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_49",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 49"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "121"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_50",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 50"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "122"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_51",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 51"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "123"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_52",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 52"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "124"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_53",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 53"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "125"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_54",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 54"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "126"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_55",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 55"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "127"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_56",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 56"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "128"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_57",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 57"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "129"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_58",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 58"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "130"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_59",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 59"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "131"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_60",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "No. 60"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "132"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "caption": "Pages per issue",
+      "rowHeaders": true
+    },
+    "variants": {
+      "density": "compact"
+    }
+  },
+  "one-column": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_name",
+            "label": "Issue"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Waiting"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Doors"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Maps"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "caption": "Contents",
+      "rowHeaders": true
+    },
+    "variants": {
+      "density": "default"
+    }
+  },
+  "source-only": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_name",
+            "label": "Issue"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "Spring"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "caption": "",
+      "rowHeaders": true,
+      "source": "Field notes, volume three."
+    },
+    "variants": {
+      "density": "default"
+    }
+  },
+  "long-caption": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_issue",
+            "label": "Issue"
+          },
+          {
+            "id": "col_month",
+            "label": "Published"
+          },
+          {
+            "id": "col_pages",
+            "label": "Pages",
+            "align": "end"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_issue": [
+                {
+                  "text": "Spring · Waiting"
+                }
+              ],
+              "col_month": [
+                {
+                  "text": "March"
+                }
+              ],
+              "col_pages": [
+                {
+                  "text": "96"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_issue": [
+                {
+                  "text": "Summer · Doors"
+                }
+              ],
+              "col_month": [
+                {
+                  "text": "June"
+                }
+              ],
+              "col_pages": [
+                {
+                  "text": "104"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_issue": [
+                {
+                  "text": "Autumn · Maps"
+                }
+              ],
+              "col_month": [
+                {
+                  "text": "September"
+                }
+              ],
+              "col_pages": [
+                {
+                  "text": "96"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "caption": "A long caption on the proportion of visitors who stayed to read the notice, or made a note of it before they walked away.",
+      "rowHeaders": true,
+      "source": "AverylongunbrokenwordinacreditAverylongunbrokenwordinacreditAverylongunbrokenwordinacreditAverylongunbrokenwordinacreditAverylongunbrokenwordinacredit",
+      "sourceLink": {
+        "type": "url",
+        "target": "https://example.com/series"
+      }
+    },
+    "variants": {
+      "density": "default"
+    }
+  },
+  "rtl-headings": {
+    "lang": "ar",
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_name",
+            "label": "العدد"
+          },
+          {
+            "id": "col_1",
+            "label": "الصفحات",
+            "align": "end"
+          },
+          {
+            "id": "col_2",
+            "label": "الوقت"
+          }
+        ],
+        "rows": [
+          {
+            "id": "row_1",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "الصيف"
+                }
+              ]
+            },
+            "groupColumnId": "col_name"
+          },
+          {
+            "id": "row_2",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "الباب"
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "١٢"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "16:00–18:00"
+                }
+              ]
+            }
+          },
+          {
+            "id": "row_3",
+            "cells": {
+              "col_name": [
+                {
+                  "text": "المفتاح"
+                }
+              ],
+              "col_1": [
+                {
+                  "text": "٤٠"
+                }
+              ],
+              "col_2": [
+                {
+                  "text": "20:30–21:30"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "caption": "عدد الصفحات",
+      "rowHeaders": true,
+      "source": "اقرأ العدد",
+      "sourceLink": {
+        "type": "url",
+        "target": "https://example.com/issue"
+      }
+    },
+    "variants": {
+      "density": "open"
+    }
+  },
+  "empty": {
+    "props": {
+      "table": {
+        "columns": [
+          {
+            "id": "col_name",
+            "label": "Issue"
+          }
+        ],
+        "rows": []
+      },
+      "caption": "",
+      "rowHeaders": false
+    },
+    "variants": {
+      "density": "default"
+    }
+  }
 }

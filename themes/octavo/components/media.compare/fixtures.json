@@ -1,0 +1,833 @@
+{
+	"shelter": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"headingLevel": "h1",
+			"actionLabel": "Read the story",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/shelter"
+			},
+			"start": 48
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default",
+			"scale": "opening"
+		}
+	},
+	"start": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"start": 0
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		},
+		"overrides": {
+			"pair": {
+				"base": {
+					"var:ruleWidth": 5
+				}
+			}
+		}
+	},
+	"end": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"start": 100
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		},
+		"overrides": {
+			"pair": {
+				"base": {
+					"var:ruleWidth": 1
+				}
+			}
+		}
+	},
+	"small-start": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"start": 15
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "muted"
+		},
+		"overrides": {
+			"pair": {
+				"base": {
+					"var:ruleWidth": 4
+				}
+			}
+		}
+	},
+	"facing": {
+		"props": {
+			"first": {
+				"assetId": "@media:pencil",
+				"alt": "A notebook with a new pencil"
+			},
+			"second": {
+				"assetId": "@media:pencil-stub",
+				"alt": "The notebook a week later, the pencil worn to a stub"
+			},
+			"firstLabel": "Monday",
+			"secondLabel": "Friday",
+			"firstCaption": "A clean page and a pencil of six inches.",
+			"secondCaption": "By Friday they were both shorter.",
+			"eyebrow": "In the studio",
+			"heading": "A week on paper",
+			"lead": "Two visits to the same desk."
+		},
+		"variants": {
+			"layout": "spread",
+			"tone": "default",
+			"scale": "opening"
+		}
+	},
+	"lined-up": {
+		"props": {
+			"first": {
+				"assetId": "@media:pencil",
+				"alt": "A notebook with a new pencil"
+			},
+			"second": {
+				"assetId": "@media:pencil-stub",
+				"alt": "The notebook a week later, the pencil worn to a stub"
+			},
+			"firstLabel": "Monday",
+			"secondLabel": "Friday",
+			"firstCaption": "A clean page and a pencil of six inches.",
+			"secondCaption": "By Friday they were both shorter.",
+			"eyebrow": "In the studio",
+			"heading": "A week on paper",
+			"lead": "Two visits to the same desk.",
+			"showWholeImages": false
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "muted"
+		}
+	},
+	"narrow-art": {
+		"props": {
+			"first": {
+				"assetId": "@media:cover-night-window",
+				"alt": "A coat of navy ink and a single lit window"
+			},
+			"second": {
+				"assetId": "@media:cover-small-weather",
+				"alt": "An oval of red and green leaves"
+			},
+			"firstLabel": "The stories",
+			"secondLabel": "The essays",
+			"heading": "On the shelf",
+			"eyebrow": "Mara Linden",
+			"lead": "Two jackets printed in different inks.",
+			"imageShape": "portrait"
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"books": {
+		"props": {
+			"first": {
+				"assetId": "@media:cover-night-window",
+				"alt": "A coat of navy ink and a single lit window"
+			},
+			"second": {
+				"assetId": "@media:cover-small-weather",
+				"alt": "An oval of red and green leaves"
+			},
+			"firstLabel": "The stories",
+			"secondLabel": "The essays",
+			"heading": "On the shelf",
+			"eyebrow": "Mara Linden",
+			"lead": "Two jackets printed in different inks.",
+			"imageShape": "portrait"
+		},
+		"variants": {
+			"layout": "spread",
+			"tone": "inverse"
+		}
+	},
+	"odd-shapes": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:cover-small-weather",
+				"alt": "An oval of red and green leaves"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "square",
+			"showWholeImages": true
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		},
+		"overrides": {
+			"pair": {
+				"base": {
+					"var:ruleWidth": 1
+				}
+			}
+		}
+	},
+	"wide": {
+		"props": {
+			"first": {
+				"assetId": "@media:pencil",
+				"alt": "A notebook with a new pencil"
+			},
+			"second": {
+				"assetId": "@media:pencil-stub",
+				"alt": "The notebook a week later, the pencil worn to a stub"
+			},
+			"firstLabel": "Monday",
+			"secondLabel": "Friday",
+			"firstCaption": "A clean page and a pencil of six inches.",
+			"secondCaption": "By Friday they were both shorter.",
+			"eyebrow": "In the studio",
+			"heading": "A week on paper",
+			"lead": "Two visits to the same desk.",
+			"imageShape": "wide",
+			"start": 65
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "inverse"
+		}
+	},
+	"pictures-only": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "",
+			"secondLabel": "",
+			"firstCaption": "",
+			"secondCaption": "",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"no-captions": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "",
+			"secondCaption": "",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "inverse"
+		}
+	},
+	"one-caption": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"one-label": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"no-buttons": {
+		"props": {
+			"first": {
+				"assetId": "@media:pencil",
+				"alt": "A notebook with a new pencil"
+			},
+			"second": {
+				"assetId": "@media:pencil-stub",
+				"alt": "The notebook a week later, the pencil worn to a stub"
+			},
+			"firstLabel": "Monday",
+			"secondLabel": "Friday",
+			"firstCaption": "A clean page and a pencil of six inches.",
+			"secondCaption": "By Friday they were both shorter.",
+			"eyebrow": "In the studio",
+			"heading": "A week on paper",
+			"lead": "Two visits to the same desk.",
+			"showButtons": false
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"blank-buttons": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"bothLabel": ""
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"wordless": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "",
+			"secondLabel": "",
+			"firstCaption": "",
+			"secondCaption": "",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"sliderLabel": "",
+			"showButtons": false
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"first-only": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": null,
+				"alt": ""
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"second-only": {
+		"props": {
+			"first": {
+				"assetId": null,
+				"alt": ""
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "muted"
+		}
+	},
+	"missing-pictures": {
+		"props": {
+			"first": {
+				"assetId": null,
+				"alt": ""
+			},
+			"second": {
+				"assetId": null,
+				"alt": ""
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"empty": {
+		"props": {
+			"first": {
+				"assetId": null,
+				"alt": ""
+			},
+			"second": {
+				"assetId": null,
+				"alt": ""
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"action-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "The archive",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"unlinked": {
+		"props": {
+			"actionLabel": "No destination"
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "The first drawing before the council meeting",
+			"secondLabel": "The opening night after the first autumn storm",
+			"firstCaption": "At this point we knew how large the shelter would be and which house would be able to see its roof from an upstairs window. We still had no idea where the seat was going to go.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"eyebrow": "A field guide to looking twice in a neighbourhood we thought we knew",
+			"heading": "A bus shelter went up outside the station and gave an entire neighbourhood a place to wait in the rain",
+			"lead": "The first time we visited, there was a line on a plan. We went back a year later, at the same time in the evening, to find out who had found a place under that roof.",
+			"bothLabel": "Compare the two pictures",
+			"actionLabel": "Read the rest of the field notes from Mill Road",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/street"
+			}
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"long-word": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "Zugangsberechtigungsbescheinigungsformular",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "Ladobradoperpendiculardoabrigoquesóseconsegueverdooutroladodarua",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"ink-override": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "On paper",
+			"secondLabel": "At dusk",
+			"firstCaption": "A roof, a post for the timetable and a seat if the budget allows.",
+			"secondCaption": "The budget allowed. Nobody drew the neighbours, the homework or the dog.",
+			"firstGround": {
+				"token": "color.background"
+			},
+			"secondGround": {
+				"token": "color.brand"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"start": 77
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "على الورق",
+			"secondLabel": "في المساء",
+			"firstCaption": "المقعد في الرسم خط متقطع.",
+			"secondCaption": "في المساء جلس الجيران هنا.",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"heading": "المحطة عند المساء",
+			"eyebrow": "ملحوظات من الشارع",
+			"lead": "مقارنة بين خطة المحطة والحياة فيها عند المساء.",
+			"sliderLabel": "قارن بين الصورتين",
+			"bothLabel": "معًا",
+			"start": 32
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "inverse"
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "図面",
+			"secondLabel": "夕方",
+			"firstCaption": "点線は座席を示す。",
+			"secondCaption": "バスを待つ人たち。",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false,
+			"eyebrow": "通りの記録",
+			"heading": "バス停の絵と実際の風景",
+			"lead": "もう一度見てみよう。",
+			"bothLabel": "両方",
+			"sliderLabel": "比較"
+		},
+		"variants": {
+			"layout": "reveal",
+			"tone": "default"
+		}
+	},
+	"short-spread": {
+		"props": {
+			"first": {
+				"assetId": "@media:shelter-plan",
+				"alt": "An architect’s plan showing the seat as a dotted line"
+			},
+			"second": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours, a child and a dog at the finished shelter"
+			},
+			"firstLabel": "",
+			"secondLabel": "",
+			"firstCaption": "",
+			"secondCaption": "",
+			"firstGround": {
+				"token": "color.surface"
+			},
+			"secondGround": {
+				"token": "color.accent"
+			},
+			"imageShape": "panorama",
+			"showWholeImages": false
+		},
+		"variants": {
+			"layout": "spread",
+			"tone": "default"
+		}
+	}
+}

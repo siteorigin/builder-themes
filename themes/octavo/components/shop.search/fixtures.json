@@ -1,14 +1,18 @@
 {
 	"long-copy": {
 		"props": {
-			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+			"heading": "New paperbacks, signed first editions and the last few copies from our shelves",
+			"lead": "Our books travel from the little building at the end of Salt Lane. We pack orders on Tuesdays and Fridays. If you are in town, you can collect your order at the blue door during the week."
 		}
 	},
 	"own-labels": {
 		"props": {
-			"label": "A search box label",
-			"placeholder": "A placeholder"
+			"label": "Title or author",
+			"placeholder": "Try “Weather”",
+			"buttonLabel": "Find a book",
+			"moreLabel": "More from the shelves",
+			"clearLabel": "Start again",
+			"pageSize": 4
 		}
 	},
 	"cards-in-full": {
@@ -16,22 +20,126 @@
 			"showVendor": true,
 			"showBadge": true,
 			"quickAdd": true,
-			"quickAddLabel": "A quick add label",
+			"quickAddLabel": "Add to basket",
 			"pageSize": 4
 		}
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more"
+			"loadingMessage": "Opening the catalogue…",
+			"emptyMessage": "There are no books to show here yet.",
+			"errorMessage": "The catalogue could not be opened.",
+			"retryLabel": "Try again"
 		}
 	},
 	"no-heading": {
 		"props": {
 			"heading": "",
 			"lead": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "البحث في الفهرس",
+			"lead": "تصفّحوا جميع الأعداد واختاروا ما تريدون قراءته.",
+			"mobileColumns": "one",
+			"label": "العنوان",
+			"placeholder": "اكتب هنا عنوان الكتاب",
+			"buttonLabel": "بحث"
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"single-column": {
+		"props": {
+			"mobileColumns": "one"
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"label": "",
+			"placeholder": "",
+			"quickAddLabel": "",
+			"emptyMessage": "",
+			"loadingMessage": "",
+			"errorMessage": "",
+			"retryLabel": ""
+		}
+	},
+	"shape-portrait": {
+		"props": {
+			"imageShape": "portrait"
+		}
+	},
+	"shape-landscape": {
+		"props": {
+			"imageShape": "landscape"
+		}
+	},
+	"shape-book": {
+		"props": {
+			"imageShape": "book"
+		}
+	},
+	"shape-square": {
+		"props": {
+			"imageShape": "square"
+		}
+	},
+	"shape-text": {
+		"props": {
+			"imageShape": "text"
+		}
+	},
+	"no-badge": {
+		"props": {
+			"showBadge": false
+		}
+	},
+	"long-controls": {
+		"props": {
+			"buttonLabel": "Search all the books and issues currently on our shelves",
+			"label": "Enter the name of an author or any words from the title",
+			"clearLabel": "Take these words out of the search box",
+			"placeholder": "Try a title or the name of the author, illustrator or translator",
+			"moreLabel": "Show the next set of matching books",
+			"quickAdd": true,
+			"showVendor": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"quiet-count": {
+		"props": {
+			"showCount": false,
+			"pageSize": 1
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"suggestions-inverse": {
+		"props": {
+			"label": "Title or collection",
+			"showCount": false
+		},
+		"variants": {
+			"layout": "suggestions",
+			"tone": "inverse"
+		}
+	},
+	"maximum": {
+		"props": {
+			"pageSize": 48,
+			"imageShape": "text"
 		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "shop.product-gallery",
 	"contractVersion": 1,
 	"name": "Product gallery",
-	"description": "The pictures of the product in the Product details section around it. The main one follows the options chosen.",
+	"description": "Show the whole jacket or crop to a chosen shape. The main image follows the selected edition. Place thumbnails beside or below it in Product details.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -18,6 +18,33 @@
 			"type": "boolean",
 			"label": "Show thumbnails",
 			"default": true
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "book",
+			"options": [
+				{
+					"value": "book",
+					"label": "Whole book cover"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait crop (4:5)"
+				},
+				{
+					"value": "square",
+					"label": "Square crop"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape crop (3:2)"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			]
 		}
 	},
 	"parts": {

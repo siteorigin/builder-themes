@@ -2,7 +2,7 @@
   "componentId": "data.table",
   "contractVersion": 1,
   "name": "Data table",
-  "description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+  "description": "A ruled table with named columns, pinned row headings, optional groups and a source credit. Wide tables scroll inside the page and print in full.",
   "category": "content",
   "tags": [
     "table",
@@ -22,8 +22,9 @@
   "properties": {
     "eyebrow": {
       "type": "string",
-      "label": "Eyebrow",
-      "default": "Field counts"
+      "label": "Kicker",
+      "default": "Field counts",
+      "maxLength": 96
     },
     "heading": {
       "type": "string",
@@ -65,8 +66,8 @@
     },
     "lead": {
       "type": "string",
-      "label": "Supporting text",
-      "default": "Sample figures for a fictional field note: weekday afternoons over one winter, at one shelter. Not a study.",
+      "label": "Deck",
+      "default": "A fictional count from Mill Road. On winter afternoons, who stopped to read the notice at the bus shelter?",
       "multiline": true,
       "sampleDefault": true
     },
@@ -75,7 +76,8 @@
       "label": "Caption",
       "default": "Readers of the Mill Road panel, by time spent looking",
       "description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
-      "sampleDefault": true
+      "sampleDefault": true,
+      "maxLength": 240
     },
     "table": {
       "type": "table",
@@ -210,7 +212,25 @@
     "rowHeaders": {
       "type": "boolean",
       "label": "Use the first column as row headings",
-      "default": false
+      "default": false,
+      "description": "Pin the first column while scrolling. Its values identify each row to a screen reader."
+    },
+    "source": {
+      "type": "string",
+      "label": "Source or footnote",
+      "default": "",
+      "multiline": true,
+      "description": "A short credit or note beneath the table.",
+      "maxLength": 300
+    },
+    "sourceLink": {
+      "type": "link",
+      "label": "Source link",
+      "default": {
+        "type": "none",
+        "target": ""
+      },
+      "description": "Make the credit a link to the original figures."
     }
   },
   "parts": {
@@ -252,7 +272,7 @@
     },
     "lead": {
       "nodeId": "lead",
-      "label": "Lead",
+      "label": "Deck",
       "styleControls": [
         "textStyle",
         "color",
@@ -263,6 +283,10 @@
       "nodeId": "columnHead",
       "label": "Column heading",
       "styleControls": [
+        "textStyle",
+        "color",
+        "background",
+        "border",
         "paddingBlock",
         "paddingInline"
       ]
@@ -271,6 +295,10 @@
       "nodeId": "rowHead",
       "label": "Row heading",
       "styleControls": [
+        "textStyle",
+        "color",
+        "background",
+        "border",
         "paddingBlock",
         "paddingInline"
       ]
@@ -279,8 +307,51 @@
       "nodeId": "cell",
       "label": "Cell",
       "styleControls": [
+        "textStyle",
+        "color",
+        "background",
+        "border",
         "paddingBlock",
         "paddingInline"
+      ]
+    },
+    "table": {
+      "nodeId": "table",
+      "label": "Table",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "background",
+        "border"
+      ]
+    },
+    "groupHead": {
+      "nodeId": "groupHead",
+      "label": "Group heading",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "background",
+        "border",
+        "paddingBlock",
+        "paddingInline"
+      ]
+    },
+    "source": {
+      "nodeId": "source",
+      "label": "Source or footnote",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "maxWidth"
+      ]
+    },
+    "eyebrow": {
+      "nodeId": "eyebrow",
+      "label": "Kicker",
+      "styleControls": [
+        "textStyle",
+        "color"
       ]
     }
   },
@@ -300,6 +371,173 @@
           "label": "Dark"
         }
       }
+    },
+    "density": {
+      "label": "Density",
+      "prop": "variant_density",
+      "default": "default",
+      "options": {
+        "default": {
+          "label": "Standard"
+        },
+        "compact": {
+          "label": "Compact"
+        },
+        "open": {
+          "label": "Open"
+        }
+      }
+    },
+    "width": {
+      "label": "Table width",
+      "prop": "variant_width",
+      "default": "auto",
+      "options": {
+        "auto": {
+          "label": "By column count"
+        },
+        "reading": {
+          "label": "Reading column"
+        },
+        "wide": {
+          "label": "Full width"
+        }
+      }
     }
+  },
+  "copyFields": [
+    "eyebrow",
+    "heading",
+    "lead",
+    "caption",
+    "source"
+  ],
+  "paint": {
+    "tag": "section",
+    "classes": [
+      "data-table",
+      "so-section"
+    ],
+    "part": "root",
+    "rules": {
+      "base": {
+        "background": {
+          "token": "color.background"
+        },
+        "color": {
+          "token": "color.text"
+        }
+      },
+      "tone-muted": {
+        "background": {
+          "token": "color.surface-alt"
+        }
+      },
+      "tone-inverse": {
+        "background": {
+          "token": "color.inverse"
+        },
+        "color": {
+          "token": "color.on-inverse"
+        }
+      }
+    },
+    "children": [
+      {
+        "tag": "div",
+        "classes": [
+          "data-table__inner"
+        ],
+        "part": "container",
+        "children": [
+          {
+            "tag": "div",
+            "classes": [
+              "data-table__intro"
+            ],
+            "part": "intro",
+            "children": [
+              {
+                "tag": "p",
+                "classes": [
+                  "data-table__eyebrow"
+                ],
+                "part": "eyebrow",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.eyebrow",
+                    "color": {
+                      "token": "color.brand"
+                    }
+                  },
+                  "tone-inverse": {
+                    "color": {
+                      "token": "color.accent"
+                    }
+                  }
+                },
+                "text": {
+                  "prop": "eyebrow"
+                }
+              },
+              {
+                "tag": "h2",
+                "classes": [
+                  "data-table__heading"
+                ],
+                "part": "heading",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.h2"
+                  }
+                },
+                "text": {
+                  "prop": "heading",
+                  "tagProp": "headingLevel"
+                }
+              },
+              {
+                "tag": "p",
+                "classes": [
+                  "data-table__lead"
+                ],
+                "part": "lead",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.lead"
+                  }
+                },
+                "text": {
+                  "prop": "lead"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "div",
+            "classes": [
+              "data-table__body"
+            ],
+            "children": [
+              {
+                "tag": "p",
+                "classes": [
+                  "data-table__source"
+                ],
+                "part": "source",
+                "rules": {
+                  "base": {
+                    "textStyle": "text.small"
+                  }
+                },
+                "text": {
+                  "prop": "source"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }

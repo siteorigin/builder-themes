@@ -2,7 +2,7 @@
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
 	"name": "Ruled plans with a billing switch",
-	"description": "Ruled plan columns with a Monthly and Annual switch above them: choosing a period changes every plan's price in place. The recommended plan is marked by its label and a heavier rule.",
+	"description": "Compare membership levels in ruled columns or rows. Switch between monthly and annual prices, start with either or print both. Plans with one price stay visible. Each period can have its own link.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -20,10 +20,11 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Membership",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -67,8 +68,8 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
-			"default": "Paying once a year costs two months less. Change how you pay at any time, and the sample prices here are only examples.",
+			"label": "Deck",
+			"default": "Choose the monthly rate or pay for ten months and read for a year. Prices are examples.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -77,20 +78,23 @@
 			"type": "string",
 			"label": "Monthly button",
 			"default": "Monthly",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 80
 		},
 		"annualLabel": {
 			"type": "string",
 			"label": "Annual button",
 			"default": "Annual",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 80
 		},
 		"switchLabel": {
 			"type": "string",
 			"label": "Switch name",
 			"default": "Billing period",
 			"description": "What screen readers call the pair of buttons.",
-			"group": "Billing switch"
+			"group": "Billing switch",
+			"maxLength": 100
 		},
 		"plans": {
 			"type": "list",
@@ -101,7 +105,9 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Plan name",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"description": "Give each level a name. A plan without a name is omitted.",
+					"maxLength": 100
 				},
 				"description": {
 					"type": "string",
@@ -113,12 +119,14 @@
 					"type": "string",
 					"label": "Badge",
 					"default": "",
-					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+					"description": "Use a short label such as “Print included”. A labelled plan stands on cover ink unless you choose Rule only.",
+					"maxLength": 60
 				},
 				"monthlyPrice": {
 					"type": "string",
 					"label": "Monthly price",
-					"default": ""
+					"default": "",
+					"maxLength": 64
 				},
 				"monthlyNote": {
 					"type": "string",
@@ -128,7 +136,8 @@
 				"annualPrice": {
 					"type": "string",
 					"label": "Annual price",
-					"default": ""
+					"default": "",
+					"maxLength": 64
 				},
 				"annualNote": {
 					"type": "string",
@@ -157,11 +166,27 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 100
 				},
 				"actionLink": {
 					"type": "link",
 					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"annualActionLabel": {
+					"type": "string",
+					"label": "Annual action label",
+					"default": "",
+					"description": "Optional. When both the annual label and its link are set, this replaces the usual action for the annual price.",
+					"maxLength": 100
+				},
+				"annualActionLink": {
+					"type": "link",
+					"label": "Annual action link",
 					"default": {
 						"type": "none",
 						"target": ""
@@ -195,10 +220,15 @@
 							]
 						}
 					],
-					"actionLabel": "Start reading",
+					"actionLabel": "Ask for a reading list",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -235,7 +265,12 @@
 					"actionLabel": "Become a member",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -267,13 +302,42 @@
 					"actionLabel": "Become a patron",
 					"actionLink": {
 						"type": "email",
-						"target": "hello@example.com"
+						"target": "membership@fieldnotes.example"
+					},
+					"annualActionLabel": "",
+					"annualActionLink": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Emphasise the plan with a badge"
+				},
+				{
+					"value": "primary",
+					"label": "Filled buttons"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline buttons"
+				},
+				{
+					"value": "text",
+					"label": "Text links"
+				}
+			],
+			"group": "Layout"
 		}
 	},
 	"copyFields": [
@@ -283,7 +347,13 @@
 		"plans.name",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"plans.badge",
+		"plans.monthlyPrice",
+		"plans.monthlyNote",
+		"plans.annualPrice",
+		"plans.annualNote",
+		"plans.annualActionLabel"
 	],
 	"outline": {
 		"root": {
@@ -381,7 +451,10 @@
 														"$item": "monthlyNote"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "monthlyPrice"
+											}
 										},
 										{
 											"kind": "element",
@@ -404,7 +477,10 @@
 														"$item": "annualNote"
 													}
 												}
-											]
+											],
+											"when": {
+												"$item": "annualPrice"
+											}
 										},
 										{
 											"kind": "rich",
@@ -414,20 +490,57 @@
 											}
 										},
 										{
-											"kind": "link",
-											"id": "md-action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "secondary",
+											"kind": "element",
+											"id": "md-destination",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-action",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$item": "actionLabel"
+													}
+												}
+											],
 											"when": {
-												"$item": "actionLabel"
+												"$item": "actionLink"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-annual-destination",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-annual-action",
+													"label": {
+														"$item": "annualActionLabel"
+													},
+													"link": {
+														"$item": "annualActionLink"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$item": "annualActionLabel"
+													}
+												}
+											],
+											"when": {
+												"$item": "annualActionLink"
 											}
 										}
-									]
+									],
+									"when": {
+										"$item": "name"
+									}
 								}
 							]
 						}
@@ -473,7 +586,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -507,17 +620,43 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns"
-			]
+			],
+			"variables": {
+				"priceScale": {
+					"css": "--billing-scale",
+					"kind": "number",
+					"label": "Price size (%)",
+					"description": "The size of the amount. Long prices step down to the size of a heading.",
+					"min": 65,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"plan": {
 			"nodeId": "plan",
-			"label": "Plan card",
+			"label": "Membership level",
 			"styleControls": [
 				"background",
 				"border",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",
@@ -531,6 +670,8 @@
 			"nodeId": "description",
 			"label": "Description",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			],
 			"list": "plans"
@@ -544,6 +685,59 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Plan name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badge",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Billing period",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"features": {
+			"nodeId": "features",
+			"label": "Benefits",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "plans"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -562,7 +756,358 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "columns",
+			"options": {
+				"columns": {
+					"label": "Compare columns"
+				},
+				"rows": {
+					"label": "One level per row"
+				}
+			}
+		},
+		"ink": {
+			"label": "Plan with a badge",
+			"prop": "variant_ink",
+			"default": "first",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
+				},
+				"rule": {
+					"label": "Rule only"
+				}
+			}
+		},
+		"billing": {
+			"label": "Prices on opening",
+			"prop": "variant_billing",
+			"default": "monthly",
+			"options": {
+				"monthly": {
+					"label": "Monthly first"
+				},
+				"annual": {
+					"label": "Annual first"
+				},
+				"both": {
+					"label": "Print both"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"plans.actionLabel": {
+			"has": [
+				"plans.name",
+				"plans.actionLink"
+			]
+		},
+		"plans.monthlyNote": {
+			"has": [
+				"plans.monthlyPrice"
+			]
+		},
+		"plans.annualNote": {
+			"has": [
+				"plans.annualPrice"
+			]
+		},
+		"plans.annualActionLabel": {
+			"has": [
+				"plans.name",
+				"plans.annualPrice",
+				"plans.annualActionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"billing",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"billing__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"billing__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"billing__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"billing__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"billing__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"billing__plans"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"billing__plan"
+								],
+								"part": "plan",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"billing__name"
+										],
+										"part": "name",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "name",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"billing__badge"
+										],
+										"part": "badge",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "badge"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"billing__description"
+										],
+										"part": "description",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "description"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"billing__price"
+										],
+										"part": "price",
+										"rules": {
+											"base": {
+												"textStyle": "text.stat"
+											}
+										},
+										"text": {
+											"field": "monthlyPrice"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"billing__period"
+										],
+										"part": "period",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "monthlyNote"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"billing__price"
+										],
+										"part": "price",
+										"rules": {
+											"base": {
+												"textStyle": "text.stat"
+											}
+										},
+										"text": {
+											"field": "annualPrice"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"billing__period"
+										],
+										"part": "period",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "annualNote"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"billing__benefits"
+										],
+										"part": "features",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"field": "features",
+											"rich": true
+										}
+									}
+								],
+								"each": "plans"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

@@ -82,7 +82,7 @@
 		--so-surface-ink-text: var(--section-field);
 		--so-surface-ink-hover: color-mix(in srgb, var(--section-on-field) 86%, var(--section-field));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
 
 	/* How quiet small text may go on the brand colour and the first cover ink: on Octavo's red, 74% falls under 4.5:1. */

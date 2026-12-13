@@ -312,12 +312,6 @@
 			]
 		}
 	},
-	"empty": {
-		"props": {
-			"lead": "",
-			"items": []
-		}
-	},
 	"no-intro": {
 		"props": {
 			"eyebrow": "",
@@ -365,6 +359,526 @@
 					}
 				}
 			]
+		}
+	},
+	"intro-only": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"gaps": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "In print",
+					"title": "",
+					"text": "Each issue is about ninety-six pages, stitched and printed on uncoated paper. Print subscribers get it a week before it goes online.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read the print edition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/print"
+					}
+				},
+				{
+					"id": "empty",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Orphan",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "By email",
+					"title": "The Friday letter",
+					"text": "One short note and one link, sent on Fridays. It is the quickest way to find out whether the magazine is for you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"art-alone": {
+		"props": {
+			"items": [
+				{
+					"id": "empty",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Orphan",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"unlinked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "In print",
+					"title": "Four issues a year, sent by post",
+					"text": "Each issue is about ninety-six pages, stitched and printed on uncoated paper. Print subscribers get it a week before it goes online.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read the print edition",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Online",
+					"title": "Every piece, free to read",
+					"text": "Every article stays on the site after its issue has gone out. There is no account to make and no counter running down.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "By email",
+					"title": "The Friday letter",
+					"text": "One short note and one link, sent on Fridays. It is the quickest way to find out whether the magazine is for you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "In print",
+					"title": "Four issues a year, sent by post",
+					"text": "Each issue is about ninety-six pages, stitched and printed on uncoated paper. Print subscribers get it a week before it goes online.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read the print edition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/print"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Online",
+					"title": "Every piece, free to read",
+					"text": "Every article stays on the site after its issue has gone out. There is no account to make and no counter running down.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "By email",
+					"title": "The Friday letter",
+					"text": "One short note and one link, sent on Fridays. It is the quickest way to find out whether the magazine is for you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-label": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "In print",
+					"title": "Four issues a year, sent by post",
+					"text": "Each issue is about ninety-six pages, stitched and printed on uncoated paper. Print subscribers get it a week before it goes online.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Thelatestreportonchangesinthewaywethinkaboutthehistoryofoursmallmagazine",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/print"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Online",
+					"title": "Every piece, free to read",
+					"text": "Every article stays on the site after its issue has gone out. There is no account to make and no counter running down.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "By email",
+					"title": "The Friday letter",
+					"text": "One short note and one link, sent on Fridays. It is the quickest way to find out whether the magazine is for you.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"auto": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "In print",
+					"title": "Four issues a year",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Online",
+					"title": "Every piece, free to read",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "By email",
+					"title": "The Friday letter",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "wide"
+		}
+	},
+	"mixed-automatic": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "In print",
+					"title": "Four issues a year",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "bare",
+					"eyebrow": "In print",
+					"title": "Four issues a year, sent by post",
+					"text": "Each issue is about ninety-six pages, stitched and printed on uncoated paper. Print subscribers get it a week before it goes online.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read the print edition",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/print"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Online",
+					"title": "Every piece, free to read",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "By email",
+					"title": "The Friday letter",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "original",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"no-numbers": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "In print",
+					"title": "Four issues a year",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Online",
+					"title": "Every piece, free to read",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "By email",
+					"title": "The Friday letter",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				}
+			],
+			"showNumbers": false
+		},
+		"variants": {
+			"shape": "square"
+		}
+	},
+	"portrait": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "In print",
+					"title": "Four issues a year",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:bus-shelter",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Online",
+					"title": "Every piece, free to read",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:door-handles",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "By email",
+					"title": "The Friday letter",
+					"text": "A sentence or two about this row, long enough to wrap onto a second line in a narrow column.",
+					"image": {
+						"assetId": "@media:market-morning",
+						"alt": ""
+					},
+					"side": "auto",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/more"
+					}
+				}
+			],
+			"showWholeImage": true
+		},
+		"variants": {
+			"shape": "portrait",
+			"tone": "muted"
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
 		}
 	}
 }

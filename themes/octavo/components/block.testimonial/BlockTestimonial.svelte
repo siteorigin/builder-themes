@@ -10,16 +10,17 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		quote = 'The freedom is small and the frame around it is firm.',
-		name = 'Field Notes Quarterly',
+		quote = 'A shelter is the only building on most roads that anyone may use, for as long as they like, without being asked why.',
+		name = 'Nell Okafor',
 		role = 'From “What the bus shelter taught the town”',
 		portrait = { src: null, alt: '' },
-		initials = 'FN',
+		initials = 'NO',
 		sourceLabel = '',
 		sourceLink = null,
 		disclosure = '',
 		variant_size = 'default',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,33 +30,38 @@
 		class: className = ''
 	} = $props();
 	const face = $derived(has(portrait) || has(initials));
+	const source = $derived(has(sourceLabel) && (has(sourceLink) || so_editing));
 </script>
 
-<figure
-	class={['testimonial', `testimonial--size-${variant_size}`, `testimonial--tone-${variant_tone}`, !face && 'testimonial--no-face', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	{#if has(quote)}
-		<blockquote class="testimonial__body">
-			<p data-so-text={so_text?.('quote')} class={['testimonial__quote', so_o?.quote]}>{quote}</p>
-		</blockquote>
-	{/if}
-	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
-		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
-			{#if has(portrait)}
-				<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
-			{:else if has(initials)}
-				<span data-so-text={so_text?.('initials')} class={['testimonial__initials', so_o?.initials]}>{initials}</span>
-			{/if}
-			{#if has(name)}<p data-so-text={so_text?.('name')} class="testimonial__name">{name}</p>{/if}
-			{#if has(role)}<p data-so-text={so_text?.('role')} class="testimonial__role">{role}</p>{/if}
-			{#if has(sourceLabel)}
-				<SoLink data-so-text={so_text?.('sourceLabel')} link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
-			{/if}
-			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class="testimonial__disclosure">{disclosure}</p>{/if}
-		</figcaption>
-	{/if}
-</figure>
+{#if has(quote) || so_editing}
+	<figure
+		class={['testimonial', `testimonial--size-${variant_size}`, `testimonial--tone-${variant_tone}`, !face && 'testimonial--no-face', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		{#if has(quote)}
+			<blockquote class="testimonial__body">
+				<p data-so-text={so_text?.('quote')} class={['testimonial__quote', so_o?.quote]}>{quote}</p>
+			</blockquote>
+		{/if}
+		{#if face || has(name) || has(role) || source || has(disclosure)}
+			<figcaption class={['testimonial__attribution', so_o?.attribution]}>
+				{#if has(portrait)}
+					<SoImage image={portrait} eager={so_eager} sizes="3rem" class={['testimonial__portrait', so_o?.portrait]} />
+				{:else if has(initials)}
+					<span data-so-text={so_text?.('initials')} aria-hidden="true" class={['testimonial__initials', so_o?.initials]}>{initials}</span>
+				{/if}
+				{#if has(name)}<p data-so-text={so_text?.('name')} class={['testimonial__name', so_o?.name]}>{name}</p>{/if}
+				{#if has(role)}<p data-so-text={so_text?.('role')} class={['testimonial__role', so_o?.role]}>{role}</p>{/if}
+				{#if source}
+					<SoLink data-so-text={so_text?.('sourceLabel')} link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
+				{/if}
+				{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class={['testimonial__disclosure', so_o?.disclosure]}>{disclosure}</p>{/if}
+			</figcaption>
+		{/if}
+	</figure>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/*
@@ -76,6 +82,7 @@
 	}
 
 	.testimonial {
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -161,6 +168,7 @@
 		align-items: center;
 		justify-self: start;
 		grid-column: var(--testimonial-col, 2);
+		max-inline-size: 100%;
 		min-block-size: 2.75rem;
 	}
 </style>

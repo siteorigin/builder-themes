@@ -2,7 +2,7 @@
 	"componentId": "shell.header",
 	"contractVersion": 1,
 	"name": "Header",
-	"description": "The publication’s masthead on every page: a wordmark or logo with an optional strapline, the primary routes beside the strapline on the page’s grid (a link can hold a submenu), one optional action (Subscribe, Listen) that stays visible on a phone, an optional link to the site’s search page (also opened with Cmd+K or Ctrl+K), an optional notice bar, and a Menu button that opens an opaque panel on a phone.",
+	"description": "A publication masthead with a wordmark or logo, strapline, page links and submenus. Add a notice, search and one action that stays in view on a phone.",
 	"category": "shell",
 	"tags": [
 		"header",
@@ -134,22 +134,23 @@
 		},
 		"ctaLabel": {
 			"type": "string",
-			"label": "Subscribe label",
+			"label": "Action label",
 			"default": "",
-			"group": "Subscribe action"
+			"group": "Masthead action",
+			"description": "For example, Subscribe or Listen. Both a label and a link are needed."
 		},
 		"ctaLink": {
 			"type": "link",
-			"label": "Subscribe link",
+			"label": "Action link",
 			"default": {
 				"type": "none",
 				"target": ""
 			},
-			"group": "Subscribe action"
+			"group": "Masthead action"
 		},
 		"ctaStyle": {
 			"type": "enum",
-			"label": "Subscribe style",
+			"label": "Action style",
 			"default": "primary",
 			"options": [
 				{
@@ -161,13 +162,37 @@
 					"label": "Outlined button"
 				}
 			],
-			"group": "Subscribe action"
+			"group": "Masthead action"
 		},
 		"showSearch": {
 			"type": "boolean",
 			"label": "Show search",
 			"default": false,
 			"description": "A link in the masthead to the site's search page, also opened with Cmd+K or Ctrl+K. It shows once a page of the site has a Site search section."
+		},
+		"searchStyle": {
+			"type": "enum",
+			"label": "Search link",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Label on wide screens, icon on phones"
+				},
+				{
+					"value": "icon",
+					"label": "Icon at all sizes"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showSearch",
+						"equals": true
+					}
+				}
+			]
 		},
 		"notice": {
 			"type": "string",
@@ -198,7 +223,7 @@
 			"label": "End date",
 			"default": "",
 			"format": "date",
-			"description": "The notice's last day, as a reminder: once it has passed, Project health and the export say so, so you can update or clear the notice. The website keeps showing it until you do. Leave it empty for a notice that stays.",
+			"description": "Project health and export flag the notice after this date. Clear the text to take it off the site. Leave the date empty for an ongoing notice.",
 			"group": "Notice"
 		},
 		"surface": {
@@ -216,11 +241,11 @@
 				},
 				{
 					"value": "subtle",
-					"label": "Alternate background"
+					"label": "Soft background"
 				},
 				{
 					"value": "inverse",
-					"label": "Dark"
+					"label": "Dark background"
 				},
 				{
 					"value": "cover",
@@ -306,7 +331,7 @@
 		},
 		"navigationList": {
 			"nodeId": "navigationList",
-			"label": "Menu links",
+			"label": "Menu spacing",
 			"styleControls": [
 				"columnGap"
 			]
@@ -322,7 +347,7 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Subscribe action",
+			"label": "Masthead action",
 			"styleControls": [
 				"textStyle",
 				"fontFamily",
@@ -395,7 +420,12 @@
 						}
 					}
 				],
-				"showSearch": false
+				"showSearch": false,
+				"ctaLabel": "Subscribe",
+				"ctaLink": {
+					"type": "url",
+					"target": "https://example.com/subscribe"
+				}
 			}
 		},
 		{

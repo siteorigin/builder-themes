@@ -1,9 +1,8 @@
 /**
- * Octavo's style variations: other values for some of its tokens, chosen in Site styles. Each is the
- * look of one kind of publication, and the kit for it ships in it: the theme's own ivory and vermilion is the magazine's,
- * Paper the author's, Modern the newsletter's and Evening the podcast's. They differ in ground, headline face and cut,
- * rules and spacing, and share the serif reading text, the square corners and the cover inks. Every
- * pair in contrast.ts reads in each of them (npm run foundations -- --theme octavo says so).
+ * Octavo's style variations, chosen in Site styles. Ivory and vermilion open the magazine, Paper
+ * the author's site, Modern the newsletter, Evening the podcast and Almanac the press. Midnight
+ * offers a second dark choice with serif titles. They share the reading face, square corners and
+ * three cover inks. Every pair in contrast.ts needs to read in each of them.
  *
  * Applying a variation sets its tokens over the site's current values, so one chosen after another would keep what
  * the first set and the second leaves out. Each variation is therefore completed with Octavo's own value for every
@@ -125,6 +124,74 @@ const VARIATIONS: StyleVariation[] = [
       'text.h1': headline('clamp(2.375rem, 1.75rem + 2.6vw, 4rem)', '1.02', 650, '-0.028em'),
       'text.h2': headline('clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem)', '1.08', 650, '-0.022em'),
       'text.h3': headline('clamp(1.3rem, 1.24rem + 0.28vw, 1.5rem)', '1.18', 600, '-0.01em')
+    }
+  }),
+  styleVariation({
+    id: 'almanac',
+    name: 'Almanac',
+    description: 'Pale green pages, petrol ink and a double rule across the masthead. Heavy Libre Franklin titles and small red accents give the books on a publisher’s list room to stand out.',
+    tags: ['light', 'petrol', 'green', 'books', 'publisher', 'catalogue'],
+    tokens: {
+      'font.display': LIBRE_FRANKLIN.stack,
+      'color.background': '#f2f2e3',
+      'color.surface': '#fffef5',
+      'color.surface-alt': '#e4ebda',
+      'color.text': '#0b2928',
+      'color.muted': '#485d53',
+      'color.brand': '#9b321f',
+      'color.brand-strong': '#732313',
+      'color.on-brand': '#fffaf0',
+      'color.accent': '#efb957',
+      'color.inverse': '#0c3832',
+      'color.on-inverse': '#fffef5',
+      'color.border': '#bccab8',
+      'color.cover': '#9b321f',
+      'color.on-cover': '#fffaf0',
+      'color.cover-2': '#12454b',
+      'color.on-cover-2': '#fffef5',
+      'color.cover-3': '#efb957',
+      'color.on-cover-3': '#0b2928',
+      'border.masthead': '4px double var(--so-color-text)',
+      'grid.gutter': '1.75rem',
+      'text.display': headline('clamp(2.125rem, 1.5rem + 2.6vw, 3.875rem)', '1.04', 800, '-0.04em'),
+      'text.h1': headline('clamp(2rem, 1.45rem + 2.4vw, 3.625rem)', '1.06', 800, '-0.035em'),
+      'text.h2': headline('clamp(1.5rem, 1.3rem + 0.98vw, 2.25rem)', '1.12', 750, '-0.03em'),
+      'text.h3': headline('clamp(1.2rem, 1.12rem + 0.32vw, 1.375rem)', '1.2', 700, '-0.02em')
+    }
+  }),
+  styleVariation({
+    id: 'midnight',
+    name: 'Midnight',
+    description: 'Gold links on ink blue, with warm white serif headlines, a fine gold masthead rule and generous leading. A dark edition for reading essays, stories and interviews after hours.',
+    tags: ['dark', 'navy', 'gold', 'serif', 'fiction', 'essays'],
+    tokens: {
+      'color.background': '#101c2c',
+      'color.surface': '#1b2e43',
+      'color.surface-alt': '#17283c',
+      'color.text': '#fff8e8',
+      'color.muted': '#bccbd6',
+      'color.brand': '#f7c263',
+      'color.brand-strong': '#ffdc99',
+      'color.on-brand': '#101c2c',
+      'color.accent': '#b6d6e9',
+      'color.inverse': '#07111d',
+      'color.on-inverse': '#fff8e8',
+      'color.border': '#46586c',
+      'color.focus': '#b6d6e9',
+      'color.error': '#ff9c8f',
+      'color.error-on-inverse': '#ff9c8f',
+      'color.cover': '#b6d6e9',
+      'color.on-cover': '#101c2c',
+      'color.cover-2': '#243f63',
+      'color.on-cover-2': '#fff8e8',
+      'color.cover-3': '#f7c263',
+      'color.on-cover-3': '#101c2c',
+      'border.masthead': '2px solid var(--so-color-brand)',
+      'grid.gutter': '2rem',
+      'text.display': bookish('clamp(2.5rem, 1.85rem + 3vw, 4.5rem)', '1.02', 650, '-0.03em'),
+      'text.h1': bookish('clamp(2.25rem, 1.65rem + 2.6vw, 4rem)', '1.06', 650, '-0.028em'),
+      'text.h2': bookish('clamp(1.75rem, 1.46rem + 1.2vw, 2.625rem)', '1.12', 600, '-0.02em'),
+      'text.h3': bookish('clamp(1.35rem, 1.25rem + 0.4vw, 1.625rem)', '1.2', 600, '-0.012em')
     }
   })
 ];

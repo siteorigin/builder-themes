@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site’s colophon on every page: hung from a strong rule, with the publication’s name and tagline, up to four titled columns of page links and one of contact details, social links, and one small-print row with the copyright and policy links. Its Newsletter sign-up slot takes one Signup form above the small print.",
+	"description": "The publication’s colophon. Show a nameplate, strapline, social profiles, contact details and up to four link columns. A newsletter form can sit above the copyright and policy links.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -27,7 +27,7 @@
 			"type": "boolean",
 			"label": "Show logo",
 			"default": false,
-			"description": "Shows the shared header’s logo beside the site name, or the logo chosen for the footer below."
+			"description": "Show the shared masthead logo or choose another for the footer."
 		},
 		"logo": {
 			"type": "image",
@@ -36,17 +36,35 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer."
+			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
 		},
 		"showSiteName": {
 			"type": "boolean",
 			"label": "Show site name",
 			"default": true,
-			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name."
+			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
 		},
 		"tagline": {
 			"type": "string",
-			"label": "Tagline",
+			"label": "Strapline",
 			"default": "A small quarterly about everyday design and the places we share.",
 			"multiline": true,
 			"sampleDefault": true
@@ -54,22 +72,50 @@
 		"linksHeading": {
 			"type": "string",
 			"label": "Column 1 heading",
-			"default": "Topics"
+			"default": "Topics",
+			"description": "Also names the navigation for screen readers in One row."
 		},
 		"links2Heading": {
 			"type": "string",
 			"label": "Column 2 heading",
-			"default": "The publication"
+			"default": "The publication",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"links3Heading": {
 			"type": "string",
 			"label": "Column 3 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"links4Heading": {
 			"type": "string",
 			"label": "Column 4 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"links": {
 			"type": "list",
@@ -209,13 +255,22 @@
 			],
 			"max": 32,
 			"titleField": "label",
-			"description": "Up to four columns of page links, each link in the column its Column names, in list order.",
+			"description": "Group links under up to four headings. One row keeps list order and leaves out column headings and contact details.",
 			"sampleDefault": true
 		},
 		"contactHeading": {
 			"type": "string",
 			"label": "Contact heading",
-			"default": "Contact"
+			"default": "Contact",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"contact": {
 			"type": "list",
@@ -256,7 +311,16 @@
 			],
 			"max": 8,
 			"titleField": "label",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "minimal"
+					}
+				}
+			]
 		},
 		"copyright": {
 			"type": "string",
@@ -337,7 +401,7 @@
 			"default": [],
 			"max": 12,
 			"titleField": "label",
-			"description": "Your profiles, as one-colour marks under the tagline."
+			"description": "Each icon needs a profile link and a name for screen readers."
 		}
 	},
 	"copyFields": [
@@ -410,6 +474,17 @@
 		"linkGroups": {
 			"nodeId": "linkGroups",
 			"label": "Links"
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Column headings",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"color"
+			]
 		},
 		"logo": {
 			"nodeId": "logo",
@@ -761,5 +836,246 @@
 			"of": 12,
 			"sizing": "tracks"
 		}
-	]
+	],
+	"paint": {
+		"tag": "footer",
+		"classes": [
+			"footer"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-light": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"footer__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"footer__columns"
+						],
+						"part": "columns",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"footer__identity"
+								],
+								"part": "identity",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"footer__name"
+										],
+										"part": "brand",
+										"text": {
+											"prop": "siteName"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"footer__tagline"
+										],
+										"part": "tagline",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"text": {
+											"prop": "tagline"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"footer__links"
+								],
+								"part": "linkGroups",
+								"children": [
+									{
+										"tag": "nav",
+										"classes": [
+											"footer__column"
+										],
+										"children": [
+											{
+												"tag": "h2",
+												"classes": [
+													"footer__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.text"
+														}
+													},
+													"layout-minimal": {
+														"hidden": true
+													}
+												},
+												"text": {
+													"prop": "linksHeading"
+												}
+											},
+											{
+												"tag": "h2",
+												"classes": [
+													"footer__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.text"
+														}
+													},
+													"layout-minimal": {
+														"hidden": true
+													}
+												},
+												"text": {
+													"prop": "links2Heading"
+												}
+											},
+											{
+												"tag": "h2",
+												"classes": [
+													"footer__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.text"
+														}
+													},
+													"layout-minimal": {
+														"hidden": true
+													}
+												},
+												"text": {
+													"prop": "links3Heading"
+												}
+											},
+											{
+												"tag": "h2",
+												"classes": [
+													"footer__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.text"
+														}
+													},
+													"layout-minimal": {
+														"hidden": true
+													}
+												},
+												"text": {
+													"prop": "links4Heading"
+												}
+											}
+										]
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"footer__column",
+											"footer__column--contact"
+										],
+										"children": [
+											{
+												"tag": "h2",
+												"classes": [
+													"footer__heading"
+												],
+												"part": "heading",
+												"rules": {
+													"base": {
+														"textStyle": "text.eyebrow",
+														"color": {
+															"token": "color.text"
+														}
+													},
+													"layout-minimal": {
+														"hidden": true
+													}
+												},
+												"text": {
+													"prop": "contactHeading"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"footer__newsletter"
+								],
+								"slot": "newsletter"
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"footer__small"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"footer__copyright"
+										],
+										"part": "copyright",
+										"rules": {
+											"base": {
+												"color": {
+													"token": "color.muted"
+												}
+											}
+										},
+										"text": {
+											"prop": "copyright"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

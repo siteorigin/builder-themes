@@ -1,0 +1,583 @@
+{
+	"componentId": "block.byline",
+	"contractVersion": 1,
+	"name": "Byline",
+	"description": "A short credit beneath a headline, beside an article or at the foot of an extract. Name a writer, an illustrator or an entire production team, link their profiles and add the date and issue.",
+	"category": "content",
+	"tags": [
+		"writer",
+		"author",
+		"illustrator",
+		"date",
+		"credit",
+		"byline",
+		"colophon",
+		"magazine",
+		"publication",
+		"editor",
+		"staff",
+		"podcast",
+		"host",
+		"block"
+	],
+	"icon": "users",
+	"insertAs": "element",
+	"properties": {
+		"people": {
+			"type": "list",
+			"label": "Credits",
+			"itemLabel": "Contributor",
+			"titleField": "name",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "",
+					"maxLength": 120
+				},
+				"role": {
+					"type": "string",
+					"label": "Credit",
+					"default": "",
+					"description": "The work this person did, such as Words, Translation or Sound.",
+					"maxLength": 80
+				},
+				"portrait": {
+					"type": "image",
+					"label": "Portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"link": {
+					"type": "link",
+					"label": "Profile",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "writer",
+					"name": "Nell Okafor",
+					"role": "Words",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"sampleDefault": true,
+			"description": "A credit appears once you add a name."
+		},
+		"published": {
+			"type": "string",
+			"label": "Publication date",
+			"default": "",
+			"format": "date",
+			"description": "Shown in the page’s language."
+		},
+		"edition": {
+			"type": "string",
+			"label": "Issue or series",
+			"default": "",
+			"description": "A short reference, such as “No. 8 · Streets”.",
+			"maxLength": 120
+		},
+		"note": {
+			"type": "string",
+			"label": "Credit note",
+			"default": "",
+			"multiline": true,
+			"description": "Optional information about the piece, its contributors or a correction.",
+			"maxLength": 300
+		},
+		"showPortraits": {
+			"type": "boolean",
+			"label": "Show portraits",
+			"default": true,
+			"group": "Layout"
+		},
+		"showRule": {
+			"type": "boolean",
+			"label": "Top rule",
+			"default": true,
+			"group": "Layout"
+		}
+	},
+	"copyFields": [
+		"people.name",
+		"people.role",
+		"people.portrait",
+		"edition",
+		"note"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Byline",
+			"styleControls": [
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline",
+				"rowGap",
+				"columnGap",
+				"maxWidth"
+			]
+		},
+		"people": {
+			"nodeId": "people",
+			"label": "Contributors",
+			"styleControls": [
+				"rowGap",
+				"columnGap",
+				"justify"
+			],
+			"variables": {
+				"portraitSize": {
+					"css": "--byline-size",
+					"kind": "number",
+					"label": "Portrait width",
+					"description": "The square side of the portraits, in pixels.",
+					"min": 32,
+					"max": 88,
+					"step": 4,
+					"default": 48,
+					"presets": [
+						{
+							"value": 32,
+							"label": "Small"
+						},
+						{
+							"value": 48,
+							"label": "Standard"
+						},
+						{
+							"value": 72,
+							"label": "Large"
+						}
+					]
+				}
+			}
+		},
+		"person": {
+			"nodeId": "person",
+			"label": "Credit",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			],
+			"list": "people"
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"radius"
+			],
+			"list": "people"
+		},
+		"role": {
+			"nodeId": "role",
+			"label": "Credit label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Publication details",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			]
+		},
+		"date": {
+			"nodeId": "date",
+			"label": "Date",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"edition": {
+			"nodeId": "edition",
+			"label": "Issue or series",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Credit note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "line",
+			"options": {
+				"line": {
+					"label": "In a line"
+				},
+				"column": {
+					"label": "In a column"
+				},
+				"masthead": {
+					"label": "Masthead"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"byline"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "ul",
+				"classes": [
+					"byline__people"
+				],
+				"part": "people",
+				"children": [
+					{
+						"tag": "li",
+						"classes": [
+							"byline__person"
+						],
+						"part": "person",
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"byline__role"
+								],
+								"part": "role",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"field": "role"
+								}
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"byline__name"
+								],
+								"part": "name",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									},
+									"layout-masthead": {
+										"textStyle": "text.h3"
+									}
+								},
+								"text": {
+									"field": "name"
+								}
+							}
+						],
+						"each": "people"
+					}
+				]
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"byline__details"
+				],
+				"part": "details",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"byline__edition"
+						],
+						"part": "edition",
+						"rules": {
+							"base": {
+								"textStyle": "text.eyebrow",
+								"color": {
+									"token": "color.brand"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "edition"
+						}
+					},
+					{
+						"tag": "span",
+						"classes": [
+							"byline__published"
+						],
+						"part": "date",
+						"rules": {
+							"base": {
+								"textStyle": "text.small"
+							}
+						},
+						"text": {
+							"prop": "published"
+						}
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"byline__note"
+				],
+				"part": "note",
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				},
+				"text": {
+					"prop": "note"
+				}
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "Two people credited below a feature.",
+			"props": {
+				"people": [
+					{
+						"id": "writer",
+						"name": "Nell Okafor",
+						"role": "Words",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "art",
+						"name": "Dara Quill",
+						"role": "Illustration",
+						"portrait": {
+							"assetId": null,
+							"alt": ""
+						},
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				],
+				"published": "2026-11-20",
+				"edition": "Streets"
+			}
+		}
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "element",
+					"id": "people",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-credits",
+							"list": "people",
+							"children": [
+								{
+									"kind": "element",
+									"id": "person",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "role",
+											"tag": "span",
+											"text": {
+												"$item": "role"
+											},
+											"when": {
+												"$item": "role"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "profile",
+											"label": {
+												"$item": "name"
+											},
+											"link": {
+												"$item": "link"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "link"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "name",
+											"text": {
+												"$item": "name"
+											},
+											"tag": "span",
+											"unless": {
+												"$item": "link"
+											}
+										}
+									],
+									"when": {
+										"$item": "name"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "details",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "edition",
+							"tag": "p",
+							"text": {
+								"$prop": "edition"
+							},
+							"when": {
+								"$prop": "edition"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "date",
+							"tag": "span",
+							"text": {
+								"$prop": "published"
+							},
+							"when": {
+								"$prop": "published"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	}
+}

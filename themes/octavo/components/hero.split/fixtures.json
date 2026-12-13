@@ -19,7 +19,7 @@
 				"assetId": "@media:bus-shelter",
 				"alt": "A red-framed bus shelter on a quiet street at dusk"
 			},
-			"caption": "The shelter on Marsh Road, photographed in February.",
+			"caption": "Marsh Road after the rain, from the February issue.",
 			"primaryLabel": "Read the story",
 			"primaryLink": {
 				"type": "url",
@@ -71,7 +71,7 @@
 				"assetId": "@media:bus-shelter",
 				"alt": "A red-framed bus shelter on a quiet street at dusk"
 			},
-			"caption": "The shelter on Marsh Road, photographed in February."
+			"caption": "Marsh Road after the rain, from the February issue."
 		},
 		"overrides": {
 			"container": {
@@ -105,7 +105,7 @@
 				"assetId": "@media:bus-shelter",
 				"alt": "A red-framed bus shelter on a quiet street at dusk"
 			},
-			"caption": "The shelter on Marsh Road, photographed in February."
+			"caption": "Marsh Road after the rain, from the February issue."
 		},
 		"variants": {
 			"layout": "media-start"
@@ -129,7 +129,7 @@
 				"assetId": "@media:bus-shelter",
 				"alt": "A red-framed bus shelter on a quiet street at dusk"
 			},
-			"caption": "The shelter on Marsh Road, photographed in February.",
+			"caption": "Marsh Road after the rain, from the February issue.",
 			"primaryLabel": "Read the story",
 			"primaryLink": {
 				"type": "url",
@@ -146,7 +146,7 @@
 				"assetId": "@media:bus-shelter",
 				"alt": "A red-framed bus shelter on a quiet street at dusk"
 			},
-			"caption": "The shelter on Marsh Road, photographed in February.",
+			"caption": "Marsh Road after the rain, from the February issue.",
 			"primaryLabel": "Read the story",
 			"primaryLink": {
 				"type": "url",
@@ -161,13 +161,433 @@
 	"scene": {
 		"props": {
 			"eyebrow": "",
-			"heading": "Look at it first.",
-			"lead": "Then say what you saw.",
-			"caption": "A note in the margin"
+			"heading": "Look once.",
+			"lead": "A roof, two panes of glass and a post for the timetable.",
+			"image": {
+				"assetId": "@media:shelter-plan",
+				"alt": "A line drawing of the shelter with its bench marked in dashes"
+			},
+			"caption": "Seat if budget allows"
+		},
+		"variants": {
+			"layout": "scene"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:pictureFocus": 68
+				}
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"caption": ""
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"unfinished-actions": {
+		"props": {
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"long-actions": {
+		"props": {
+			"primaryLabel": "Request a large-print copy of the complete winter issue by post",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "ReadTheCompleteIssueWithOurEditorialNotesAndContributorsIndex",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			}
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "inverse"
+		}
+	},
+	"action-alone": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "Browse the archive",
+			"caption": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "muted"
+		}
+	},
+	"deck-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "We took a folding chair to each stop and stayed until dusk.",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"caption": ""
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"caption": "The last bus of the day on Marsh Road.",
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "An illuminated bus shelter, a lone passenger and a bicycle reflected in the rain"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"cover-picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"caption": "",
+			"image": {
+				"assetId": "@media:notebook-shelf",
+				"alt": "A long row of plum and ochre notebooks with one green cover pulled forward"
+			}
+		},
+		"variants": {
+			"tone": "cover-2"
+		}
+	},
+	"cover-portrait": {
+		"props": {
+			"heading": "Under the dust jacket",
+			"lead": "The colour and the paper changed four times. The lettering stayed.",
+			"image": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "The lettered cover of The Salt Ledger by Mara Linden"
+			},
+			"caption": "The finished jacket.",
+			"showWholeImage": true
+		},
+		"variants": {
+			"layout": "media-start",
+			"tone": "cover-3"
+		}
+	},
+	"cover-both-actions": {
+		"props": {
+			"primaryLabel": "Read the full story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "An illuminated bus shelter, a lone passenger and a bicycle reflected in the rain"
+			},
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"tone": "cover-3"
+		}
+	},
+	"scene-open-sky": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Look again.",
+			"lead": "The budget allowed, just. Nobody drew the neighbours, the homework or the dog.",
+			"image": {
+				"assetId": "@media:shelter-life",
+				"alt": "Two neighbours talking on the bench, a boy doing his homework and a dog waiting by the kerb"
+			},
+			"caption": "",
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			}
 		},
 		"variants": {
 			"layout": "scene",
 			"tone": "cover-3"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:pictureFocus": 68
+				}
+			}
+		}
+	},
+	"scene-without-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Look once.",
+			"lead": "A roof, two panes of glass and a post for the timetable.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "Seat if budget allows"
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "cover-2"
+		}
+	},
+	"scene-picture-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"caption": "",
+			"image": {
+				"assetId": "@media:notebook-shelf",
+				"alt": "A long row of plum and ochre notebooks with one green cover pulled forward"
+			}
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "muted"
+		}
+	},
+	"scene-busy-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Look once.",
+			"lead": "A roof, two panes of glass and a post for the timetable.",
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "An illuminated bus shelter, a lone passenger and a bicycle reflected in the rain"
+			},
+			"caption": "Marsh Road at dusk",
+			"sceneOverlay": false
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "cover-2"
+		}
+	},
+	"scene-caption": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Look once.",
+			"lead": "A roof, two panes of glass and a post for the timetable.",
+			"image": {
+				"assetId": "@media:shelter-plan",
+				"alt": "A line drawing of the shelter with its bench marked in dashes"
+			},
+			"caption": "Marsh Road, drawn from the south with the bench still under consideration. The dashed line is the height of the proposed seat."
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "cover-3"
+		}
+	},
+	"scene-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "القصة الرئيسية",
+			"heading": "ما علّمته محطة الحافلات للمدينة",
+			"lead": "أربعة مقاعد وسقف واحد وجدول مواعيد لا يثق به أحد. شتاء من مراقبة محطة واحدة.",
+			"primaryLabel": "اقرأ القصة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "محطة حافلات حمراء عند الغروب"
+			},
+			"caption": "المحطة في شارع المستنقع.",
+			"sceneOverlay": false
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "cover-2"
+		}
+	},
+	"scene-long-copy": {
+		"props": {
+			"heading": "A much longer headline that runs over four or five lines on a phone to show how the opening statement holds it",
+			"lead": "A longer deck that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			},
+			"secondaryLabel": "More from this issue",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issue"
+			},
+			"image": {
+				"assetId": "@media:notebook-shelf",
+				"alt": "A long row of plum and ochre notebooks with one green cover pulled forward"
+			},
+			"headingEntrance": "words"
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "inverse"
+		}
+	},
+	"scene-narrow-sky": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Look once.",
+			"lead": "A roof, two panes of glass and a post for the timetable.",
+			"image": {
+				"assetId": "@media:shelter-plan",
+				"alt": "A line drawing of the shelter with its bench marked in dashes"
+			},
+			"caption": ""
+		},
+		"variants": {
+			"layout": "scene"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:pictureFocus": 100
+				}
+			},
+			"content": {
+				"base": {
+					"var:skyShare": 16
+				}
+			}
+		}
+	},
+	"scene-wide-sky": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Hold the line",
+			"lead": "We timed the wait to speak to a person. Nobody picked up.",
+			"image": {
+				"assetId": "@media:telephone",
+				"alt": "An old red telephone, off the hook"
+			},
+			"caption": ""
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "cover-3"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:pictureFocus": 0
+				}
+			},
+			"content": {
+				"base": {
+					"var:skyShare": 45
+				}
+			}
+		}
+	},
+	"cover-long-caption": {
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "A red-framed bus shelter on a quiet street at dusk"
+			},
+			"caption": "From the shelter on Marsh Road you can see the first bus rounding the bend at the far end of the market. From the bench you can only see the roof of the bus.",
+			"primaryLabel": "Read the story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/story"
+			}
+		},
+		"variants": {
+			"tone": "cover"
+		}
+	},
+	"cover-tall-crop": {
+		"props": {
+			"heading": "Under the dust jacket",
+			"lead": "The colour and the paper changed four times. The lettering stayed.",
+			"image": {
+				"assetId": "@media:portrait-mara",
+				"alt": "Mara Linden in front of her bookshelves"
+			},
+			"caption": "Mara Linden at home."
+		},
+		"variants": {
+			"tone": "cover-2"
+		}
+	},
+	"whole-spread": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"caption": "The green cover, near the back.",
+			"image": {
+				"assetId": "@media:notebook-shelf",
+				"alt": "A long row of plum and ochre notebooks with one green cover pulled forward"
+			},
+			"showWholeImage": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"portrait-on-paper": {
+		"props": {
+			"heading": "Under the dust jacket",
+			"lead": "The colour and the paper changed four times. The lettering stayed.",
+			"image": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "The lettered cover of The Salt Ledger by Mara Linden"
+			},
+			"caption": "The finished jacket.",
+			"showWholeImage": true
 		}
 	}
 }

@@ -301,6 +301,7 @@
 	"empty": {
 		"props": {
 			"eyebrow": "",
+			"heading": "",
 			"lead": "",
 			"items": []
 		}
@@ -490,8 +491,8 @@
 	"answers-picture": {
 		"props": {
 			"image": {
-				"assetId": "@media:envelope",
-				"alt": "An open envelope, a map and keys"
+				"assetId": "@media:airmail",
+				"alt": "Scissors, two keys, a tape measure and a folded letter spilling from an airmail envelope"
 			}
 		},
 		"variants": {
@@ -558,8 +559,8 @@
 				}
 			],
 			"image": {
-				"assetId": "@media:envelope",
-				"alt": "An open envelope, a map and keys"
+				"assetId": "@media:airmail",
+				"alt": "Scissors, two keys, a tape measure and a folded letter spilling from an airmail envelope"
 			}
 		},
 		"variants": {
@@ -570,8 +571,8 @@
 	"open-picture-narrow": {
 		"props": {
 			"image": {
-				"assetId": "@media:envelope",
-				"alt": "An open envelope, a map and keys"
+				"assetId": "@media:airmail",
+				"alt": "Scissors, two keys, a tape measure and a folded letter spilling from an airmail envelope"
 			}
 		},
 		"variants": {
@@ -588,8 +589,8 @@
 	"open-picture-wide": {
 		"props": {
 			"image": {
-				"assetId": "@media:envelope",
-				"alt": "An open envelope, a map and keys"
+				"assetId": "@media:airmail",
+				"alt": "Scissors, two keys, a tape measure and a folded letter spilling from an airmail envelope"
 			}
 		},
 		"variants": {
@@ -631,8 +632,8 @@
 				}
 			],
 			"image": {
-				"assetId": "@media:envelope",
-				"alt": "An open envelope, a map and keys"
+				"assetId": "@media:airmail",
+				"alt": "Scissors, two keys, a tape measure and a folded letter spilling from an airmail envelope"
 			}
 		},
 		"variants": {
@@ -675,8 +676,8 @@
 				}
 			],
 			"image": {
-				"assetId": "@media:envelope",
-				"alt": "An open envelope, a map and keys"
+				"assetId": "@media:airmail",
+				"alt": "Scissors, two keys, a tape measure and a folded letter spilling from an airmail envelope"
 			}
 		},
 		"variants": {
@@ -689,6 +690,908 @@
 					"var:pictureShare": 6
 				}
 			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"no-question": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "x",
+					"question": "",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No opening question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "y",
+					"question": "Where is it?",
+					"answer": []
+				}
+			]
+		}
+	},
+	"incomplete": {
+		"props": {
+			"items": [
+				{
+					"id": "x",
+					"question": "",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Is it free to read online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every essay is free to read. A printed issue costs a little more than it costs us to post."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "y",
+					"question": "Where is it?",
+					"answer": []
+				}
+			],
+			"openFirst": true
+		}
+	},
+	"max-items": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "How often does the quarterly come out?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Four times a year, in March, June, September and December. Between issues we publish one short essay a fortnight."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Is it free to read online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every essay is free to read. A printed issue costs a little more than it costs us to post."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I write for you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send a pitch of a few lines, not a finished piece, and say what you noticed that nobody else seems to have."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Do you carry advertising?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. The quarterly is paid for by its subscribers."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "How do I report a mistake?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the editor. Corrections are printed in the next issue and added to the online essay with their date."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more0",
+					"question": "How long should an essay be?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send the piece at the length it needs. Most essays run from 800 to 1,400 words."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more1",
+					"question": "Do you publish fiction?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We publish nonfiction. Our autumn issue also has a page of poems."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more2",
+					"question": "Can I send photographs?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Start with a link to a small selection and tell us what connects the images."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more3",
+					"question": "Can I pitch in another language?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send a short outline and tell us which language you write in."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more4",
+					"question": "Do you keep a print archive?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Bound copies are available to read in the studio. Write ahead to make a date."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more5",
+					"question": "How do I change my postal address?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send the subscriptions desk both the old and the new address."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more6",
+					"question": "Can a library take a subscription?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Include the name of the library and a contact person when you write."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more7",
+					"question": "Where is my subscriber number?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "It appears just above your name on the paper wrapper."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more8",
+					"question": "Do the issues have a theme?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Some do. The summer issue follows one street from sunrise to midnight."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more9",
+					"question": "Is there a waiting list?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "For sold-out issues we keep a short list in case any copies come back."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more10",
+					"question": "Do I need to send originals?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Please send copies. Unsolicited original drawings are difficult to return safely."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more11",
+					"question": "What is in the newsletter?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A letter from the editor and a link to one piece from the archive."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more12",
+					"question": "Does the newsletter cost anything?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "It is free to read. Print subscriptions are separate."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more13",
+					"question": "What day do you send it?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look for it on the first Friday of the month."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more14",
+					"question": "How many photographs fit in a series?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Start with six. We can agree on the full selection together."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more15",
+					"question": "Can I pitch a translation?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Tell us who wrote the original and who holds the translation rights."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more16",
+					"question": "Do you publish responses?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We print a selection of letters in the following issue."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more17",
+					"question": "Can I join a reading?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the events desk to check whether there are places left."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more18",
+					"question": "Is the magazine available as large print?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Tell us what size you would like and we will check with the printer."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more19",
+					"question": "How do you credit a team?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Give us the names and roles in the order you would like them to appear."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more20",
+					"question": "Are the footnotes available online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Look at the end of the article, after the author’s note."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more21",
+					"question": "Where are the back issues?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The archive lists issues by year, starting with the latest."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more22",
+					"question": "Are the interviews edited?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We edit for length and return a copy to the speaker to check."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more23",
+					"question": "Who handles permissions?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The managing editor will put you in touch with the right contributor."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more24",
+					"question": "Can I send an idea for a column?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Please include three possible subjects and a few lines about each."
+								}
+							]
+						}
+					]
+				}
+			],
+			"showNumbers": true,
+			"oneAtATime": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"first-open": {
+		"props": {
+			"openFirst": true,
+			"showNumbers": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"accordion": {
+		"props": {
+			"oneAtATime": true,
+			"openFirst": true
+		}
+	},
+	"numbered": {
+		"props": {
+			"showNumbers": true
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"multi-open": {
+		"props": {
+			"oneAtATime": false,
+			"openFirst": false,
+			"showNumbers": true
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"numbered-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "دليل القرّاء",
+			"heading": "أسئلة شائعة",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"question": "متى تصدر المجلة؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "نصدر أربعة أعداد في السنة."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "كيف أرسل مقالي؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "اكتب إلى المحرر وأرفق فقرة قصيرة عن موضوعك."
+								}
+							]
+						}
+					]
+				}
+			],
+			"openFirst": true,
+			"showNumbers": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-open": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "How often does the quarterly come out?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Four times a year, in March, June, September and December. Between issues we publish one short essay a fortnight."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Is it free to read online?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every essay is free to read. A printed issue costs a little more than it costs us to post."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I write for you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send a pitch of a few lines, not a finished piece, and say what you noticed that nobody else seems to have."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Do you carry advertising?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. The quarterly is paid for by its subscribers."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "How do I report a mistake?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Write to the editor. Corrections are printed in the next issue and added to the online essay with their date."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more0",
+					"question": "How long should an essay be?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Send the piece at the length it needs. Most essays run from 800 to 1,400 words."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "more1",
+					"question": "Do you publish fiction?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We publish nonfiction. Our autumn issue also has a page of poems."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "open",
+			"tone": "inverse"
+		}
+	},
+	"long-answers": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"question": "Where can I find my subscriber number?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each issue arrives in a paper sleeve with your address printed on one side. Look just above your name."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Keep this number for next time you write to us."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Can I write for you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. Send a pitch of a few lines, not a finished piece, and say what you noticed that nobody else seems to have."
+								}
+							]
+						}
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:airmail",
+				"alt": "Scissors, two keys, a tape measure and a folded letter spilling from an airmail envelope"
+			}
+		},
+		"variants": {
+			"layout": "answers",
+			"tone": "muted"
+		}
+	},
+	"image-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"image": {
+				"assetId": "@media:airmail",
+				"alt": "Scissors, two keys, a tape measure and a folded letter spilling from an airmail envelope"
+			},
+			"items": []
+		},
+		"variants": {
+			"layout": "open"
+		}
+	},
+	"overlap": {
+		"props": {
+			"items": [
+				{
+					"id": "q1",
+					"question": "How often does it come out?",
+					"answer": [
+						"Four times a year.",
+						"In March, June, September and December."
+					]
+				},
+				{
+					"id": "q2",
+					"question": "Can I send you a piece I have already published somewhere else?",
+					"answer": [
+						"Only if it was published some while ago and in another country."
+					]
+				},
+				{
+					"id": "q3",
+					"question": "What does it cost?",
+					"answer": [
+						"Nothing.",
+						"It is free to read, and there is no paid edition."
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:airmail",
+				"alt": "Scissors, two keys, a tape measure and a folded letter spilling from an airmail envelope"
+			},
+			"overlapImage": true
+		},
+		"variants": {
+			"layout": "answers"
+		}
+	},
+	"tall-art": {
+		"props": {
+			"items": [
+				{
+					"id": "q1",
+					"question": "How often does it come out?",
+					"answer": [
+						"Four times a year.",
+						"In March, June, September and December."
+					]
+				},
+				{
+					"id": "q2",
+					"question": "Can I send you a piece I have already published somewhere else?",
+					"answer": [
+						"Only if it was published some while ago and in another country."
+					]
+				},
+				{
+					"id": "q3",
+					"question": "What does it cost?",
+					"answer": [
+						"Nothing.",
+						"It is free to read, and there is no paid edition."
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:book-salt-ledger",
+				"alt": "The Salt Ledger by Mara Linden"
+			}
+		},
+		"variants": {
+			"layout": "open",
+			"tone": "muted"
+		}
+	},
+	"wide-art": {
+		"props": {
+			"items": [
+				{
+					"id": "q1",
+					"question": "How often does it come out?",
+					"answer": [
+						"Four times a year.",
+						"In March, June, September and December."
+					]
+				},
+				{
+					"id": "q2",
+					"question": "Can I send you a piece I have already published somewhere else?",
+					"answer": [
+						"Only if it was published some while ago and in another country."
+					]
+				},
+				{
+					"id": "q3",
+					"question": "What does it cost?",
+					"answer": [
+						"Nothing.",
+						"It is free to read, and there is no paid edition."
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:salt-ledger-wide",
+				"alt": "A red boat beneath the bend in a river"
+			}
+		},
+		"variants": {
+			"layout": "answers",
+			"tone": "inverse"
+		}
+	},
+	"long-unbroken": {
+		"props": {
+			"eyebrow": "",
+			"heading": "PublicationAndDistributionArrangements",
+			"lead": "",
+			"openFirst": true,
+			"showNumbers": true,
+			"items": [
+				{
+					"id": "a",
+					"question": "WhatDoesTheNumberOnMyWrapperMean?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "AnnualSubscriberIdentificationNumberRecordedInTheOriginalLetter"
+								}
+							]
+						}
+					]
+				}
+			]
 		}
 	}
 }

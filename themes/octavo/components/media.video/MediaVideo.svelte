@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Video section.
-	 * The move: a magazine pairing, a narrow introduction rail hung from a hairline beside a fixed 16:9 player on
+	 * The move: a magazine pairing, a narrow introduction rail hung from a hairline beside a 16:9 player on
 	 * the site grid (stacked on a phone), with no intro the player takes nine columns and stops there.
 	 *
 	 * The player shows a YouTube or Vimeo video's Play button, naming the video and its host over the poster, and loads
@@ -9,6 +9,8 @@
 	 * as a muted loop (`playback`). An empty or unsupported address shows no player.
 	 */
 	import { has } from '../runtime/util.js';
+	import { parseVideoUrl } from '../runtime/video.js';
+	import { visitorText } from '../runtime/visitor-text.js';
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 
 	let {
@@ -20,7 +22,11 @@
 		url = '',
 		poster = { src: null, alt: '' },
 		playback = 'controls',
+		caption = '',
+		variant_layout = 'rail',
+		frameShape = 'wide',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -28,28 +34,39 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const video = $derived(parseVideoUrl(url));
+	const empty = $derived(!video);
+	const text = visitorText();
+	const accessibleTitle = $derived(video?.provider !== 'file' || has(title) ? title : has(heading) ? heading : has(caption) ? caption : text().videoPlay);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section
-	class={['video', 'so-section', `video--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['video__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['video__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['video__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		<div class={['video__main', so_o?.media]}>
-			<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
+{#if hasIntro || !empty || so_editing}
+	<section
+		class={['video', 'so-section', `video--tone-${variant_tone}`, `video--shape-${frameShape}`, `video--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['video__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['video__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['video__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if !empty || so_editing}
+				<figure class={['video__main', so_o?.media]}>
+					<VideoPlayer {url} title={accessibleTitle} {poster} {playback} class={['video__player', so_o?.player]} />
+					{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['video__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+				</figure>
+			{/if}
 		</div>
-	</div>
-</section>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	:where(.video) {
@@ -57,6 +74,7 @@
 	}
 	/* The section is the container its rail answers to, measured inside the page's gutters, as every headed band's is. */
 	.video {
+		overflow-wrap: anywhere;
 		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
@@ -78,6 +96,7 @@
 	}
 	.video__main {
 		min-width: 0;
+		margin: 0;
 	}
 	.video__main:where(:empty) {
 		display: none;
@@ -128,24 +147,23 @@
 	/* design-lint-allow-component selector-weight: the runtime's frame rules weigh two classes (its own and Svelte's scope), so the skin that restyles them weighs three; a placement's styles on a part are important and still win */
 
 	.video :global(.so-video) {
-		aspect-ratio: 16 / 9;
+		aspect-ratio: var(--octavo-video-ratio, 16 / 9);
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/* The box owns its shape; what the runtime holds it open with keeps the least height a host's controls need. */
-	.video :global(.so-video)::before {
+	/* Reserve the poster with the runtime's grid spacer. Its neighbouring
+	   button can then grow taller than the ratio in a narrow column. */
+	.video :global(.so-video:has(> .so-video__play)) {
 		aspect-ratio: auto;
 	}
-	/* While its button shows, a long title makes the box taller than its shape, so no words are cut off. */
-	.video :global(.so-video.so-video:has(> .so-video__play)) {
-		min-height: auto;
-		overflow: clip;
+	.video :global(.so-video)::before {
+		aspect-ratio: var(--octavo-video-ratio, 16 / 9);
 	}
 	.video :global(.so-video__icon) {
 		width: 3rem;
 		height: 3rem;
-		padding: 0.85rem;
+		padding: var(--so-space-sm);
 		border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
 		border-radius: 0;
 		background: transparent;
@@ -187,23 +205,65 @@
 	 * from the next column line, the seam every band's content starts on.
 	 */
 	@container (min-width: 56rem) {
-		.video__inner {
+		:where(.video--layout-rail) .video__inner:where(:has(> .video__main)) {
 			--video-columns: max(2, var(--so-grid-columns));
 			--video-rail: round(max(1, min(var(--video-columns) - 1, var(--video-columns) * var(--video-split) / 12)), 1);
 			grid-template-columns: repeat(var(--video-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		.video__intro {
+		:where(.video--layout-rail) .video__intro:where(:not(:only-child)) {
 			grid-column: 1 / span var(--video-rail);
 			min-width: 0;
 			max-width: none;
 			align-self: start;
 		}
-		.video__main {
+		:where(.video--layout-rail) .video__main {
 			grid-column: calc(var(--video-rail) + 1) / -1;
 		}
-		.video__main:where(:only-child) {
+		:where(.video--layout-rail) .video__main:where(:only-child) {
 			grid-column: 1 / span round(var(--video-columns) * 3 / 4, 1);
 		}
+	}
+
+	:where(.video--layout-stack) .video__inner {
+		max-inline-size: var(--so-container-reading);
+	}
+	.video__caption {
+		margin-block-start: var(--so-space-xs);
+		max-inline-size: 60ch;
+		color: var(--video-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	:where(.video--shape-standard) {
+		--octavo-video-ratio: 4 / 3;
+	}
+	:where(.video--shape-square) {
+		--octavo-video-ratio: 1;
+	}
+	:where(.video--shape-vertical) {
+		--octavo-video-ratio: 9 / 16;
+	}
+	.video:where(.video--shape-vertical) :global(.so-video) {
+		max-inline-size: min(100%, 25rem);
+	}
+	/* A pale poster still needs a dark enough ground under the host notice. */
+	.video :global(.so-video.so-video--poster .so-video__play) {
+		background: color-mix(in srgb, var(--so-color-inverse) 78%, transparent);
+	}
+	.video :global(.so-video--poster .so-video__note) {
+		color: var(--so-color-on-inverse);
+	}
+
+	:where(.video--shape-vertical) .video__main {
+		inline-size: min(100%, 25rem);
+	}
+	:where(.video--shape-vertical) .video__main:where(:only-child) {
+		grid-column: 1 / -1;
+		justify-self: center;
 	}
 </style>

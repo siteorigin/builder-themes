@@ -66,6 +66,31 @@
 			"label": "Caption",
 			"default": "",
 			"maxLength": 300
+		},
+		"frameShape": {
+			"type": "enum",
+			"label": "Video shape",
+			"default": "wide",
+			"options": [
+				{
+					"value": "wide",
+					"label": "Widescreen (16:9)"
+				},
+				{
+					"value": "standard",
+					"label": "Standard (4:3)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "vertical",
+					"label": "Vertical (9:16)"
+				}
+			],
+			"group": "Layout",
+			"description": "Match the frame to the clip. A file of any shape plays uncropped. Vertical frames stay narrow on a wide screen."
 		}
 	},
 	"copyFields": [
@@ -90,8 +115,7 @@
 			"nodeId": "player",
 			"label": "Player",
 			"styleControls": [
-				"maxWidth",
-				"aspectRatio"
+				"maxWidth"
 			]
 		},
 		"caption": {
@@ -120,5 +144,63 @@
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"video-block"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "figcaption",
+				"classes": [
+					"video-block__caption"
+				],
+				"part": "caption",
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				},
+				"text": {
+					"prop": "caption"
+				}
+			}
+		]
 	}
 }

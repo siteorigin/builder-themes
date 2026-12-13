@@ -9,11 +9,12 @@
 	 * show no map.
 	 */
 	import { has } from '../runtime/util.js';
+	import { readMap } from '../runtime/map.js';
 	import MapFrame from '../runtime/MapFrame.svelte';
 
 	let {
 		eyebrow = '',
-		heading = 'Find us',
+		heading = '',
 		headingLevel = 'h2',
 		lead = '',
 		provider = 'openstreetmap',
@@ -21,7 +22,11 @@
 		latitude = '',
 		longitude = '',
 		title = '',
+		caption = '',
+		variant_layout = 'rail',
+		mapShape = 'standard',
 		variant_tone = 'default',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,28 +34,36 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const empty = $derived(!readMap({ provider, address, latitude, longitude }));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section
-	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['map-section__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['map-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		<div class={['map-section__main', so_o?.media]}>
-			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+{#if hasIntro || !empty || so_editing}
+	<section
+		class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, `map-section--shape-${mapShape}`, `map-section--layout-${variant_layout}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['map-section__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['map-section__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if !empty || so_editing}
+				<figure class={['map-section__main', so_o?.media]}>
+					<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+					{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['map-section__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+				</figure>
+			{/if}
 		</div>
-	</div>
-</section>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	:where(.map-section) {
@@ -58,6 +71,7 @@
 	}
 	/* The section is the container its rail answers to, measured inside the page's gutters, as every headed band's is. */
 	.map-section {
+		overflow-wrap: anywhere;
 		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
@@ -79,6 +93,7 @@
 	}
 	.map-section__main {
 		min-width: 0;
+		margin: 0;
 	}
 	.map-section__main:where(:empty) {
 		display: none;
@@ -183,23 +198,44 @@
 	 * from the next column line, the seam every band's content starts on.
 	 */
 	@container (min-width: 56rem) {
-		.map-section__inner {
+		:where(.map-section--layout-rail) .map-section__inner:where(:has(> .map-section__main)) {
 			--map-section-columns: max(2, var(--so-grid-columns));
 			--map-section-rail: round(max(1, min(var(--map-section-columns) - 1, var(--map-section-columns) * var(--map-section-split) / 12)), 1);
 			grid-template-columns: repeat(var(--map-section-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		.map-section__intro {
+		:where(.map-section--layout-rail) .map-section__intro:where(:not(:only-child)) {
 			grid-column: 1 / span var(--map-section-rail);
 			min-width: 0;
 			max-width: none;
 			align-self: start;
 		}
-		.map-section__main {
+		:where(.map-section--layout-rail) .map-section__main {
 			grid-column: calc(var(--map-section-rail) + 1) / -1;
 		}
-		.map-section__main:where(:only-child) {
+		:where(.map-section--layout-rail) .map-section__main:where(:only-child) {
 			grid-column: 1 / span round(var(--map-section-columns) * 3 / 4, 1);
 		}
+	}
+
+	:where(.map-section--layout-stack) .map-section__inner {
+		max-inline-size: var(--so-container-reading);
+	}
+	.map-section__caption {
+		margin-block-start: var(--so-space-xs);
+		max-inline-size: 60ch;
+		color: var(--map-section-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	.map-section:where(.map-section--shape-wide) :global(.so-map__frame)::before {
+		aspect-ratio: 2;
+	}
+	.map-section:where(.map-section--shape-square) :global(.so-map__frame)::before {
+		aspect-ratio: 1;
 	}
 </style>

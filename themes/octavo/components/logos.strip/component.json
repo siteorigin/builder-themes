@@ -2,18 +2,17 @@
 	"componentId": "logos.strip",
 	"contractVersion": 1,
 	"name": "Ruled names",
-	"description": "The names or marks of publications, partners or stockists as a quiet line between two hairlines under a small label. Use it only with names the owner can stand behind. A name without a picture shows as a wordmark.",
+	"description": "A ruled line of publications, partners or stockists, or a small directory. Each name can have a mark and a link. Use only names supplied by the owner.",
 	"category": "social-proof",
 	"tags": [
 		"logos",
 		"clients",
 		"partners",
 		"brands",
-		"trusted by",
 		"press",
 		"stockists",
-		"ticker",
-		"marquee"
+		"directory",
+		"publications"
 	],
 	"icon": "gallery-horizontal",
 	"properties": {
@@ -21,7 +20,8 @@
 			"type": "string",
 			"label": "Heading",
 			"default": "Publications we read",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 140
 		},
 		"logos": {
 			"type": "list",
@@ -32,7 +32,8 @@
 					"type": "string",
 					"label": "Name",
 					"default": "Name",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 128
 				},
 				"logo": {
 					"type": "image",
@@ -40,6 +41,14 @@
 					"default": {
 						"assetId": null,
 						"alt": ""
+					}
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			},
@@ -50,6 +59,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -58,6 +71,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -66,6 +83,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -74,6 +95,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -82,6 +107,10 @@
 					"logo": {
 						"assetId": null,
 						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
 					}
 				}
 			],
@@ -89,41 +118,31 @@
 			"titleField": "name",
 			"sampleDefault": true
 		},
-		"speed": {
-			"type": "enum",
-			"label": "Ticker speed",
-			"default": "standard",
-			"options": [
-				{
-					"value": "slow",
-					"label": "Slow"
-				},
-				{
-					"value": "standard",
-					"label": "Standard"
-				}
-			],
-			"description": "Kept for sites that switch themes; this theme draws the strip still."
+		"colourMarks": {
+			"type": "boolean",
+			"label": "Keep original colours",
+			"default": false,
+			"group": "Media"
 		},
-		"direction": {
-			"type": "enum",
-			"label": "Ticker direction",
-			"default": "start",
-			"options": [
+		"showNames": {
+			"type": "boolean",
+			"label": "Print names beside marks",
+			"default": false,
+			"group": "Media",
+			"conditionalDefaults": [
 				{
-					"value": "start",
-					"label": "Toward the start"
-				},
-				{
-					"value": "end",
-					"label": "Toward the end"
+					"when": {
+						"axis": "layout",
+						"equals": "directory"
+					},
+					"value": true
 				}
-			],
-			"description": "Kept for sites that switch themes; this theme draws the strip still."
+			]
 		}
 	},
 	"copyFields": [
 		"heading",
+		"logos.name",
 		"logos.logo"
 	],
 	"outline": {
@@ -257,10 +276,116 @@
 				"wrap": {
 					"label": "Wrapping row"
 				},
-				"ticker": {
-					"label": "Ticker (a still row in this theme)"
+				"directory": {
+					"label": "Ruled directory"
 				}
 			}
 		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"logos",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"logos__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"logos__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.eyebrow",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "heading"
+						}
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"logos__row"
+						],
+						"part": "row",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"logos__item"
+								],
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"logos__wordmark"
+										],
+										"part": "wordmark",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "name"
+										}
+									}
+								],
+								"each": "logos"
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

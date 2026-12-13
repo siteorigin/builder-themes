@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Underlined tabs",
-	"description": "Two to six tabs as underlined sans labels, each opening a heading, rich text, an optional text link and an optional 3:2 picture. Switching tabs never moves what is below.",
+	"description": "Up to six illustrated panels with underlined tab labels, headings, rich text and links. A single panel opens as a section with no tab controls.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -19,10 +19,11 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Browse by subject",
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 96
 		},
 		"heading": {
 			"type": "string",
@@ -66,7 +67,7 @@
 		},
 		"lead": {
 			"type": "string",
-			"label": "Supporting text",
+			"label": "Deck",
 			"default": "Every piece in the magazine is filed under one of them. Choose a subject to see what it covers.",
 			"multiline": true,
 			"group": "Text",
@@ -83,18 +84,19 @@
 			"label": "Tabs",
 			"itemLabel": "Tab",
 			"titleField": "label",
-			"description": "Two to six. The first tab is open when the page loads.",
+			"description": "The first panel opens initially. Add a second to switch between them.",
 			"fields": {
 				"label": {
 					"type": "string",
 					"label": "Tab label",
 					"default": "Subject",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 90
 				},
 				"icon": {
 					"type": "icon",
 					"label": "Tab icon",
-					"default": "",
+					"default": "map-pin",
 					"description": "Shown beside the tab’s label when “Icons in the tabs” is on."
 				},
 				"heading": {
@@ -122,7 +124,8 @@
 				"actionLabel": {
 					"type": "string",
 					"label": "Action label",
-					"default": ""
+					"default": "",
+					"maxLength": 96
 				},
 				"actionLink": {
 					"type": "link",
@@ -146,7 +149,7 @@
 				{
 					"id": "item-1",
 					"label": "Places",
-					"icon": "",
+					"icon": "map-pin",
 					"heading": "Streets, stops and squares",
 					"copy": [
 						{
@@ -171,7 +174,7 @@
 				{
 					"id": "item-2",
 					"label": "Objects",
-					"icon": "",
+					"icon": "key",
 					"heading": "Everyday things, closely looked at",
 					"copy": [
 						{
@@ -196,7 +199,7 @@
 				{
 					"id": "item-3",
 					"label": "Signs",
-					"icon": "",
+					"icon": "compass",
 					"heading": "The words we read without reading",
 					"copy": [
 						{
@@ -219,9 +222,59 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 1,
 			"max": 6,
 			"sampleDefault": true
+		},
+		"firstTab": {
+			"type": "number",
+			"label": "First open tab",
+			"default": 1,
+			"min": 1,
+			"max": 6,
+			"description": "The first panel readers see. Empty panels are skipped."
+		},
+		"tabsLabel": {
+			"type": "string",
+			"label": "Tab list label",
+			"default": "Subjects",
+			"description": "Used by screen readers when the section has no heading.",
+			"maxLength": 60
+		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Follow layout"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Media"
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Show whole picture",
+			"default": false,
+			"group": "Media",
+			"description": "Keep the edges of each picture inside its frame."
 		}
 	},
 	"copyFields": [
@@ -386,7 +439,7 @@
 		},
 		"lead": {
 			"nodeId": "lead",
-			"label": "Supporting text",
+			"label": "Deck",
 			"styleControls": [
 				"textStyle",
 				"color",
@@ -408,7 +461,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"list": "tabs"
 		},
 		"panels": {
 			"nodeId": "panels",
@@ -456,21 +510,26 @@
 			"styleControls": [
 				"paddingBlock",
 				"rowGap"
-			]
+			],
+			"list": "tabs"
 		},
 		"panelCopy": {
 			"nodeId": "panelCopy",
 			"label": "Copy",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"list": "tabs"
 		},
 		"body": {
 			"nodeId": "body",
 			"label": "Text",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -481,14 +540,43 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"list": "tabs"
 		},
 		"image": {
 			"nodeId": "image",
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
 				"radius"
+			],
+			"list": "tabs"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Panel heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Panel link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "tabs"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -508,7 +596,237 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Panel layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Words first"
+				},
+				"media-first": {
+					"label": "Picture first"
+				},
+				"stacked": {
+					"label": "One reading column"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"shownWhen": {
+		"tabs.actionLabel": {
+			"has": [
+				"tabs.actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"tabs",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"tabs__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"tabs__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"tabs__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"tabs__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"tabs__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"tabs__tabs"
+						],
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"tabs__list",
+									"so-tablist"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"tabs__tab"
+										],
+										"part": "tab",
+										"rules": {
+											"base": {
+												"textStyle": "text.button",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "label"
+										},
+										"each": "tabs"
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"tabs__panels"
+								],
+								"part": "panels",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"tabs__panel"
+										],
+										"part": "panel",
+										"children": [
+											{
+												"tag": "div",
+												"classes": [
+													"tabs__content"
+												],
+												"part": "panelCopy",
+												"children": [
+													{
+														"tag": "h3",
+														"classes": [
+															"tabs__title"
+														],
+														"part": "title",
+														"rules": {
+															"base": {
+																"textStyle": "text.h3"
+															}
+														},
+														"text": {
+															"field": "heading",
+															"itemHeading": true
+														}
+													},
+													{
+														"tag": "div",
+														"classes": [
+															"tabs__copy"
+														],
+														"part": "body",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "copy",
+															"rich": true
+														}
+													}
+												]
+											}
+										],
+										"each": "tabs"
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

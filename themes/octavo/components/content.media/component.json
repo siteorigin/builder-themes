@@ -19,9 +19,10 @@
 	"properties": {
 		"eyebrow": {
 			"type": "string",
-			"label": "Eyebrow",
+			"label": "Kicker",
 			"default": "Field report",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 100
 		},
 		"heading": {
 			"type": "string",
@@ -71,7 +72,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "We rode it every Friday for a winter with a clipboard. The bus is not slow; the stop before ours is where the market sets up, and the driver waits for the last stallholder to cross."
+							"text": "We took a clipboard on the 14 every Friday for a winter. Just before our stop, the street market packs up. The driver waits for the last stallholder to cross."
 						}
 					]
 				},
@@ -79,7 +80,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Once you know that, the timetable stops looking careless and starts looking like a negotiation."
+							"text": "One afternoon the driver pointed to the clock above the bakery. It was six minutes slow. So was every watch in the market."
 						}
 					]
 				}
@@ -107,17 +108,37 @@
 				},
 				{
 					"id": "item-2",
-					"text": "Three winters of weekday counts"
+					"text": "A winter of Friday counts"
 				},
 				{
 					"id": "item-3",
-					"text": "No sensors, only a clipboard"
+					"text": "Times checked against the bakery clock"
 				}
 			],
 			"max": 6,
 			"titleField": "text",
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"pointStyle": {
+			"type": "enum",
+			"label": "Point markers",
+			"default": "check",
+			"options": [
+				{
+					"value": "check",
+					"label": "Check marks"
+				},
+				{
+					"value": "number",
+					"label": "Numbers"
+				},
+				{
+					"value": "none",
+					"label": "Rules only"
+				}
+			],
+			"group": "Text"
 		},
 		"printed": {
 			"type": "list",
@@ -128,14 +149,24 @@
 					"type": "string",
 					"label": "Line",
 					"default": "Received by",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 90
 				}
 			},
 			"default": [],
 			"max": 14,
 			"titleField": "text",
 			"group": "Text",
-			"description": "Used by the Back of a printed form layout: what shows through the paper, reversed. The first line is the form’s title and the last its instruction at the foot. Between them are the names of its boxes: the heading’s, the text’s, the picture’s, then any left empty."
+			"description": "Used by the Back of a printed form layout: what shows through the paper, reversed. The first line is the form’s title and the last its instruction at the foot. Between them are the names of its boxes: the heading’s, the text’s, the picture’s, then any left empty.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "verso"
+					}
+				}
+			]
 		},
 		"image": {
 			"type": "image",
@@ -146,10 +177,77 @@
 			},
 			"group": "Media"
 		},
+		"imageShape": {
+			"type": "enum",
+			"label": "Image shape",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Follow layout"
+				},
+				{
+					"value": "landscape",
+					"label": "Landscape (3:2)"
+				},
+				{
+					"value": "square",
+					"label": "Square"
+				},
+				{
+					"value": "portrait",
+					"label": "Portrait (4:5)"
+				},
+				{
+					"value": "original",
+					"label": "Original proportions"
+				}
+			],
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "poster"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "poster-end"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "spread"
+					}
+				}
+			]
+		},
+		"showWholeImage": {
+			"type": "boolean",
+			"label": "Show whole picture",
+			"default": false,
+			"group": "Media",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "spread"
+					}
+				}
+			],
+			"description": "Fit the whole picture into the frame. Useful for cut-outs, book covers and diagrams. The spread always keeps all the artwork."
+		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "The stop on Mill Road, a little before eight on a Friday morning.",
+			"default": "The stop on Mill Road as the last stalls pack up.",
 			"description": "Set small beneath the picture. Leave it empty for a picture with no caption.",
 			"group": "Media",
 			"multiline": true,
@@ -158,16 +256,18 @@
 		"credit": {
 			"type": "string",
 			"label": "Credit",
-			"default": "Photograph: Field Notes Quarterly",
+			"default": "Illustration by Field Notes Quarterly",
 			"description": "Who made the picture, set after the caption.",
 			"group": "Media",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 240
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 96
 		},
 		"actionLink": {
 			"type": "link",
@@ -182,7 +282,8 @@
 			"type": "string",
 			"label": "Text link label",
 			"default": "",
-			"group": "Actions"
+			"group": "Actions",
+			"maxLength": 96
 		},
 		"link": {
 			"type": "link",
@@ -567,7 +668,7 @@
 		},
 		"mark": {
 			"nodeId": "mark",
-			"label": "Check mark",
+			"label": "Point marker",
 			"styleControls": [
 				"color"
 			],
@@ -597,6 +698,7 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
+				"objectPosition",
 				"radius"
 			]
 		},
@@ -604,6 +706,7 @@
 			"nodeId": "posterMedia",
 			"label": "Poster picture",
 			"styleControls": [
+				"objectPosition",
 				"radius"
 			]
 		},
@@ -646,6 +749,23 @@
 				"textTransform",
 				"color"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Kicker",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"pointText": {
+			"nodeId": "pointText",
+			"label": "Point text",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "points"
 		}
 	},
 	"handles": [
@@ -731,5 +851,250 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"credit": {
+			"has": [
+				"image"
+			]
+		},
+		"caption": {
+			"has": [
+				"image"
+			]
+		},
+		"printed.text": {
+			"variant": {
+				"layout": [
+					"verso"
+				]
+			}
+		},
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		},
+		"linkLabel": {
+			"has": [
+				"link"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"media",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"media__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"media__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"media__title"
+								],
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"media__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"media__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"media__text"
+								],
+								"part": "copyText",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"media__body"
+										],
+										"part": "body",
+										"rules": {
+											"base": {
+												"textStyle": "text.body"
+											}
+										},
+										"text": {
+											"prop": "body",
+											"rich": true
+										}
+									},
+									{
+										"tag": "ul",
+										"classes": [
+											"media__points"
+										],
+										"part": "points",
+										"children": [
+											{
+												"tag": "li",
+												"classes": [
+													"media__point"
+												],
+												"part": "point",
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"media__detail"
+														],
+														"part": "pointText",
+														"rules": {
+															"base": {
+																"textStyle": "text.body"
+															}
+														},
+														"text": {
+															"field": "text"
+														}
+													}
+												],
+												"each": "points"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "figure",
+						"classes": [
+							"media__frame"
+						],
+						"part": "frame",
+						"children": [
+							{
+								"tag": "figcaption",
+								"classes": [
+									"media__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"media__note"
+										],
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"prop": "caption"
+										}
+									},
+									{
+										"tag": "span",
+										"classes": [
+											"media__credit"
+										],
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"text": {
+											"prop": "credit"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }
