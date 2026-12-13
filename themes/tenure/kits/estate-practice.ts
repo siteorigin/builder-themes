@@ -257,18 +257,18 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'planning-ahead', title: 'Planning ahead', route: '/planning-ahead/', description: 'Wills, lasting powers of attorney and trusts with {siteName}: what each is for, when to look at them again and what they cost.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Decide it now, while it is easy to talk about', lead: 'Who should have what, who would speak for you, and who would look after it all. Most people settle it in two meetings.', image: sampleImage('garden-bench') }, { variant: { tone: 'inverse', layout: 'split-start' } }),
-        b.place('features.grid', {
-          eyebrow: 'What you can put in place',
-          heading: 'Three documents, and the question each one answers',
-          lead: 'Many people need only the first two. We will say so if that is you.',
-          advisedByLabel: 'Ask',
+        // The Home's own sentence, and two more like it: what a person says, and the document that does it.
+        b.place('hero.lines', {
+          heading: 'Three things people ask us to write down',
           items: [
-            { title: 'A will', description: 'Who receives what when you die, who sees to it, and who would bring up your children.', advisers: 'Catherine Ashby', portrait: sampleImage('p-catherine-ashby'), advisersLink: personLink('catherine-ashby'), linkLabel: '', link: serviceLink('wills') },
-            { title: 'A lasting power of attorney', description: 'Who would deal with your money, or your care, if one day you could not decide for yourself.', advisers: 'Hannah Lowe', portrait: sampleImage('p-hannah-lowe'), advisersLink: personLink('hannah-lowe'), linkLabel: '', link: serviceLink('lasting-powers-of-attorney') },
-            { title: 'A trust', description: 'How to set something aside for a person who is too young, or not able, to look after it alone.', advisers: 'Benedict Oyelaran', portrait: sampleImage('p-benedict-oyelaran'), advisersLink: personLink('benedict-oyelaran'), linkLabel: '', link: serviceLink('trusts') }
-          ]
-        }, { variant: { layout: 'ledger' } }),
+            { text: 'The violin goes to\u00a0Ruth.', name: 'A will', detail: 'Who receives what, who sees to it, and who would bring up your children.', link: serviceLink('wills') },
+            { text: 'If I cannot decide, ask\u00a0Anne.', name: 'A lasting power of attorney', detail: 'Who would deal with your money, or your care, if one day you could not.', link: serviceLink('lasting-powers-of-attorney') },
+            { text: 'Daniel’s share waits until he is twenty-one.', name: 'A trust', detail: 'How to set something aside for a person who is too young, or not able, to look after it.', link: serviceLink('trusts') }
+          ],
+          note: 'Many people need only the first two, and settle them in two meetings. We will say so if that is you.',
+          primaryLabel: ACTION,
+          primaryLink: pageLink('contact')
+        }),
         b.place('content.media', {
           eyebrow: 'Between the two meetings',
           heading: 'Read it at home, as slowly as you like',
@@ -317,30 +317,25 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'after-a-death', title: 'When someone has died', route: '/after-a-death/', description: 'What to do in the first days after a death, what can wait, and how {siteName} helps families settle an estate.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'There is no need to do everything at once', lead: 'This page sets out the few things that matter in the first days, and what can wait until you are ready. Call us whenever you would like to talk it through.', image: sampleImage('valley-oak') }, { variant: { layout: 'panorama' } }),
-        b.place(
-          'content.steps',
-          {
-            eyebrow: 'The first days',
-            heading: 'What needs doing first',
-            lead: '',
-            steps: [
-              step('Register the death', 'With the register office, usually within a few days. The doctor or hospital will explain how.'),
-              step('Look for a will', 'At home, with the family’s papers, or with the practice that wrote it. It may say who the executors are and any funeral wishes.'),
-              step('Arrange the funeral', 'With a funeral director. The cost can usually be paid from the estate once the bank is told.'),
-              step('Keep things safe', 'Lock the home, keep post and papers together, and tell close family. Nothing else is urgent.')
-            ],
-            actionLabel: '',
-            actionLink: null
-          },
-          { variant: { tone: 'muted', layout: 'first', numbering: 'plain' } }
-        ),
+        // What matters first is largest, and each thing after it is quieter: nobody arriving here should have to read a page.
+        b.place('hero.lines', {
+          heading: 'There is no need to do everything at once',
+          items: [
+            { text: 'Register the death', name: '', detail: 'With the register office, usually within a few days. The doctor or hospital will explain how.', link: NO_LINK },
+            { text: 'Look for a will', name: '', detail: 'At home, with the family’s papers, or with the practice that wrote it. It may say what kind of funeral they wanted.', link: NO_LINK },
+            { text: 'Arrange the funeral', name: '', detail: 'With a funeral director. The cost can usually be paid from the estate once the bank is told.', link: NO_LINK },
+            { text: 'Keep the home safe', name: '', detail: 'Lock it, keep post and papers together, and tell close family.', link: NO_LINK }
+          ],
+          note: 'The house, the accounts and the tax can wait. We will go through them with you when you are ready.',
+          primaryLabel: `Call ${PHONE}`,
+          primaryLink: tel
+        }, { variant: { layout: 'settling', tone: 'muted' } }),
         b.place('content.text', {
-          eyebrow: 'What can wait',
-          heading: 'The rest can wait a few weeks',
+          eyebrow: '',
+          heading: 'If you have been named as an executor',
           body: [
-            'Selling the house, closing accounts, dealing with tax and dividing what is left all take months, and none of it needs to begin straight away.',
-            'If you have been named as an executor, you do not have to do the work yourself. You can ask us to do some of it, or all of it, whenever you are ready.'
+            'You do not have to do the work yourself. You can ask us to do some of it, or all of it, whenever you are ready.',
+            'Selling the house, closing accounts, dealing with tax and dividing what is left all take months, and none of it needs to begin straight away.'
           ]
         }),
         b.place(

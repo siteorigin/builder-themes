@@ -1,0 +1,151 @@
+{
+	"links": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"text": "The violin goes to Ruth.",
+					"name": "A will",
+					"detail": "Who receives what, and who sees to it.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"text": "Daniel waits until he is twenty-one.",
+					"name": "A trust",
+					"detail": "Something set aside until a person is ready for it.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-3",
+					"text": "If I cannot decide, ask Anne.",
+					"name": "A lasting power of attorney",
+					"detail": "Who would speak for you if you could not.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			],
+			"primaryLabel": "Book a consultation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"settling": {
+		"props": {
+			"heading": "There is no need to do everything at once",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Register the death",
+					"name": "",
+					"detail": "With the register office. The doctor or hospital will explain how.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"text": "Look for a will",
+					"name": "",
+					"detail": "It may say who the executors are.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"text": "Arrange the funeral",
+					"name": "",
+					"detail": "The cost can usually be paid from the estate.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"text": "Keep the home safe",
+					"name": "",
+					"detail": "Lock it, and keep the post together.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "The rest can wait.",
+			"primaryLabel": "Call +44 20 7946 0735",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"layout": "settling",
+			"tone": "muted"
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "Vermögensnachfolge",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Vermögensübertragungsvereinbarungen aufsetzen",
+					"name": "Testamentsvollstreckung",
+					"detail": "Wer bekommt was?",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"text": "Grundstücksverkehrsgenehmigung",
+					"name": "",
+					"detail": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "settling",
+			"tone": "default"
+		}
+	},
+	"one": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"text": "Ring us first.",
+					"name": "",
+					"detail": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": ""
+		},
+		"variants": {
+			"layout": "settling"
+		}
+	}
+}
