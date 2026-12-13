@@ -2,7 +2,7 @@
 	"componentId": "code.block",
 	"contractVersion": 1,
 	"name": "Code block",
-	"description": "A code sample on a dark code surface: a slim header with the file name or label and the language, an optional Copy button, and the code in readable mono type. The framed layout shows plain text. Long lines scroll inside the block (or wrap, if chosen) and never widen the page. The Copy button shows only where the browser can copy. The open prompt layout puts a large command directly on the page with the output below and highlights a trailing long option.",
+	"description": "Selectable code with an optional Copy button. Use the dark frame for files, or the open prompt for a short command with its output below. Long samples can scroll or wrap.",
 	"category": "content",
 	"tags": [
 		"code",
@@ -42,7 +42,7 @@
 			"group": "Code",
 			"multiline": true,
 			"sampleDefault": true,
-			"description": "The code as plain text, one line per line. Spaces and tabs are kept. These commands are placeholders: replace them with your own."
+			"description": "Plain text with line breaks, spaces and tabs preserved. Replace the sample commands with your own."
 		},
 		"output": {
 			"type": "string",
@@ -63,21 +63,48 @@
 			"type": "string",
 			"label": "Copy button label",
 			"default": "Copy",
-			"group": "Code"
+			"group": "Code",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				}
+			]
 		},
 		"copiedLabel": {
 			"type": "string",
 			"label": "Copied message",
 			"default": "Copied",
 			"group": "Code",
-			"description": "Shown on the button, and announced to screen readers, once the code has been copied."
+			"description": "Shown on the button, and announced to screen readers, once the code has been copied.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				}
+			]
 		},
 		"copyFailedLabel": {
 			"type": "string",
 			"label": "Not copied message",
-			"default": "Not copied: the code is selected, copy it by hand",
+			"default": "The code is selected. Copy it by hand.",
 			"group": "Code",
-			"description": "Shown under the code and announced to screen readers, each time the browser refuses to copy; the code is selected instead, for the visitor to copy by hand."
+			"description": "If the browser declines to copy, the block selects the code and announces this message.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showCopy",
+						"equals": true
+					}
+				}
+			]
 		},
 		"wrap": {
 			"type": "boolean",
@@ -85,6 +112,16 @@
 			"default": false,
 			"group": "Code",
 			"description": "Wraps long lines instead of scrolling them sideways. Leave it off for code where line breaks matter. In the open prompt layout the command always wraps and this setting applies to its output."
+		},
+		"heightLimit": {
+			"type": "number",
+			"label": "Height limit",
+			"default": 0,
+			"min": 0,
+			"max": 80,
+			"step": 1,
+			"group": "Code",
+			"description": "Enter 0 for the full listing or a height from 4 to 80 rem for a scrolling sample. In the open prompt this limits the output alone. Print always shows every line."
 		},
 		"caption": {
 			"type": "string",
@@ -432,5 +469,27 @@
 				"caption": "The smallest configuration the tool accepts."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"title": {
+			"has": [
+				"code"
+			]
+		},
+		"language": {
+			"has": [
+				"code"
+			]
+		},
+		"caption": {
+			"has": [
+				"code"
+			]
+		},
+		"output": {
+			"has": [
+				"code"
+			]
+		}
+	}
 }

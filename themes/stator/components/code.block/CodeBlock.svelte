@@ -21,10 +21,11 @@
 		showCopy = true,
 		copyLabel = 'Copy',
 		copiedLabel = 'Copied',
-		copyFailedLabel = 'Not copied: the code is selected, copy it by hand',
+		copyFailedLabel = 'The code is selected. Copy it by hand.',
 		output = '',
 		caption = '',
 		wrap = false,
+		heightLimit = 0,
 		variant_layout = 'default',
 		so_text,
 		so_editing,
@@ -95,6 +96,8 @@
 
 	const offerCopy = $derived(showCopy && canCopy && has(source));
 	const prompt = $derived(variant_layout === 'prompt');
+	const limited = $derived(heightLimit > 0 && !so_editing);
+	const scrollable = $derived(!wrap || limited);
 	// Reverse video on a trailing long option keeps a preview flag conspicuous even on a wrapped
 	// command. Leave a single text node for inline editing. Neither path adds a character to Copy.
 	const flag = $derived(prompt && !so_editing ? source.match(/ (--[a-zA-Z][\w-]*)$/)?.[1] : undefined);
@@ -102,7 +105,10 @@
 	const pieces = $derived((flag ? source.slice(0, -flag.length) : source).split(/(?<=\s)(?=-)|(?<=\s-[^\s]*)(?=\s)/));
 	const option = (piece) => /^--?[a-zA-Z][^\s]{0,22}$/.test(piece);
 	const buttonText = $derived(copied && has(copiedLabel) ? copiedLabel : has(copyLabel) ? copyLabel : 'Copy');
-	const regionLabel = $derived(has(title) ? title : has(language) ? language : prompt ? source : 'Code');
+	const shortCommand = $derived(prompt && source.length < 100 && !source.includes('\n'));
+	const regionLabel = $derived(has(title) ? title : has(language) ? language : shortCommand ? source : 'Code');
+	const feedback = $derived(failed ? (has(copyFailedLabel) ? copyFailedLabel : 'The code is selected. Copy it by hand.')
+		: copied ? (has(copiedLabel) ? copiedLabel : 'Copied') : '');
 </script>
 
 {#snippet result()}
@@ -111,14 +117,14 @@
 
 <figure class={['codeblock', `codeblock--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(source)}
-	<div class={['codeblock__frame', so_o?.frame]}>
+	<div class={['codeblock__frame', so_o?.frame]} style:--codeblock-limit={limited ? `${Math.max(4, heightLimit)}rem` : undefined}>
 		{#if has(title) || has(language) || offerCopy}
 			<div class={['codeblock__bar', !has(title) && !has(language) && 'codeblock__bar--alone', so_o?.bar]}>
 				{#if has(title)}<p data-so-text={so_text?.('title')} class={['codeblock__title', so_o?.title]}>{title}</p>{/if}
 				<div class={['codeblock__meta', so_o?.meta]}>
 					{#if has(language)}<span data-so-text={so_text?.('language')} class={['codeblock__language', so_o?.language]}>{language}</span>{/if}
 					{#if offerCopy}
-						<button type="button" class={['codeblock__copy', copied && 'codeblock__copy--done', so_o?.copy]} onclick={copy} aria-label={prompt ? `${buttonText}: ${source}` : has(title) ? `${buttonText}: ${title}` : undefined}>
+						<button type="button" class={['codeblock__copy', copied && 'codeblock__copy--done', so_o?.copy]} onclick={copy} aria-label={shortCommand || has(title) ? `${buttonText}: ${regionLabel}` : undefined}>
 							{#if copied}<SoIcon name="check" class="codeblock__copy-icon" />{/if}
 							<span>{buttonText}</span>
 						</button>
@@ -133,21 +139,21 @@
 		<div
 			class={['codeblock__scroll', so_o?.scroll]}
 			dir="ltr"
-			role={wrap || prompt ? undefined : 'region'}
-			aria-label={wrap || prompt ? undefined : regionLabel}
-			tabindex={wrap || prompt ? undefined : 0}
+			role={!scrollable || prompt ? undefined : 'region'}
+			aria-label={!scrollable || prompt ? undefined : regionLabel}
+			tabindex={!scrollable || prompt ? undefined : 0}
 		>
 			<pre class={['codeblock__pre', (wrap || prompt) && 'codeblock__pre--wrap', so_o?.commandBlock]}><code bind:this={codeEl} data-so-text={so_text?.('code')} class={['codeblock__code', so_o?.code]}>{#if prompt && !so_editing}{#each pieces as piece}{#if option(piece)}<span class="codeblock__option">{piece}</span>{:else}{piece}{/if}{/each}{#if flag}<span class="codeblock__flag">{flag}</span>{/if}{:else}{source}{/if}</code></pre>
 			{#if !prompt && has(output)}{@render result()}{/if}
 		</div>
 		{#if prompt && has(output)}
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex (The scrolling output needs keyboard access.) -->
-			<div class={['codeblock__result', so_o?.result]} dir="ltr" role={wrap ? undefined : 'region'} aria-label={wrap ? undefined : regionLabel} tabindex={wrap ? undefined : 0}>
+			<div class={['codeblock__result', so_o?.result]} dir="ltr" role={!scrollable ? undefined : 'region'} aria-label={!scrollable ? undefined : regionLabel} tabindex={!scrollable ? undefined : 0}>
 				{@render result()}
 			</div>
 		{/if}
 		<!-- The status line: hidden while it only confirms a copy (the button says so), shown when a copy was refused. -->
-		<span class={[failed && has(copyFailedLabel) ? 'codeblock__status' : 'so-visually-hidden']} role="status" aria-live="polite">{copied && has(copiedLabel) ? copiedLabel : failed && has(copyFailedLabel) ? copyFailedLabel : ''}</span>
+		<span class={[failed ? 'codeblock__status' : 'so-visually-hidden']} role="status" aria-live="polite">{feedback}</span>
 	</div>
 	{/if}
 	{#if has(source) && has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['codeblock__caption', so_o?.caption]}>{caption}</figcaption>{/if}
@@ -204,6 +210,10 @@
 	}
 	.codeblock__meta {
 		display: flex;
+		flex-wrap: wrap;
+		min-width: 0;
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		align-items: center;
 		gap: var(--so-space-sm);
 		margin-inline-start: auto;
@@ -225,6 +235,8 @@
 		justify-content: center;
 		gap: var(--so-space-xs);
 		min-width: 44px;
+		max-width: 100%;
+		overflow-wrap: anywhere;
 		min-height: 44px;
 		padding-inline: var(--so-space-sm);
 		border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
@@ -259,6 +271,9 @@
 		display: block;
 		overflow-x: auto;
 		overscroll-behavior-x: contain;
+	}
+	:where(.codeblock--layout-default) .codeblock__scroll, .codeblock__result {
+		max-height: var(--codeblock-limit, none);
 	}
 	.codeblock__scroll:where(:focus-visible) {
 		outline-offset: -3px;
@@ -369,10 +384,6 @@
 		grid-row: 2;
 		padding-inline-start: var(--so-space-xs);
 	}
-	:where(.codeblock--layout-prompt) .codeblock__meta {
-		min-width: 0;
-		flex-wrap: wrap;
-	}
 	:where(.codeblock--layout-prompt) .codeblock__title,
 	:where(.codeblock--layout-prompt) .codeblock__language {
 		color: inherit;
@@ -430,7 +441,9 @@
 		font-variant-ligatures: none;
 	}
 	.codeblock__option {
-		white-space: nowrap;
+		display: inline-block;
+		max-inline-size: 100%;
+		overflow-wrap: anywhere;
 	}
 	.codeblock__flag {
 		display: inline-block;
@@ -452,6 +465,7 @@
 	}
 	.codeblock__result {
 		grid-row: 3;
+		min-height: 44px;
 		margin-block-start: var(--so-space-md);
 		min-width: 0;
 		container-type: inline-size;
@@ -479,6 +493,17 @@
 		:where(.codeblock--layout-prompt) .codeblock__frame {
 			/* Keep a 16-character command beside Copy, including its confirmation icon. */
 			--prompt-size: clamp(var(--so-text-button-size), (100cqi - var(--prompt-width) - var(--prompt-gap) - var(--so-text-small-size) * 7.6) / 8.8, var(--so-text-h2-size));
+		}
+	}
+	@media print {
+		:where(.codeblock--layout-default) .codeblock__scroll, .codeblock__result {
+			max-height: none;
+			overflow: visible;
+		}
+		.codeblock__pre {
+			width: auto;
+			white-space: pre-wrap;
+			overflow-wrap: anywhere;
 		}
 	}
 </style>
