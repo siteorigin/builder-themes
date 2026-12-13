@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Standard, Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "List recent entries from any collection. Start with a ruled list, picture grid or column of notes, or put jobs on a board of keys, switches, heat bands or parts. Choose how many, filter by category or tag and decide what goes beside each title. Drafts and the current entry are left out.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -130,8 +130,66 @@
 					"label": "Four"
 				}
 			],
-			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
-			"group": "Layout options"
+			"description": "The most columns to set across the section on a wide screen. Narrower spaces fit fewer.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "standard"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "image-left"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "image-right"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "alternating"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "heat"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "parts"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "switches"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"imageShape": {
 			"type": "enum",
@@ -163,8 +221,45 @@
 					"label": "Portrait (3:4)"
 				}
 			],
-			"description": "The shape every featured image is cropped to. Layout default: wide for Standard, landscape for the others. Masonry keeps each picture's own shape, and Text only shows none.",
-			"group": "Layout options"
+			"description": "Crop every picture to one shape. The default is landscape. The small end thumbnail stays square on phones.",
+			"group": "Layout options",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "text"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "keys"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "parts"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "switches"
+					},
+					"effect": "hide"
+				},
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "masonry"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"showExcerpt": {
 			"type": "boolean",
@@ -194,14 +289,24 @@
 			"type": "boolean",
 			"label": "Read more",
 			"default": false,
-			"description": "A “Read more” link under each entry, to the same page as its title.",
+			"description": "Include a short invitation inside each job link.",
 			"group": "Each entry shows"
 		},
 		"readMoreLabel": {
 			"type": "string",
 			"label": "Read more wording",
 			"default": "Read more",
-			"group": "Each entry shows"
+			"group": "Each entry shows",
+			"rules": [
+				{
+					"when": {
+						"prop": "showReadMore",
+						"equals": true
+					},
+					"effect": "show"
+				}
+			],
+			"maxLength": 68
 		},
 		"items": {
 			"type": "list",
@@ -448,7 +553,7 @@
 					"css": "--posts-thumbnail-scale",
 					"kind": "number",
 					"label": "Thumbnail size",
-					"description": "How large the small pictures beside the titles are, as a percentage of their usual width, and the parts in the layout with parts. It has no effect where the picture takes a share of the row or a card’s whole width.",
+					"description": "The size of row thumbnails, garage keys and parts as a percentage. A picture that fills its whole column keeps its width.",
 					"min": 75,
 					"max": 125,
 					"step": 5,
@@ -615,5 +720,8 @@
 				}
 			}
 		}
-	}
+	},
+	"clippedPictures": [
+		"cardImage"
+	]
 }

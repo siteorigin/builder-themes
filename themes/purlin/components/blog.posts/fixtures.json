@@ -161,5 +161,210 @@
 			"layout": "parts",
 			"tone": "brand"
 		}
+	},
+	"work-grid": {
+		"props": {
+			"heading": "Work in your area",
+			"count": 1,
+			"columns": "2",
+			"imageShape": "auto",
+			"showReadMore": true,
+			"readMoreLabel": "Read the notes on the job and see all the photographs"
+		},
+		"variants": {
+			"layout": "grid",
+			"tone": "brand"
+		}
+	},
+	"work-standard": {
+		"props": {
+			"heading": "At the workbench",
+			"count": 5,
+			"columns": "4",
+			"imageShape": "4/3",
+			"showReadMore": true,
+			"readMoreLabel": "Read the notes on the job and see all the photographs"
+		},
+		"variants": {
+			"layout": "standard",
+			"tone": "muted"
+		}
+	},
+	"work-image-right": {
+		"props": {
+			"heading": "Job book",
+			"count": 5,
+			"columns": "2",
+			"imageShape": "3/4",
+			"showReadMore": true,
+			"readMoreLabel": "Read the notes on the job and see all the photographs"
+		},
+		"variants": {
+			"layout": "image-right",
+			"tone": "inverse"
+		}
+	},
+	"work-text": {
+		"props": {
+			"heading": "Index",
+			"count": 5,
+			"columns": "4",
+			"imageShape": "auto",
+			"showReadMore": true,
+			"readMoreLabel": "Read the notes on the job and see all the photographs"
+		},
+		"variants": {
+			"layout": "text",
+			"tone": "brand"
+		}
+	},
+	"work-alternating": {
+		"props": {
+			"heading": "Around the bay",
+			"count": 5,
+			"columns": "2",
+			"imageShape": "16/9",
+			"showReadMore": true,
+			"readMoreLabel": "Read the notes on the job and see all the photographs"
+		},
+		"variants": {
+			"layout": "alternating",
+			"tone": "muted"
+		}
+	},
+	"work-featured": {
+		"props": {
+			"heading": "Latest work",
+			"count": 5,
+			"columns": "4",
+			"imageShape": "1/1",
+			"showReadMore": true,
+			"readMoreLabel": "Read the notes on the job and see all the photographs"
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "inverse"
+		}
+	},
+	"work-masonry": {
+		"props": {
+			"heading": "Work in pictures",
+			"count": 5,
+			"columns": "2",
+			"imageShape": "auto",
+			"showReadMore": true,
+			"readMoreLabel": "Read the notes on the job and see all the photographs"
+		},
+		"variants": {
+			"layout": "masonry",
+			"tone": "brand"
+		}
+	},
+	"one-job": {
+		"props": {
+			"count": 1,
+			"showExcerpt": false,
+			"showAuthor": false,
+			"showDate": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "image-right"
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "All jobs",
+			"count": 24,
+			"columns": "4",
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"rtl-keys": {
+		"lang": "ar",
+		"props": {
+			"heading": "أعمالنا",
+			"count": 4,
+			"columns": "4",
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ التفاصيل"
+		},
+		"variants": {
+			"layout": "keys",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:thumbnailScale": 125
+				}
+			}
+		}
+	},
+	"rtl-heat": {
+		"lang": "ar",
+		"props": {
+			"heading": "أعمالنا",
+			"count": 4,
+			"columns": "4",
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ التفاصيل"
+		},
+		"variants": {
+			"layout": "heat",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:thumbnailScale": 125
+				}
+			}
+		}
+	},
+	"rtl-switches": {
+		"lang": "ar",
+		"props": {
+			"heading": "أعمالنا",
+			"count": 4,
+			"columns": "4",
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ التفاصيل"
+		},
+		"variants": {
+			"layout": "switches",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:thumbnailScale": 125
+				}
+			}
+		}
+	},
+	"rtl-parts": {
+		"lang": "ar",
+		"props": {
+			"heading": "أعمالنا",
+			"count": 4,
+			"columns": "4",
+			"showReadMore": true,
+			"readMoreLabel": "اقرأ التفاصيل"
+		},
+		"variants": {
+			"layout": "parts",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:thumbnailScale": 125
+				}
+			}
+		}
 	}
 }
