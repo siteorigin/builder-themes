@@ -535,7 +535,9 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
               { label: 'Message', name: 'message', type: 'textarea', required: true, placeholder: '' }
             ],
             endpoint: '',
-            accessKey: ''
+            accessKey: '',
+            privacyNotice: ['The organisers use your details to answer this enquiry. Please leave out payment details.'],
+            nextStep: 'We’ll reply by email or call if you left a number.'
           },
           { variant: { tone: 'opening', layout: 'pass' } }
         )

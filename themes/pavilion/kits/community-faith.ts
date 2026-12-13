@@ -821,7 +821,9 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
               { label: 'Your message', name: 'message', type: 'textarea', required: true, placeholder: '' }
             ],
             endpoint: '',
-            accessKey: ''
+            accessKey: '',
+            privacyNotice: ['The welcome team uses your name and email to reply. Please ask for a call if you’d like to talk in private.'],
+            nextStep: 'Look out for a reply from the welcome team within two days.'
           },
           { variant: { tone: 'muted' } }
         ),

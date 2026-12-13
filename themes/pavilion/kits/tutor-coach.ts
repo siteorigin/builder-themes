@@ -34,7 +34,7 @@ const level = (id: string) => ({ ...collectionLink('programmes'), term: { taxono
 
 /** The four steps of working together: shown on Home and on Approach, and written once. */
 const STEPS = [
-  { icon: 'message-circle', title: 'You get in touch', description: 'Tell us who the learner is, what is hard at the moment and what you would like lessons to help with.' },
+  { icon: 'message-circle', title: 'You get in touch', description: 'Tell us the learner’s level, what feels hard at the moment and what you’d like to practise.' },
   { icon: 'search', title: 'An introductory conversation', description: 'We talk it through, and look at a piece of the learner’s own work if they are happy to share one. We say honestly whether lessons are likely to help.' },
   { icon: 'map', title: 'A plan you can read', description: 'If we go ahead, you get a short written plan: the first goals, the format and how often we meet.' },
   { icon: 'refresh-cw', title: 'Lessons, then a review', description: 'Each lesson ends with what to practise before the next. After a few weeks we review the plan together and change it if it is not working.' }
@@ -96,7 +96,7 @@ const FORM_FIELDS = [
     options: ['One-to-one', 'Small group', 'Online', 'No preference'].map((label, i) => ({ id: `format-${i + 1}`, label, value: label }))
   },
   {
-    label: 'Anything else we should know',
+    label: 'What would you like to work on?',
     name: 'message',
     type: 'textarea',
     required: false,
@@ -313,7 +313,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             eyebrow: '',
             heading: 'Ask about lessons',
             headingLevel: 'h1',
-            lead: 'Tell us who the learner is and what you would like lessons to help with.',
+            lead: 'Choose a level and a subject. If you’re unsure which programme fits, we can work it out together.',
             contacts: [
               { label: 'Email', value: 'lessons@example.com', link: { type: 'email', target: 'lessons@example.com' } },
               { label: 'Phone', value: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
@@ -325,7 +325,7 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             accessKey: '',
             submitLabel: 'Send enquiry',
             nextStep: 'Your message goes to Nadia, who replies by email.',
-            privacyNotice: []
+            privacyNotice: ['Nadia uses these details to answer your enquiry and discuss a first lesson. Please leave out a child’s full name.']
           },
           { variant: { tone: 'opening', layout: 'exercise' } }
         )

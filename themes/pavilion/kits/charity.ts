@@ -656,7 +656,9 @@ export const CHARITY_KIT: SiteKit = siteKit(
             endpoint: '',
             accessKey: '',
             formName: 'volunteer',
-            submitLabel: 'Send my offer'
+            submitLabel: 'Send my offer',
+            privacyNotice: ['The volunteer team uses your contact details and availability to find a session that suits you.'],
+            nextStep: 'We’ll email you to talk about the role before we agree a first session.'
           },
           { anchor: 'volunteer-form', variant: { tone: 'muted', layout: 'board' } }
         ),
@@ -755,7 +757,9 @@ export const CHARITY_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           formName: 'contact',
-          submitLabel: 'Send message'
+          submitLabel: 'Send message',
+          privacyNotice: ['We use your name and email to answer your question. Please leave out bank or card details.'],
+          nextStep: 'Someone from the team will be in touch by email.'
         }, { variant: { tone: 'opening', layout: 'letterbox' } })
       ])
     ],

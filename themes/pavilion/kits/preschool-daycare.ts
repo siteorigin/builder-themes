@@ -365,7 +365,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           {
             eyebrow: '',
             heading: 'Request a visit',
-            lead: 'Please do not include health or other personal details about your child here: we talk about those in person.',
+            lead: 'Use your own contact details. We can talk about your child in person when you visit.',
             fields: [
               { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -395,12 +395,13 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
                   { id: 'time-3', label: 'Later, I am looking ahead', value: 'Later, I am looking ahead' }
                 ]
               },
-              { label: 'Anything you would like us to know', name: 'message', type: 'textarea', required: false, placeholder: '' }
+              { label: 'Questions about the visit', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out names and health details of children.' }
             ],
             endpoint: '',
             accessKey: '',
             submitLabel: 'Request a visit',
-            privacyNotice: []
+            privacyNotice: ['The nursery team uses your details to arrange a visit and answer your questions.'],
+            nextStep: 'We’ll offer a time by email or phone. Your visit is booked once you confirm.'
           },
           { variant: { tone: 'muted' } }
         )

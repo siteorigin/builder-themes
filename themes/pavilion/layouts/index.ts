@@ -73,7 +73,13 @@ export const PAVILION_LAYOUTS: PageLayout[] = [
     intro(b, { lead: 'The quickest ways to reach us, and where to find us.' }),
     b.place('contact.details', { eyebrow: '' }),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', lead: 'Say what you would like to ask. A person reads every message and replies within a few days.', endpoint: '', accessKey: '' }, muted)
+    b.place('contact.form', {
+      eyebrow: '',
+      lead: 'Ask about a session or tell us when you’d like to visit.',
+      privacyNotice: ['We use your name, email and message to respond to your enquiry.'],
+      endpoint: '',
+      accessKey: ''
+    }, muted)
   ]),
   pageLayout({ id: 'pricing', name: 'Fees', description: 'An introduction, the options side by side with what each costs, and the questions people ask about fees.', category: 'pricing', tags: ['pricing', 'fees', 'costs', 'plans', 'membership', 'tickets'] }, (b) => [
     intro(b, { lead: 'What each option costs and what it includes.' }),

@@ -188,11 +188,22 @@ export const PAVILION_PATTERNS: Pattern[] = [
   pattern({ id: 'contact-and-form', name: 'Contact details and form', description: 'The ways to get in touch with where and when, then a contact form on a soft ground.', category: 'conversion', tags: ['contact', 'form', 'enquiry', 'find us'] }, (b) => [
     b.place('contact.details', { eyebrow: '' }),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', lead: 'Say what you would like to ask. A person reads every message and replies within a few days.', endpoint: '', accessKey: '' }, muted)
+    b.place('contact.form', {
+      eyebrow: '',
+      lead: 'Ask about a session or tell us when you’d like to visit.',
+      privacyNotice: ['We use your name, email and message to respond to your enquiry.'],
+      endpoint: '',
+      accessKey: ''
+    }, muted)
   ]),
   pattern({ id: 'newsletter-signup', name: 'Newsletter sign-up', description: 'A sign-up form in a section of its own, at reading width. Not connected to any service until you connect it.', category: 'layout', tags: ['newsletter', 'signup', 'email', 'subscribe', 'mailing list'] }, (b) => {
     // Not connected to any form service until the author connects it.
-    const signup = b.place('block.signup', { endpoint: '', accessKey: '', lead: 'Dates, programmes and stories, once a month. Leave whenever you like.' });
+    const signup = b.place('block.signup', {
+      endpoint: '',
+      accessKey: '',
+      lead: 'Dates, programmes and stories from the hall, once a month.',
+      privacyNotice: ['We use your email address to send this newsletter. You can leave the list at any time.']
+    });
     return [b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [signup] } })];
   }),
 
