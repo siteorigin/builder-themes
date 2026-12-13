@@ -283,7 +283,7 @@
 	.posts__meta > * + *::before { content: ''; display: inline-block; width: 0.3em; height: 0.3em; margin-inline: 0.7em; background: currentColor; vertical-align: middle; }
 
 	.posts__text { max-width: 40em; margin: 0; color: var(--posts-quiet); text-wrap: pretty; }
-	:where(.posts__body) .posts__more { pointer-events: none; justify-self: start; margin-block-start: var(--so-space-2xs); padding-inline: 0; font-weight: var(--so-text-h3-weight); }
+	:where(.posts__body) .posts__more { pointer-events: none; justify-self: start; margin-block-start: var(--so-space-2xs); padding-inline-start: 0; font-weight: var(--so-text-h3-weight); }
 
 	/* Text only is an index: closed-up ruled rows, so a visitor can run down the titles at one edge and compare them. */
 	:where(.posts--layout-text) .posts__card { padding-block: var(--so-space-md); }

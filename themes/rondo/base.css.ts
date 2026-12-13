@@ -365,15 +365,24 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (hover: hover) { :is(a, button).so-btn--secondary:where(:not(:disabled, [aria-disabled='true'])):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); } }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
-   leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
-.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
+   leaving it at the far edge. The arrow is an inline block that counts no width of its own (contain: inline-size),
+   its glyph indented past its gap into room kept at the end for it (the gap and up to 1em of glyph). As a box of its
+   own it takes no underline from the label, and counting no width it always fits on the last word's line, however
+   the label wraps or balances. A component that takes the arrow away gives the room back with --so-btn-arrow-room:
+   0px. Its nudge widens its gap, which moves nothing else. */
+.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; padding-inline-end: var(--so-btn-arrow-room, 1.4em); text-align: start; align-content: center; }
 @media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
-.so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-btn--text::after { content: '→'; content: '→' / ''; display: inline-block; contain: inline-size; text-indent: 0.4em; white-space: nowrap; transition: text-indent 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* The nudge is movement, so it stays still for a visitor who asks for reduced motion; the colour change still shows. */
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:where(:not(:disabled, [aria-disabled='true'])):hover::after { inset-inline-start: 3px; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:where(:not(:disabled, [aria-disabled='true'])):hover::after { text-indent: calc(0.4em + 3px); } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 [dir='rtl'] .so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *))::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }
+/* A phone number or address takes its own direction (above), which in right-to-left text can run against the
+   arrow's: there it has none, and none of its room. Matched by the dir attribute, which sets the direction, as a
+   site's build keeps it (it rewrites :dir() as a list of languages). */
+[dir='rtl'] a:is([href^='tel:' i], [href^='mailto:' i]).so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *)) { --so-btn-arrow-room: 0px; }
+[dir='rtl'] a:is([href^='tel:' i], [href^='mailto:' i]).so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *))::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-surface-action, var(--so-surface-ink, var(--so-color-field-action))); --so-btn-fg: var(--so-surface-action-text, var(--so-surface-ink-text, var(--so-color-on-field-action))); --so-btn-bg-hover: var(--so-surface-action-hover, var(--so-surface-ink-hover, color-mix(in srgb, var(--so-color-field-action) 88%, var(--so-color-field)))); }
 @media (hover: hover) { :is(a, button).so-btn--light:where(:not(:disabled, [aria-disabled='true'])):hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); } }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled

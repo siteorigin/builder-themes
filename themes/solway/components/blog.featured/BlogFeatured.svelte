@@ -236,7 +236,9 @@
 		display: block;
 		max-width: 100%;
 		min-height: 0;
-		padding: 0;
+		/* From the text's edge, with the theme's room for the arrow kept at the end. */
+		padding-block: 0;
+		padding-inline-start: 0;
 	}
 	@media (hover: hover) {
 		:where(.featured-post__card:hover) .featured-post__title {

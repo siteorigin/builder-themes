@@ -320,14 +320,23 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge. The arrow holds still (Cruet's motion is colour and fade only); the pointer over the
-   link underlines its words. */
-.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; align-content: center; text-align: start; }
+   link underlines its words. The arrow is an inline block that counts no width of its own (contain: inline-size),
+   its glyph indented past its gap into room kept at the end for it (the gap and up to 1em of glyph). As a box of its
+   own it takes no underline from the label, and counting no width it always fits on the last word's line, however
+   the label wraps or balances. A component that takes the arrow away gives the room back with --so-btn-arrow-room:
+   0px. */
+.so-btn--text:not(:has(.so-link__icon)) { display: inline-block; padding-inline-end: var(--so-btn-arrow-room, 1.4em); align-content: center; text-align: start; }
 @media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
-.so-btn--text::after { content: '→'; content: '→' / ''; margin-inline-start: 0.4em; }
+.so-btn--text::after { content: '→'; content: '→' / ''; display: inline-block; contain: inline-size; text-indent: 0.4em; white-space: nowrap; }
 @media (hover: hover) { :where(a[href], button:enabled).so-btn--text:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; } }
 /* The arrow follows the text direction. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }
+/* A phone number or address takes its own direction (above), which in right-to-left text can run against the
+   arrow's: there it has none, and none of its room. Matched by the dir attribute, which sets the direction, as a
+   site's build keeps it (it rewrites :dir() as a list of languages). */
+[dir='rtl'] a:is([href^='tel:' i], [href^='mailto:' i]).so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *)) { --so-btn-arrow-room: 0px; }
+[dir='rtl'] a:is([href^='tel:' i], [href^='mailto:' i]).so-btn--text:where(:not([dir='rtl'] [dir='ltr'] *))::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
 @media (hover: hover) { :where(a[href], button:enabled).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); } }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled

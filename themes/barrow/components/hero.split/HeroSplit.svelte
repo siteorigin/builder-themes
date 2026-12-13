@@ -271,6 +271,8 @@
 	}
 	:where(.hero__caption) :global(.hero__ticket) {
 		--so-btn-fg: var(--so-color-text);
+		/* The arrow's room, and the ticket's inset past it. */
+		--so-btn-arrow-room: calc(1.4em + var(--so-space-sm));
 		max-width: 100%;
 		min-height: 44px;
 		padding: var(--so-space-sm);
