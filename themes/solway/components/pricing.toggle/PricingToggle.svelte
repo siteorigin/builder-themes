@@ -73,7 +73,7 @@
 	{/if}
 {/snippet}
 
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['billing', 'so-section', `billing--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}

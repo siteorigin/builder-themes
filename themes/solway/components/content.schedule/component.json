@@ -287,6 +287,14 @@
 			"description": "Shown under a day that has no sessions.",
 			"maxLength": 88
 		},
+		"emptyMessage": {
+			"type": "string",
+			"label": "Empty timetable message",
+			"default": "",
+			"multiline": true,
+			"description": "Replaces the introduction and keeps the action when there are no days to show. Leave blank to hide an empty timetable unless it supplies the page title.",
+			"group": "Text"
+		},
 		"note": {
 			"type": "string",
 			"label": "Note under the timetable",
@@ -411,7 +419,8 @@
 		"items.format",
 		"items.linkLabel",
 		"actionLabel",
-		"allLabel"
+		"allLabel",
+		"emptyMessage"
 	],
 	"outline": {
 		"buttonsOnly": true,

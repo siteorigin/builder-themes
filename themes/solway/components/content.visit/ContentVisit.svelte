@@ -9,8 +9,7 @@
 	 *   mirror: one stage inside a lit mirror, with the ones before and after on its two sides.
 	 *   mat: the stages stand along a mat unrolled across the floor; on a phone it runs down the screen.
 	 *   questions: the title a question in the largest type, the answer in a narrow column at the far side.
-	 * On a phone each keeps its own form. A stage with nothing to show is left out, and a telling with none is left out of
-	 * the page; the editor's Edit (so_editing) keeps them, to be filled.
+	 * On a phone each keeps its own form. A stage with nothing to show is left out. An empty list keeps the page title.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -73,7 +72,7 @@
 	};
 </script>
 
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -89,42 +88,44 @@
 			</div>
 		{/if}
 		<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
-		<ol role="list" class={[
-			'visit__list',
-			hasWords && 'visit__list--words',
-			hasNotes && 'visit__list--notes',
-			mirror >= 0 && 'visit__list--mirrored',
-			mirror === 0 && 'visit__list--first',
-			mirror >= 0 && mirror === shown.length - 1 && 'visit__list--last',
-			variant_layout !== 'sheet' && so_o?.telling,
-			variant_layout === 'mat' && so_o?.mat
-		]}>
-			{#each steps ?? [] as step (step.id)}
-				{#if shown.includes(step)}
-					{@const i = shown.indexOf(step)}
-					<li class={['visit__stage', i === mirror && 'visit__stage--mirror', mirror >= 0 && i > mirror && 'visit__stage--after', so_o?.stage, so_oi?.[step.id]?.stage, i === mirror && so_o?.mirrorPanel]} style:--stage-row={row(i)}>
-						{#if showLabels && has(step.when) && opens(step)}
-							<p data-so-text={so_text?.('steps.when', step.id)} class={['visit__when', so_o?.stepWhen, so_oi?.[step.id]?.stepWhen]}>{step.when}</p>
-						{/if}
-						{#if has(step.title) || so_editing}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['visit__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{/if}
-						{#if has(step.description)}
-							<div class="visit__said">
-								{#if showLabels && has(textLabel)}<p data-so-text={so_text?.('textLabel')} class="visit__label">{textLabel}</p>{/if}
-								<p data-so-text={so_text?.('steps.description', step.id)} class={['visit__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p>
-							</div>
-						{/if}
-						{#if has(step.note)}
-							<div class="visit__yours">
-								{#if showLabels && has(noteLabel)}<p data-so-text={so_text?.('noteLabel')} class="visit__label">{noteLabel}</p>{/if}
-								<p class={['visit__note', so_o?.stepNote, so_oi?.[step.id]?.stepNote]}><span data-so-text={so_text?.('steps.note', step.id)} class="visit__note-words">{step.note}</span></p>
-							</div>
-						{/if}
-					</li>
-				{/if}
-			{/each}
-		</ol>
+		{#if shown.length}
+			<ol role="list" class={[
+				'visit__list',
+				hasWords && 'visit__list--words',
+				hasNotes && 'visit__list--notes',
+				mirror >= 0 && 'visit__list--mirrored',
+				mirror === 0 && 'visit__list--first',
+				mirror >= 0 && mirror === shown.length - 1 && 'visit__list--last',
+				variant_layout !== 'sheet' && so_o?.telling,
+				variant_layout === 'mat' && so_o?.mat
+			]}>
+				{#each steps ?? [] as step (step.id)}
+					{#if shown.includes(step)}
+						{@const i = shown.indexOf(step)}
+						<li class={['visit__stage', i === mirror && 'visit__stage--mirror', mirror >= 0 && i > mirror && 'visit__stage--after', so_o?.stage, so_oi?.[step.id]?.stage, i === mirror && so_o?.mirrorPanel]} style:--stage-row={row(i)}>
+							{#if showLabels && has(step.when) && opens(step)}
+								<p data-so-text={so_text?.('steps.when', step.id)} class={['visit__when', so_o?.stepWhen, so_oi?.[step.id]?.stepWhen]}>{step.when}</p>
+							{/if}
+							{#if has(step.title) || so_editing}
+								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['visit__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+							{/if}
+							{#if has(step.description)}
+								<div class="visit__said">
+									{#if showLabels && has(textLabel)}<p data-so-text={so_text?.('textLabel')} class="visit__label">{textLabel}</p>{/if}
+									<p data-so-text={so_text?.('steps.description', step.id)} class={['visit__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p>
+								</div>
+							{/if}
+							{#if has(step.note)}
+								<div class="visit__yours">
+									{#if showLabels && has(noteLabel)}<p data-so-text={so_text?.('noteLabel')} class="visit__label">{noteLabel}</p>{/if}
+									<p class={['visit__note', so_o?.stepNote, so_oi?.[step.id]?.stepNote]}><span data-so-text={so_text?.('steps.note', step.id)} class="visit__note-words">{step.note}</span></p>
+								</div>
+							{/if}
+						</li>
+					{/if}
+				{/each}
+			</ol>
+		{/if}
 		{#if has(actionLabel) && has(actionLink)}
 			<div class="visit__close">
 				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'text' ? 'text' : actionStyle === 'primary' ? 'primary' : 'secondary'} class={['visit__action', so_o?.action]}>{actionLabel}</SoLink>

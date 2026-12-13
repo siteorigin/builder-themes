@@ -1692,5 +1692,25 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "What a visit can include",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"featuredTitle": "",
+			"featuredDescription": "",
+			"featuredImage": {
+				"assetId": null,
+				"alt": ""
+			},
+			"featuredLinkLabel": "",
+			"featuredLink": {
+				"type": "none",
+				"target": ""
+			},
+			"items": []
+		}
 	}
 }

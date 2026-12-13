@@ -384,5 +384,15 @@
 				}
 			]
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "Before you come",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"note": ""
+		}
 	}
 }

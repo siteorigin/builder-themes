@@ -875,5 +875,15 @@
 		"variants": {
 			"layout": "list"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "The practical details",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"note": ""
+		}
 	}
 }

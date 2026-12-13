@@ -1235,5 +1235,20 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "What to expect at your first appointment",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"steps": [],
+			"noteLabel": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

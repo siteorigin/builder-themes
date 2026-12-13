@@ -968,5 +968,14 @@
 				}
 			}
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "How can we help?",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"items": []
+		}
 	}
 }

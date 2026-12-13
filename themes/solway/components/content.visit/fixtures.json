@@ -1459,5 +1459,21 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "Your first visit",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"steps": [],
+			"textLabel": "",
+			"noteLabel": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

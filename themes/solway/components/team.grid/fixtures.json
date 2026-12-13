@@ -2449,5 +2449,16 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "The people you will see",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"focusLabel": "",
+			"daysLabel": "",
+			"people": []
+		}
 	}
 }

@@ -38,7 +38,7 @@
 	const width = (i) => Math.round((0.6 + 0.4 * Math.sin(Math.min(1, (i + 1) / Math.max(2, shown.length * 0.8)) * Math.PI * 0.62)) * 100) / 100;
 </script>
 
-{#if shown.length || rest.length || so_editing}
+{#if shown.length || rest.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['places', 'so-section', `places--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}

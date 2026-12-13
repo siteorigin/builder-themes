@@ -1817,5 +1817,17 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "Memberships",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"monthlyLabel": "",
+			"annualLabel": "",
+			"switchLabel": "",
+			"plans": []
+		}
 	}
 }

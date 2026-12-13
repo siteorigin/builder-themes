@@ -1552,5 +1552,15 @@
 				}
 			}
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "Where does it hurt?",
+			"headingLevel": "h1",
+			"lead": "",
+			"places": [],
+			"othersLabel": "",
+			"others": []
+		}
 	}
 }

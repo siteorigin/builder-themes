@@ -4,8 +4,7 @@
 	 * name and what the service is, and the visit card again, crossing one column onto the picture's lower edge with the
 	 * practical details (who it suits, how long, what format) and one action. A row with a picture and no details keeps
 	 * its action under the words, and a row without a picture keeps its copy in a reading column of its own, so no empty half is left behind. A row with
-	 * nothing to show is left out, and a section with none is left out of the page; the editor's Edit (so_editing) keeps
-	 * them, to be filled.
+	 * nothing to show is left out. An empty list keeps the page title.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -73,8 +72,7 @@
 	{/if}
 {/snippet}
 
-<!-- A section with no row to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}

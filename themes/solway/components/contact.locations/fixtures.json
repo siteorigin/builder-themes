@@ -1784,5 +1784,14 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "Where to find us",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"items": []
+		}
 	}
 }

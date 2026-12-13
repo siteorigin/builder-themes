@@ -31,7 +31,7 @@
 	const hasQuote = $derived(items?.some((item) => has(item.quote)));
 </script>
 
-{#if hasQuote || so_editing}
+{#if hasQuote || so_editing || (headingLevel === 'h1' && has(heading))}
 	<section
 		class={['testimonials', 'so-section', `testimonials--tone-${variant_tone}`, `testimonials--layout-${variant_layout}`, so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -46,55 +46,57 @@
 					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['testimonials__lead', so_o?.lead]}>{lead}</p>{/if}
 				</div>
 			{/if}
-			<ul class={['testimonials__grid', so_o?.grid]}>
-				{#each items ?? [] as item (item.id)}
-					{#if has(item.quote) || so_editing}
-						<li
-							class={[
-								'testimonials__card',
-								item.featured && 'testimonials__card--featured',
-								item.featured ? so_o?.featuredCard : so_o?.card,
-								item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
-							]}
-						>
-							<figure class={['testimonials__figure', so_o?.quoteBody]}>
-								<blockquote class="testimonials__blockquote">
-									<p
-										data-so-text={so_text?.('items.quote', item.id)}
-										class={[
-											'testimonials__quote',
-											item.featured ? so_o?.featuredQuote : so_o?.quote,
-											item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote
-										]}
-									>{item.quote}</p>
-								</blockquote>
-								{#if has(item.name) || has(item.role) || has(item.source) || has(item.date) || (showPortraits && has(item.portrait))}
-									<figcaption class={['testimonials__caption', so_o?.caption, so_oi?.[item.id]?.caption]}>
-										{#if showPortraits && has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 96px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
-										<span class="testimonials__who">
-											{#if has(item.name)}<span data-so-text={so_text?.('items.name', item.id)} class={['testimonials__name', so_o?.name, so_oi?.[item.id]?.name]}>{item.name}</span>{/if}
-											{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class={['testimonials__role', so_o?.role, so_oi?.[item.id]?.role]}>{item.role}</span>{/if}
-											{#if has(item.source) || has(item.date)}
-												<span class="testimonials__provenance">
-													{#if has(item.source)}
-														<SoLink
-															data-so-text={so_text?.('items.source', item.id)}
-															link={item.sourceLink}
-															appearance="link"
-															class={['testimonials__source', so_o?.source, so_oi?.[item.id]?.source]}
-														>{item.source}</SoLink>
-													{/if}
-													{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['testimonials__date', so_o?.date, so_oi?.[item.id]?.date]}>{item.date}</span>{/if}
-												</span>
-											{/if}
-										</span>
-									</figcaption>
-								{/if}
-							</figure>
-						</li>
-					{/if}
-				{/each}
-			</ul>
+			{#if hasQuote || so_editing}
+				<ul class={['testimonials__grid', so_o?.grid]}>
+					{#each items ?? [] as item (item.id)}
+						{#if has(item.quote) || so_editing}
+							<li
+								class={[
+									'testimonials__card',
+									item.featured && 'testimonials__card--featured',
+									item.featured ? so_o?.featuredCard : so_o?.card,
+									item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
+								]}
+							>
+								<figure class={['testimonials__figure', so_o?.quoteBody]}>
+									<blockquote class="testimonials__blockquote">
+										<p
+											data-so-text={so_text?.('items.quote', item.id)}
+											class={[
+												'testimonials__quote',
+												item.featured ? so_o?.featuredQuote : so_o?.quote,
+												item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote
+											]}
+										>{item.quote}</p>
+									</blockquote>
+									{#if has(item.name) || has(item.role) || has(item.source) || has(item.date) || (showPortraits && has(item.portrait))}
+										<figcaption class={['testimonials__caption', so_o?.caption, so_oi?.[item.id]?.caption]}>
+											{#if showPortraits && has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 96px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
+											<span class="testimonials__who">
+												{#if has(item.name)}<span data-so-text={so_text?.('items.name', item.id)} class={['testimonials__name', so_o?.name, so_oi?.[item.id]?.name]}>{item.name}</span>{/if}
+												{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class={['testimonials__role', so_o?.role, so_oi?.[item.id]?.role]}>{item.role}</span>{/if}
+												{#if has(item.source) || has(item.date)}
+													<span class="testimonials__provenance">
+														{#if has(item.source)}
+															<SoLink
+																data-so-text={so_text?.('items.source', item.id)}
+																link={item.sourceLink}
+																appearance="link"
+																class={['testimonials__source', so_o?.source, so_oi?.[item.id]?.source]}
+															>{item.source}</SoLink>
+														{/if}
+														{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['testimonials__date', so_o?.date, so_oi?.[item.id]?.date]}>{item.date}</span>{/if}
+													</span>
+												{/if}
+											</span>
+										</figcaption>
+									{/if}
+								</figure>
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			{/if}
 		</div>
 	</section>
 {/if}

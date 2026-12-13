@@ -13,8 +13,7 @@
 	 * their name, then the same practical details as one framed panel, then the full biography, for a solo practice or a lead practitioner; one
 	 * person alone has the details on the visit card, crossing the portrait's foot as in the page's opening. Every
 	 * detail leaves cleanly when it is empty; a person without a portrait starts with their name, with no empty frame.
-	 * A person with nothing to show is left out, and a team with no one is left out of the page; the editor's Edit
-	 * (so_editing) keeps them, to be filled.
+	 * A person with nothing to show is left out. An empty list keeps the page title.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -97,8 +96,7 @@
 	{/if}
 {/snippet}
 
-<!-- A team with no one to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, `team--count-${count}`, `team--portraits-${portraits}`, solo && 'team--solo', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}

@@ -2590,5 +2590,16 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "How we can help",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"suitsLabel": "",
+			"personLabel": "",
+			"items": []
+		}
 	}
 }

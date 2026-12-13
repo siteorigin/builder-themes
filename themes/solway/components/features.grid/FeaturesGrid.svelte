@@ -6,8 +6,8 @@
 	 * format, the fee and the way in. The link's target covers the whole panel. Each
 	 * detail leaves cleanly when it is empty, so a service with only a name and a sentence is still a complete panel. In
 	 * two columns a lone last panel runs the full width, its foot beside its text. The List layout drops the panels for
-	 * hairline rows, for a long menu of services compared by their details. An entry with nothing to show is left out,
-	 * and a guide with none is left out of the page; the editor's Edit (so_editing) keeps them, to be filled.
+	 * hairline rows, for a long menu of services compared by their details. An empty service is left out.
+	 * An empty list keeps the page title.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -54,8 +54,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<!-- A guide with no service to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, !hasIntro && 'features--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}

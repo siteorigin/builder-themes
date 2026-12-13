@@ -67,7 +67,7 @@
 	const acts = $derived(has(actionLabel) && has(actionLink));
 </script>
 
-{#if plan.length || so_editing}
+{#if plan.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['progress', 'so-section', `progress--tone-${variant_tone}`, columns ? 'progress--columns' : 'progress--rows', over && 'progress--over', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -108,10 +108,10 @@
 			{/each}
 		</ol>
 	{/if}
-	{#if has(note) || acts}
+	{#if (plan.length && has(note)) || acts}
 		<div class={['progress__foot', so_o?.foot]}>
 			<div class={['progress__closing', so_o?.closing]}>
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['progress__note', so_o?.note]}>{note}</p>{/if}
+				{#if plan.length && has(note)}<p data-so-text={so_text?.('note')} class={['progress__note', so_o?.note]}>{note}</p>{/if}
 				{#if acts}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={so_o?.action}>{actionLabel}</SoLink>{/if}
 			</div>
 		</div>

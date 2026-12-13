@@ -8,7 +8,7 @@
 	 * Beside the heading puts the introduction in a rail at the start; Across sets up to four stages side by side,
 	 * their notes on one line at the foot. A closing action follows the last stage. The numbers are the
 	 * list's own (an ordered list), drawn in a marker; a step may give an icon instead. A stage with nothing to show is
-	 * left out, and steps with none are left out of the page; the editor's Edit (so_editing) keeps them, to be filled.
+	 * left out. An empty list keeps the page title.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -53,9 +53,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<!-- Steps with no stage to show are left out of the page, introduction and action and all; in Edit they stay to be
-     filled. -->
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, `steps--notes-${variant_notes}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}

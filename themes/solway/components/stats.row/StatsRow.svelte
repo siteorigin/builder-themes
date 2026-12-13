@@ -32,7 +32,7 @@
 	const columns = $derived(variant_layout === 'three-columns' || shown.length === 5 || shown.length === 6 ? 3 : 4);
 </script>
 
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -47,24 +47,22 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['stats__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if shown.length || has(note)}
+		{#if shown.length}
 			<div class={['stats__body', so_o?.body]}>
-				{#if shown.length}
-					<dl data-wide={wide || undefined} data-columns={columns} class={['stats__grid', so_o?.grid]}>
-						{#each items as item (item.id)}
-							{#if shown.includes(item)}
-								<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
-									<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-									<dd class="stats__reading">
-										<span dir={/\p{L}/u.test(item.value) ? 'auto' : 'ltr'} data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-										{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
-									</dd>
-									{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
-								</div>
-							{/if}
-						{/each}
-					</dl>
-				{/if}
+				<dl data-wide={wide || undefined} data-columns={columns} class={['stats__grid', so_o?.grid]}>
+					{#each items as item (item.id)}
+						{#if shown.includes(item)}
+							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
+								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+								<dd class="stats__reading">
+									<span dir={/\p{L}/u.test(item.value) ? 'auto' : 'ltr'} data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={['stats__unit', so_o?.unit, so_oi?.[item.id]?.unit]}>{item.unit}</span>{/if}
+								</dd>
+								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context, so_oi?.[item.id]?.context]}>{item.context}</dd>{/if}
+							</div>
+						{/if}
+					{/each}
+				</dl>
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}

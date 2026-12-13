@@ -1456,5 +1456,14 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "Passes and memberships",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"plans": []
+		}
 	}
 }

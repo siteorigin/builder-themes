@@ -5,8 +5,7 @@
 	 * cancel), what it includes and an action. The plan with a badge is the one the owner marked as most chosen: it takes
 	 * a modifier class, a brand edge and the primary button. Nothing is marked unless the owner does it. Rows of the
 	 * panels share their lines (subgrid), so prices and actions sit level whatever the copy length. A plan with nothing to
-	 * show is left out, and a section with none is left out of the page; the editor's Edit (so_editing) keeps them, to be
-	 * filled.
+	 * show is left out. An empty list keeps the page title.
 	 */
 
 	import { has } from '../runtime/util.js';
@@ -48,8 +47,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<!-- A section with no plan to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}

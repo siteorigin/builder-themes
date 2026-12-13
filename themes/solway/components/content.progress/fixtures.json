@@ -501,5 +501,24 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "How the weeks build",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"stages": [],
+			"note": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"weekLabel": "",
+			"weeksLabel": "",
+			"effortLabel": "",
+			"easierLabel": ""
+		}
 	}
 }

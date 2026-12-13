@@ -1419,5 +1419,15 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "What a visit involves",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"suitsLabel": "",
+			"items": []
+		}
 	}
 }

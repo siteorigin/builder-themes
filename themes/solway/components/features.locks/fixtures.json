@@ -486,5 +486,14 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "What would you like to change?",
+			"headingLevel": "h1",
+			"lead": "",
+			"suitsLabel": "",
+			"kinds": []
+		}
 	}
 }

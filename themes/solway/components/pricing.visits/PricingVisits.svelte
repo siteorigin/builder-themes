@@ -50,7 +50,7 @@
 	const acts = $derived(has(actionLabel) && has(actionLink));
 </script>
 
-{#if visits.length || so_editing}
+{#if visits.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section class={['visits', 'so-section', `visits--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['visits__inner', 'so-container', so_o?.container]}>
 		{#if has(heading) || has(lead)}
@@ -59,27 +59,29 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['visits__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<ol class={['visits__list', so_o?.list]} role="list" style:--visits-tracks={tracks}>
-			{#each visits as visit (visit.key)}
-				<li class={['visits__visit', so_o?.visit]} style:--visits-share={minutes(visit) / longest}>
-					<p class={['visits__time', so_o?.time]}>
-						<span data-so-text={so_text?.(`${visit.key}Minutes`)}>{visit.length}</span>
-						{#if bare(visit) && has(unit)}<span data-so-text={so_text?.('unit')} class:visits__long-unit={unit.length > 12}>{unit}</span>{/if}
-					</p>
-					{#if has(visit.title) || has(visit.price) || has(visit.note)}
-						<div class="visits__words">
-							{#if has(visit.title) || has(visit.price)}
-								<p class="visits__what">
-									{#if has(visit.title)}<span data-so-text={so_text?.(`${visit.key}Title`)} class={['visits__title', so_o?.title]}>{visit.title}</span>{/if}
-									{#if has(visit.price)}<span data-so-text={so_text?.(`${visit.key}Price`)} class={['visits__price', so_o?.price]}>{visit.price}</span>{/if}
-								</p>
-							{/if}
-							{#if has(visit.note)}<p data-so-text={so_text?.(`${visit.key}Note`)} class={['visits__note', so_o?.note]}>{visit.note}</p>{/if}
-						</div>
-					{/if}
-				</li>
-			{/each}
-		</ol>
+		{#if visits.length}
+			<ol class={['visits__list', so_o?.list]} role="list" style:--visits-tracks={tracks}>
+				{#each visits as visit (visit.key)}
+					<li class={['visits__visit', so_o?.visit]} style:--visits-share={minutes(visit) / longest}>
+						<p class={['visits__time', so_o?.time]}>
+							<span data-so-text={so_text?.(`${visit.key}Minutes`)}>{visit.length}</span>
+							{#if bare(visit) && has(unit)}<span data-so-text={so_text?.('unit')} class:visits__long-unit={unit.length > 12}>{unit}</span>{/if}
+						</p>
+						{#if has(visit.title) || has(visit.price) || has(visit.note)}
+							<div class="visits__words">
+								{#if has(visit.title) || has(visit.price)}
+									<p class="visits__what">
+										{#if has(visit.title)}<span data-so-text={so_text?.(`${visit.key}Title`)} class={['visits__title', so_o?.title]}>{visit.title}</span>{/if}
+										{#if has(visit.price)}<span data-so-text={so_text?.(`${visit.key}Price`)} class={['visits__price', so_o?.price]}>{visit.price}</span>{/if}
+									</p>
+								{/if}
+								{#if has(visit.note)}<p data-so-text={so_text?.(`${visit.key}Note`)} class={['visits__note', so_o?.note]}>{visit.note}</p>{/if}
+							</div>
+						{/if}
+					</li>
+				{/each}
+			</ol>
+		{/if}
 		{#if acts}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={so_o?.action}>{actionLabel}</SoLink>{/if}
 	</div>
 </section>

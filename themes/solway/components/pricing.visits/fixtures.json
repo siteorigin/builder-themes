@@ -275,5 +275,26 @@
 		"variants": {
 			"tone": "opening"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "How long is a visit?",
+			"headingLevel": "h1",
+			"lead": "",
+			"firstTitle": "",
+			"firstMinutes": "",
+			"firstPrice": "",
+			"firstNote": "",
+			"nextTitle": "",
+			"nextMinutes": "",
+			"nextPrice": "",
+			"nextNote": "",
+			"unit": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

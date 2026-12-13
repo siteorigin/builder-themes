@@ -2105,5 +2105,20 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "Fees",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"note": "",
+			"linkLabel": "",
+			"link": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

@@ -18,8 +18,8 @@
 	 * Each run of items that name the same day is listed under it, in the author's order; items that name none run under
 	 * no heading. An item that names a day and nothing else is a day with no sessions, which shows the Empty day words.
 	 * A clock time in an item's time ("10:30–11:15", "6 pm") is a <time> element with its datetime, so it is read as a
-	 * time and not as words. A timetable with no day and no session to show is left out of the page; the editor's Edit
-	 * (so_editing) keeps every item, to be filled.
+	 * time and not as words. An empty week keeps the page title, the next step and an optional message.
+	 * A timetable further down the page without a message closes up.
 	 */
 	import { filterCategories, filterKey, has } from '../runtime/util.js';
 	import { rememberSearch } from '../runtime/search-history.js';
@@ -37,6 +37,7 @@
 		allLabel = '',
 		alignWeek = true,
 		emptyLabel = 'No sessions',
+		emptyMessage = '',
 		note = 'Contact the studio to check availability and reserve a place.',
 		actionLabel = '',
 		actionLink = null,
@@ -54,7 +55,6 @@
 	} = $props();
 
 	const hasAction = $derived(has(actionLabel) && has(actionLink));
-	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// With no section heading, keep its level for the items. Reserve Heading 1 for the page title.
 	const dayHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) || headingLevel === 'h1' ? 1 : 0), 6)}`);
 	/** A value's words, a number a collection's field gives among them. */
@@ -126,6 +126,10 @@
 	$effect(() => {
 		ready = true;
 	});
+	// A published timetable can temporarily have no entries, for instance during a studio break.
+	const introduction = $derived(days.length || so_editing ? lead : emptyMessage);
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(introduction));
+	const showNote = $derived(has(note) && (days.length || so_editing));
 	const sessions = $derived(days.flatMap((day) => day.items));
 	const filters = $derived(filterBy === 'none' ? [] : filterCategories(sessions, filterBy));
 	const filtering = $derived(filters.length > 1);
@@ -177,9 +181,7 @@
 	</SoLink>
 {/snippet}
 
-<!-- A timetable with no day or session to show is left out of the page, introduction and all; in Edit it stays to be
-     filled. A day marked closed is something to show. -->
-{#if days.length || so_editing}
+{#if days.length || so_editing || has(emptyMessage) || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['schedule', 'so-section', `schedule--tone-${variant_tone}`, `schedule--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -191,9 +193,11 @@
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(introduction)}
+					<p data-so-text={so_text?.(days.length || so_editing ? 'lead' : 'emptyMessage')} class={['schedule__lead', so_o?.lead]}>{introduction}</p>
+				{/if}
 				<!-- On a phone the classes run on for more than a screen, so the way to ask is here, not at their end. -->
-				{#if variant_layout === 'classes' && hasAction}<div class="schedule__phone"><SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={so_o?.action}>{actionLabel}</SoLink></div>{/if}
+				{#if days.length && variant_layout === 'classes' && hasAction}<div class="schedule__phone"><SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={so_o?.action}>{actionLabel}</SoLink></div>{/if}
 			</div>
 		{/if}
 		{#if filtering}
@@ -287,9 +291,9 @@
 				{/each}
 			</div>
 		{/if}
-		{#if has(note) || hasAction}
-			<div class={['schedule__footer', variant_layout === 'classes' && hasIntro && !has(note) && 'schedule__footer--wide']}>
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['schedule__note', so_o?.note]}>{note}</p>{/if}
+		{#if showNote || hasAction}
+			<div class={['schedule__footer', days.length && variant_layout === 'classes' && hasIntro && !showNote && 'schedule__footer--wide']}>
+				{#if showNote}<p data-so-text={so_text?.('note')} class={['schedule__note', so_o?.note]}>{note}</p>{/if}
 				{#if hasAction}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance={actionStyle === 'primary' ? 'primary' : 'secondary'} class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
@@ -903,26 +907,7 @@
 		margin-block-start: var(--so-space-sm);
 	}
 	@container schedule (width >= 42rem) {
-		:where(.schedule--layout-list) .schedule__day:where(:not(:has(.schedule__day-heading))),
-	:where(.schedule--layout-list) .schedule__item:where(:not(:has(.schedule__time))) {
-		grid-template-columns: minmax(0, 1fr);
-	}
-	:where(.schedule__class:not(:has(.schedule__class-name > *))) .schedule__slots {
-		grid-column: 1 / -1;
-	}
-	.schedule__class-name:where(:not(:has(> *))) {
-		display: none;
-	}
-	@container schedule (width < 23rem) {
-		.schedule__item:where(.schedule--layout-board *) {
-			padding-inline: var(--so-space-xs);
-			column-gap: var(--so-space-sm);
-		}
-		:global(.schedule__action) {
-			width: 100%;
-		}
-	}
-	.schedule__phone {
+		.schedule__phone {
 			display: none;
 		}
 	}

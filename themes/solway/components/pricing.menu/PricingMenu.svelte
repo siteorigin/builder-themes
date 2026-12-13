@@ -11,8 +11,7 @@
 	 *
 	 * Services that name the same category are listed together under it, in the order each is first named; services
 	 * that name none come first, under the section's own heading. A service's badges are the words between the commas of
-	 * its Badges field. A service with nothing to show is left out, and a menu with none is left out of the page; the
-	 * editor's Edit (so_editing) keeps them, to be filled.
+	 * its Badges field. A service with nothing to show is left out. An empty list keeps the page title.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -79,8 +78,7 @@
 	const spoken = (price) => words(price).split(/\s+/).filter((word) => /\p{L}/u.test(word)).length > 1;
 </script>
 
-<!-- A menu with no service to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['menu', 'so-section', `menu--tone-${variant_tone}`, `menu--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -151,7 +149,7 @@
 				{/each}
 			</div>
 		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
+		{#if shown.length && has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
 		{#if has(linkLabel) && has(link)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['menu__more', so_o?.more]}>{linkLabel}</SoLink>{/if}
 	</div>
 </section>

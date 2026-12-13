@@ -33,7 +33,7 @@
 	const drawings = ['cut', 'coloured', 'plaited'];
 </script>
 
-{#if shown.length || so_editing}
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section class={['locks', 'so-section', `locks--tone-${variant_tone}`, `locks--side-${variant_side}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['locks__inner', 'so-container', so_o?.container]}>
 		{#if has(heading) || has(lead)}

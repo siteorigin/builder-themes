@@ -29,7 +29,7 @@
 	const shown = $derived((items ?? []).filter((item) => has(item.title) || so_editing));
 </script>
 
-{#if shown.length || slot_after || so_editing}
+{#if shown.length || slot_after || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['checklist', 'so-section', `checklist--tone-${variant_tone}`, `checklist--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -44,29 +44,31 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['checklist__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['checklist__body', so_o?.body]}>
-			{#if shown.length}
-				<ul role="list" class={['checklist__list', so_o?.list]}>
-					{#each items as item (item.id)}
-						{#if shown.includes(item)}
-							<li class="checklist__item">
-								<label class={['checklist__row', so_o?.row, so_oi?.[item.id]?.row]}>
-									<input type="checkbox" class="checklist__box" />
-									<span class="checklist__copy">
-										<span data-so-text={so_text?.('items.title', item.id)} class={['checklist__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</span>
-										{#if showNotes && has(item.note)}
-											<span data-so-text={so_text?.('items.note', item.id)} class={['checklist__detail', so_o?.detail, so_oi?.[item.id]?.detail]}>{item.note}</span>
-										{/if}
-									</span>
-								</label>
-							</li>
-						{/if}
-					{/each}
-				</ul>
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['checklist__note', so_o?.note]}>{note}</p>{/if}
-			{/if}
-			{#if slot_after}<div class="checklist__after">{@render slot_after?.()}</div>{/if}
-		</div>
+		{#if shown.length || slot_after}
+			<div class={['checklist__body', so_o?.body]}>
+				{#if shown.length}
+					<ul role="list" class={['checklist__list', so_o?.list]}>
+						{#each items as item (item.id)}
+							{#if shown.includes(item)}
+								<li class="checklist__item">
+									<label class={['checklist__row', so_o?.row, so_oi?.[item.id]?.row]}>
+										<input type="checkbox" class="checklist__box" />
+										<span class="checklist__copy">
+											<span data-so-text={so_text?.('items.title', item.id)} class={['checklist__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</span>
+											{#if showNotes && has(item.note)}
+												<span data-so-text={so_text?.('items.note', item.id)} class={['checklist__detail', so_o?.detail, so_oi?.[item.id]?.detail]}>{item.note}</span>
+											{/if}
+										</span>
+									</label>
+								</li>
+							{/if}
+						{/each}
+					</ul>
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['checklist__note', so_o?.note]}>{note}</p>{/if}
+				{/if}
+				{#if slot_after}<div class="checklist__after">{@render slot_after?.()}</div>{/if}
+			</div>
+		{/if}
 	</div>
 </section>
 {/if}

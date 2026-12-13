@@ -1526,5 +1526,14 @@
 				}
 			]
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "In their own words",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"items": []
+		}
 	}
 }

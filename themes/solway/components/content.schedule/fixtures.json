@@ -6550,5 +6550,63 @@
 			"heading": "",
 			"headingLevel": "h1"
 		}
+	},
+	"page-without-rows": {
+		"props": {
+			"heading": "Class timetable",
+			"headingLevel": "h1",
+			"lead": "",
+			"eyebrow": "",
+			"items": [],
+			"markedLevel": "",
+			"emptyLabel": "",
+			"note": "",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"allLabel": ""
+		}
+	},
+	"studio-break": {
+		"props": {
+			"heading": "The weekly timetable",
+			"headingLevel": "h1",
+			"items": [],
+			"emptyMessage": "We’re taking a break. Ask us when the next term begins.",
+			"actionLabel": "Contact the studio",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "classes",
+			"tone": "muted"
+		}
+	},
+	"empty-with-message": {
+		"props": {
+			"heading": "",
+			"items": [],
+			"emptyMessage": "Please call for dates."
+		},
+		"variants": {
+			"layout": "board",
+			"tone": "inverse"
+		}
+	},
+	"empty-without-message": {
+		"props": {
+			"heading": "",
+			"items": [],
+			"emptyMessage": "",
+			"actionLabel": "Contact the studio",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
 	}
 }
