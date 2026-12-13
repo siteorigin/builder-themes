@@ -2,7 +2,7 @@
 	"componentId": "data.table",
 	"contractVersion": 1,
 	"name": "Data table",
-	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"description": "Timetables, opening hours or comparisons with row and group headings. Keep row names in view as a wide table scrolls. Choose ruled or striped rows or a coloured heading. Set the introduction above or beside the table.",
 	"category": "content",
 	"tags": [
 		"table",
@@ -16,7 +16,10 @@
 		"columns",
 		"opening hours",
 		"price list",
-		"specifications"
+		"specifications",
+		"programme",
+		"groups",
+		"hours"
 	],
 	"icon": "list",
 	"properties": {
@@ -29,7 +32,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Programmes and fees",
+			"default": "This week at the hall",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -74,7 +77,8 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A short title for the table, read out before it. It also names the table’s scrolling area."
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
+			"maxLength": 300
 		},
 		"table": {
 			"type": "table",
@@ -83,76 +87,76 @@
 			"default": {
 				"columns": [
 					{
-						"id": "col_item",
-						"label": "Programme"
+						"id": "c0",
+						"label": "Session"
 					},
 					{
-						"id": "col_when",
-						"label": "When"
+						"id": "c1",
+						"label": "Day"
 					},
 					{
-						"id": "col_price",
-						"label": "Fee",
+						"id": "c2",
+						"label": "Time",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "row_1",
+						"id": "r0",
 						"cells": {
-							"col_item": [
+							"c0": [
 								{
-									"text": "First programme"
+									"text": "Shared table"
 								}
 							],
-							"col_when": [
+							"c1": [
 								{
-									"text": "Day and time"
+									"text": "Wednesday"
 								}
 							],
-							"col_price": [
+							"c2": [
 								{
-									"text": "Set a fee"
+									"text": "12:00–14:00"
 								}
 							]
 						}
 					},
 					{
-						"id": "row_2",
+						"id": "r1",
 						"cells": {
-							"col_item": [
+							"c0": [
 								{
-									"text": "Second programme"
+									"text": "Repair workshop"
 								}
 							],
-							"col_when": [
+							"c1": [
 								{
-									"text": "Day and time"
+									"text": "Thursday"
 								}
 							],
-							"col_price": [
+							"c2": [
 								{
-									"text": "Set a fee"
+									"text": "18:00–20:30"
 								}
 							]
 						}
 					},
 					{
-						"id": "row_3",
+						"id": "r2",
 						"cells": {
-							"col_item": [
+							"c0": [
 								{
-									"text": "Third programme"
+									"text": "Garden day"
 								}
 							],
-							"col_when": [
+							"c1": [
 								{
-									"text": "Day and time"
+									"text": "Saturday"
 								}
 							],
-							"col_price": [
+							"c2": [
 								{
-									"text": "Set a fee"
+									"text": "10:00–13:00"
 								}
 							]
 						}
@@ -164,7 +168,199 @@
 		"rowHeaders": {
 			"type": "boolean",
 			"label": "Use the first column as row headings",
-			"default": false
+			"default": true,
+			"description": "Turn on if the first column names each row. It stays in view when the table scrolls."
+		},
+		"emptyText": {
+			"type": "string",
+			"label": "Empty table message",
+			"default": "No entries yet.",
+			"description": "Shown under the column headings only while there are no rows. Clear to leave just the headings.",
+			"maxLength": 160
+		}
+	},
+	"shownWhen": {
+		"eyebrow": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"eyebrow"
+				]
+			]
+		},
+		"heading": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"heading"
+				]
+			]
+		},
+		"lead": {
+			"parts": [
+				[
+					"root",
+					"container",
+					"intro",
+					"lead"
+				]
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"data-table",
+			"so-section"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"data-table__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"data-table__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"data-table__eyebrow"
+								],
+								"part": "eyebrow",
+								"text": {
+									"prop": "eyebrow"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"data-table__heading"
+								],
+								"part": "heading",
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"data-table__lead"
+								],
+								"part": "lead",
+								"text": {
+									"prop": "lead"
+								},
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"data-table__panel",
+							"so-surface"
+						],
+						"part": "panel",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"data-table__empty"
+								],
+								"part": "emptyText",
+								"text": {
+									"prop": "emptyText"
+								},
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.muted"
+										}
+									}
+								}
+							}
+						],
+						"rules": {
+							"base": {
+								"background": {
+									"token": "color.surface"
+								},
+								"color": {
+									"token": "color.text"
+								},
+								"fontSize": "var(--so-text-small-size)"
+							}
+						}
+					}
+				]
+			}
+		],
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
 		}
 	},
 	"parts": {
@@ -184,15 +380,48 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--data-table-share",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many of the twelve columns the introduction takes when it sits beside the content.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 5,
+							"label": "Balanced"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -221,13 +450,30 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"color"
 			]
 		},
 		"columnHead": {
 			"nodeId": "columnHead",
 			"label": "Column heading",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"groupHead": {
+			"nodeId": "groupHead",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -236,6 +482,10 @@
 			"nodeId": "rowHead",
 			"label": "Row heading",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
 			]
@@ -244,8 +494,30 @@
 			"nodeId": "cell",
 			"label": "Cell",
 			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
 				"paddingBlock",
 				"paddingInline"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
+			]
+		},
+		"emptyText": {
+			"nodeId": "emptyText",
+			"label": "Empty table message",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
@@ -256,7 +528,7 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
@@ -265,6 +537,70 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Introduction",
+			"prop": "variant_layout",
+			"default": "stacked",
+			"options": {
+				"stacked": {
+					"label": "Above"
+				},
+				"beside": {
+					"label": "Beside"
+				},
+				"centered": {
+					"label": "Centred"
+				}
+			}
+		},
+		"density": {
+			"label": "Density",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
+		},
+		"treatment": {
+			"label": "Table style",
+			"prop": "variant_treatment",
+			"default": "ruled",
+			"options": {
+				"ruled": {
+					"label": "Hairlines"
+				},
+				"striped": {
+					"label": "Alternate rows"
+				},
+				"brand": {
+					"label": "Brand header"
+				}
+			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and content",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"panel"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	]
 }
