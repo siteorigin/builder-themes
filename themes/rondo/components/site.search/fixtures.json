@@ -1,5 +1,6 @@
 {
   "studio": {
+    "variants": { "tone": "default" },
     "props": {
       "eyebrow": "Work and journal",
       "heading": "Find a project, a service or a note",

@@ -1,5 +1,6 @@
 {
   "photos": {
+    "variants": { "tone": "default", "picture": "end" },
     "props": {
       "tabs": [
         {

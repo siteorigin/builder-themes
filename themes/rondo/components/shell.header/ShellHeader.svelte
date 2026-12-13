@@ -1297,9 +1297,6 @@
 			min-width: calc(50% + var(--so-space-sm));
 			justify-content: space-between;
 		}
-		.so-header__cta:where(.so-header:not(.so-header--compact) *) {
-			padding-inline: var(--so-space-xl);
-		}
 	}
 	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
 	@media (pointer: coarse) {

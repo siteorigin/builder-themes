@@ -222,9 +222,6 @@
 	}
 	/* The marker: the label above the heading. */
 	.posts__eyebrow {
-		display: inline-flex;
-		align-items: start;
-		gap: 0.75em;
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -354,7 +351,7 @@
 	}
 	.posts__index {
 		flex: none;
-		padding-inline: 0.45em;
+		padding-inline: var(--so-space-xs);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: 1.8;
@@ -385,7 +382,7 @@
 		display: inline-flex;
 		align-items: baseline;
 		text-align: end;
-		gap: var(--so-space-2xs);
+		gap: var(--so-space-xs);
 		margin-inline-start: auto;
 		padding-inline-start: var(--so-space-sm);
 		color: var(--so-color-brand);
@@ -828,7 +825,7 @@
 		}
 		.posts__body:where(.posts--layout-alternating .posts__card--flip *) {
 			align-self: start;
-			padding-block-start: var(--so-space-3xl);
+			padding-block-start: var(--so-space-2xl);
 		}
 		.posts__media:where(.posts--layout-alternating *) {
 			position: relative;
@@ -967,7 +964,7 @@
 		}
 		.posts__item:where(.posts--layout-grid .posts__list > :is(:nth-child(4n + 2), :nth-child(4n + 3))),
 		.posts__item:where(.posts--layout-featured .posts__list > :is(:nth-child(4n + 3), :nth-child(4n + 4))) {
-			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-xl));
+			--posts-cover-drop: calc(var(--so-space-lg) + min(var(--so-space-step, var(--so-space-xl)), var(--so-space-xl)));
 		}
 		.posts__item:where(.posts--layout-grid .posts__list > :nth-child(2n + 1):last-child),
 		.posts__item:where(.posts--layout-featured .posts__list > :nth-child(2n + 2):last-child) {
@@ -1035,7 +1032,7 @@
 		}
 		/* The excerpt's first line sits level with the title's, as features.grid's description does. */
 		:where(.posts--layout-text .posts__card:not(.posts__card--meta)) .posts__text {
-			margin-block-start: 0.4em;
+			margin-block-start: var(--so-space-xs);
 		}
 		:where(.posts--layout-masonry) .posts__list:where(:not(.posts__list--columns-2)) {
 			column-count: 3;
@@ -1048,7 +1045,7 @@
 		}
 		.posts__item:where(.posts--layout-grid .posts__list--columns-2 > :is(:nth-child(4n + 2), :nth-child(4n + 3))),
 		.posts__item:where(.posts--layout-featured .posts__list--columns-2 > :is(:nth-child(4n + 3), :nth-child(4n + 4))) {
-			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-xl));
+			--posts-cover-drop: calc(var(--so-space-lg) + min(var(--so-space-step, var(--so-space-xl)), var(--so-space-xl)));
 		}
 		.posts__item:where(.posts--layout-grid .posts__list--columns-2 > :nth-child(2n + 1):last-child),
 		.posts__item:where(.posts--layout-featured .posts__list--columns-2 > :nth-child(2n + 2):last-child) {
@@ -1073,7 +1070,7 @@
 		}
 		.posts__item:where(.posts--layout-grid :is(.posts__list--columns-3, .posts__list--columns-4) > :is(:nth-child(3n + 2))),
 		.posts__item:where(.posts--layout-featured :is(.posts__list--columns-3, .posts__list--columns-4) > :is(:nth-child(3n + 3))) {
-			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-2xl));
+			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-step, var(--so-space-2xl)));
 		}
 		.posts__item:where(.posts--layout-grid :is(.posts__list--columns-3, .posts__list--columns-4) > :is(:nth-child(3n + 1):nth-last-child(2), :nth-child(3n + 2):nth-last-child(1))),
 		.posts__item:where(.posts--layout-featured :is(.posts__list--columns-3, .posts__list--columns-4) > :is(:nth-child(3n + 2):nth-last-child(2), :nth-child(3n + 3):nth-last-child(1))) {
@@ -1114,7 +1111,7 @@
 		}
 		.posts__item:where(.posts--layout-grid .posts__list--columns-3 > :is(:nth-child(3n + 2))),
 		.posts__item:where(.posts--layout-featured .posts__list--columns-3 > :is(:nth-child(3n + 3))) {
-			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-2xl));
+			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-step, var(--so-space-2xl)));
 		}
 		.posts__item:where(.posts--layout-grid .posts__list--columns-3 > :is(:nth-child(3n + 1):nth-last-child(2), :nth-child(3n + 2):nth-last-child(1))),
 		.posts__item:where(.posts--layout-featured .posts__list--columns-3 > :is(:nth-child(3n + 2):nth-last-child(2), :nth-child(3n + 3):nth-last-child(1))) {
@@ -1136,7 +1133,7 @@
 		}
 		.posts__item:where(.posts--layout-grid .posts__list--columns-4 > :is(:nth-child(8n + 2), :nth-child(8n + 4), :nth-child(8n + 5), :nth-child(8n + 7))),
 		.posts__item:where(.posts--layout-featured .posts__list--columns-4 > :is(:nth-child(8n + 3), :nth-child(8n + 5), :nth-child(8n + 6), :nth-child(8n + 8))) {
-			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-2xl));
+			--posts-cover-drop: calc(var(--so-space-lg) + var(--so-space-step, var(--so-space-2xl)));
 		}
 		.posts__item:where(.posts--layout-grid .posts__list--columns-4 > :is(:nth-child(4n + 1):nth-last-child(2), :nth-child(4n + 2):nth-last-child(1))),
 		.posts__item:where(.posts--layout-featured .posts__list--columns-4 > :is(:nth-child(4n + 2):nth-last-child(2), :nth-child(4n + 3):nth-last-child(1))) {
@@ -1242,7 +1239,7 @@
 			grid-column: var(--posts-half) / -1;
 			align-self: start;
 			margin-block-start: 0;
-			padding-block-start: 0.35em;
+			padding-block-start: var(--so-space-xs);
 		}
 		/* With no eyebrow the pair takes the first row. */
 		.posts__heading:where(.posts--opening-split .posts__intro:has(> .posts__heading + .posts__lead):not(:has(> .posts__eyebrow)) > *),
