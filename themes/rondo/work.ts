@@ -67,6 +67,19 @@ export function register(b: ContentBuilder, heading: string, headingLevel = 'h2'
   });
 }
 
+/** The two inks in the Lowtide drawing. These are artwork references, independent of site styles. */
+export function lowtideColours(b: ContentBuilder) {
+  return b.place('portfolio.palette', {
+    eyebrow: 'Lowtide Cycles', heading: 'Keep a sample of the paint.',
+    lead: 'These are the colours for the screen. At the workshop we keep a painted strip of metal inside the door, out of the sun, for the next coat.',
+    showRgb: true,
+    items: [
+      { name: 'Deep water', hex: '#172240', note: 'The shutter and the back of each repair tag' },
+      { name: 'Buoy orange', hex: '#E1662A', note: 'The wheel and the two waves' }
+    ]
+  }, { variant: { layout: 'stair', tone: 'muted' } });
+}
+
 export function tins(b: ContentBuilder) {
   return b.place('media.compare', {
     eyebrow: 'Tern & Co.',

@@ -2,7 +2,7 @@
 import type { Pattern } from '@catalogue/content';
 import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 import { toRichText } from '@shared/richtext';
-import { campaign, covers, crew, dance, ferryFrames, ferrySequence, foldedPrint, kilnTranscript, markStair, planning, register, signupNotice, tins, venueQuestions } from '../work';
+import { campaign, covers, crew, dance, ferryFrames, ferrySequence, foldedPrint, kilnTranscript, lowtideColours, markStair, planning, register, signupNotice, tins, venueQuestions } from '../work';
 
 export const OPENINGS: Pattern[] = [
   pattern({
@@ -96,6 +96,12 @@ export const WORK_PATTERNS: Pattern[] = [
     description: 'Draw a sliding cut across two pictures in register. The labels underneath also show each picture in full.',
     category: 'media', tags: ['packaging', 'before and after', 'comparison', 'slider']
   }, (b) => [tins(b)]),
+  pattern({
+    id: 'colour-reference',
+    name: 'Two colours for a sign',
+    description: 'Keep the sign painter’s instructions beside swatches for the screen. Each sample shows a name and selectable hex and RGB values.',
+    category: 'content', tags: ['brand', 'identity', 'print', 'colour', 'palette', 'sign', 'swatches']
+  }, (b) => [lowtideColours(b)]),
   pattern({
     id: 'artwork-in-use',
     name: 'From drawing to shutter',

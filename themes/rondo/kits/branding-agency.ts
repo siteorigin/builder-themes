@@ -27,6 +27,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { type ContentBuilder, collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
+import { lowtideColours } from '../work';
 import { journal } from './journal';
 import { footerLinks, notice, utilityPages } from './practical';
 
@@ -315,7 +316,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           ]
         })
       ]),
-      // A working proof, a handover sheet and a live index of details from the project files.
+      // A working proof, colour references, a handover sheet and a live index of details from the project files.
       kitPage({
         key: 'proofs', title: 'Proof room', route: '/proofs/',
         description: 'How {siteName} tests an identity on a shutter, a sign or a bag, and what goes in the handover.'
@@ -341,6 +342,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             secondImage: sampleImage('fs-lowtide-detail'), secondLabel: 'The shutter',
             secondNote: 'The wheel has to read from the other side of the road.'
           }, { variant: { layout: 'pair', shape: 'square' }, overrides: { heading: { base: { textStyle: tok('text.h1') } } } }),
+          lowtideColours(b),
           b.place('portfolio.brief', {
             eyebrow: 'Handover', heading: 'Leave the stencil with the shop.',
             lead: 'A few winters from now someone will have to repaint that door.',

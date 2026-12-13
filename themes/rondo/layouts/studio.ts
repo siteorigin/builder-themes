@@ -2,6 +2,7 @@
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage, type ContentBuilder } from '@catalogue/content-dsl';
 import { toRichText } from '@shared/richtext';
+import { defaultItems } from '../defaults';
 import { campaign, covers, crew, dance, enquiryNotice, ferryFrames, ferrySequence, foldedPrint, markStair, planning, register, tins } from '../work';
 
 const title = '{pageTitle}';
@@ -93,6 +94,48 @@ export const STUDIO_LAYOUTS: PageLayout[] = [
     }, { variant: { layout: 'strip', tone: 'muted' } }),
     crew(b),
     close(b, 'Tell us where to meet you.', 'Send a treatment', 'line')
+  ]),
+  pageLayout({
+    id: 'identity-guide',
+    name: 'Identity guide',
+    description: 'Hand over a project with pictures of the work, colour references, instructions for using the artwork and a checklist for the first run.',
+    category: 'portfolio', tags: ['handover', 'guidelines', 'identity', 'brand', 'colours', 'palette', 'checklist']
+  }, (b) => [
+    b.place('intro.page', {
+      eyebrow: 'Kettle & Fold', heading: title,
+      lead: 'Keep this to hand when you order the next batch of bags, labels and boxes.',
+      image: sampleImage('fs-kettle-cover')
+    }, { variant: { layout: 'above' } }),
+    b.place('portfolio.palette', {
+      eyebrow: 'Colour references', showRgb: true,
+      lead: 'The brown between the leaves comes from the bag. These are the screen colours. Match the inks to the signed samples on the same stock.',
+      items: [
+        ...defaultItems('portfolio.palette', 'items', ({ name }) => name === 'Plum' ? { hex: '#4C2079' } : {}),
+        { name: 'Citron', hex: '#C8E239', note: 'The seal and the box corner' }
+      ]
+    }),
+    b.place('media.compare', {
+      eyebrow: 'Position', heading: 'Measure from the bottom seam.',
+      lead: 'The bag folds down further for a single croissant than for a loaf. Leave the top third clear so the leaves of the K are always in view.',
+      firstImage: sampleImage('fs-kettle-mark'), firstLabel: 'The artwork', firstNote: 'One ink, with a clear gap between the stem and the leaves.',
+      secondImage: sampleImage('fs-kettle-detail'), secondLabel: 'The double fold', secondNote: 'Check the mark with the smallest order inside.'
+    }, { variant: { layout: 'pair', shape: 'square', tone: 'muted' } }),
+    b.place('content.checklist', {
+      eyebrow: 'Before you print', heading: 'Sign off a folded copy.',
+      lead: 'Bring the last run to the printer. Check it against the new sample in daylight.',
+      items: [
+        { title: 'Check the file', detail: 'Use the small stamp for labels and the full drawing for bags and boxes.' },
+        { title: 'Check the paper weight', detail: 'Match the stock on the last delivery note.' },
+        { title: 'Look for the gap', detail: 'Can you see paper between the stem and each leaf?' },
+        { title: 'Fill a bag', detail: 'Check the top fold and the position of the plum corner.' },
+        { title: 'Keep a sample', detail: 'Sign and date two copies. Leave one with the printer.' }
+      ]
+    }, { variant: { tone: 'inverse' } }),
+    b.place('cta.banner', {
+      eyebrow: '', heading: 'Need a different size?',
+      lead: 'Send us the new width and height. We’ll fit the mark to the bag and send a fresh proof.',
+      primaryLabel: 'Request artwork', primaryLink: pageLink('contact')
+    }, { variant: { layout: 'line' } })
   ]),
   pageLayout({
     id: 'publication',
