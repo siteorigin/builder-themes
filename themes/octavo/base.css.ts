@@ -63,6 +63,9 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${OWN_GROUND}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
+/* One topic, or one guest, of a list with its pictures at the side (the podcast's episodes). */
+const DIVIDER = `.so-archive:has(> .so-archive__inner > .so-archive__header > .so-archive__eyebrow a):has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__card--flip, .so-archive__card--lead, .so-archive__list--narrow, .so-archive__facts)))`;
+
 /** The grid of an archive that shows pictures and no facts, unless it is a topic's page (which has its own band). */
 const BOARD = `.so-archive:not(:has(:is(.so-archive__eyebrow a, .so-archive__facts))) .so-archive__inner.so-archive__inner > ul.so-archive__grid:has(.so-archive__image)`;
 
@@ -650,6 +653,21 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
 }
 /* The list opens on a hairline: level with the heading's strong rule beside it, or under the heading on a narrow screen. */
 .so-archive .so-archive__inner > ul.so-archive__list { border-block-start: 1px solid var(--so-color-border); }
+
+/*
+ * A topic filed like a card: the topic's name on the tab of a divider, its stories on the card below, and the next
+ * divider's tab standing behind. The card and its tab take the cover's two colours in every look.
+ */
+${DIVIDER} { --divider: var(--so-color-cover); --divider-ink: var(--so-color-on-cover); --so-surface-ink: var(--divider-ink); padding-block-end: 0; overflow-x: clip; }
+${DIVIDER} .so-archive__inner.so-archive__inner { row-gap: 0; }
+${DIVIDER} .so-archive__inner.so-archive__inner > .so-archive__header { position: relative; grid-column: 1 / -1; justify-self: start; inline-size: fit-content; max-inline-size: 100%; padding: var(--so-space-sm) clamp(1.5rem, 5vw, 4.5rem) 0 0; border: 0; color: var(--divider-ink); isolation: isolate; }
+${DIVIDER} .so-archive__inner.so-archive__inner > .so-archive__header::before { content: ''; position: absolute; inset: 0 0 -1px -100vmax; z-index: -1; background: var(--divider); border-start-end-radius: 0.75rem; transform: skewX(12deg); transform-origin: 100% 100%; }
+${DIVIDER} .so-archive__inner.so-archive__inner > .so-archive__header::after { content: ''; position: absolute; inset-block: 1.25rem 0; inset-inline-start: 100%; inline-size: 100vmax; z-index: -2; background: linear-gradient(color-mix(in srgb, var(--divider) 34%, var(--so-color-background)) 0 0) 0 0 / 100% 100% no-repeat; transform: skewX(12deg); transform-origin: 100% 100%; border-start-end-radius: 0.75rem; max-inline-size: clamp(5rem, 22vw, 18rem); }
+${DIVIDER} .so-archive__inner.so-archive__inner > .so-archive__header :is(.so-archive__eyebrow, .so-archive__eyebrow a, .so-archive__heading) { color: inherit; }
+${DIVIDER} .so-archive__inner.so-archive__inner > .so-archive__header .so-archive__heading { font-family: var(--so-text-display-family); max-inline-size: none; margin-inline-start: -0.04em; font-size: clamp(3rem, 12cqi, 10rem); line-height: 0.95; overflow-wrap: break-word; letter-spacing: var(--so-text-display-tracking); }
+${DIVIDER} .so-archive__inner.so-archive__inner > ul.so-archive__list { grid-column: 1 / -1; border-block: 0; color: var(--divider-ink); background: var(--divider); box-shadow: 0 0 0 100vmax var(--divider); clip-path: inset(0 -100vmax); padding-block: var(--so-space-xl) var(--so-space-2xl); }
+${DIVIDER} .so-archive__inner.so-archive__inner > ul.so-archive__list :is(.so-archive__title, .so-archive__title a, .so-archive__category, .so-archive__category a, .so-archive__meta, .so-archive__excerpt) { color: inherit; }
+${DIVIDER} .so-archive__inner.so-archive__inner > ul.so-archive__list > li { border-color: color-mix(in srgb, var(--divider-ink) 40%, transparent); }
 
 /*
  * A topic's page, or a writer's (an archive reached from the whole collection, drawn as a grid), opens as a section of a

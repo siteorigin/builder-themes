@@ -118,8 +118,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           lead: 'There is a place going in the drawer. Questions and corrections are welcome too. Replies usually take me about a week.',
           image: sampleImage('empty-place', 'A drawer with scissors, a tape measure and a torch in their places, and one empty place in the shape of a multi-tool'),
           items: [{ id: 'c1', icon: 'mail', label: 'Iris reads these herself', value: EMAIL, link: { type: 'email', target: EMAIL } }]
-        }, { anchor: 'write', variant: { layout: 'across' } }),
-        signupSection(b, { eyebrow: 'Fridays', heading: 'Subscribe', lead: 'One email each Friday, about everyday tools or household money. Nothing else is sent.', ...signup }, 'muted')
+        }, { anchor: 'write', variant: { layout: 'across' } })
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}.' }, (b) => [
         signupSection(b, { eyebrow: '', heading: 'See you on Friday?', headingLevel: 'h1', lead: 'One email a week, about everyday tools or household money. No account to make and no app to install.', ...signup }, 'cover', undefined, 'poster'),
