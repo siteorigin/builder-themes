@@ -246,7 +246,7 @@
 	@container offer (width < 18rem) {
 		.series__dates,
 		.series__price {
-			font-size: min(calc(var(--series-size) * var(--series-scale) / 100), max(1.75rem, 21cqi));
+			font-size: min(calc(var(--series-size) * var(--series-scale) / 100), max(1.2 * var(--so-text-h3-size), 21cqi));
 		}
 		.series__line {
 			grid-template-columns: minmax(0, 1fr);
