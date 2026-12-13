@@ -483,7 +483,9 @@
 				"objectPosition",
 				"parallax",
 				"radius",
-				"shadow"
+				"shadow",
+				"scale",
+				"transition"
 			]
 		}
 	},
@@ -606,5 +608,15 @@
 				"lead": "Prices for single classes, ten-class passes and monthly membership, and how to pause or cancel."
 			}
 		}
-	]
+	],
+	"clippedPictures": [
+		"media"
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	}
 }

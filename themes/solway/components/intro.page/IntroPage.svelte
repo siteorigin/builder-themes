@@ -125,6 +125,7 @@
 		`intro--layout-${variant_layout}`,
 		carded && 'intro--carded',
 		pictured && 'intro--pictured',
+		pictured && image.width < image.height && 'intro--portrait',
 		plated && 'intro--plated',
 		!pictured && !has(lead) && !carded && !noted && 'intro--title-only',
 		so_o?.root,
@@ -136,7 +137,7 @@
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
 				{#if !plated}
-					<div class={['intro__words', pictured && variant_layout === 'default' && so_o?.words, pictured && variant_layout === 'media-start' && so_o?.mirroredWords]}>
+					<div class={['intro__words', variant_layout === 'split' && variant_tone === 'opening' && 'so-surface', pictured && variant_layout === 'default' && so_o?.words, pictured && variant_layout === 'media-start' && so_o?.mirroredWords]}>
 						{@render title()}
 						{#if hasCopy}
 							<div class={['intro__copy', so_o?.copy]}>
@@ -311,6 +312,8 @@
 	}
 	.intro__crumb {
 		display: inline-flex;
+		min-width: 0;
+		overflow-wrap: anywhere;
 		align-items: center;
 		gap: var(--so-space-xs);
 	}
@@ -370,7 +373,7 @@
 		min-width: 0;
 	}
 	.intro__lead {
-		max-width: 30em;
+		max-width: 27em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -462,6 +465,7 @@
 	}
 	.intro__fact-label {
 		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 	:where(.intro__fact) :global(.intro__fact-icon) {
 		flex: none;
@@ -858,6 +862,19 @@
 			min-height: max(27rem, 100% - var(--so-space-2xl));
 			margin-inline: calc(-1 * var(--intro-edge));
 			border-radius: 0;
+		}
+		/* Let a portrait sit clear of the card. A wide scene still runs from edge to edge. */
+		.intro__figure:where(.intro--plated.intro--portrait .intro__figure) {
+			grid-column: span var(--c8) / -1;
+			width: calc(100% + var(--intro-edge));
+			margin-inline-start: 0;
+			border-end-start-radius: var(--so-radius-lg);
+		}
+		:where(.intro--portrait.intro--layout-centered) .intro__figure {
+			height: clamp(28rem, 44cqw, 46rem);
+		}
+		:where(.intro--portrait .intro__figure) :global(.intro__media) {
+			object-position: 50% 9%;
 		}
 		.intro__card:where(.intro--plated .intro__card) {
 			grid-row: 1 / -1;
