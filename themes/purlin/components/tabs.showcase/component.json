@@ -2,7 +2,7 @@
 	"componentId": "tabs.showcase",
 	"contractVersion": 1,
 	"name": "Tabbed showcase",
-	"description": "A row of service tabs with a heading, text, photo and optional action for each job. Choose the starting tab and which side the picture takes.",
+	"description": "A tab for each service or a bank of wall switches. Show the job, a picture and a way to ask. Choose which to open first.",
 	"category": "content",
 	"tags": [
 		"tabs",
@@ -13,7 +13,10 @@
 		"process",
 		"steps",
 		"switcher",
-		"product tour"
+		"product tour",
+		"lighting",
+		"switches",
+		"electrician"
 	],
 	"icon": "layout-panel-top",
 	"properties": {
@@ -76,7 +79,16 @@
 			"type": "boolean",
 			"label": "Show tab icons",
 			"default": true,
-			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
+			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given.",
+			"rules": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "switches"
+					},
+					"effect": "hide"
+				}
+			]
 		},
 		"tabs": {
 			"type": "list",
@@ -382,7 +394,7 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -409,7 +421,33 @@
 			"styleControls": [
 				"gap",
 				"justify"
-			]
+			],
+			"variables": {
+				"switchScale": {
+					"css": "--tabs-switch-size",
+					"kind": "number",
+					"label": "Switch size",
+					"description": "Size of the rockers on the wall switch layout, as a percentage.",
+					"min": 70,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 130,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"tab": {
 			"nodeId": "tab",
@@ -550,6 +588,9 @@
 				},
 				"media-first": {
 					"label": "Before the text"
+				},
+				"switches": {
+					"label": "Wall switches"
 				}
 			}
 		}

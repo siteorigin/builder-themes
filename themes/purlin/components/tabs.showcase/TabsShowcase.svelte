@@ -36,6 +36,7 @@
 	const shown = (tab) => so_editing || written(tab) || has(tab.image?.src);
 	const available = $derived((tabs ?? []).filter(shown));
 	const multiple = $derived(available.length > 1);
+	const switches = $derived(variant_layout === 'switches');
 
 	// The choice stays with the item through reordering and falls back when the editor removes it.
 	let chosen = $state(null);
@@ -46,8 +47,27 @@
 	const label = (tab, i) => has(tab.label) ? tab.label : has(tab.heading) ? tab.heading : String(i + 1);
 </script>
 
+{#snippet rocker(on)}
+	<!-- The raised end, the line and the ring distinguish the switch positions even without colour. -->
+	<svg class="tabs__rocker" viewBox="0 0 88 56" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6">
+		<circle cx="9" cy="28" r="3.5" /><path d="M7 30l4-4"/>
+		<circle cx="79" cy="28" r="3.5" /><path d="M77 26l4 4"/>
+		<rect x="26" y="2" width="36" height="52" rx="3" fill="currentColor" />
+		<g transform={on ? 'rotate(180 44 28)' : undefined}>
+			<path d="M29 5h30v46H29z" fill="var(--tabs-plate)" stroke="none" />
+			<path d="M29 5h30v9H29z" fill="currentColor" opacity=".24" />
+			<path d="M29 14h30" />
+		</g>
+		{#if on}
+			<path d="M44 11v13" stroke-width="3" />
+		{:else}
+			<circle cx="44" cy="38" r="5" stroke-width="2.5" />
+		{/if}
+	</svg>
+{/snippet}
+
 {#if has(available) || so_editing}
-<section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, variant_layout === 'media-first' && 'tabs--first', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, (variant_layout === 'media-first' || switches) && 'tabs--first', switches && 'tabs--switches', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['tabs__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['tabs__intro', so_o?.intro]}>
@@ -60,7 +80,10 @@
 		{/if}
 		{#if has(available)}
 			{#if multiple}
-				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : has(eyebrow) ? eyebrow : 'Services'}>
+				<div
+					class={['tabs__list', 'so-tablist', switches && available.length === 4 && 'tabs__list--four', so_o?.list]}
+					role="tablist" aria-label={has(heading) ? heading : has(eyebrow) ? eyebrow : 'Services'}
+				>
 					{#each tabs as tab, i (tab.id)}
 						{#if shown(tab)}
 							<SoLink
@@ -75,7 +98,14 @@
 								onclick={() => (chosen = tab.id)}
 								onkeydown={tabKey}
 							>
-								{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
+								{#if switches}
+									<span class="tabs__plate">
+										{@render rocker(open === tab.id)}
+										<span>{label(tab, i)}</span>
+									</span>
+								{:else}
+									{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
+								{/if}
 							</SoLink>
 						{/if}
 					{/each}
@@ -177,7 +207,16 @@
 		font-stretch: var(--so-container-label-lettering, normal);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	.tabs__list { display: flex; flex-wrap: wrap; min-width: 0; align-items: stretch; border-block-end: 1px solid var(--tabs-rule, var(--so-color-border)); scrollbar-width: thin; column-gap: var(--so-space-sm); }
+	.tabs__list {
+		--tabs-switch-size: 100;
+		display: flex;
+		flex-wrap: wrap;
+		min-width: 0;
+		align-items: stretch;
+		border-block-end: 1px solid var(--tabs-rule, var(--so-color-border));
+		margin-inline: calc(-1 * var(--so-space-xs));
+		column-gap: var(--so-space-sm);
+	}
 	:where(.tabs__list) :global(.tabs__tab) {
 		flex: 0 1 auto;
 		min-inline-size: min(44px, 100%);
@@ -213,7 +252,6 @@
 	}
 	.tabs__copy { max-width: 32em; color: var(--tabs-quiet, var(--so-color-muted)); }
 	:where(.tabs__content) :global(.tabs__action) { padding-block: var(--so-space-sm); padding-inline: 0; }
-	.tabs__list { margin-inline: calc(-1 * var(--so-space-xs)); }
 	.tabs__frame { margin: 0; min-width: 0; overflow: hidden; border-radius: var(--so-radius-md); background: var(--so-color-surface-alt); }
 	:where(.tabs__frame) :global(.tabs__image) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 	:where(.tabs__frame) :global(img.tabs__image) { display: block; }
@@ -239,6 +277,80 @@
 		line-height: var(--so-text-h1-line-height);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
+	}
+
+	/* A bank of wall switches for a lighting scheme. Each plate stays together on a narrow wall. */
+	:where(.tabs--switches) .tabs__inner { gap: var(--so-space-lg); }
+	:where(.tabs--switches) .tabs__list {
+		--tabs-basis: max(5.5rem, 29%);
+		margin-inline: 0;
+		gap: var(--so-space-xs);
+		border-block-end: 0;
+	}
+	.tabs__list--four { --tabs-basis: 44%; }
+	:where(.tabs--switches .tabs__list) :global(.tabs__tab) {
+		--tabs-plate: var(--so-color-surface);
+		--tabs-legend: var(--so-color-text);
+		--so-surface-ink: var(--tabs-legend);
+		--so-surface-ink-hover: var(--tabs-legend);
+		flex: 1 1 var(--tabs-basis);
+		container: switch / inline-size;
+		max-inline-size: 100%;
+		justify-content: center;
+		font-size: clamp(var(--so-text-body-size), 1.6cqi, var(--so-text-h3-size));
+		padding-block: var(--so-space-sm);
+		background-color: var(--tabs-plate);
+		border-radius: var(--so-radius-md);
+		outline: 1px solid color-mix(in srgb, var(--tabs-legend) 36%, transparent);
+		outline-offset: -1px;
+	}
+	:where(.tabs--switches .tabs__list) :global(.tabs__tab:where([aria-selected='true'])) {
+		--tabs-plate: var(--so-color-accent);
+		--tabs-legend: var(--so-color-on-accent, var(--so-color-text));
+	}
+	.tabs__plate {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		align-items: center;
+		text-align: center;
+		color: var(--tabs-legend);
+		min-width: 0;
+		width: 100%;
+	}
+	.tabs__rocker {
+		display: block;
+		width: min(100%, 5rem * var(--tabs-switch-size) / 100);
+		height: auto;
+		flex: none;
+	}
+	:where(.tabs--switches .tabs__list) :global(.tabs__tab:where(:focus-visible)) {
+		outline: 3px solid var(--tabs-legend);
+		outline-offset: -5px;
+	}
+	@media (hover: hover) {
+		:where(:global(.tabs__tab:hover)) .tabs__plate { text-decoration: underline; text-underline-offset: 0.2em; }
+	}
+	@container service-index (min-width: 48rem) {
+		:where(.tabs--switches) .tabs__intro:where(:has(.tabs__heading + .tabs__lead)) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			max-width: none;
+			column-gap: var(--so-grid-gutter);
+			align-items: end;
+		}
+		:where(.tabs--switches) .tabs__eyebrow { grid-column: 1 / -1; }
+		.tabs__list--four { --tabs-basis: 21%; }
+	}
+	@container service-index (min-width: 60rem) {
+		:where(.tabs--switches) .tabs__list { --tabs-basis: 14%; }
+	}
+	@container switch (min-width: 13rem) {
+		.tabs__plate { flex-direction: row; justify-content: center; text-align: start; }
+		.tabs__rocker { width: min(48%, 6rem * var(--tabs-switch-size) / 100); }
+	}
+	@media (forced-colors: active) {
+		.tabs__rocker { forced-color-adjust: none; color: ButtonText; --tabs-plate: ButtonFace; }
+		:where(.tabs--switches .tabs__list) :global(.tabs__tab:where([aria-selected='true'])) { border: 3px double ButtonText; }
 	}
 	@media (forced-colors: active) { .tabs__eyebrow::before { background: Highlight; } }
 </style>

@@ -1007,5 +1007,510 @@
 				}
 			]
 		}
+	},
+	"switches": {
+		"props": {
+			"tabs": [
+				{
+					"id": "room-1",
+					"label": "Kitchen",
+					"heading": "Light along the worktop",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The sink and the chopping board need light in front of you. We plan the fittings around the cupboards."
+								}
+							]
+						}
+					],
+					"image": {
+						"assetId": "@media:circuit-lighting",
+						"alt": "Warm pools of light on a kitchen counter"
+					},
+					"icon": "zap",
+					"actionLabel": "See the kitchen",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/project/lighting"
+					}
+				},
+				{
+					"id": "room-2",
+					"label": "Office",
+					"heading": "Light above desks",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We plan the panel positions around the desks and screens."
+								}
+							]
+						}
+					],
+					"image": {
+						"assetId": "@media:circuit-office",
+						"alt": "Office desks under a suspended ceiling with illuminated panels"
+					},
+					"icon": "zap",
+					"actionLabel": "See the office",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/project/office"
+					}
+				},
+				{
+					"id": "room-3",
+					"label": "Garden",
+					"heading": "A path after dark",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Low lights pick out the steps on the route from the back door."
+								}
+							]
+						}
+					],
+					"image": {
+						"assetId": "@media:circuit-garden",
+						"alt": "A lit path through a garden at dusk"
+					},
+					"icon": "zap",
+					"actionLabel": "See the garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/project/garden"
+					}
+				}
+			],
+			"eyebrow": "Lighting",
+			"heading": "Where do you need light?",
+			"headingLevel": "h1",
+			"lead": "Choose a switch to see how we plan the fittings for each space."
+		},
+		"variants": {
+			"layout": "switches",
+			"tone": "inverse"
+		}
+	},
+	"switches-long": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "InsulationForExposedPipeworkOutsideTheHouse",
+					"icon": "wrench",
+					"heading": "Leaks, taps and drains",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We look for the cause first, then repair it so it stays fixed."
+								}
+							]
+						}
+					],
+					"actionLabel": "See repairs",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Hot water",
+					"icon": "flame",
+					"heading": "Hot water systems",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Repairs where they make sense and a clear recommendation when a replacement is better."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "switches",
+			"tone": "muted"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:switchScale": 130
+				}
+			}
+		}
+	},
+	"switches-six": {
+		"props": {
+			"tabs": [
+				{
+					"id": "job-0",
+					"label": "Kitchen taps and sink waste pipes",
+					"icon": "wrench",
+					"heading": "Kitchen taps and sink waste pipes in Harbour Bay",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We look for the cause first, then repair it so it stays fixed."
+								}
+							]
+						}
+					],
+					"actionLabel": "See repairs",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				},
+				{
+					"id": "job-1",
+					"label": "Heating and hot water",
+					"icon": "flame",
+					"heading": "Heating and hot water in Harbour Bay",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Repairs where they make sense and a clear recommendation when a replacement is better."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					}
+				},
+				{
+					"id": "job-2",
+					"label": "New bathroom pipework",
+					"icon": "bath",
+					"heading": "New bathroom pipework in Harbour Bay",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fixtures, tapware and waterproofing, with one tradesperson responsible."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					}
+				},
+				{
+					"id": "job-3",
+					"label": "Emergency appointments",
+					"icon": "wrench",
+					"heading": "Emergency appointments in Harbour Bay",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We look for the cause first, then repair it so it stays fixed."
+								}
+							]
+						}
+					],
+					"actionLabel": "See repairs",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/service"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				},
+				{
+					"id": "job-4",
+					"label": "Mains water supply",
+					"icon": "flame",
+					"heading": "Mains water supply in Harbour Bay",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Repairs where they make sense and a clear recommendation when a replacement is better."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					}
+				},
+				{
+					"id": "job-5",
+					"label": "Accessibility adaptations",
+					"icon": "bath",
+					"heading": "Accessibility adaptations in Harbour Bay",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Fixtures, tapware and waterproofing, with one tradesperson responsible."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					}
+				}
+			],
+			"openAt": 6
+		},
+		"variants": {
+			"layout": "switches"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:switchScale": 70
+				}
+			}
+		}
+	},
+	"switches-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الخدمات",
+			"heading": "كيف نعمل",
+			"lead": "",
+			"tabs": [
+				{
+					"id": "tab-0",
+					"label": "تسريبات",
+					"icon": "wrench",
+					"heading": "نصلح الأعطال",
+					"copy": [],
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				},
+				{
+					"id": "tab-1",
+					"label": "الحمام",
+					"icon": "flame",
+					"heading": "نصلح الأعطال",
+					"copy": [],
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A hot water cylinder in a cupboard"
+					}
+				},
+				{
+					"id": "tab-2",
+					"label": "أنابيب",
+					"icon": "bath",
+					"heading": "نصلح الأعطال",
+					"copy": [],
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A freshly fitted bathroom"
+					}
+				},
+				{
+					"id": "tab-3",
+					"label": "سخّان المياه",
+					"icon": "wrench",
+					"heading": "نصلح الأعطال",
+					"copy": [],
+					"actionLabel": "اتصل بنا",
+					"actionLink": {
+						"type": "tel",
+						"target": "+15550100142"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "Tidy pipework on a utility room wall"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "switches",
+			"tone": "inverse"
+		}
+	},
+	"switches-small": {
+		"props": {
+			"tabs": [
+				{
+					"id": "room-1",
+					"label": "Kitchen",
+					"heading": "Light along the worktop",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The sink and the chopping board need light in front of you. We plan the fittings around the cupboards."
+								}
+							]
+						}
+					],
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "zap",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "room-2",
+					"label": "Office",
+					"heading": "Light above desks",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We plan the panel positions around the desks and screens."
+								}
+							]
+						}
+					],
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"icon": "zap",
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"eyebrow": "Lighting",
+			"heading": "Lighting projects",
+			"headingLevel": "h1",
+			"lead": "",
+			"openAt": 2
+		},
+		"variants": {
+			"layout": "switches",
+			"tone": "muted"
+		}
+	},
+	"switches-single": {
+		"props": {
+			"tabs": [
+				{
+					"id": "room-3",
+					"label": "Garden",
+					"heading": "A path after dark",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Low lights pick out the steps on the route from the back door."
+								}
+							]
+						}
+					],
+					"image": {
+						"assetId": "@media:circuit-garden",
+						"alt": "A lit path through a garden at dusk"
+					},
+					"icon": "zap",
+					"actionLabel": "See the garden",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/project/garden"
+					}
+				}
+			],
+			"eyebrow": "Lighting",
+			"heading": "Where do you need light?",
+			"headingLevel": "h1",
+			"lead": "Choose a switch to see how we plan the fittings for each space."
+		},
+		"variants": {
+			"layout": "switches",
+			"tone": "inverse"
+		}
 	}
 }
