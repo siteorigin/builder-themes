@@ -89,7 +89,7 @@ const PAGE_EDGE = 'max(var(--so-container-gutter), calc((100vw - var(--so-contai
  * An opening on one photograph whose empty start side carries the words. The ink belongs to the picture, not to the look.
  * Narrower than a desktop the words stand over it, on the page's own ground, and the picture keeps its subject's end.
  */
-export function wordsOnPicture(b: ContentBuilder, id: string, o: { name: string; picture: string; ink: string; shape: string; crop: string; frame: string; measure: string; size: string; heading: string; lead: string; action: string; page: string; ground: Record<string, unknown>; button?: Record<string, unknown> }): string {
+export function wordsOnPicture(b: ContentBuilder, id: string, o: { name: string; picture: string; ink: string; shape: string; crop: string; frame: string; measure: string; size: string; heading: string; lead: string; action?: string; page?: string; ground: Record<string, unknown>; button?: Record<string, unknown> }): string {
   const stacked = { ...o.ground, paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), customCss: 'grid-column: 1; grid-row: 1; align-self: stretch; width: auto; display: grid; gap: 1.25rem; justify-items: start' };
   const above = (aspectRatio: string) => ({ aspectRatio, objectPosition: o.crop, customCss: 'display: block; grid-column: 1; grid-row: 2' });
   return b.el(id, 'section', { name: o.name, styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' } } }, [
@@ -97,7 +97,7 @@ export function wordsOnPicture(b: ContentBuilder, id: string, o: { name: string;
     b.el(`${id}-words`, 'div', { name: 'Introduction', styles: { base: { color: o.ink, customCss: `grid-column: 1; grid-row: 1; align-self: start; display: grid; gap: 1.5rem; justify-items: start; width: ${o.measure}; padding-block-start: clamp(2rem, 4.5vw, 5.5rem); padding-inline-start: ${PAGE_EDGE}` }, tablet: stacked, phone: stacked } }, [
       b.text(`${id}-title`, 'h1', o.heading, { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: `font-size: ${o.size}; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance` }, tablet: { textStyle: tok('text.display') }, phone: { textStyle: tok('text.display') } } }),
       b.text(`${id}-lead`, 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '25em', customCss: 'text-wrap: pretty' } }),
-      b.link(`${id}-action`, pageLink(o.page) as never, o.action, o.button ? 'light' : 'primary', { name: 'Action', ...(o.button ? { styles: o.button } : {}) })
+      ...(o.action && o.page ? [b.link(`${id}-action`, pageLink(o.page) as never, o.action, o.button ? 'light' : 'primary', { name: 'Action', ...(o.button ? { styles: o.button } : {}) })] : [])
     ])
   ]);
 }
@@ -198,12 +198,13 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         return [hero, people, areas, article, steps, contact];
       }),
       kitPage({ key: 'our-approach', title: 'Our approach', route: '/our-approach/', description: 'How {siteName} works with clients: the first conversation, agreeing scope and costs in writing, and keeping you informed.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: '',
+        // The letter every client has had at least once, and what they wrote on it.
+        wordsOnPicture(b, 'letter', {
+          name: 'A letter nobody could read', picture: 'letter-meaning', ink: '#211A16', shape: '9/5', frame: '100% 40%', crop: '82% 50%', measure: '48vw', size: 'clamp(3rem, 5.6vw, 5rem)',
           heading: 'Advice you can follow without a glossary',
           lead: 'How we work with clients, what we ask of you, and what you can expect from us at each stage.',
-          image: sampleImage('law-library')
-        }, { variant: { tone: 'muted', layout: 'portrait' } }),
+          ground: { color: tok('color.text') }
+        }),
         // The promise of the page, shown: phrases people meet in legal papers, and what the firm would write instead.
         b.place(
           'hero.split',
@@ -366,6 +367,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           description: 'The practice areas of {siteName}: property and tenancy, employment, wills and estates, and business agreements.',
           fields: {
             ending: { type: 'string', label: 'How the sentence ends', description: 'On the practice areas page, the end of “I’m leaving …”: “the flat.”' },
+            door: { type: 'image', label: 'The door', default: { assetId: null, alt: '' }, description: 'On the practice areas page, an upright picture of an open door with what is being left, or taken, beside it.' },
             sight: { type: 'string', label: 'What the picture shows', multiline: true, description: 'A sentence or two under the picture: an ordinary thing, and why it ends up on a solicitor’s desk.' },
             forWhom: { type: 'string', label: 'Who we act for' },
             typicalMatters: { type: 'string', label: 'Typical matters' },
@@ -386,6 +388,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             featuredImage: sampleRef('side-gate'),
             values: {
               ending: 'the flat.',
+              door: sampleRef('door-flat'),
               sight: 'There is one gate into the gardens. Both houses have always had a key. One of them is now for sale.',
               forWhom: 'Home owners, landlords, tenants and small businesses that rent premises',
               typicalMatters: 'Purchases and sales, residential and commercial leases, deposits, repairs, rent and service charge disagreements',
@@ -412,6 +415,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             featuredImage: sampleRef('factory-bus-stop'),
             values: {
               ending: 'my job.',
+              door: sampleRef('door-job'),
               sight: 'The new shift starts at six. The first bus gets in at ten past.',
               forWhom: 'Employees, and owners of small businesses who employ staff',
               typicalMatters: 'Employment contracts and handbooks, changes to terms, redundancy and settlement agreements, disciplinary and grievance processes',
@@ -438,6 +442,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             featuredImage: sampleRef('landing-piano'),
             values: {
               ending: 'the piano to Jo.',
+              door: sampleRef('door-piano'),
               sight: 'The piano goes to Jo. Nobody has said who gets it down the stairs.',
               forWhom: 'Individuals and families planning ahead, and people dealing with the estate of someone who has died',
               typicalMatters: 'Wills, powers of attorney, trusts, applying for authority to deal with an estate, collecting and distributing what is left',
@@ -464,6 +469,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             featuredImage: sampleRef('shared-van'),
             values: {
               ending: 'the business.',
+              door: sampleRef('door-business'),
               sight: 'The van belongs to both of you. One of you is leaving.',
               forWhom: 'Founders, partners and owners of small and medium-sized businesses',
               typicalMatters: 'Choosing a structure, founder and shareholder agreements, customer and supplier terms, buying into, selling or leaving a business',

@@ -69,7 +69,7 @@ function theQueue(b: ContentBuilder): string[] {
   const crossing = (id: string, shape: string, background: ReturnType<typeof tok>) =>
     b.el(id, 'div', { name: 'Band', styles: { base: { background, customCss: `grid-row: 1; grid-column: 1; margin-inline: -1px; clip-path: polygon(${shape})` } } }, []);
   const head = (id: string, words: string, side: 'came' | 'taken') =>
-    b.text(id, 'h2', words, { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), paddingInline: tok('space.sm'), customCss: `grid-column: ${side === 'came' ? 1 : 3}; text-wrap: balance` }, desktop: side === 'came' ? { customCss: `grid-column: 1; text-wrap: balance; ${EDGE}` } : { paddingInline: tok('space.lg') } } });
+    b.text(id, 'h3', words, { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), paddingInline: tok('space.sm'), customCss: `grid-column: ${side === 'came' ? 1 : 3}; text-wrap: balance` }, desktop: side === 'came' ? { customCss: `grid-column: 1; text-wrap: balance; ${EDGE}` } : { paddingInline: tok('space.lg') } } });
   const COLUMNS = 'display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 14fr) minmax(0, 43fr)';
   const answer = (id: string, title: string, words: string) =>
     b.el(id, 'article', { name: title, styles: { base: { layout: 'stack', gap: tok('space.xs') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
@@ -80,7 +80,7 @@ function theQueue(b: ContentBuilder): string[] {
     b.el('queue', 'section', { name: 'The queue', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), layout: 'stack', gap: tok('space.xl'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl') }, desktop: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('queue-words', 'div', { name: 'Introduction', styles: { base: { paddingInline: tok('container.gutter') } } }, [
         b.el('queue-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.sm') } } }, [
-          b.text('queue-title', 'h1', 'When work stops, the queue changes', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), maxWidth: '15em', customCss: 'text-wrap: balance' } } }),
+          b.text('queue-title', 'h2', 'When work stops, the queue changes', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), maxWidth: '15em', customCss: 'text-wrap: balance' } } }),
           b.text('queue-lead', 'p', 'An example. Three requests are waiting when the warehouse calls, and nothing can leave the building without a label.', { name: 'Lead', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' } } })
         ])
       ]),
@@ -329,6 +329,12 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'support', title: 'Support approach', route: '/support/', description: 'How {siteName} handles support: what to expect, how requests are handled and answers to six common questions.' }, (b) => [
+        wordsOnPicture(b, 'printer', {
+          name: 'A printer nobody may touch', picture: 'printer-note', ink: '#0B1F37', shape: '9/5', frame: '100% 80%', crop: '92% 60%', measure: '52vw', size: 'clamp(3.25rem, 6.4vw, 5.75rem)',
+          heading: 'Tell us before it needs a note',
+          lead: 'Support for everybody on your staff, by phone or email. The small things too: they are usually how the big ones start.',
+          ground: { color: tok('color.text') }
+        }),
         ...theQueue(b),
         b.place('faq.list', {
           eyebrow: 'Questions',
