@@ -207,11 +207,6 @@
 		color: var(--so-color-muted);
 		overflow-wrap: break-word;
 	}
-	:where(.stats--tone-inverse) .stats__label,
-	:where(.stats--tone-inverse) .stats__context {
-		color: var(--so-color-on-inverse);
-		opacity: 0.82;
-	}
 	.stats__value {
 		font-family: var(--so-text-stat-family);
 		font-size: var(--so-text-stat-size);
@@ -227,10 +222,6 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		color: var(--so-color-muted);
 	}
-	:where(.stats--tone-inverse) .stats__unit {
-		color: var(--so-color-on-inverse);
-		opacity: 0.82;
-	}
 	.stats__context {
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -243,6 +234,9 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
 	}
+	:where(.stats--tone-inverse) .stats__label,
+	:where(.stats--tone-inverse) .stats__context,
+	:where(.stats--tone-inverse) .stats__unit,
 	:where(.stats--tone-inverse) .stats__note {
 		color: var(--so-color-on-inverse);
 		opacity: 0.82;

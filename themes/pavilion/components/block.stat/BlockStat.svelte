@@ -76,10 +76,6 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		max-width: 28em;
 	}
-	:where(.stat--tone-inverse) .stat__label,
-	:where(.stat--tone-inverse) .stat__footnote {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
-	}
 	.stat__reading {
 		display: flex;
 		flex-wrap: wrap;
@@ -108,5 +104,10 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
+	}
+	.stat__label:where(.stat--tone-inverse *),
+	.stat__footnote:where(.stat--tone-inverse *) {
+		color: var(--so-color-on-inverse);
+		opacity: 0.82;
 	}
 </style>

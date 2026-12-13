@@ -1828,5 +1828,58 @@
 				}
 			}
 		}
+	},
+	"opening-week": {
+		"props": {
+			"eyebrow": "At the hall",
+			"heading": "What happens each week",
+			"lead": "Drop in for a meal, work on a repair or spend a morning in the garden.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Wednesdays",
+					"schedule": "Noon to 2 pm",
+					"audience": "For everyone",
+					"title": "The shared table",
+					"description": "Come for lunch at the long table in the hall.",
+					"joining": "Just come along",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "First Thursday",
+					"schedule": "6 to 8.30 pm",
+					"audience": "For neighbours",
+					"title": "Repair workshop",
+					"description": "Work alongside a volunteer on a small repair.",
+					"joining": "Bring one item",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repairs"
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Saturdays",
+					"schedule": "10 am to 1 pm",
+					"audience": "All ages",
+					"title": "Garden morning",
+					"description": "We meet by the side gate. Tools are in the shed.",
+					"joining": "No booking",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "week"
+		}
 	}
 }

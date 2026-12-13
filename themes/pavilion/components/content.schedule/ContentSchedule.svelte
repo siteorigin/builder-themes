@@ -550,6 +550,10 @@
 		background: var(--so-color-opening, var(--so-color-background));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
+	/* A light timetable keeps its own ink when the title stands on a dark opening. */
+	.schedule__day:where(.schedule--tone-opening *) {
+		color: var(--so-color-text);
+	}
 	.schedule__intro:where(.schedule--tone-opening *) {
 		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
 		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));

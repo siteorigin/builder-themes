@@ -794,13 +794,17 @@
 		background: var(--so-color-opening, var(--so-color-background));
 		color: var(--so-color-on-opening, var(--so-color-text));
 	}
+	/* Both layouts keep light cells on every opening. The week heading has its own brand ground. */
+	.routes__list:where(.routes--tone-opening:is(.routes--layout-panel, .routes--layout-week) *) {
+		color: var(--so-color-text);
+	}
 	.routes__intro:where(.routes--tone-opening *) {
 		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
 		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
 	}
-	.routes__eyebrow:where(.routes--tone-opening *) {
+	.routes__eyebrow:where(.routes--tone-opening:not(.routes--layout-week) *) {
 		color: var(--so-color-board-link, var(--so-color-brand));
 	}
 	.routes__heading:where(.routes--tone-opening *) {
@@ -811,7 +815,7 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
 	}
-	.routes__lead:where(.routes--tone-opening *) {
+	.routes__lead:where(.routes--tone-opening:not(.routes--layout-week) *) {
 		color: var(--so-color-on-opening-muted, var(--so-color-muted));
 	}
 	@media (min-width: 768px) {
