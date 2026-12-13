@@ -593,5 +593,1367 @@
 				}
 			}
 		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted",
+			"layout": "default",
+			"prices": "end"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		}
+	},
+	"long-prices": {
+		"props": {
+			"items": [
+				{
+					"id": "item-5",
+					"category": "Services",
+					"name": "Workspace migration and on-site training",
+					"price": "From USD 14,995 per office, billed once a year",
+					"description": "One-off. We move projects, tasks and attachments from another tool.",
+					"tags": "Two-day workshop, Booking required",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/moving"
+					}
+				},
+				{
+					"id": "item-1",
+					"category": "Add-ons",
+					"name": "Extra storage",
+					"price": "$4",
+					"description": "Per 100 GB, per month. More room for files attached to tasks and comments.",
+					"tags": "Monthly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Add-ons",
+					"name": "Advanced reports",
+					"price": "$6",
+					"description": "Per member, per month. Workload and delivery reports you can schedule and share.",
+					"tags": "Monthly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Add-ons",
+					"name": "Priority support",
+					"price": "$25",
+					"description": "Per workspace, per month. A named contact and replies within one working day.",
+					"tags": "Monthly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		}
+	},
+	"below": {
+		"props": {
+			"items": [
+				{
+					"id": "item-5",
+					"category": "Services",
+					"name": "Workspace migration and on-site training",
+					"price": "From USD 14,995 per office, billed once a year",
+					"description": "One-off. We move projects, tasks and attachments from another tool.",
+					"tags": "Two-day workshop, Booking required",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/moving"
+					}
+				},
+				{
+					"id": "item-1",
+					"category": "Add-ons",
+					"name": "Extra storage",
+					"price": "$4",
+					"description": "Per 100 GB, per month. More room for files attached to tasks and comments.",
+					"tags": "Monthly"
+				},
+				{
+					"id": "item-6",
+					"category": "Services",
+					"name": "Custom training",
+					"price": "By quote",
+					"description": "Sessions for a team or a department, planned with you.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"prices": "below"
+		}
+	},
+	"no-amounts": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Add-ons",
+					"name": "Extra storage",
+					"price": "$4",
+					"description": "Per 100 GB, per month. More room for files attached to tasks and comments.",
+					"tags": "Monthly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Add-ons",
+					"name": "Advanced reports",
+					"price": "$6",
+					"description": "Per member, per month. Workload and delivery reports you can schedule and share.",
+					"tags": "Monthly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Add-ons",
+					"name": "Priority support",
+					"price": "$25",
+					"description": "Per workspace, per month. A named contact and replies within one working day.",
+					"tags": "Monthly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"category": "Services",
+					"name": "Onboarding workshop",
+					"price": "$450",
+					"description": "One session for up to ten people, run over video, with your own projects set up.",
+					"tags": "90 min, Remote"
+				}
+			],
+			"heading": "Options for your team",
+			"note": "Contact us for a quote."
+		},
+		"variants": {
+			"tone": "inverse",
+			"prices": "hidden"
+		}
+	},
+	"only-group": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Add-ons",
+					"name": "Extra storage",
+					"price": "$4",
+					"description": "Per 100 GB, per month. More room for files attached to tasks and comments.",
+					"tags": "Monthly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "Add-ons",
+					"name": "Advanced reports",
+					"price": "$6",
+					"description": "Per member, per month. Workload and delivery reports you can schedule and share.",
+					"tags": "Monthly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "Add-ons",
+					"name": "Priority support",
+					"price": "$25",
+					"description": "Per workspace, per month. A named contact and replies within one working day.",
+					"tags": "Monthly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/2"
+					}
+				}
+			],
+			"pinCategories": true
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		}
+	},
+	"uncategorised": {
+		"props": {
+			"items": [
+				{
+					"id": "item-4",
+					"category": "Services",
+					"name": "Onboarding workshop",
+					"price": "$450",
+					"description": "One session for up to ten people, run over video, with your own projects set up.",
+					"tags": "90 min, Remote"
+				},
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Extra storage",
+					"price": "$4",
+					"description": "Per 100 GB, per month. More room for files attached to tasks and comments.",
+					"tags": "Monthly"
+				},
+				{
+					"id": "item-6",
+					"category": " services  ",
+					"name": "Custom training",
+					"price": "By quote",
+					"description": "Sessions for a team or a department, planned with you.",
+					"tags": ""
+				},
+				{
+					"id": "item-5",
+					"category": "SERVICES",
+					"name": "Workspace migration",
+					"price": "From $900",
+					"description": "One-off. We move projects, tasks and attachments from another tool.",
+					"tags": "Quoted"
+				}
+			]
+		}
+	},
+	"long-badge": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Add-ons",
+					"name": "Storage",
+					"price": "",
+					"description": "Per 100 GB, per month. More room for files attached to tasks and comments.",
+					"tags": "InternationalWorkspacesForGrowingTeams,Quoted for each office",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/storage"
+					}
+				}
+			]
+		}
+	},
+	"missing-text": {
+		"props": {
+			"items": [
+				{
+					"id": "one",
+					"name": "",
+					"description": "",
+					"tags": "",
+					"price": "",
+					"category": "Skipped"
+				},
+				{
+					"id": "item-3",
+					"category": "Add-ons",
+					"name": "",
+					"price": "$25",
+					"description": "Per workspace, per month. A named contact and replies within one working day.",
+					"tags": "Monthly",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/support"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"items": [],
+			"note": ""
+		}
+	},
+	"pinned": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Group 1",
+					"name": "Item number 1",
+					"price": "$5",
+					"description": "A short line describing item 1.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "Group 1",
+					"name": "Item number 2",
+					"price": "$10",
+					"description": "A short line describing item 2.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "Group 1",
+					"name": "Item number 3",
+					"price": "$15",
+					"description": "A short line describing item 3.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-4",
+					"category": "Group 1",
+					"name": "Item number 4",
+					"price": "$20",
+					"description": "A short line describing item 4.",
+					"tags": ""
+				},
+				{
+					"id": "item-5",
+					"category": "Group 1",
+					"name": "Item number 5",
+					"price": "$25",
+					"description": "A short line describing item 5.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-6",
+					"category": "Group 2",
+					"name": "Item number 6",
+					"price": "$30",
+					"description": "A short line describing item 6.",
+					"tags": ""
+				},
+				{
+					"id": "item-7",
+					"category": "Group 2",
+					"name": "Item number 7",
+					"price": "$35",
+					"description": "A short line describing item 7.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-8",
+					"category": "Group 2",
+					"name": "Item number 8",
+					"price": "$40",
+					"description": "A short line describing item 8.",
+					"tags": ""
+				},
+				{
+					"id": "item-9",
+					"category": "Group 2",
+					"name": "Item number 9",
+					"price": "$45",
+					"description": "A short line describing item 9.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-10",
+					"category": "Group 2",
+					"name": "Item number 10",
+					"price": "$50",
+					"description": "A short line describing item 10.",
+					"tags": ""
+				},
+				{
+					"id": "item-11",
+					"category": "Group 2",
+					"name": "Item number 11",
+					"price": "$55",
+					"description": "A short line describing item 11.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-12",
+					"category": "Group 3",
+					"name": "Item number 12",
+					"price": "$60",
+					"description": "A short line describing item 12.",
+					"tags": ""
+				},
+				{
+					"id": "item-13",
+					"category": "Group 3",
+					"name": "Item number 13",
+					"price": "$65",
+					"description": "A short line describing item 13.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-14",
+					"category": "Group 3",
+					"name": "Item number 14",
+					"price": "$70",
+					"description": "A short line describing item 14.",
+					"tags": ""
+				},
+				{
+					"id": "item-15",
+					"category": "Group 3",
+					"name": "Item number 15",
+					"price": "$75",
+					"description": "A short line describing item 15.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-16",
+					"category": "Group 3",
+					"name": "Item number 16",
+					"price": "$80",
+					"description": "A short line describing item 16.",
+					"tags": ""
+				},
+				{
+					"id": "item-17",
+					"category": "Group 3",
+					"name": "Item number 17",
+					"price": "$85",
+					"description": "A short line describing item 17.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-18",
+					"category": "Group 4",
+					"name": "Item number 18",
+					"price": "$90",
+					"description": "A short line describing item 18.",
+					"tags": ""
+				},
+				{
+					"id": "item-19",
+					"category": "Group 4",
+					"name": "Item number 19",
+					"price": "$95",
+					"description": "A short line describing item 19.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-20",
+					"category": "Group 4",
+					"name": "Item number 20",
+					"price": "$100",
+					"description": "A short line describing item 20.",
+					"tags": ""
+				},
+				{
+					"id": "item-21",
+					"category": "Group 4",
+					"name": "Item number 21",
+					"price": "$105",
+					"description": "A short line describing item 21.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-22",
+					"category": "Group 4",
+					"name": "Item number 22",
+					"price": "$110",
+					"description": "A short line describing item 22.",
+					"tags": ""
+				},
+				{
+					"id": "item-23",
+					"category": "Group 4",
+					"name": "Item number 23",
+					"price": "$115",
+					"description": "A short line describing item 23.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-24",
+					"category": "Group 5",
+					"name": "Item number 24",
+					"price": "$120",
+					"description": "A short line describing item 24.",
+					"tags": ""
+				}
+			],
+			"pinCategories": true
+		}
+	},
+	"maximum": {
+		"props": {
+			"heading": "Service directory",
+			"items": [
+				{
+					"id": "service-0",
+					"category": "Group 1",
+					"name": "Service 1",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-1",
+					"category": "Group 1",
+					"name": "Service 2",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-2",
+					"category": "Group 1",
+					"name": "Service 3",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-3",
+					"category": "Group 1",
+					"name": "Service 4",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-4",
+					"category": "Group 1",
+					"name": "Service 5",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-5",
+					"category": "Group 1",
+					"name": "Service 6",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-6",
+					"category": "Group 1",
+					"name": "Service 7",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-7",
+					"category": "Group 1",
+					"name": "Service 8",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-8",
+					"category": "Group 1",
+					"name": "Service 9",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-9",
+					"category": "Group 1",
+					"name": "Service 10",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-10",
+					"category": "Group 2",
+					"name": "Service 11",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-11",
+					"category": "Group 2",
+					"name": "Service 12",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-12",
+					"category": "Group 2",
+					"name": "Service 13",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-13",
+					"category": "Group 2",
+					"name": "Service 14",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-14",
+					"category": "Group 2",
+					"name": "Service 15",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-15",
+					"category": "Group 2",
+					"name": "Service 16",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-16",
+					"category": "Group 2",
+					"name": "Service 17",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-17",
+					"category": "Group 2",
+					"name": "Service 18",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-18",
+					"category": "Group 2",
+					"name": "Service 19",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-19",
+					"category": "Group 2",
+					"name": "Service 20",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-20",
+					"category": "Group 3",
+					"name": "Service 21",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-21",
+					"category": "Group 3",
+					"name": "Service 22",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-22",
+					"category": "Group 3",
+					"name": "Service 23",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-23",
+					"category": "Group 3",
+					"name": "Service 24",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-24",
+					"category": "Group 3",
+					"name": "Service 25",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-25",
+					"category": "Group 3",
+					"name": "Service 26",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-26",
+					"category": "Group 3",
+					"name": "Service 27",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-27",
+					"category": "Group 3",
+					"name": "Service 28",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-28",
+					"category": "Group 3",
+					"name": "Service 29",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-29",
+					"category": "Group 3",
+					"name": "Service 30",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-30",
+					"category": "Group 4",
+					"name": "Service 31",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-31",
+					"category": "Group 4",
+					"name": "Service 32",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-32",
+					"category": "Group 4",
+					"name": "Service 33",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-33",
+					"category": "Group 4",
+					"name": "Service 34",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-34",
+					"category": "Group 4",
+					"name": "Service 35",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-35",
+					"category": "Group 4",
+					"name": "Service 36",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-36",
+					"category": "Group 4",
+					"name": "Service 37",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-37",
+					"category": "Group 4",
+					"name": "Service 38",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-38",
+					"category": "Group 4",
+					"name": "Service 39",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-39",
+					"category": "Group 4",
+					"name": "Service 40",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-40",
+					"category": "Group 5",
+					"name": "Service 41",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-41",
+					"category": "Group 5",
+					"name": "Service 42",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-42",
+					"category": "Group 5",
+					"name": "Service 43",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-43",
+					"category": "Group 5",
+					"name": "Service 44",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-44",
+					"category": "Group 5",
+					"name": "Service 45",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-45",
+					"category": "Group 5",
+					"name": "Service 46",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-46",
+					"category": "Group 5",
+					"name": "Service 47",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-47",
+					"category": "Group 5",
+					"name": "Service 48",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-48",
+					"category": "Group 5",
+					"name": "Service 49",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-49",
+					"category": "Group 5",
+					"name": "Service 50",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-50",
+					"category": "Group 6",
+					"name": "Service 51",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-51",
+					"category": "Group 6",
+					"name": "Service 52",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-52",
+					"category": "Group 6",
+					"name": "Service 53",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-53",
+					"category": "Group 6",
+					"name": "Service 54",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-54",
+					"category": "Group 6",
+					"name": "Service 55",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-55",
+					"category": "Group 6",
+					"name": "Service 56",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-56",
+					"category": "Group 6",
+					"name": "Service 57",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-57",
+					"category": "Group 6",
+					"name": "Service 58",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-58",
+					"category": "Group 6",
+					"name": "Service 59",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-59",
+					"category": "Group 6",
+					"name": "Service 60",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-60",
+					"category": "Group 7",
+					"name": "Service 61",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-61",
+					"category": "Group 7",
+					"name": "Service 62",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-62",
+					"category": "Group 7",
+					"name": "Service 63",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-63",
+					"category": "Group 7",
+					"name": "Service 64",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-64",
+					"category": "Group 7",
+					"name": "Service 65",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-65",
+					"category": "Group 7",
+					"name": "Service 66",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-66",
+					"category": "Group 7",
+					"name": "Service 67",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-67",
+					"category": "Group 7",
+					"name": "Service 68",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-68",
+					"category": "Group 7",
+					"name": "Service 69",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-69",
+					"category": "Group 7",
+					"name": "Service 70",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-70",
+					"category": "Group 8",
+					"name": "Service 71",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-71",
+					"category": "Group 8",
+					"name": "Service 72",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-72",
+					"category": "Group 8",
+					"name": "Service 73",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-73",
+					"category": "Group 8",
+					"name": "Service 74",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-74",
+					"category": "Group 8",
+					"name": "Service 75",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-75",
+					"category": "Group 8",
+					"name": "Service 76",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-76",
+					"category": "Group 8",
+					"name": "Service 77",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-77",
+					"category": "Group 8",
+					"name": "Service 78",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-78",
+					"category": "Group 8",
+					"name": "Service 79",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-79",
+					"category": "Group 8",
+					"name": "Service 80",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-80",
+					"category": "Group 9",
+					"name": "Service 81",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-81",
+					"category": "Group 9",
+					"name": "Service 82",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-82",
+					"category": "Group 9",
+					"name": "Service 83",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-83",
+					"category": "Group 9",
+					"name": "Service 84",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-84",
+					"category": "Group 9",
+					"name": "Service 85",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-85",
+					"category": "Group 9",
+					"name": "Service 86",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-86",
+					"category": "Group 9",
+					"name": "Service 87",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-87",
+					"category": "Group 9",
+					"name": "Service 88",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-88",
+					"category": "Group 9",
+					"name": "Service 89",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-89",
+					"category": "Group 9",
+					"name": "Service 90",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-90",
+					"category": "Group 10",
+					"name": "Service 91",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-91",
+					"category": "Group 10",
+					"name": "Service 92",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-92",
+					"category": "Group 10",
+					"name": "Service 93",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-93",
+					"category": "Group 10",
+					"name": "Service 94",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-94",
+					"category": "Group 10",
+					"name": "Service 95",
+					"price": "From $900",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-95",
+					"category": "Group 10",
+					"name": "Service 96",
+					"price": "By quote",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-96",
+					"category": "Group 10",
+					"name": "Service 97",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-97",
+					"category": "Group 10",
+					"name": "Service 98",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-98",
+					"category": "Group 10",
+					"name": "Service 99",
+					"price": "$25",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "service-99",
+					"category": "Group 10",
+					"name": "Service 100",
+					"price": "$450",
+					"description": "",
+					"tags": ""
+				}
+			],
+			"pinCategories": true
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"rtl-columns": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "إضافات وخدمات",
+			"heading": "إضافات بأسعار منفصلة",
+			"lead": "إضافات اختيارية وخدمات لمرة واحدة.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "إضافات",
+					"name": "مساحة تخزين إضافية",
+					"price": "$4",
+					"description": "لكل 100 جيجابايت شهريًا.",
+					"tags": "عن بعد، شهرياً",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ar/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"category": "إضافات",
+					"name": "تقارير متقدمة",
+					"price": "$6",
+					"description": "لكل عضو شهريًا.",
+					"tags": "عن بعد، شهرياً",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ar/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"category": "خدمات",
+					"name": "ورشة تعريفية",
+					"price": "$450",
+					"description": "جلسة واحدة لما يصل إلى عشرة أشخاص.",
+					"tags": "عن بعد، شهرياً",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ar/2"
+					}
+				}
+			],
+			"note": "المبالغ غير شاملة للضريبة."
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "inverse",
+			"prices": "below"
+		}
 	}
 }

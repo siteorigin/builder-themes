@@ -2,7 +2,7 @@
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
 	"name": "Menu / price list",
-	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"description": "Group add-ons and services under category headings. Link each name to its details and list prices beside or below it.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Optional extras and one-off services you can add to any Taskline plan. Amounts are per month unless a row says otherwise.",
+			"default": "Choose extra storage or reports for your plan, or book a workshop to help your team get started.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -89,11 +89,20 @@
 					"required": true,
 					"sampleDefault": true
 				},
+				"link": {
+					"type": "link",
+					"label": "Details link",
+					"description": "Link the name to a service page or booking form. Leave blank for a plain name.",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
 				"price": {
 					"type": "string",
 					"label": "Price",
 					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+					"description": "Write the full offer, such as $12 per seat, From $85 or By quote. Long prices wrap under the name."
 				},
 				"description": {
 					"type": "string",
@@ -105,7 +114,7 @@
 					"type": "string",
 					"label": "Badges",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Short labels such as Monthly, Remote or 45 min, separated by commas."
 				}
 			},
 			"default": [
@@ -165,10 +174,25 @@
 		"note": {
 			"type": "string",
 			"label": "Note under the list",
-			"default": "Amounts exclude tax and are in US dollars.",
+			"default": "Sample prices in US dollars, before tax.",
 			"multiline": true,
 			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
 			"sampleDefault": true
+		},
+		"pinCategories": {
+			"type": "boolean",
+			"label": "Keep categories in view",
+			"default": false,
+			"description": "On large screens, keep each category heading beside its rows as you scroll.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -203,6 +227,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -259,8 +291,20 @@
 			"nodeId": "description",
 			"label": "Item descriptions",
 			"styleControls": [
+				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"badge": {
+			"nodeId": "badge",
+			"label": "Badges",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"border",
+				"background",
+				"radius"
 			]
 		},
 		"note": {
@@ -342,6 +386,32 @@
 				"columns": {
 					"label": "Two columns"
 				}
+			}
+		},
+		"prices": {
+			"label": "Prices",
+			"prop": "variant_prices",
+			"default": "end",
+			"options": {
+				"end": {
+					"label": "Beside the name"
+				},
+				"below": {
+					"label": "Below the name"
+				},
+				"hidden": {
+					"label": "Hide prices"
+				}
+			}
+		}
+	},
+	"shownWhen": {
+		"items.price": {
+			"variant": {
+				"prices": [
+					"end",
+					"below"
+				]
 			}
 		}
 	}
