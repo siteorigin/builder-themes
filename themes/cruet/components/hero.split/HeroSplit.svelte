@@ -1084,7 +1084,7 @@
 			text-underline-offset: 0.3em;
 		}
 		:where(.hero--layout-banquet.hero--picture .hero__links) :global(.hero__link)::after {
-			content: none;
+			display: none;
 		}
 	}
 

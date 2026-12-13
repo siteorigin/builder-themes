@@ -352,6 +352,10 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--text:has(.so-link__icon)::after { content: none; }
+/* A phone number or address takes its own direction (above), which in right-to-left text can run against the
+   arrow's: there it has none, and none of its room. */
+a:is([href^='tel:' i], [href^='mailto:' i]).so-btn--text:dir(rtl) { --so-btn-arrow-room: 0px; }
+a:is([href^='tel:' i], [href^='mailto:' i]).so-btn--text:dir(rtl)::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
 @media (hover: hover) { :is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); } }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled
