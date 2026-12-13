@@ -512,5 +512,542 @@
 		"variants": {
 			"tone": "hours"
 		}
+	},
+	"four": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Wednesdays, 12:00–14:00",
+					"title": "Shared table",
+					"description": "Meet at the long table for soup and bread. Come at 10:00 if you’d like to cook.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					},
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "A volunteer ladles soup at the table"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Thursdays, 18:00–20:30",
+					"title": "Repair workshop",
+					"description": "Bring one thing to fix and take a seat next to a volunteer at the bench.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster on the workbench"
+					}
+				},
+				{
+					"id": "3",
+					"when": "Saturdays, 10:00–13:00",
+					"title": "Garden mornings",
+					"description": "Meet by the raised beds to plant, weed and harvest.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					},
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "Kale and lettuce in a raised bed"
+					}
+				},
+				{
+					"id": "4",
+					"when": "Saturday, 9 May\n10:00–11:30",
+					"title": "Seed swap",
+					"description": "Bring any spare seeds in a labelled envelope.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/seed-swap"
+					},
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": "Seed envelopes in a tray"
+					}
+				}
+			]
+		}
+	},
+	"four-no-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Wednesdays, 12:00–14:00",
+					"title": "Shared table",
+					"description": "Meet at the long table for soup and bread. Come at 10:00 if you’d like to cook.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					},
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "A volunteer ladles soup at the table"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Thursdays, 18:00–20:30",
+					"title": "Repair workshop",
+					"description": "Bring one thing to fix and take a seat next to a volunteer at the bench.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster on the workbench"
+					}
+				},
+				{
+					"id": "3",
+					"when": "Saturdays, 10:00–13:00",
+					"title": "Garden mornings",
+					"description": "Meet by the raised beds to plant, weed and harvest.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					},
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "Kale and lettuce in a raised bed"
+					}
+				},
+				{
+					"id": "4",
+					"when": "Saturday, 9 May\n10:00–11:30",
+					"title": "Seed swap",
+					"description": "Bring any spare seeds in a labelled envelope.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/seed-swap"
+					},
+					"image": {
+						"assetId": "@media:charity-seeds",
+						"alt": "Seed envelopes in a tray"
+					}
+				}
+			],
+			"showPictures": false
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"four-mixed": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Wednesdays, 12:00–14:00",
+					"title": "Shared table",
+					"description": "Meet at the long table for soup and bread. Come at 10:00 if you’d like to cook.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Thursdays, 18:00–20:30",
+					"title": "Repair workshop",
+					"description": "Bring one thing to fix and take a seat next to a volunteer at the bench.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster on the workbench"
+					}
+				},
+				{
+					"id": "3",
+					"when": "Saturdays, 10:00–13:00",
+					"title": "Garden mornings",
+					"description": "Meet by the raised beds to plant, weed and harvest.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/garden"
+					},
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": "Kale and lettuce in a raised bed"
+					}
+				},
+				{
+					"id": "4",
+					"when": "Saturday, 9 May\n10:00–11:30",
+					"title": "Seed swap",
+					"description": "Bring any spare seeds in a labelled envelope.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/seed-swap"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "hours"
+		}
+	},
+	"doors-alone": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Every Sunday, 10:30 am to 11:45 am",
+					"title": "Weekly gathering",
+					"description": "A shared time together, then tea and coffee.",
+					"image": {
+						"assetId": "@media:community-faith-tea",
+						"alt": "Tea being poured at a table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Every Wednesday, 6:30 pm to 8:00 pm",
+					"title": "Midweek meal",
+					"description": "Supper at long tables, with time to talk.",
+					"image": {
+						"assetId": "@media:community-faith-lunch",
+						"alt": "A shared meal at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wednesday"
+					}
+				}
+			],
+			"heading": "",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "hours"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:doorOffset": 0
+				}
+			}
+		}
+	},
+	"no-moon": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Every Sunday, 10:30 am to 11:45 am",
+					"title": "Weekly gathering",
+					"description": "A shared time together, then tea and coffee.",
+					"image": {
+						"assetId": "@media:community-faith-tea",
+						"alt": "Tea being poured at a table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Every Wednesday, 6:30 pm to 8:00 pm",
+					"title": "Midweek meal",
+					"description": "Supper at long tables, with time to talk.",
+					"image": {
+						"assetId": "@media:community-faith-lunch",
+						"alt": "A shared meal at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wednesday"
+					}
+				}
+			],
+			"showMoon": false
+		},
+		"variants": {
+			"tone": "hours"
+		}
+	},
+	"missing-title": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Every Sunday, 10:30 am to 11:45 am",
+					"title": "",
+					"description": "A shared time together, then tea and coffee.",
+					"image": {
+						"assetId": "@media:community-faith-tea",
+						"alt": "Tea being poured at a table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Every Wednesday, 6:30 pm to 8:00 pm",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:community-faith-lunch",
+						"alt": "A shared meal at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wednesday"
+					}
+				}
+			]
+		}
+	},
+	"image-alone": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "",
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": "@media:community-faith-tea",
+						"alt": "Tea being poured at a table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Every Wednesday, 6:30 pm to 8:00 pm",
+					"title": "Midweek meal",
+					"description": "Supper at long tables, with time to talk.",
+					"image": {
+						"assetId": "@media:community-faith-lunch",
+						"alt": "A shared meal at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wednesday"
+					}
+				}
+			]
+		}
+	},
+	"clear": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "1",
+					"title": "",
+					"when": "",
+					"description": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/visit"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "القاعة",
+			"heading": "أبوابنا مفتوحة",
+			"lead": "اختر الموعد الذي يناسبك.",
+			"items": [
+				{
+					"id": "item-1",
+					"when": "الأربعاء، 12:00–14:00",
+					"title": "مائدة الغداء",
+					"description": "شاركنا الغداء في القاعة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					},
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "A volunteer ladles soup at the table"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "الخميس، 18:00–20:30",
+					"title": "ورشة الإصلاح",
+					"description": "أحضر شيئاً لإصلاحه.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster on the workbench"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "hours"
+		}
+	},
+	"zoom": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Wednesdays, 12:00–14:00",
+					"title": "Shared table",
+					"description": "Meet at the long table for soup and bread. Come at 10:00 if you’d like to cook.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/table"
+					},
+					"image": {
+						"assetId": "@media:charity-meal",
+						"alt": "A volunteer ladles soup at the table"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Thursdays, 18:00–20:30",
+					"title": "Repair workshop",
+					"description": "Bring one thing to fix and take a seat next to a volunteer at the bench.",
+					"link": {
+						"type": "url",
+						"target": "https://example.org/repair"
+					},
+					"image": {
+						"assetId": "@media:charity-repair",
+						"alt": "A toaster on the workbench"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"scale": 1.25,
+					"objectPosition": "60% 30%"
+				}
+			},
+			"arch": {
+				"base": {
+					"aspectRatio": "4 / 3"
+				}
+			}
+		}
+	},
+	"short-heading": {
+		"props": {
+			"heading": "This week",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Every Sunday, 10:30 am to 11:45 am",
+					"title": "Weekly gathering",
+					"description": "A shared time together, then tea and coffee.",
+					"image": {
+						"assetId": "@media:community-faith-tea",
+						"alt": "Tea being poured at a table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Every Wednesday, 6:30 pm to 8:00 pm",
+					"title": "Midweek meal",
+					"description": "Supper at long tables, with time to talk.",
+					"image": {
+						"assetId": "@media:community-faith-lunch",
+						"alt": "A shared meal at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wednesday"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "hours"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:doorOffset": 0
+				}
+			}
+		}
+	},
+	"no-photo-moon": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"showPictures": false,
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Every Sunday, 10:30 am to 11:45 am",
+					"title": "Weekly gathering",
+					"description": "A shared time together, then tea and coffee.",
+					"image": {
+						"assetId": "@media:community-faith-tea",
+						"alt": "Tea being poured at a table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Every Wednesday, 6:30 pm to 8:00 pm",
+					"title": "Midweek meal",
+					"description": "Supper at long tables, with time to talk.",
+					"image": {
+						"assetId": "@media:community-faith-lunch",
+						"alt": "A shared meal at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wednesday"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "hours"
+		}
 	}
 }
