@@ -113,6 +113,9 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "default"
 		}
 	},
 	"one-featured": {
@@ -797,7 +800,8 @@
 					}
 				}
 			]
-		}
+		},
+		"lang": "ja"
 	},
 	"narrow-heading": {
 		"props": {
@@ -967,6 +971,208 @@
 					"var:headingShare": 6
 				}
 			}
+		}
+	},
+	"bare-list": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"plans": []
+		}
+	},
+	"missing-links": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Business review",
+					"price": "$1,800",
+					"period": "fixed fee",
+					"description": "A structured look at where the business stands: its finances, operations and priorities.",
+					"badge": "",
+					"features": [],
+					"actionLabel": "Discuss a review",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Quarterly advisory",
+					"price": "$2,400",
+					"period": "per quarter",
+					"description": "Regular time with a partner as the business grows, with a planning review each quarter.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A planning session each quarter"
+									}
+								],
+								[
+									{
+										"text": "A monthly check-in call"
+									}
+								],
+								[
+									{
+										"text": "A partner on call between meetings"
+									}
+								],
+								[
+									{
+										"text": "Review of management figures"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss advisory",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"short-list": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "An introductory call",
+					"price": "$1,800",
+					"period": "fixed fee",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "",
+					"price": "$2,400",
+					"period": "per quarter",
+					"description": "",
+					"badge": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "الرسوم",
+			"heading": "خدمات استشارية",
+			"lead": "نتفق على التكلفة قبل بدء العمل.",
+			"plans": [
+				{
+					"id": "service",
+					"name": "استشارة شهرية",
+					"price": "$450",
+					"period": "في الشهر",
+					"description": "لقاء شهري مع مستشار لمراجعة الحسابات وخطة العمل.",
+					"badge": "مقترح",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "مراجعة شهرية"
+									}
+								],
+								[
+									{
+										"text": "ملخص مكتوب"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "اطلب استشارة",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"price-on-request": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Business review",
+					"price": "",
+					"period": "per visit",
+					"description": "A structured look at where the business stands: its finances, operations and priorities.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Two sessions with a partner"
+									}
+								],
+								[
+									{
+										"text": "Written findings and priorities"
+									}
+								],
+								[
+									{
+										"text": "A plain-language action list"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss a review",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@northline.example"
+					},
+					"pricePrefix": "From",
+					"priceNote": "Price agreed after a call"
+				}
+			]
+		}
+	},
+	"empty-plans": {
+		"props": {
+			"plans": []
 		}
 	}
 }

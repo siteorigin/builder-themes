@@ -17,7 +17,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "Welcome to the briefing. This quarter we look at three things employers have told us: how long roles are taking to fill, what candidates ask about first, and what has changed in notice periods."
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
 						}
 					]
 				},
@@ -25,7 +25,7 @@
 					"type": "p",
 					"spans": [
 						{
-							"text": "The full text follows the recording, so it can be read, searched or copied."
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
 						}
 					]
 				}
@@ -210,7 +210,8 @@
 						}
 					]
 				}
-			]
+			],
+			"transcriptLabel": "文字起こし"
 		}
 	},
 	"rtl": {
@@ -232,7 +233,20 @@
 						}
 					]
 				}
-			]
+			],
+			"chapters": [
+				{
+					"id": "start",
+					"start": "0:00",
+					"label": "الاجتماع الأول"
+				},
+				{
+					"id": "end",
+					"start": "0:02",
+					"label": "الخطوات التالية"
+				}
+			],
+			"transcriptLabel": "نص التسجيل"
 		}
 	},
 	"narrow-intro": {
@@ -263,6 +277,378 @@
 					"var:introShare": 6
 				}
 			}
+		}
+	},
+	"chapters": {
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.wav"
+			},
+			"chapters": [
+				{
+					"id": "part-0",
+					"start": "0:00",
+					"label": "The decision in front of you"
+				},
+				{
+					"id": "part-1",
+					"start": "0:02",
+					"label": "What the figures show"
+				},
+				{
+					"id": "part-2",
+					"start": "0:04",
+					"label": "What we still need to check"
+				}
+			],
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			]
+		}
+	},
+	"chapters-max": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.wav"
+			},
+			"chapters": [
+				{
+					"id": "part-0",
+					"start": "0:00",
+					"label": "The decision in front of you"
+				},
+				{
+					"id": "part-1",
+					"start": "0:02",
+					"label": "What the figures show"
+				},
+				{
+					"id": "part-2",
+					"start": "0:04",
+					"label": "What we still need to check"
+				},
+				{
+					"id": "part-3",
+					"start": "0:06",
+					"label": "A quieter month"
+				},
+				{
+					"id": "part-4",
+					"start": "0:08",
+					"label": "Recurring costs"
+				},
+				{
+					"id": "part-5",
+					"start": "0:10",
+					"label": "One-off items"
+				},
+				{
+					"id": "part-6",
+					"start": "0:12",
+					"label": "Next month’s orders"
+				},
+				{
+					"id": "part-7",
+					"start": "0:14",
+					"label": "Seasonal changes"
+				},
+				{
+					"id": "part-8",
+					"start": "0:16",
+					"label": "The case for a new role"
+				},
+				{
+					"id": "part-9",
+					"start": "0:18",
+					"label": "Premises and equipment"
+				},
+				{
+					"id": "part-10",
+					"start": "0:20",
+					"label": "Questions from the team"
+				},
+				{
+					"id": "part-11",
+					"start": "0:22",
+					"label": "Who will do what next"
+				}
+			],
+			"transcriptOpen": true,
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			]
+		}
+	},
+	"chapters-single": {
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.wav"
+			},
+			"chapters": [
+				{
+					"id": "part-1",
+					"start": "0:00:02",
+					"label": "What we can learn if we go through the order book and take last year’s quietest month as a starting point"
+				}
+			],
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			]
+		}
+	},
+	"chapters-partial": {
+		"variants": {
+			"layout": "rail",
+			"tone": "muted"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.wav"
+			},
+			"chapters": [
+				{
+					"id": "typo",
+					"label": "Typo",
+					"start": "0:73"
+				},
+				{
+					"id": "blank-title",
+					"label": " ",
+					"start": "0:01"
+				},
+				{
+					"id": "blank-time",
+					"label": "Unknown",
+					"start": ""
+				},
+				{
+					"id": "short",
+					"label": "Short",
+					"start": "x"
+				},
+				{
+					"id": "part-0",
+					"start": "0:00",
+					"label": "The decision in front of you"
+				},
+				{
+					"id": "part-1",
+					"start": "0:02",
+					"label": "What the figures show"
+				},
+				{
+					"id": "late",
+					"start": "1:02:30",
+					"label": "Questions at the end"
+				}
+			]
+		}
+	},
+	"chapters-invalid": {
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.wav"
+			},
+			"chapters": [
+				{
+					"id": "typo",
+					"label": "Typo",
+					"start": "0:73"
+				},
+				{
+					"id": "blank-title",
+					"label": " ",
+					"start": "0:01"
+				},
+				{
+					"id": "blank-time",
+					"label": "Unknown",
+					"start": ""
+				},
+				{
+					"id": "short",
+					"label": "Short",
+					"start": "x"
+				}
+			]
+		}
+	},
+	"chapters-only": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "default"
+		},
+		"props": {
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"chapters": [
+				{
+					"id": "part-0",
+					"start": "0:00",
+					"label": "The decision in front of you"
+				},
+				{
+					"id": "part-1",
+					"start": "0:02",
+					"label": "What the figures show"
+				},
+				{
+					"id": "part-2",
+					"start": "0:04",
+					"label": "What we still need to check"
+				},
+				{
+					"id": "part-3",
+					"start": "0:06",
+					"label": "A quieter month"
+				},
+				{
+					"id": "part-4",
+					"start": "0:08",
+					"label": "Recurring costs"
+				},
+				{
+					"id": "part-5",
+					"start": "0:10",
+					"label": "One-off items"
+				},
+				{
+					"id": "part-6",
+					"start": "0:12",
+					"label": "Next month’s orders"
+				},
+				{
+					"id": "part-7",
+					"start": "0:14",
+					"label": "Seasonal changes"
+				},
+				{
+					"id": "part-8",
+					"start": "0:16",
+					"label": "The case for a new role"
+				},
+				{
+					"id": "part-9",
+					"start": "0:18",
+					"label": "Premises and equipment"
+				},
+				{
+					"id": "part-10",
+					"start": "0:20",
+					"label": "Questions from the team"
+				},
+				{
+					"id": "part-11",
+					"start": "0:22",
+					"label": "Who will do what next"
+				}
+			]
+		}
+	},
+	"transcript-only": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "",
+			"artist": "",
+			"title": ""
+		}
+	},
+	"empty-content": {
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
+		},
+		"props": {
+			"title": "",
+			"artist": "",
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
 		}
 	}
 }

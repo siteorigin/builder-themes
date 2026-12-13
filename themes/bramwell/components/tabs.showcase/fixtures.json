@@ -105,6 +105,11 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "tabs",
+			"picture": "end"
 		}
 	},
 	"muted-pictures": {
@@ -1410,6 +1415,628 @@
 					}
 				}
 			]
+		}
+	},
+	"one-panel": {
+		"props": {
+			"tabs": [
+				{
+					"id": "t1",
+					"label": "Founder-led firms",
+					"icon": "user",
+					"heading": "When the founder is still in every decision",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Small teams where the founder still approves most things. We help you decide what to hand over first, and what to write down so others can take it on."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The first piece of work is usually a half-day review of how decisions get made today."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				}
+			],
+			"heading": "Decisions in a small business",
+			"lead": ""
+		},
+		"variants": {
+			"picture": "start"
+		}
+	},
+	"all-topics": {
+		"props": {
+			"tabs": [
+				{
+					"id": "t1",
+					"label": "Founder-led firms",
+					"icon": "user",
+					"heading": "When the founder is still in every decision",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Small teams where the founder still approves most things. We help you decide what to hand over first, and what to write down so others can take it on."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The first piece of work is usually a half-day review of how decisions get made today."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "Growing teams",
+					"icon": "users",
+					"heading": "When hiring has outrun the way you work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Businesses that have added people faster than they have added structure. We look at roles, handovers and who decides what."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We finish with a plan your managers can run without us in the room."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "Family businesses",
+					"icon": "briefcase",
+					"heading": "When the business and the family overlap",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Firms where relatives work together and decisions carry more than business weight. We help you agree how decisions get made and written down."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Conversations are held separately first, then together, with a written outcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				}
+			],
+			"lead": ""
+		},
+		"variants": {
+			"layout": "expanded",
+			"tone": "muted",
+			"picture": "start"
+		}
+	},
+	"picture-first": {
+		"props": {
+			"tabs": [
+				{
+					"id": "t1",
+					"label": "Founder-led firms",
+					"icon": "user",
+					"heading": "When the founder is still in every decision",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Small teams where the founder still approves most things. We help you decide what to hand over first, and what to write down so others can take it on."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The first piece of work is usually a half-day review of how decisions get made today."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Portrait of Priya Nair"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "Growing teams",
+					"icon": "users",
+					"heading": "When hiring has outrun the way you work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Businesses that have added people faster than they have added structure. We look at roles, handovers and who decides what."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We finish with a plan your managers can run without us in the room."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "Family businesses",
+					"icon": "briefcase",
+					"heading": "When the business and the family overlap",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Firms where relatives work together and decisions carry more than business weight. We help you agree how decisions get made and written down."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Conversations are held separately first, then together, with a written outcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				}
+			]
+		},
+		"variants": {
+			"picture": "start",
+			"tone": "inverse"
+		}
+	},
+	"missing-fields": {
+		"props": {
+			"tabs": [
+				{
+					"id": "t1",
+					"label": "",
+					"icon": "user",
+					"heading": "When the founder is still in every decision",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Small teams where the founder still approves most things. We help you decide what to hand over first, and what to write down so others can take it on."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The first piece of work is usually a half-day review of how decisions get made today."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				},
+				{
+					"id": "empty",
+					"label": "Empty",
+					"icon": "users",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "t2",
+					"label": "",
+					"icon": "users",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "Family businesses",
+					"icon": "briefcase",
+					"heading": "When the business and the family overlap",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Firms where relatives work together and decisions carry more than business weight. We help you agree how decisions get made and written down."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Conversations are held separately first, then together, with a written outcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				}
+			],
+			"heading": "",
+			"eyebrow": "",
+			"listLabel": "Finding the right adviser",
+			"lead": ""
+		}
+	},
+	"empty-topic": {
+		"props": {
+			"tabs": [
+				{
+					"id": "empty",
+					"label": "Empty",
+					"icon": "users",
+					"heading": "",
+					"copy": [],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "t1",
+					"label": "Founder-led firms",
+					"icon": "user",
+					"heading": "When the founder is still in every decision",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Small teams where the founder still approves most things. We help you decide what to hand over first, and what to write down so others can take it on."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The first piece of work is usually a half-day review of how decisions get made today."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				}
+			]
+		}
+	},
+	"long-labels": {
+		"props": {
+			"tabs": [
+				{
+					"id": "t1",
+					"label": "Local owners handing a business over to the next generation",
+					"icon": "user",
+					"heading": "When the founder is still in every decision",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Small teams where the founder still approves most things. We help you decide what to hand over first, and what to write down so others can take it on."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The first piece of work is usually a half-day review of how decisions get made today."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "A proposed management buyout with more than one shareholder",
+					"icon": "users",
+					"heading": "When hiring has outrun the way you work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Businesses that have added people faster than they have added structure. We look at roles, handovers and who decides what."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We finish with a plan your managers can run without us in the room."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "COMMERCIALANDRESIDENTIALPROPERTY",
+					"icon": "briefcase",
+					"heading": "When the business and the family overlap",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Firms where relatives work together and decisions carry more than business weight. We help you agree how decisions get made and written down."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Conversations are held separately first, then together, with a written outcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "How we begin",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/begin"
+					},
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					}
+				}
+			]
+		}
+	},
+	"expanded-arabic": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من نخدم",
+			"heading": "ثلاثة أنواع من الأعمال نعرفها جيدًا",
+			"lead": "اختر ما يشبه عملك لترى كيف نبدأ عادة.",
+			"tabs": [
+				{
+					"id": "t1",
+					"label": "شركات يقودها مؤسسوها",
+					"icon": "user",
+					"heading": "حين يشارك المؤسس في كل قرار",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "فرق صغيرة ما زال المؤسس يعتمد فيها معظم الأمور. نساعدك على تحديد ما تتخلى عنه أولاً."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "مكتب استشاري"
+					}
+				},
+				{
+					"id": "t2",
+					"label": "فرق تنمو",
+					"icon": "users",
+					"heading": "حين يسبق التوظيف طريقة العمل",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "شركات أضافت أشخاصًا أسرع من إضافة الهيكل."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "زملاء يراجعون مخططًا"
+					}
+				},
+				{
+					"id": "t3",
+					"label": "شركات عائلية",
+					"icon": "briefcase",
+					"heading": "حين تتداخل العائلة والعمل",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "شركات يعمل فيها الأقارب معًا."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "طاولة اجتماع"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "expanded",
+			"picture": "end"
 		}
 	}
 }

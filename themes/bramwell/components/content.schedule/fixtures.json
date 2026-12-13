@@ -67,6 +67,10 @@
 				"type": "url",
 				"target": "https://example.com/register"
 			}
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "default"
 		}
 	},
 	"no-places": {
@@ -172,138 +176,656 @@
 	"max-items": {
 		"props": {
 			"eyebrow": "Programme",
-			"heading": "A full day",
-			"lead": "Sixteen sessions between half past eight and half past five.",
+			"heading": "A fortnight for operations leads",
+			"lead": "Bring a recent order and follow it from the first enquiry to handover.",
+			"pinHeading": true,
+			"timeNote": "All times are local to the venue.",
 			"items": [
 				{
-					"id": "item-1",
-					"day": "Morning",
-					"time": "9:00",
-					"title": "Session number 1",
-					"details": "A sentence on what this session covers.",
-					"place": "Room 2"
-				},
-				{
-					"id": "item-2",
-					"day": "Morning",
-					"time": "9:30",
-					"title": "Session number 2",
+					"id": "session-1",
+					"day": "Monday, week one",
+					"time": "08:30",
+					"title": "Coffee and check-in",
 					"details": "",
-					"place": "Room 3"
+					"place": "Foyer"
 				},
 				{
-					"id": "item-3",
-					"day": "Morning",
-					"time": "10:00",
-					"title": "Session number 3",
-					"details": "A sentence on what this session covers.",
-					"place": "Room 4"
-				},
-				{
-					"id": "item-4",
-					"day": "Morning",
-					"time": "10:30",
-					"title": "Session number 4",
+					"id": "session-2",
+					"day": "Monday, week one",
+					"time": "09:00–09:30",
+					"title": "Intake and introductions",
 					"details": "",
-					"place": "Room 1"
+					"place": "Main hall"
 				},
 				{
-					"id": "item-5",
-					"day": "Morning",
-					"time": "11:00",
-					"title": "Session number 5",
-					"details": "A sentence on what this session covers.",
-					"place": "Room 2"
+					"id": "session-3",
+					"day": "Monday, week one",
+					"time": "09:30–10:45",
+					"title": "Small-group exercise",
+					"details": "Work through an example from the morning briefing.",
+					"place": "Breakout rooms"
 				},
 				{
-					"id": "item-6",
-					"day": "Morning",
-					"time": "11:30",
-					"title": "Session number 6",
+					"id": "session-4",
+					"day": "Monday, week one",
+					"time": "10:45",
+					"title": "Break",
 					"details": "",
-					"place": "Room 3"
+					"place": "Courtyard"
 				},
 				{
-					"id": "item-7",
-					"day": "Morning",
-					"time": "12:00",
-					"title": "Session number 7",
-					"details": "A sentence on what this session covers.",
-					"place": "Room 4"
+					"id": "session-5",
+					"day": "Monday, week one",
+					"time": "11:00–12:30",
+					"title": "Working session",
+					"details": "",
+					"place": "Main hall"
 				},
 				{
-					"id": "item-8",
-					"day": "Afternoon",
+					"id": "session-6",
+					"day": "Monday, week one",
 					"time": "12:30",
-					"title": "Session number 8",
+					"title": "Lunch",
 					"details": "",
-					"place": "Room 1"
+					"place": "Café"
 				},
 				{
-					"id": "item-9",
-					"day": "Afternoon",
-					"time": "13:00",
-					"title": "Session number 9",
-					"details": "A sentence on what this session covers.",
-					"place": "Room 2"
-				},
-				{
-					"id": "item-10",
-					"day": "Afternoon",
-					"time": "13:30",
-					"title": "Session number 10",
+					"id": "session-7",
+					"day": "Monday, week one",
+					"time": "13:30–15:00",
+					"title": "Team presentations",
 					"details": "",
-					"place": "Room 3"
+					"place": "Main hall"
 				},
 				{
-					"id": "item-11",
-					"day": "Afternoon",
-					"time": "14:00",
-					"title": "Session number 11",
-					"details": "A sentence on what this session covers.",
-					"place": "Room 4"
-				},
-				{
-					"id": "item-12",
-					"day": "Afternoon",
-					"time": "14:30",
-					"title": "Session number 12",
+					"id": "session-8",
+					"day": "Monday, week one",
+					"time": "15:00–15:30",
+					"title": "Questions and close",
 					"details": "",
-					"place": "Room 1"
+					"place": "Main hall"
 				},
 				{
-					"id": "item-13",
-					"day": "Afternoon",
-					"time": "15:00",
-					"title": "Session number 13",
-					"details": "A sentence on what this session covers.",
-					"place": "Room 2"
-				},
-				{
-					"id": "item-14",
-					"day": "Afternoon",
-					"time": "15:30",
-					"title": "Session number 14",
+					"id": "session-9",
+					"day": "Tuesday, week one",
+					"time": "08:30",
+					"title": "Coffee and check-in",
 					"details": "",
-					"place": "Room 3"
+					"place": "Foyer"
 				},
 				{
-					"id": "item-15",
-					"day": "Afternoon",
-					"time": "16:00",
-					"title": "Session number 15",
-					"details": "A sentence on what this session covers.",
-					"place": "Room 4"
-				},
-				{
-					"id": "item-16",
-					"day": "Afternoon",
-					"time": "16:30",
-					"title": "Session number 16",
+					"id": "session-10",
+					"day": "Tuesday, week one",
+					"time": "09:00–09:30",
+					"title": "Where orders slow down",
 					"details": "",
-					"place": "Room 1"
+					"place": "Main hall"
+				},
+				{
+					"id": "session-11",
+					"day": "Tuesday, week one",
+					"time": "09:30–10:45",
+					"title": "Small-group exercise",
+					"details": "Work through an example from the morning briefing.",
+					"place": "Breakout rooms"
+				},
+				{
+					"id": "session-12",
+					"day": "Tuesday, week one",
+					"time": "10:45",
+					"title": "Break",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "session-13",
+					"day": "Tuesday, week one",
+					"time": "11:00–12:30",
+					"title": "Working session",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-14",
+					"day": "Tuesday, week one",
+					"time": "12:30",
+					"title": "Lunch",
+					"details": "",
+					"place": "Café"
+				},
+				{
+					"id": "session-15",
+					"day": "Tuesday, week one",
+					"time": "13:30–15:00",
+					"title": "Team presentations",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-16",
+					"day": "Tuesday, week one",
+					"time": "15:00–15:30",
+					"title": "Questions and close",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-17",
+					"day": "Wednesday, week one",
+					"time": "08:30",
+					"title": "Coffee and check-in",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "session-18",
+					"day": "Wednesday, week one",
+					"time": "09:00–09:30",
+					"title": "Pricing the work",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-19",
+					"day": "Wednesday, week one",
+					"time": "09:30–10:45",
+					"title": "Small-group exercise",
+					"details": "Work through an example from the morning briefing.",
+					"place": "Breakout rooms"
+				},
+				{
+					"id": "session-20",
+					"day": "Wednesday, week one",
+					"time": "10:45",
+					"title": "Break",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "session-21",
+					"day": "Wednesday, week one",
+					"time": "11:00–12:30",
+					"title": "Working session",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-22",
+					"day": "Wednesday, week one",
+					"time": "12:30",
+					"title": "Lunch",
+					"details": "",
+					"place": "Café"
+				},
+				{
+					"id": "session-23",
+					"day": "Wednesday, week one",
+					"time": "13:30–15:00",
+					"title": "Team presentations",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-24",
+					"day": "Wednesday, week one",
+					"time": "15:00–15:30",
+					"title": "Questions and close",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-25",
+					"day": "Thursday, week one",
+					"time": "08:30",
+					"title": "Coffee and check-in",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "session-26",
+					"day": "Thursday, week one",
+					"time": "09:00–09:30",
+					"title": "Who makes the decision",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-27",
+					"day": "Thursday, week one",
+					"time": "09:30–10:45",
+					"title": "Small-group exercise",
+					"details": "Work through an example from the morning briefing.",
+					"place": "Breakout rooms"
+				},
+				{
+					"id": "session-28",
+					"day": "Thursday, week one",
+					"time": "10:45",
+					"title": "Break",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "session-29",
+					"day": "Thursday, week one",
+					"time": "11:00–12:30",
+					"title": "Working session",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-30",
+					"day": "Thursday, week one",
+					"time": "12:30",
+					"title": "Lunch",
+					"details": "",
+					"place": "Café"
+				},
+				{
+					"id": "session-31",
+					"day": "Thursday, week one",
+					"time": "13:30–15:00",
+					"title": "Team presentations",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-32",
+					"day": "Thursday, week one",
+					"time": "15:00–15:30",
+					"title": "Questions and close",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-33",
+					"day": "Friday, week one",
+					"time": "08:30",
+					"title": "Coffee and check-in",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "session-34",
+					"day": "Friday, week one",
+					"time": "09:00–09:30",
+					"title": "A better handover",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-35",
+					"day": "Friday, week one",
+					"time": "09:30–10:45",
+					"title": "Small-group exercise",
+					"details": "Work through an example from the morning briefing.",
+					"place": "Breakout rooms"
+				},
+				{
+					"id": "session-36",
+					"day": "Friday, week one",
+					"time": "10:45",
+					"title": "Break",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "session-37",
+					"day": "Friday, week one",
+					"time": "11:00–12:30",
+					"title": "Working session",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-38",
+					"day": "Friday, week one",
+					"time": "12:30",
+					"title": "Lunch",
+					"details": "",
+					"place": "Café"
+				},
+				{
+					"id": "session-39",
+					"day": "Friday, week one",
+					"time": "13:30–15:00",
+					"title": "Team presentations",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-40",
+					"day": "Friday, week one",
+					"time": "15:00–15:30",
+					"title": "Questions and close",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-41",
+					"day": "Monday, week two",
+					"time": "08:30",
+					"title": "Coffee and check-in",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "session-42",
+					"day": "Monday, week two",
+					"time": "09:00–09:30",
+					"title": "Testing the new routine",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-43",
+					"day": "Monday, week two",
+					"time": "09:30–10:45",
+					"title": "Small-group exercise",
+					"details": "Work through an example from the morning briefing.",
+					"place": "Breakout rooms"
+				},
+				{
+					"id": "session-44",
+					"day": "Monday, week two",
+					"time": "10:45",
+					"title": "Break",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "session-45",
+					"day": "Monday, week two",
+					"time": "11:00–12:30",
+					"title": "Working session",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-46",
+					"day": "Monday, week two",
+					"time": "12:30",
+					"title": "Lunch",
+					"details": "",
+					"place": "Café"
+				},
+				{
+					"id": "session-47",
+					"day": "Monday, week two",
+					"time": "13:30–15:00",
+					"title": "Team presentations",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-48",
+					"day": "Monday, week two",
+					"time": "15:00–15:30",
+					"title": "Questions and close",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-49",
+					"day": "Tuesday, week two",
+					"time": "08:30",
+					"title": "Coffee and check-in",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "session-50",
+					"day": "Tuesday, week two",
+					"time": "09:00–09:30",
+					"title": "Planning the month",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-51",
+					"day": "Tuesday, week two",
+					"time": "09:30–10:45",
+					"title": "Small-group exercise",
+					"details": "Work through an example from the morning briefing.",
+					"place": "Breakout rooms"
+				},
+				{
+					"id": "session-52",
+					"day": "Tuesday, week two",
+					"time": "10:45",
+					"title": "Break",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "session-53",
+					"day": "Tuesday, week two",
+					"time": "11:00–12:30",
+					"title": "Working session",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-54",
+					"day": "Tuesday, week two",
+					"time": "12:30",
+					"title": "Lunch",
+					"details": "",
+					"place": "Café"
+				},
+				{
+					"id": "session-55",
+					"day": "Tuesday, week two",
+					"time": "13:30–15:00",
+					"title": "Team presentations",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-56",
+					"day": "Tuesday, week two",
+					"time": "15:00–15:30",
+					"title": "Questions and close",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-57",
+					"day": "Wednesday, week two",
+					"time": "08:30",
+					"title": "Coffee and check-in",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "session-58",
+					"day": "Wednesday, week two",
+					"time": "09:00–09:30",
+					"title": "Briefing the team",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-59",
+					"day": "Wednesday, week two",
+					"time": "09:30–10:45",
+					"title": "Small-group exercise",
+					"details": "Work through an example from the morning briefing.",
+					"place": "Breakout rooms"
+				},
+				{
+					"id": "session-60",
+					"day": "Wednesday, week two",
+					"time": "10:45",
+					"title": "Break",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "session-61",
+					"day": "Wednesday, week two",
+					"time": "11:00–12:30",
+					"title": "Working session",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-62",
+					"day": "Wednesday, week two",
+					"time": "12:30",
+					"title": "Lunch",
+					"details": "",
+					"place": "Café"
+				},
+				{
+					"id": "session-63",
+					"day": "Wednesday, week two",
+					"time": "13:30–15:00",
+					"title": "Team presentations",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-64",
+					"day": "Wednesday, week two",
+					"time": "15:00–15:30",
+					"title": "Questions and close",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-65",
+					"day": "Thursday, week two",
+					"time": "08:30",
+					"title": "Coffee and check-in",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "session-66",
+					"day": "Thursday, week two",
+					"time": "09:00–09:30",
+					"title": "What the trial showed",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-67",
+					"day": "Thursday, week two",
+					"time": "09:30–10:45",
+					"title": "Small-group exercise",
+					"details": "Work through an example from the morning briefing.",
+					"place": "Breakout rooms"
+				},
+				{
+					"id": "session-68",
+					"day": "Thursday, week two",
+					"time": "10:45",
+					"title": "Break",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "session-69",
+					"day": "Thursday, week two",
+					"time": "11:00–12:30",
+					"title": "Working session",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-70",
+					"day": "Thursday, week two",
+					"time": "12:30",
+					"title": "Lunch",
+					"details": "",
+					"place": "Café"
+				},
+				{
+					"id": "session-71",
+					"day": "Thursday, week two",
+					"time": "13:30–15:00",
+					"title": "Team presentations",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-72",
+					"day": "Thursday, week two",
+					"time": "15:00–15:30",
+					"title": "Questions and close",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-73",
+					"day": "Friday, week two",
+					"time": "08:30",
+					"title": "Coffee and check-in",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "session-74",
+					"day": "Friday, week two",
+					"time": "09:00–09:30",
+					"title": "Review and next steps",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-75",
+					"day": "Friday, week two",
+					"time": "09:30–10:45",
+					"title": "Small-group exercise",
+					"details": "Work through an example from the morning briefing.",
+					"place": "Breakout rooms"
+				},
+				{
+					"id": "session-76",
+					"day": "Friday, week two",
+					"time": "10:45",
+					"title": "Break",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "session-77",
+					"day": "Friday, week two",
+					"time": "11:00–12:30",
+					"title": "Working session",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-78",
+					"day": "Friday, week two",
+					"time": "12:30",
+					"title": "Lunch",
+					"details": "",
+					"place": "Café"
+				},
+				{
+					"id": "session-79",
+					"day": "Friday, week two",
+					"time": "13:30–15:00",
+					"title": "Team presentations",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "session-80",
+					"day": "Friday, week two",
+					"time": "15:00–15:30",
+					"title": "Questions and close",
+					"details": "",
+					"place": "Main hall"
 				}
 			]
+		},
+		"variants": {
+			"layout": "rail",
+			"tone": "inverse"
 		}
 	},
 	"long-copy": {
@@ -529,6 +1051,204 @@
 					"place": "Courtyard"
 				}
 			]
+		}
+	},
+	"wide-day": {
+		"props": {
+			"eyebrow": "Programme",
+			"heading": "Two days in March",
+			"lead": "Both days run from half past nine.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Friday",
+					"time": "9:30",
+					"title": "Registration and coffee",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "item-2",
+					"day": "Friday",
+					"time": "10:00–10:30",
+					"title": "Welcome",
+					"details": "Housekeeping and the day ahead.",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-3",
+					"day": "Friday",
+					"time": "10:30–12:00",
+					"title": "Workshops",
+					"details": "Choose one when you register. Each runs for ninety minutes.",
+					"place": "Rooms 1 to 3"
+				},
+				{
+					"id": "item-4",
+					"day": "Friday",
+					"time": "12:00–13:00",
+					"title": "Lunch",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "item-5",
+					"day": "Saturday",
+					"time": "9:30",
+					"title": "Open sessions",
+					"details": "Short talks from members.",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-6",
+					"day": "Saturday",
+					"time": "11:00",
+					"title": "Panel: running events on a small budget",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-7",
+					"day": "Saturday",
+					"time": "15:00",
+					"title": "Close",
+					"details": "",
+					"place": ""
+				}
+			],
+			"actionLabel": "Register",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/register"
+			},
+			"pinHeading": true,
+			"timeNote": "All times are local to the venue. The reception desk opens at 9:15 each morning."
+		},
+		"variants": {
+			"layout": "full",
+			"tone": "muted"
+		}
+	},
+	"long-venues": {
+		"props": {
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "A long day name that wraps",
+					"time": "10:30–11:15",
+					"title": "A much longer session title that runs over two or three lines on a phone, to show how the row holds it",
+					"details": "A longer description that runs to three or four sentences, to show how the row holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+					"place": "The Alexandra Room, second floor, east wing"
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "Evening",
+					"title": "Short",
+					"details": "",
+					"place": ""
+				}
+			],
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"actionLabel": "Book a seat",
+			"timeNote": "Doors open at 8:45. Please allow ten minutes to collect your name badge at the entrance."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:railShare": 6
+				}
+			}
+		}
+	},
+	"no-booking": {
+		"props": {
+			"items": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "Book a seat",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"repeated-days": {
+		"props": {
+			"eyebrow": "Programme",
+			"heading": "Two days in March",
+			"lead": "Both days run from half past nine.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "9:30",
+					"title": "Registration and coffee",
+					"details": "",
+					"place": "Foyer"
+				},
+				{
+					"id": "item-2",
+					"day": " tuesday ",
+					"time": "10:00–10:30",
+					"title": "Welcome",
+					"details": "Housekeeping and the day ahead.",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-3",
+					"day": "Tuesday",
+					"time": "10:30–12:00",
+					"title": "Workshops",
+					"details": "Choose one when you register. Each runs for ninety minutes.",
+					"place": "Rooms 1 to 3"
+				},
+				{
+					"id": "item-4",
+					"day": "Wednesday",
+					"time": "12:00–13:00",
+					"title": "Lunch",
+					"details": "",
+					"place": "Courtyard"
+				},
+				{
+					"id": "item-5",
+					"day": "Friday",
+					"time": "9:30",
+					"title": "Open sessions",
+					"details": "Short talks from members.",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-6",
+					"day": "Friday",
+					"time": "11:00",
+					"title": "Panel: running events on a small budget",
+					"details": "",
+					"place": "Main hall"
+				},
+				{
+					"id": "item-7",
+					"day": "Tuesday",
+					"time": "15:00",
+					"title": "Close",
+					"details": "",
+					"place": ""
+				}
+			],
+			"actionLabel": "Register",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/register"
+			},
+			"timeNote": "The two Tuesday sessions take place a week apart."
 		}
 	}
 }

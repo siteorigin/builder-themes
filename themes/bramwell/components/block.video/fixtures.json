@@ -52,7 +52,18 @@
 			"url": {
 				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
 			},
-			"caption": "初回のご相談でお聞きすること、お届けするものを4分で紹介します。"
+			"caption": "初回のご相談でお聞きすること、お届けするものを4分で紹介します。",
+			"transcriptLabel": "文字起こし",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "最初に、ご相談の目的を伺います。一緒に資料を確認し、次に必要なことをご説明します。"
+						}
+					]
+				}
+			]
 		}
 	},
 	"rtl": {
@@ -62,7 +73,18 @@
 			"url": {
 				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
 			},
-			"caption": "أربع دقائق عما نسأل عنه وما نقدمه بعد المكالمة."
+			"caption": "أربع دقائق عما نسأل عنه وما نقدمه بعد المكالمة.",
+			"transcriptLabel": "نص الفيديو",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "نبدأ بالسؤال عن هدفك من الاجتماع ثم نراجع المستندات معًا."
+						}
+					]
+				}
+			]
 		}
 	},
 	"empty": {
@@ -72,6 +94,156 @@
 				"url": ""
 			},
 			"caption": "Hidden when there is nothing to play"
+		}
+	},
+	"with-transcript": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"title": "What to bring to the first meeting",
+			"url": {
+				"url": "https://example.com/first-meeting.webm"
+			},
+			"playback": "controls",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"caption": "Read the checklist for your first meeting",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"open-transcript": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"title": "What to bring to the first meeting",
+			"url": {
+				"url": "https://example.com/first-meeting.webm"
+			},
+			"playback": "controls",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"caption": "Read the checklist for your first meeting",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"transcriptOpen": true,
+			"transcriptLabel": "Read the conversation"
+		}
+	},
+	"loop": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"url": {
+				"url": "https://example.com/first-meeting.webm"
+			},
+			"title": "A view of our offices",
+			"playback": "loop"
+		}
+	},
+	"card": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"title": "What to bring to the first meeting",
+			"url": {
+				"url": "https://example.com/first-meeting.webm"
+			},
+			"playback": "controls",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"transcriptLabel": ""
+		}
+	},
+	"transcript-only": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "",
+			"caption": "Hidden caption"
+		}
+	},
+	"empty-content": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"title": ""
 		}
 	}
 }

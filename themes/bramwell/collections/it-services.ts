@@ -8,7 +8,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { closingBand, column, each, entryLayout, OTHERS, wayBack, ENTRY_LINK, entryTitle, RING_INSIDE, type EntryClose } from './entry';
+import { linkedNames, closingBand, column, each, entryLayout, OTHERS, wayBack, ENTRY_LINK, entryTitle, RING_INSIDE, type EntryClose } from './entry';
 
 type B = ContentBuilder;
 
@@ -342,6 +342,7 @@ function howItWasFilled(b: B): string[] {
         b.el('job', 'aside', { name: 'The job', ariaLabel: 'The job', styles: { base: { layout: 'stack', gap: tok('space.lg'), align: 'start' }, desktop: { columnSpan: '4', columnStart: '9', position: 'sticky', top: '7rem' } } }, [
           b.image('picture', { $entry: 'featuredImage' } as never, { name: 'Picture', when: { $entry: 'featuredImage' } as never, styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover' } } }),
           b.el('job-lines', 'dl', { name: 'The job', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), marginBlock: '0' } } }, [line('client', field('client'), 'Example client'), line('work', field('work'), 'The work'), line('engagement', field('engagement'), 'Afterwards')]),
+          linkedNames(b, 'services', 'Services involved'),
           ...enquire(b)
         ])
       ])

@@ -2,11 +2,55 @@
 	"sort-only": {
 		"props": {
 			"showFilters": false
+		},
+		"variants": {
+			"display": "list"
 		}
 	},
 	"filters-only": {
 		"props": {
 			"showSort": false
 		}
+	},
+	"closed": {
+		"variants": {
+			"display": "disclosure"
+		},
+		"props": {
+			"label": "Filter and sort"
+		}
+	},
+	"expanded": {
+		"variants": {
+			"display": "disclosure"
+		},
+		"props": {
+			"label": "Choose a category or change the sort order",
+			"startOpen": true
+		}
+	},
+	"no-label": {
+		"variants": {
+			"display": "disclosure"
+		},
+		"props": {
+			"label": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"showFilters": false,
+			"showSort": false
+		}
+	},
+	"rtl": {
+		"variants": {
+			"display": "disclosure"
+		},
+		"props": {
+			"label": "تصفية وترتيب المنتجات",
+			"startOpen": true
+		},
+		"lang": "ar"
 	}
 }

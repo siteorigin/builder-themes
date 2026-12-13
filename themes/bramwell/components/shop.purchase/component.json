@@ -2,7 +2,7 @@
 	"componentId": "shop.purchase",
 	"contractVersion": 1,
 	"name": "Add to cart",
-	"description": "Quantity and the Add to cart button for the options chosen in the Product details section around it.",
+	"description": "Availability, quantity and an Add to cart button for the selected variant. Include a delivery note or a link to your terms. Place in Product details with your own blocks.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -24,13 +24,40 @@
 			"type": "string",
 			"label": "Quantity label",
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showQuantity",
+						"equals": true
+					}
+				}
+			],
+			"maxLength": 80
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "Empty: the site’s own wording."
+			"description": "Empty: the site’s own wording.",
+			"maxLength": 100
+		},
+		"note": {
+			"type": "string",
+			"label": "Order note",
+			"default": "",
+			"maxLength": 320,
+			"multiline": true
+		},
+		"noteLink": {
+			"type": "link",
+			"label": "Order note link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Optional. Link the note to delivery information or terms."
 		}
 	},
 	"parts": {
@@ -82,6 +109,42 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Order note",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
 		}
+	},
+	"copyFields": [
+		"note"
+	],
+	"paint": {
+		"tag": "div",
+		"part": "root",
+		"classes": [
+			"product-purchase"
+		],
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"product-purchase__note"
+				],
+				"part": "note",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "note"
+				}
+			}
+		]
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "site.search",
 	"contractVersion": 1,
 	"name": "Site search",
-	"description": "A search box that finds pages of this site by their title and the words they show, and lists them as numbered rows, each a link with a passage of its page. The heading and copy stand in a start rail beside the box from desktop up. Works in the exported website on any static host. Pages set to Hide from site search are never listed.",
+	"description": "A search page with numbered results. Offer common searches or link straight to a guide or service. Search uses the site index or the service chosen in site settings.",
 	"category": "content",
 	"tags": [
 		"search",
@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Search this site",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,57 +68,116 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Find a page by its title, or by words you remember from it.",
+			"default": "Search by page title or a phrase you remember.",
 			"multiline": true,
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 640
 		},
 		"label": {
 			"type": "string",
 			"label": "Search box label",
 			"default": "",
-			"description": "Empty: the search box label of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "Leave blank to use the site’s wording in the visitor’s language.",
+			"group": "Search box",
+			"maxLength": 160
 		},
 		"placeholder": {
 			"type": "string",
 			"label": "Placeholder",
 			"default": "",
-			"group": "Search box"
+			"group": "Search box",
+			"maxLength": 135
 		},
 		"buttonLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "The words on the button that sends the search. Empty: the search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "Leave blank to use the site’s wording in the visitor’s language.",
+			"group": "Search box",
+			"maxLength": 84
 		},
 		"clearLabel": {
 			"type": "string",
 			"label": "Clear button name",
 			"default": "",
-			"description": "What screen readers call the button that empties the box once something is typed. Empty: the clear search button of the site’s visitor text, in the page’s language.",
-			"group": "Search box"
+			"description": "Leave blank to use the site’s wording in the visitor’s language.",
+			"group": "Search box",
+			"maxLength": 84
 		},
 		"emptyMessage": {
 			"type": "string",
 			"label": "Message for an empty search",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the empty-search message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Leave blank to use the site’s wording in the visitor’s language.",
+			"group": "Messages",
+			"maxLength": 360
 		},
 		"noResultsMessage": {
 			"type": "string",
 			"label": "Advice when nothing matches",
 			"default": "",
 			"multiline": true,
-			"description": "Empty: the no-results advice of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Leave blank to use the site’s wording in the visitor’s language.",
+			"group": "Messages",
+			"maxLength": 440
+		},
+		"shortcutLabel": {
+			"type": "string",
+			"label": "Introduction",
+			"default": "",
+			"maxLength": 100,
+			"group": "Shortcuts",
+			"description": "Optional words such as “Often requested”."
+		},
+		"shortcuts": {
+			"type": "list",
+			"label": "Search terms and links",
+			"itemLabel": "Shortcut",
+			"titleField": "label",
+			"group": "Shortcuts",
+			"description": "A shortcut searches for its words. Add a link to go directly to that page instead. Direct links also work without scripts.",
+			"max": 8,
+			"default": [],
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Words",
+					"default": "",
+					"maxLength": 105
+				},
+				"link": {
+					"type": "link",
+					"label": "Direct link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			}
+		},
+		"showExcerpts": {
+			"type": "boolean",
+			"label": "Show a passage from each result",
+			"default": true,
+			"group": "Results"
+		},
+		"resultLimit": {
+			"type": "number",
+			"label": "Maximum results",
+			"default": 20,
+			"min": 1,
+			"max": 50,
+			"group": "Results",
+			"description": "Show the best matches first. Readers still see how many pages matched."
 		}
 	},
 	"copyFields": [
 		"eyebrow",
-		"lead"
+		"heading",
+		"lead",
+		"shortcutLabel",
+		"shortcuts.label"
 	],
 	"outline": {
 		"root": {
@@ -152,6 +213,63 @@
 					"text": {
 						"$prop": "lead"
 					}
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "p",
+					"text": {
+						"$prop": "shortcutLabel"
+					},
+					"when": {
+						"$prop": "shortcutLabel"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "shortcut-list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-shortcuts",
+							"list": "shortcuts",
+							"children": [
+								{
+									"kind": "element",
+									"id": "item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "label"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "link"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-search",
+											"tag": "span",
+											"text": {
+												"$item": "label"
+											},
+											"unless": {
+												"$item": "link"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -163,7 +281,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"paddingInline",
+				"color"
 			]
 		},
 		"container": {
@@ -299,7 +419,58 @@
 			"nodeId": "resultExcerpt",
 			"label": "Result text",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"color",
+				"textStyle"
+			]
+		},
+		"clear": {
+			"nodeId": "clear",
+			"label": "Clear button",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Result count and messages",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"shortcuts": {
+			"nodeId": "shortcuts",
+			"label": "Shortcuts",
+			"styleControls": [
+				"gap",
+				"marginBlockStart"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Shortcut introduction",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Shortcut",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "shortcuts"
+		},
+		"resultTitle": {
+			"nodeId": "resultTitle",
+			"label": "Result title",
+			"styleControls": [
+				"color",
+				"textStyle"
 			]
 		}
 	},
@@ -352,6 +523,19 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Heading beside search"
+				},
+				"stacked": {
+					"label": "Reading column"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -368,5 +552,240 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"shortcutLabel": {
+			"has": [
+				"shortcuts"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"site-search",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"site-search__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"site-search__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"site-search__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.accent"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"site-search__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"site-search__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.body",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.86
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"site-search__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "form",
+								"classes": [
+									"site-search__form"
+								],
+								"part": "form",
+								"children": [
+									{
+										"tag": "label",
+										"classes": [
+											"site-search__label"
+										],
+										"part": "label",
+										"rules": {
+											"base": {
+												"textStyle": "text.small"
+											}
+										},
+										"children": [
+											{
+												"tag": "span",
+												"classes": [
+													"site-search__prompt"
+												],
+												"text": {
+													"prop": "label"
+												}
+											}
+										]
+									}
+								]
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"site-search__shortcuts"
+								],
+								"part": "shortcuts",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"site-search__caption"
+										],
+										"part": "caption",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.86
+											}
+										},
+										"text": {
+											"prop": "shortcutLabel"
+										}
+									},
+									{
+										"tag": "ul",
+										"classes": [
+											"site-search__list"
+										],
+										"children": [
+											{
+												"tag": "li",
+												"classes": [
+													"site-search__item"
+												],
+												"part": "item",
+												"children": [
+													{
+														"tag": "button",
+														"classes": [
+															"site-search__term"
+														],
+														"children": [
+															{
+																"tag": "span",
+																"classes": [
+																	"site-search__word"
+																],
+																"text": {
+																	"field": "label"
+																}
+															}
+														]
+													}
+												],
+												"each": "shortcuts"
+											}
+										]
+									}
+								],
+								"rules": {
+									"base": {
+										"textStyle": "text.small"
+									}
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

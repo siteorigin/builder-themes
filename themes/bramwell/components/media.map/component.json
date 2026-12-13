@@ -2,7 +2,7 @@
 	"componentId": "media.map",
 	"contractVersion": 1,
 	"name": "Map",
-	"description": "One place on an OpenStreetMap or Google Maps map, hung from a rail heading and one strong rule, with its address and a Get directions link. Visitors see a drawn placeholder with a Show map button naming the place and the provider; the map loads from the provider only when they press it. Use for an office, a clinic or a venue's location.",
+	"description": "A map with directions, arrival notes and an optional contact link. Visitors can read the address and plan their journey before loading the map.",
 	"category": "media",
 	"tags": [
 		"map",
@@ -25,12 +25,14 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Visit us",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Find us"
+			"default": "Find us",
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -68,7 +70,8 @@
 			"type": "string",
 			"label": "Supporting text",
 			"default": "",
-			"multiline": true
+			"multiline": true,
+			"maxLength": 640
 		},
 		"provider": {
 			"type": "enum",
@@ -84,7 +87,7 @@
 					"label": "Google Maps"
 				}
 			],
-			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address."
+			"description": "OpenStreetMap needs both coordinates. Google Maps can use an address on its own. The map loads when a visitor asks for it."
 		},
 		"address": {
 			"type": "string",
@@ -113,12 +116,64 @@
 			"default": "",
 			"maxLength": 200,
 			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"maxLength": 360
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Alternative link label",
+			"default": "",
+			"maxLength": 100,
+			"group": "Action",
+			"description": "An optional next step, such as contacting you by email. Include the destination to publish the link."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Alternative link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"arrival": {
+			"type": "list",
+			"label": "Arrival notes",
+			"itemLabel": "Note",
+			"titleField": "label",
+			"group": "Visiting",
+			"description": "Explain how to find the entrance, travel by public transport or arrange step-free access. A note needs a label and detail.",
+			"default": [],
+			"max": 6,
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "",
+					"maxLength": 86
+				},
+				"detail": {
+					"type": "string",
+					"label": "Directions",
+					"default": "",
+					"maxLength": 360,
+					"multiline": true
+				}
+			}
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"actionLabel",
+		"caption",
+		"arrival.label",
+		"arrival.detail"
 	],
 	"parts": {
 		"root": {
@@ -129,7 +184,8 @@
 				"background",
 				"color",
 				"hidden",
-				"minHeight"
+				"minHeight",
+				"paddingInline"
 			]
 		},
 		"container": {
@@ -201,12 +257,70 @@
 		},
 		"media": {
 			"nodeId": "media",
-			"label": "Map column"
+			"label": "Map column",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Map frame",
 			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"color",
+				"textStyle",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Alternative link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"arrival": {
+			"nodeId": "arrival",
+			"label": "Arrival notes",
+			"styleControls": [
+				"gap",
+				"maxWidth",
+				"marginBlockStart"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Arrival note",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"border",
+				"background"
+			],
+			"list": "arrival"
+		},
+		"term": {
+			"nodeId": "term",
+			"label": "Route label",
+			"styleControls": [
+				"color",
+				"textStyle"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Directions",
+			"styleControls": [
+				"color",
+				"textStyle",
 				"maxWidth"
 			]
 		}
@@ -220,7 +334,14 @@
 				"heading": "Our office",
 				"lead": "By appointment, on the second floor.",
 				"address": "1 Example Street, Example Town",
-				"title": "Our office"
+				"title": "Our office",
+				"arrival": [
+					{
+						"id": "note-0",
+						"label": "Step-free entrance",
+						"detail": "Use the courtyard entrance. The lift is opposite reception."
+					}
+				]
 			}
 		}
 	],
@@ -239,6 +360,19 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Introduction beside map"
+				},
+				"stacked": {
+					"label": "Introduction above"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -254,6 +388,381 @@
 					"label": "Dark"
 				}
 			}
+		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"map-section",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"map-section__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"map-section__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"map-section__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"map-section__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"map-section__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.body",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							},
+							{
+								"tag": "dl",
+								"classes": [
+									"map-section__arrival"
+								],
+								"part": "arrival",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"map-section__row"
+										],
+										"part": "row",
+										"children": [
+											{
+												"tag": "dt",
+												"classes": [
+													"map-section__term"
+												],
+												"part": "term",
+												"rules": {
+													"base": {
+														"textStyle": "text.small"
+													}
+												},
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"map-section__value"
+														],
+														"text": {
+															"field": "label"
+														}
+													}
+												]
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"map-section__detail"
+												],
+												"part": "detail",
+												"rules": {
+													"base": {
+														"textStyle": "text.body",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													}
+												},
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"map-section__value"
+														],
+														"text": {
+															"field": "detail"
+														}
+													}
+												]
+											}
+										],
+										"each": "arrival"
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"map-section__main"
+						],
+						"part": "media",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"map-section__caption"
+								],
+								"part": "caption",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "caption"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "arrival",
+									"tag": "dl",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-arrival",
+											"list": "arrival",
+											"children": [
+												{
+													"kind": "element",
+													"id": "row",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-term",
+															"tag": "dt",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "term",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	},
+																	"when": {
+																		"$item": "label"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-value",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "detail",
+																	"tag": "span",
+																	"text": {
+																		"$item": "detail"
+																	},
+																	"when": {
+																		"$item": "detail"
+																	}
+																}
+															]
+														}
+													],
+													"when": {
+														"$item": "detail"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "link",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "media",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "p",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "caption"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
 		}
 	}
 }

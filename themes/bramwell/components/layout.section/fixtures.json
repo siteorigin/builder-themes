@@ -95,6 +95,13 @@
 					]
 				}
 			]
+		},
+		"variants": {
+			"tone": "default",
+			"spacing": "default",
+			"width": "default",
+			"height": "default",
+			"position": "start"
 		}
 	},
 	"muted-compact": {
@@ -305,7 +312,7 @@
 										"token": "text.eyebrow"
 									},
 									"color": {
-										"token": "color.brand"
+										"token": "color.on-brand"
 									}
 								}
 							}
@@ -1072,7 +1079,7 @@
 										"token": "text.eyebrow"
 									},
 									"color": {
-										"token": "color.brand"
+										"token": "color.on-inverse"
 									}
 								}
 							}
@@ -1131,6 +1138,102 @@
 					]
 				}
 			]
+		}
+	},
+	"no-spacing": {
+		"variants": {
+			"width": "full",
+			"spacing": "none"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "image",
+					"image": {
+						"assetId": "@media:open-office",
+						"alt": "A quiet open-plan office with desks and a long window"
+					},
+					"styles": {
+						"base": {
+							"aspectRatio": "21/9",
+							"objectFit": "cover",
+							"radius": {
+								"token": "radius.lg"
+							}
+						}
+					}
+				}
+			]
+		}
+	},
+	"medium-note": {
+		"slots": {
+			"content": [
+				{
+					"kind": "element",
+					"tag": "div",
+					"styles": {
+						"base": {
+							"layout": "stack",
+							"gap": {
+								"token": "space.xs"
+							}
+						}
+					},
+					"children": [
+						{
+							"kind": "text",
+							"tag": "p",
+							"text": "Initial meeting",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.eyebrow"
+									},
+									"color": {
+										"token": "color.brand"
+									}
+								}
+							}
+						},
+						{
+							"kind": "text",
+							"tag": "h2",
+							"text": "What happens in the first conversation",
+							"styles": {
+								"base": {
+									"textStyle": {
+										"token": "text.h2"
+									},
+									"maxWidth": "760px"
+								}
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "We spend an hour on your figures, your plans and what is getting in the way. You leave with a written summary and a fixed fee for the next step, or a plain no if we are not the right firm.",
+					"styles": {
+						"base": {
+							"textStyle": {
+								"token": "text.lead"
+							},
+							"maxWidth": "34em",
+							"color": {
+								"token": "color.muted"
+							}
+						}
+					}
+				}
+			]
+		},
+		"variants": {
+			"height": "medium",
+			"position": "center",
+			"width": "reading",
+			"tone": "muted"
 		}
 	}
 }

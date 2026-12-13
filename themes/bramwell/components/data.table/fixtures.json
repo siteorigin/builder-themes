@@ -4,71 +4,71 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "Engagement"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Scope"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "Typical length",
 						"align": "end"
 					},
 					{
-						"id": "d",
+						"id": "col_d",
 						"label": "Fee basis"
 					},
 					{
-						"id": "e",
+						"id": "col_e",
 						"label": "Reporting"
 					},
 					{
-						"id": "f",
+						"id": "col_f",
 						"label": "Review cadence"
 					},
 					{
-						"id": "g",
+						"id": "col_g",
 						"label": "Hours per month",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_r0",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Diagnostic review"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Where the business stands and what to do first"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "2 weeks"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Fixed fee"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Written report"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "At close"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "24"
 								}
@@ -76,39 +76,39 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Quarterly planning"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "A plan for the next three months"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "3 months"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Fixed fee"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Plan and a review"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Monthly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "16"
 								}
@@ -116,39 +116,39 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Finance function support"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Monthly reporting and a standing call"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "Ongoing"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Retainer"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Monthly pack"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Monthly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "12"
 								}
@@ -156,9 +156,9 @@
 						}
 					},
 					{
-						"id": "r3",
+						"id": "row_r3",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Board support, "
 								},
@@ -170,32 +170,32 @@
 									}
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Preparing and attending quarterly board meetings"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "Ongoing"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Day rate"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Board papers"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Quarterly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "8"
 								}
@@ -212,71 +212,71 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "Engagement"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Scope"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "Typical length",
 						"align": "end"
 					},
 					{
-						"id": "d",
+						"id": "col_d",
 						"label": "Fee basis"
 					},
 					{
-						"id": "e",
+						"id": "col_e",
 						"label": "Reporting"
 					},
 					{
-						"id": "f",
+						"id": "col_f",
 						"label": "Review cadence"
 					},
 					{
-						"id": "g",
+						"id": "col_g",
 						"label": "Hours per month",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_r0",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Diagnostic review"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Where the business stands and what to do first"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "2 weeks"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Fixed fee"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Written report"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "At close"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "24"
 								}
@@ -284,39 +284,39 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Quarterly planning"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "A plan for the next three months"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "3 months"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Fixed fee"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Plan and a review"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Monthly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "16"
 								}
@@ -324,39 +324,39 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Finance function support"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Monthly reporting and a standing call"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "Ongoing"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Retainer"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Monthly pack"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Monthly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "12"
 								}
@@ -364,9 +364,9 @@
 						}
 					},
 					{
-						"id": "r3",
+						"id": "row_r3",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Board support, "
 								},
@@ -378,32 +378,32 @@
 									}
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Preparing and attending quarterly board meetings"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "Ongoing"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Day rate"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Board papers"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Quarterly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "8"
 								}
@@ -419,47 +419,47 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "Step"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Who"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "By",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "g1",
-						"groupColumnId": "a",
+						"id": "row_g1",
+						"groupColumnId": "col_a",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Preparing"
 								}
 							],
-							"b": [],
-							"c": []
+							"col_b": [],
+							"col_c": []
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Records to us"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "You"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "30 April"
 								}
@@ -467,19 +467,19 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Draft accounts"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "We prepare"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "31 May"
 								}
@@ -487,32 +487,32 @@
 						}
 					},
 					{
-						"id": "g2",
-						"groupColumnId": "a",
+						"id": "row_g2",
+						"groupColumnId": "col_a",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Filing"
 								}
 							],
-							"b": [],
-							"c": []
+							"col_b": [],
+							"col_c": []
 						}
 					},
 					{
-						"id": "r3",
+						"id": "row_r3",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Sign-off and filing"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Together"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "30 June"
 								}
@@ -528,25 +528,25 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "Item"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Detail",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_r0",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Only row"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "£0.00"
 								}
@@ -555,6 +555,10 @@
 					}
 				]
 			}
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "rail"
 		}
 	},
 	"fourteen-rows": {
@@ -563,34 +567,34 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "Reference"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Description"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "Days",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_r0",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-100"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 1 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "2"
 								}
@@ -598,19 +602,19 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-101"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 2 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "5"
 								}
@@ -618,19 +622,19 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-102"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 3 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "8"
 								}
@@ -638,19 +642,19 @@
 						}
 					},
 					{
-						"id": "r3",
+						"id": "row_r3",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-103"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 4 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "11"
 								}
@@ -658,19 +662,19 @@
 						}
 					},
 					{
-						"id": "r4",
+						"id": "row_r4",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-104"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 5 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "14"
 								}
@@ -678,19 +682,19 @@
 						}
 					},
 					{
-						"id": "r5",
+						"id": "row_r5",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-105"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 6 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "17"
 								}
@@ -698,19 +702,19 @@
 						}
 					},
 					{
-						"id": "r6",
+						"id": "row_r6",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-106"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 7 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "20"
 								}
@@ -718,19 +722,19 @@
 						}
 					},
 					{
-						"id": "r7",
+						"id": "row_r7",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-107"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 8 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "23"
 								}
@@ -738,19 +742,19 @@
 						}
 					},
 					{
-						"id": "r8",
+						"id": "row_r8",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-108"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 9 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "26"
 								}
@@ -758,19 +762,19 @@
 						}
 					},
 					{
-						"id": "r9",
+						"id": "row_r9",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-109"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 10 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "29"
 								}
@@ -778,19 +782,19 @@
 						}
 					},
 					{
-						"id": "r10",
+						"id": "row_r10",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-110"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 11 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "32"
 								}
@@ -798,19 +802,19 @@
 						}
 					},
 					{
-						"id": "r11",
+						"id": "row_r11",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-111"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 12 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "35"
 								}
@@ -818,19 +822,19 @@
 						}
 					},
 					{
-						"id": "r12",
+						"id": "row_r12",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-112"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 13 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "38"
 								}
@@ -838,19 +842,19 @@
 						}
 					},
 					{
-						"id": "r13",
+						"id": "row_r13",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "REF-113"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Row 14 of a long list"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "41"
 								}
@@ -869,34 +873,34 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "A long column name that wraps"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Detail"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "Figure",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_r0",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "A much longer row heading that runs over two or three lines on a phone, to show how the pinned column holds it"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "A longer passage that runs to three or four sentences, to show how a cell holds more text than its defaults give. Nothing here is about any one business."
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "1,250.00"
 								}
@@ -904,19 +908,19 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Short"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Short"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "3"
 								}
@@ -942,71 +946,71 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "Engagement"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Scope"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "Typical length",
 						"align": "end"
 					},
 					{
-						"id": "d",
+						"id": "col_d",
 						"label": "Fee basis"
 					},
 					{
-						"id": "e",
+						"id": "col_e",
 						"label": "Reporting"
 					},
 					{
-						"id": "f",
+						"id": "col_f",
 						"label": "Review cadence"
 					},
 					{
-						"id": "g",
+						"id": "col_g",
 						"label": "Hours per month",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_r0",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Diagnostic review"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Where the business stands and what to do first"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "2 weeks"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Fixed fee"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Written report"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "At close"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "24"
 								}
@@ -1014,39 +1018,39 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Quarterly planning"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "A plan for the next three months"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "3 months"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Fixed fee"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Plan and a review"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Monthly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "16"
 								}
@@ -1054,39 +1058,39 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Finance function support"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Monthly reporting and a standing call"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "Ongoing"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Retainer"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Monthly pack"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Monthly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "12"
 								}
@@ -1094,9 +1098,9 @@
 						}
 					},
 					{
-						"id": "r3",
+						"id": "row_r3",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Board support, "
 								},
@@ -1108,32 +1112,32 @@
 									}
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Preparing and attending quarterly board meetings"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "Ongoing"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Day rate"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Board papers"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Quarterly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "8"
 								}
@@ -1152,71 +1156,71 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "Engagement"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Scope"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "Typical length",
 						"align": "end"
 					},
 					{
-						"id": "d",
+						"id": "col_d",
 						"label": "Fee basis"
 					},
 					{
-						"id": "e",
+						"id": "col_e",
 						"label": "Reporting"
 					},
 					{
-						"id": "f",
+						"id": "col_f",
 						"label": "Review cadence"
 					},
 					{
-						"id": "g",
+						"id": "col_g",
 						"label": "Hours per month",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_r0",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Diagnostic review"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Where the business stands and what to do first"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "2 weeks"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Fixed fee"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Written report"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "At close"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "24"
 								}
@@ -1224,39 +1228,39 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Quarterly planning"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "A plan for the next three months"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "3 months"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Fixed fee"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Plan and a review"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Monthly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "16"
 								}
@@ -1264,39 +1268,39 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Finance function support"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Monthly reporting and a standing call"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "Ongoing"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Retainer"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Monthly pack"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Monthly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "12"
 								}
@@ -1304,9 +1308,9 @@
 						}
 					},
 					{
-						"id": "r3",
+						"id": "row_r3",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Board support, "
 								},
@@ -1318,32 +1322,32 @@
 									}
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Preparing and attending quarterly board meetings"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "Ongoing"
 								}
 							],
-							"d": [
+							"col_d": [
 								{
 									"text": "Day rate"
 								}
 							],
-							"e": [
+							"col_e": [
 								{
 									"text": "Board papers"
 								}
 							],
-							"f": [
+							"col_f": [
 								{
 									"text": "Quarterly"
 								}
 							],
-							"g": [
+							"col_g": [
 								{
 									"text": "8"
 								}
@@ -1363,35 +1367,35 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "Feature"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Aluminium",
 						"align": "end"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "Steel",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_r0",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Standard tolerance"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "±0.01 mm"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "±0.02 mm"
 								}
@@ -1399,19 +1403,19 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Largest part, longest side"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "650 mm"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "500 mm"
 								}
@@ -1419,19 +1423,19 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Batch size"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "1 to 500"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "1 to 250"
 								}
@@ -1450,34 +1454,34 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "業務"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "内容"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "期間",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_r0",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "現状診断"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "事業の現状と最初に行うべきことを文書でまとめます"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "2週間"
 								}
@@ -1485,19 +1489,19 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "四半期計画"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "今後三か月の計画を作成します"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "3か月"
 								}
@@ -1505,19 +1509,19 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "経理支援"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "月次報告と定例の打ち合わせ"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "継続"
 								}
@@ -1526,7 +1530,8 @@
 					}
 				]
 			}
-		}
+		},
+		"lang": "ja"
 	},
 	"rtl": {
 		"props": {
@@ -1536,34 +1541,34 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "الارتباط"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "ما تتلقاه"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "المدة",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r0",
+						"id": "row_r0",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "مراجعة تشخيصية"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "تقرير مكتوب عن وضع النشاط"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "2 أسبوعان"
 								}
@@ -1571,19 +1576,19 @@
 						}
 					},
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "تخطيط ربع سنوي"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "خطة للأشهر الثلاثة القادمة"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "3 أشهر"
 								}
@@ -1591,19 +1596,19 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "دعم الوظيفة المالية"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "تقارير شهرية ومكالمة دورية"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "مستمر"
 								}
@@ -1612,23 +1617,687 @@
 					}
 				]
 			}
-		}
+		},
+		"lang": "ar"
 	},
 	"no-rows": {
 		"props": {
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "Item"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Detail"
 					}
 				],
 				"rows": []
 			}
+		}
+	},
+	"references": {
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "In person",
+			"heading": "Visiting the office",
+			"caption": "Documents for your visit",
+			"note": "Printed copies are available at reception.",
+			"source": "View the full library",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Briefing"
+					},
+					{
+						"id": "col_code",
+						"label": "Reference"
+					},
+					{
+						"id": "col_file",
+						"label": "Document",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_group",
+						"groupColumnId": "col_item",
+						"cells": {
+							"col_item": [
+								{
+									"text": "First appointment"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_brief",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Meeting checklist",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/meeting"
+									}
+								}
+							],
+							"col_code": [
+								{
+									"text": "PREPARATION2027APRILREVISION02"
+								}
+							],
+							"col_file": [
+								{
+									"text": "PDF",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/checklist.pdf"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_where",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Office directions"
+								}
+							],
+							"col_code": [
+								{
+									"text": "MILLBROOK-WEST"
+								}
+							],
+							"col_file": [
+								{
+									"text": "Map",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/map"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_summary",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Summary"
+								}
+							],
+							"col_code": [
+								{
+									"text": "Notes"
+								}
+							],
+							"col_file": [
+								{
+									"text": "Ask us",
+									"link": {
+										"type": "email",
+										"target": "contact@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"pinned": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "In person",
+			"heading": "Visiting the office",
+			"caption": "Documents for your visit",
+			"note": "",
+			"source": "View the full library",
+			"sourceLink": {
+				"type": "none",
+				"target": ""
+			},
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Briefing"
+					},
+					{
+						"id": "col_code",
+						"label": "Reference"
+					},
+					{
+						"id": "col_file",
+						"label": "Document",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_group",
+						"groupColumnId": "col_item",
+						"cells": {
+							"col_item": [
+								{
+									"text": "First appointment"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_brief",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Meeting checklist",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/meeting"
+									}
+								}
+							],
+							"col_code": [
+								{
+									"text": "PREPARATION2027APRILREVISION02"
+								}
+							],
+							"col_file": [
+								{
+									"text": "PDF",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/checklist.pdf"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_where",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Office directions"
+								}
+							],
+							"col_code": [
+								{
+									"text": "MILLBROOK-WEST"
+								}
+							],
+							"col_file": [
+								{
+									"text": "Map",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/map"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_summary",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Summary"
+								}
+							],
+							"col_code": [
+								{
+									"text": "Notes"
+								}
+							],
+							"col_file": [
+								{
+									"text": "Ask us",
+									"link": {
+										"type": "email",
+										"target": "contact@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"fold": false
+		}
+	},
+	"plain-rows": {
+		"props": {
+			"eyebrow": "In person",
+			"heading": "Visiting the office",
+			"caption": "Documents for your visit",
+			"note": "",
+			"source": "",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Briefing"
+					},
+					{
+						"id": "col_code",
+						"label": "Reference"
+					},
+					{
+						"id": "col_file",
+						"label": "Document",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_brief",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Meeting checklist",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/meeting"
+									}
+								}
+							],
+							"col_code": [
+								{
+									"text": "PREPARATION2027APRILREVISION02"
+								}
+							],
+							"col_file": [
+								{
+									"text": "PDF",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/checklist.pdf"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_where",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Office directions"
+								}
+							],
+							"col_code": [
+								{
+									"text": "MILLBROOK-WEST"
+								}
+							],
+							"col_file": [
+								{
+									"text": "Map",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/map"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_summary",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Summary"
+								}
+							],
+							"col_code": [
+								{
+									"text": "Notes"
+								}
+							],
+							"col_file": [
+								{
+									"text": "Ask us",
+									"link": {
+										"type": "email",
+										"target": "contact@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": false
+		}
+	},
+	"right-to-left-wide": {
+		"lang": "ar",
+		"dir": "rtl",
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		},
+		"props": {
+			"eyebrow": "الارتباطات",
+			"heading": "كيف تُنظَّم الارتباطات",
+			"caption": "خيارات الارتباط",
+			"table": {
+				"columns": [
+					{
+						"id": "col_a",
+						"label": "الارتباط"
+					},
+					{
+						"id": "col_b",
+						"label": "ما تتلقاه"
+					},
+					{
+						"id": "col_c",
+						"label": "المدة",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_r0",
+						"cells": {
+							"col_a": [
+								{
+									"text": "مراجعة تشخيصية"
+								}
+							],
+							"col_b": [
+								{
+									"text": "تقرير مكتوب عن وضع النشاط"
+								}
+							],
+							"col_c": [
+								{
+									"text": "2 أسبوعان"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_r1",
+						"cells": {
+							"col_a": [
+								{
+									"text": "تخطيط ربع سنوي"
+								}
+							],
+							"col_b": [
+								{
+									"text": "خطة للأشهر الثلاثة القادمة"
+								}
+							],
+							"col_c": [
+								{
+									"text": "3 أشهر"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_r2",
+						"cells": {
+							"col_a": [
+								{
+									"text": "دعم الوظيفة المالية"
+								}
+							],
+							"col_b": [
+								{
+									"text": "تقارير شهرية ومكالمة دورية"
+								}
+							],
+							"col_c": [
+								{
+									"text": "مستمر"
+								}
+							]
+						}
+					}
+				]
+			},
+			"fold": false,
+			"source": "دليل الخدمات",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"rowWidth": "wide"
+		}
+	},
+	"blank-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": "Engagements",
+			"note": "Allow a further week for a written report."
+		}
+	},
+	"wide-names": {
+		"props": {
+			"rowHeaders": true,
+			"rowWidth": "wide",
+			"fold": false,
+			"heading": "Who should I ask for?",
+			"eyebrow": "The first enquiry",
+			"caption": "The right person for each enquiry",
+			"table": {
+				"columns": [
+					{
+						"id": "col_query",
+						"label": "Your question"
+					},
+					{
+						"id": "col_service",
+						"label": "Service"
+					},
+					{
+						"id": "col_contact",
+						"label": "Ask for"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_0",
+						"cells": {
+							"col_query": [
+								{
+									"text": "Where did the estimate get held up?"
+								}
+							],
+							"col_service": [
+								{
+									"text": "Diagnostic review",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/services"
+									}
+								}
+							],
+							"col_contact": [
+								{
+									"text": "Helen",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/team"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_1",
+						"cells": {
+							"col_query": [
+								{
+									"text": "Can someone take over while we are hiring?"
+								}
+							],
+							"col_service": [
+								{
+									"text": "Interim management",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/services"
+									}
+								}
+							],
+							"col_contact": [
+								{
+									"text": "Mei",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/team"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_query": [
+								{
+									"text": "How do we stop typing the same details twice?"
+								}
+							],
+							"col_service": [
+								{
+									"text": "Process redesign",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/services"
+									}
+								}
+							],
+							"col_contact": [
+								{
+									"text": "Priya",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/team"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"codes": {
+		"props": {
+			"rowHeaders": true,
+			"rowWidth": "compact",
+			"caption": "Review dates by team",
+			"table": {
+				"columns": [
+					{
+						"id": "col_id",
+						"label": "Team"
+					},
+					{
+						"id": "col_meeting",
+						"label": "Review"
+					},
+					{
+						"id": "col_lead",
+						"label": "Chair"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_0",
+						"cells": {
+							"col_id": [
+								{
+									"text": "N1"
+								}
+							],
+							"col_meeting": [
+								{
+									"text": "Monday"
+								}
+							],
+							"col_lead": [
+								{
+									"text": "James"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_1",
+						"cells": {
+							"col_id": [
+								{
+									"text": "W2"
+								}
+							],
+							"col_meeting": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"col_lead": [
+								{
+									"text": "Beth"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_id": [
+								{
+									"text": "E1"
+								}
+							],
+							"col_meeting": [
+								{
+									"text": "Friday"
+								}
+							],
+							"col_lead": [
+								{
+									"text": "Helen"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

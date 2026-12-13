@@ -1,8 +1,8 @@
 {
 	"componentId": "pricing.menu",
 	"contractVersion": 1,
-	"name": "Menu / price list",
-	"description": "An itemized price list or schedule of services, grouped by category: each category hangs from a rule, each item a ruled row with its price at the end, a short description and small tags such as Fixed fee or 45 min.",
+	"name": "Service price list",
+	"description": "Group individual services and fees by category. Use one or two columns, with a compact setting for longer lists. Add short labels for the terms, length or format of each service.",
 	"category": "conversion",
 	"tags": [
 		"menu",
@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Each engagement is priced before it begins. These are the usual shapes of work and what they cost.",
+			"default": "These examples show how we price a review, regular advice or a longer project. We confirm your fee in writing before work begins.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -78,14 +78,14 @@
 			"fields": {
 				"category": {
 					"type": "string",
-					"label": "Course or category",
+					"label": "Category",
 					"default": "",
-					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+					"description": "Services with the same category appear together. Uncategorised services come first."
 				},
 				"name": {
 					"type": "string",
-					"label": "Name",
-					"default": "Item name",
+					"label": "Service",
+					"default": "Initial consultation",
 					"required": true,
 					"sampleDefault": true
 				},
@@ -93,7 +93,7 @@
 					"type": "string",
 					"label": "Price",
 					"default": "",
-					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+					"description": "As visitors should read it, such as Fixed fee or By quotation. Leave empty to show no price."
 				},
 				"description": {
 					"type": "string",
@@ -103,9 +103,9 @@
 				},
 				"tags": {
 					"type": "string",
-					"label": "Badges",
+					"label": "Short labels",
 					"default": "",
-					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+					"description": "Separate labels such as In person, 45 minutes or Fixed fee with commas."
 				}
 			},
 			"default": [
@@ -371,6 +371,19 @@
 				},
 				"columns": {
 					"label": "Two columns"
+				}
+			}
+		},
+		"density": {
+			"label": "Row spacing",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Regular"
+				},
+				"compact": {
+					"label": "Compact"
 				}
 			}
 		}

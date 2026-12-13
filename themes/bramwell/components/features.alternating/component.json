@@ -120,7 +120,7 @@
 							"label": "Before the text"
 						}
 					],
-					"description": "Which side of the text the picture takes on wide screens; alternate it from row to row. On a phone the picture always follows the text."
+					"description": "Used on wide screens when picture placement is set in each row. On a phone the picture always follows the text."
 				},
 				"linkLabel": {
 					"type": "string",
@@ -388,7 +388,7 @@
 					"css": "--alternating-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns each row's copy takes beside its picture, from desktop up; the picture takes the rest.",
+					"description": "How much space the copy takes beside its picture, in twelfths of the available width. The picture takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -409,6 +409,10 @@
 						{
 							"value": 7,
 							"label": "Wide copy"
+						},
+						{
+							"value": 8,
+							"label": "Widest copy"
 						}
 					]
 				}
@@ -458,7 +462,29 @@
 				"objectPosition",
 				"aspectRatio",
 				"radius",
-				"border"
+				"border",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"rowEyebrow": {
+			"nodeId": "rowEyebrow",
+			"label": "Row label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		}
@@ -495,6 +521,22 @@
 					"label": "Wide"
 				}
 			}
+		},
+		"order": {
+			"label": "Picture placement",
+			"prop": "variant_order",
+			"default": "custom",
+			"options": {
+				"custom": {
+					"label": "Set in each row"
+				},
+				"picture-first": {
+					"label": "Alternate, picture first"
+				},
+				"text-first": {
+					"label": "Alternate, text first"
+				}
+			}
 		}
 	},
 	"examples": [
@@ -526,5 +568,8 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"rowImage"
 	]
 }

@@ -18,7 +18,7 @@ const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.plac
 
 const muted = { variant: { tone: 'muted' } };
 /** The page's closing ask: the closing band, set apart from the dark footer under it. */
-const closingBand = { variant: { tone: 'brand' as const } };
+const closingBand = { variant: { tone: 'close' as const } };
 
 /**
  * The sections' buttons. A component starts with none (a button needs a destination, which only the site knows), so
@@ -55,6 +55,22 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
     b.place('faq.list', { eyebrow: '', heading: 'Questions about fees' }, muted)
   ]),
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+
+  // The headings double as a linked index. A short notice needs only the document.
+  pageLayout(
+    { id: 'legal', name: 'Policy or terms', description: 'A document with linked contents beside the text. Adapt the example sections to your own practices before publishing.', category: 'legal', tags: ['legal', 'privacy', 'notice', 'terms', 'policy', 'contents'] },
+    (b) => [
+      intro(b, { eyebrow: 'Website enquiries', lead: 'How we use the information you send us and who to contact with questions.' }),
+      b.place('content.guide', {
+        indexLabel: 'In this notice',
+        sections: [
+          { title: 'Your enquiry', body: ['We use your contact details and message to reply to your enquiry and arrange a first conversation.'] },
+          { title: 'What to leave out', body: ['A short description is enough for a first enquiry. Keep passwords, personal records and confidential documents out of the form.'] },
+          { title: 'Questions and corrections', body: ['Write to us if you want to know what we hold about you or to request a correction or removal. Include the date of your enquiry so we can find it.'] }
+        ]
+      })
+    ]
+  ),
 
   // A home page: proposition and expertise panel, services, approach, people, questions, enquiry.
   pageLayout(
@@ -129,6 +145,19 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
     }
   ),
 
+  // One feed keeps the lead article out of the grid below it as new stories appear.
+  pageLayout(
+    { id: 'blog', name: 'Articles', description: 'A lead article and a grid of recent writing from one collection. Choose the collection in Posts or add your own selection of links.', category: 'blog', tags: ['blog', 'insights', 'articles', 'publications', 'news', 'updates'] },
+    (b) => [
+      intro(b, { eyebrow: 'From the practice', lead: 'Short guides and answers to questions that often come up in a first meeting.' }),
+      b.place(
+        'blog.posts',
+        { heading: '', count: 7, columns: '3', showReadMore: true, readMoreLabel: 'Read the article' },
+        { variant: { layout: 'featured' } }
+      )
+    ]
+  ),
+
   // Guides, notes and documents clients ask for.
   pageLayout(
     { id: 'resources', name: 'Resources', description: 'An introduction, a ruled list of guides and notes, downloads, and a banner for what is not covered.', category: 'other', tags: ['resources', 'guides', 'downloads', 'library', 'insights'] },
@@ -158,7 +187,7 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
       b.place('content.steps', {}),
       b.place('faq.list', {}, muted),
       // Not connected to any form service until the author connects it.
-      b.place('contact.form', { eyebrow: 'Enquire', heading: 'Tell us what you need', endpoint: '', accessKey: '' }, { anchor: 'enquire' })
+      b.place('contact.form', { eyebrow: 'Enquire', heading: 'Tell us what you need', privacyNotice: ['We use your details to reply to this enquiry. Please leave out confidential information.'], endpoint: '', accessKey: '' }, { anchor: 'enquire' })
     ]
   )
 ];

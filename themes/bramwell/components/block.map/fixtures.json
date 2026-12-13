@@ -46,5 +46,60 @@
 			"address": "",
 			"caption": "Hidden when there is no place"
 		}
+	},
+	"route": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"provider": "openstreetmap",
+			"latitude": "51.7520",
+			"longitude": "-1.2577",
+			"title": "Our office",
+			"caption": "Step-free route from the station",
+			"captionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"provider": "google",
+			"address": "10 Market Place, Oxford",
+			"title": "Our office",
+			"caption": "Check in at the main desk when you arrive."
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"provider": "openstreetmap",
+			"latitude": "51.7520",
+			"longitude": "-1.2577",
+			"title": "Our office",
+			"caption": "Call the office for help with directions",
+			"captionLink": {
+				"type": "tel",
+				"target": "+15550139"
+			}
+		}
+	},
+	"card": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"provider": "openstreetmap",
+			"latitude": "51.7520",
+			"longitude": "-1.2577",
+			"title": "Our office",
+			"caption": "The lift is opposite reception."
+		}
 	}
 }

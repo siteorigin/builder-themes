@@ -8,32 +8,25 @@
  *   /approach/           Approach              static page (`approach`)
  *   /case-studies/       Case studies index    collection `case-studies` (archive layout consultant-case-archive)
  *   /case-studies/<slug>/ Case study detail    collection `case-studies` (entry layout consultant-case-entry)
- *   /about/              About                 static page (`about`); the two people are a static team.grid, not a collection
+ *   /about/              About                 static page (`about`), the practice
+ *   /team/               Team                  static page (`team`), links to #nadia-okafor and #tom-ashby
+ *   /faqs/               FAQs                  static page (`faqs`), with a sample brief at #fees
  *   /contact/            Contact               static page (`contact`), the enquiry form
  *   /privacy/            Privacy               static page (`privacy`), footer only
  *
- * Links to each route: the header menu (Services, Approach, Case studies, About) and its action button
- * (Contact); the footer (the same, plus Privacy); Home links to Services (hero), Contact (hero, closing banner) and Case
- * studies (the selected case study). Every service and case-study page links back to Contact and across to its siblings.
+ * The header groups FAQs under Approach and Team under About. The footer adds Privacy. Home links to
+ * the two profiles, the collection indexes and a first conversation. Service and case pages lead on to Contact.
  *
  * Sample entries are illustrative: a fictional practice, services described by scope, case studies described by the
  * situation and the work, with no figures, clients or endorsements.
  */
+import { privacyNotice, privacyPage } from './privacy';
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { pictureOverForm } from './law-firm';
+import { connect, entry, known } from './entries';
+import { pictureOverForm } from './openings';
 import { tok } from '@catalogue/dsl';
-
-/** The index rows of a collection, each linking to its page. */
-const ROWS = { title: 'title', description: 'excerpt', link: 'entryLink' };
-
-/** Places a component whose `items` list shows a collection's published entries, so a new entry reaches the page by itself. */
-function connected(b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], collectionId: string, direction: 'asc' | 'desc' = 'asc'): string {
-  const id = b.place(componentId, props, opts);
-  Object.assign(b.nodes[id], { listSources: { items: { query: { collectionId, sort: [{ field: 'publishedAt', direction }] }, fields: ROWS } } });
-  return id;
-}
 
 const responsibility = (label: string) => ({
   type: 'enum',
@@ -114,7 +107,7 @@ const WALL_WORDS = 'grid-column: 1; grid-row: 1; align-self: start; display: gri
 function theQueue(b: ContentBuilder): string[] {
   // Full width, with a child laid over it. Both crops hold the door's end, so the lettering is placed from that end in shares of the window.
   const wall = (id: string, picture: string, name: string, over: string, shape = '12/5') =>
-    b.el(id, 'div', { name, styles: { base: { background: WALL, customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden' } } }, [
+    b.el(id, 'div', { name, styles: { base: { background: WALL, position: 'relative', customCss: 'display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden' } } }, [
       b.image(`${id}-picture`, sampleImage(picture), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: shape, objectFit: 'cover', objectPosition: '100% 50%', customCss: 'display: block; grid-column: 1; grid-row: 1' }, tablet: { aspectRatio: '12/5' }, desktop: { aspectRatio: '12/5' } } }),
       over
     ]);
@@ -127,15 +120,22 @@ function theQueue(b: ContentBuilder): string[] {
           b.el('queue-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
             b.text('queue-title', 'h1', 'Operations advice for growing businesses', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '9', customCss: 'font-size: clamp(3.5rem, 6.4vw, 5.75rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' } } }),
             b.el('queue-more', 'div', { name: 'Text and action', styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start' }, desktop: { columnSpan: '3' } } }, [
-              b.text('queue-lead', 'p', 'In a growing firm, every quote ends up waiting for one person. We find out why, and change it.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } }),
-              b.link('queue-action', pageLink('contact') as never, 'Discuss your needs', 'light', { name: 'Action', styles: { background: '#F4F7F6', color: '#0D2B2F', borderColor: '#F4F7F6' } })
+              b.text('queue-lead', 'p', 'In a growing firm, every quote ends up waiting for one person. We find out why and help the team change it.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' } }),
+              b.link('queue-action', pageLink('contact'), 'Discuss your needs', 'light', { name: 'Action', styles: { background: '#F4F7F6', color: '#0D2B2F', borderColor: '#F4F7F6' } })
             ])
           ])
         ])
       ]),
       wall('queue-wall', 'queue-door', 'The queue',
-        // Painted on the door, so its colour belongs to the picture and not to the look.
-        b.text('queue-owner', 'p', 'Owner', { name: 'On the door', styles: { base: { fontWeight: '600', customCss: 'grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: 12.5vw; margin-inline-end: 0.85vw; margin-block-start: 9.5vw; font-size: 3.5vw; line-height: 1; letter-spacing: -0.03em; text-align: center; color: #0D2B2F' }, desktop: { customCss: 'grid-column: 1; grid-row: 1; justify-self: end; align-self: start; width: 12.5vw; margin-inline-end: 0.85vw; margin-block-start: 9.5vw; font-size: 3.5vw; line-height: 1; letter-spacing: -0.03em; text-align: center; color: #0D2B2F' } } }))
+        // The door plate has its own ink and ground. Without the picture the wall collapses, taking the plate with it.
+        b.text('queue-owner', 'p', 'Owner', {
+          name: 'Door plate',
+          styles: {
+            background: '#B98A3D', color: '#081F22', fontWeight: '600',
+            position: 'absolute', width: '11.75vw', right: '1.2vw', top: '8.8vw',
+            customCss: 'padding-block: 0.6vw; font-size: 3.65vw; line-height: 1.05; letter-spacing: -0.03em; text-align: center; overflow-wrap: anywhere'
+          }
+        }))
     ]),
     b.el('gone', 'section', { name: 'Afterwards', styles: { base: { background: tok('color.inverse') } } }, [
       wall('gone-wall', 'queue-gone', 'The same wall, afterwards',
@@ -144,7 +144,7 @@ function theQueue(b: ContentBuilder): string[] {
           b.text('gone-title', 'h2', 'Now only the exceptions wait', { name: 'Heading', styles: { base: { color: '#F4F7F6', fontWeight: '600', customCss: 'font-size: clamp(3rem, 6vw, 5.5rem); line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, tablet: { customCss: 'font-size: 6vw; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance' }, phone: { customCss: 'grid-column: 1; grid-row: 1; align-self: start; width: 49vw; padding-block: 9vw 7vw; padding-inline-start: var(--so-container-gutter); font-size: 7vw; line-height: 1; letter-spacing: -0.035em; text-wrap: balance' } } }),
           b.el('gone-more', 'div', { name: 'Example', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start', color: '#F4F7F6' }, phone: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter'), customCss: 'grid-column: 1; grid-row: 2' } } }, [
             b.text('gone-text', 'p', 'At a regional installer, estimators now send quotes themselves, within limits the owner set.', { name: 'What happened', styles: { textStyle: tok('text.lead'), maxWidth: '24em', customCss: 'text-wrap: pretty' } }),
-            b.link('gone-link', collectionLink('case-studies') as never, 'See the case studies', 'text', { name: 'Case studies', icon: 'arrow-right', styles: { customCss: 'color: inherit' } })
+            b.link('gone-link', entry('en_quotes'), 'Read the installer’s story', 'text', { name: 'Quoting case study', icon: 'arrow-right', styles: { customCss: 'color: inherit' } })
           ])
         ]), '1/1')
     ])
@@ -187,8 +187,8 @@ function nobodyInBetween(b: ContentBuilder): string[] {
     b.el('why', 'section', { name: 'Why there are two of us', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
       b.el('why-column', 'div', { name: 'Why there are two of us', styles: { base: { ...COLUMN, gap: tok('space.xl') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), rowGap: tok('space.2xl'), align: 'start' } } }, [
         b.text('why-story', 'p', 'We kept seeing the same thing in the businesses we worked for. The firm grows, its habits do not, and every decision ends up waiting for the owner. We did not want to build a firm like that ourselves.', { name: 'Why', styles: { base: { textStyle: tok('text.h2'), fontWeight: '400', customCss: 'line-height: 1.35; text-wrap: pretty' }, desktop: { columnSpan: '12', maxWidth: '62rem' } } }),
-        b.text('why-nadia', 'p', 'Nadia leads operating model reviews and growth planning. Earlier work was in operations roles inside owner-led manufacturing and distribution firms.', { name: 'Nadia', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '6' } } }),
-        b.text('why-tom', 'p', 'Tom leads process and systems work, and starts by watching how the work is really done before helping the team to change it.', { name: 'Tom', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '6' } } })
+        b.text('why-lead', 'p', 'We keep one name on the brief. That person asks the questions, sits in on the work and takes the findings back to the team to check.', { name: 'The lead adviser', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '6' } } }),
+        b.text('why-reader', 'p', 'The other adviser reads the plan with fresh eyes. If it takes a phone call to explain what to do on Monday, the plan goes back for another draft.', { name: 'A second reader', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '6' } } })
       ])
     ])
   ];
@@ -206,16 +206,16 @@ function thenWeLeave(b: ContentBuilder): string[] {
       b.el('stages-column', 'div', { name: 'How the work happens', styles: { base: { ...COLUMN, gap: tok('space.xl') }, desktop: { gap: tok('space.2xl') } } }, [
         b.text('stages-title', 'h2', 'How the work happens', { name: 'Heading', styles: { textStyle: tok('text.lead'), fontWeight: '600' } }),
         stage('stage-talk', 'You talk. We ask.', 'About an hour, usually by video. You describe the problem and what has been tried. We say whether we think an engagement would help. If it would not, we say that too.'),
-        stage('stage-brief', 'We write. You approve.', 'A short brief: the questions to answer, who we will talk to, how long it will take, what you will receive and what is outside the scope. Nothing starts until you have approved it.'),
+        stage('stage-brief', 'We write. You approve.', 'A short brief sets out the questions, who we will talk to, how long it will take and what you will receive. We agree what falls outside it too.'),
         stage('stage-work', 'Your people show us.', 'We talk to people at every level, watch the work as it is done and read the documents people actually use. They see the findings first and correct them, so the report holds no surprises.'),
         stage('stage-hand', 'You take it from here.', 'An hour with your leadership team to go through the report, the plan and the working papers. If you want help carrying it out, that is a separate piece of work.')
       ])
     ]),
     b.el('leave', 'section', { name: 'Then we leave', styles: { base: { background: tok('color.accent'), color: tok('color.inverse'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), overflow: 'hidden' }, desktop: { paddingBlock: tok('space.2xl') } } }, [
       b.el('leave-column', 'div', { name: 'Then we leave', styles: { base: { ...COLUMN, gap: tok('space.lg') } } }, [
-        b.text('leave-text', 'p', 'We plan the handover from the first conversation. What we write is written for people who were not in the room, so it goes on working when we are not in it either.', { name: 'Text', styles: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' } }),
-        // The last letters are already past the edge of the window.
-        b.text('leave-title', 'h2', 'Then we leave', { name: 'Heading', styles: { fontWeight: '600', customCss: 'font-size: calc((100vw - max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))) / 5.7); line-height: 0.9; letter-spacing: -0.05em; white-space: nowrap; margin-inline-end: -50vw' } })
+        b.text('leave-text', 'p', 'We plan the handover from the first conversation. We write the plan for the people who were out on a job that day. They should be able to pick it up and get started.', { name: 'Text', styles: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' } }),
+        // Let the last letter run just past the edge, but give a longer replacement room to wrap.
+        b.text('leave-title', 'h2', 'Then we leave', { name: 'Heading', styles: { fontWeight: '600', customCss: 'font-size: calc((100vw - max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))) / 5.8); line-height: 0.95; letter-spacing: -0.05em; overflow-wrap: anywhere; margin-inline-end: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2) - 4vw)' } })
       ])
     ])
   ];
@@ -226,7 +226,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
     id: 'consultant',
     name: 'Consultant',
     description:
-      'For business consultants and small advisory practices: leads with a queue of staff at the owner’s door and the same wall once it has cleared, then the three services, with services and case studies as collections of their own pages, a four-step approach page, the advisers and an enquiry form.',
+      'An operations consultancy with a queue at the owner’s door. Includes service and case study collections, an approach page, adviser profiles, questions about fees and a project enquiry form.',
     siteTypes: ['business'],
     tags: ['consultant', 'consulting', 'management consulting', 'business adviser', 'strategy', 'operations', 'case studies', 'professional services'],
     sampleSiteName: 'Northline Advisory',
@@ -236,12 +236,15 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} advises owners and leadership teams on how their business runs, what to change and how to make the change stick.' }, (b) => [
         // The kit opens on the problem it is hired for, photographed.
         ...theQueue(b),
-        connected(
+        connect(
           b,
-          'features.grid',
-          { eyebrow: '', heading: 'Three ways we work with you', lead: 'Each is a defined piece of work. Most clients start with one.' },
-          { variant: { layout: 'default' } },
-          'services'
+          b.place(
+            'features.grid',
+            { eyebrow: '', heading: 'Where we can help', lead: 'Choose the question closest to yours. Each service has a brief and a handover.' },
+            { variant: { layout: 'default' } }
+          ),
+          { collectionId: 'services', sort: [{ field: 'publishedAt', direction: 'asc' }] },
+          { title: 'title', description: 'excerpt', link: 'entryLink' }
         ),
         b.place(
           'logos.strip',
@@ -255,18 +258,18 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           'team.grid',
           {
             eyebrow: '',
-            heading: 'Two advisers, each leading their own engagements',
-            lead: 'You deal with the person doing the work, from the first call to the readout.',
+            heading: 'The advisers you’ll meet',
+            lead: 'The adviser who takes your first call stays with the job through handover.',
             people: [
-              { portrait: sampleImage('p-nadia-okafor'), name: 'Nadia Okafor', role: 'Principal, operations and strategy', bio: 'Leads operating model reviews and growth planning. Earlier work was in operations roles inside owner-led manufacturing and distribution firms.' },
-              { portrait: sampleImage('p-tom-ashby'), name: 'Tom Ashby', role: 'Senior adviser, process and systems', bio: 'Leads process and systems work. Starts by watching how the work is really done, then helps the team redesign it.' }
+              { portrait: sampleImage('p-nadia-okafor'), name: 'Nadia Okafor', role: 'Principal, operations and strategy', bio: 'Nadia helps owners decide what to keep on their desk and what the team can take on.', link: { ...pageLink('team'), anchor: 'nadia-okafor' } },
+              { portrait: sampleImage('p-tom-ashby'), name: 'Tom Ashby', role: 'Senior adviser, process and systems', bio: 'Tom follows a job through the business to see where it gets stuck and who can move it on.', link: { ...pageLink('team'), anchor: 'tom-ashby' } }
             ]
           },
           { variant: { tone: 'muted', layout: 'wide' } }
         ),
         b.place(
           'blog.posts',
-          { eyebrow: '', heading: 'Two engagements, start to finish', lead: 'What was going wrong, what we did about it and what the business kept.', collection: 'case-studies', count: 2, columns: '2', showReadMore: true, readMoreLabel: 'Read the case study' },
+          { eyebrow: '', heading: 'Inside the work', lead: 'What was going wrong, what we did about it and what the business kept.', collection: 'case-studies', count: 2, columns: '2', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read the case study' },
           { variant: { layout: 'grid', tone: 'default' } }
         ),
         b.place('faq.list', {
@@ -276,9 +279,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           items: [
             { question: 'What size of business do you work with?', answer: 'Mostly owner-led firms and mid-sized businesses with a leadership team, where no single person sees every part of the operation. If we think another kind of adviser would serve you better, we will say so.' },
             { question: 'How does an engagement start?', answer: 'With a conversation about the problem. If there is a useful piece of work to do, we write a short brief with the scope, the people involved and what you will receive. Nothing starts until you have approved it.' },
-            { question: 'Do you work on site or remotely?', answer: 'Both. Observation and workshops usually happen on site. Interviews, analysis and writing can be done remotely, and some engagements are entirely remote.' },
-            { question: 'What do you need from us?', answer: 'A named person to coordinate, access to the people and documents we need, and some time from your leadership team at the start and at the readout.' },
-            { question: 'Do you help carry out the changes?', answer: 'When you want us to, as a separate piece of work agreed once the plan exists. Many clients prefer to carry out the plan themselves, and the plan is written so they can.' }
+            { question: 'Do you work on site or remotely?', answer: 'Both. Observation and workshops usually happen on site. Interviews, analysis and writing can be done remotely, and some engagements are entirely remote.' }
           ]
         }),
         b.place(
@@ -289,10 +290,11 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             lead: 'Tell us where work is getting stuck. We will arrange an hour to talk it through, and tell you at the end of it whether we can help.',
             primaryLabel: 'Discuss your needs',
             primaryLink: pageLink('contact'),
-            secondaryLabel: '',
+            secondaryLabel: 'Questions before the call',
+            secondaryLink: pageLink('faqs'),
             note: 'We reply by email.'
           },
-          { variant: { tone: 'brand' } }
+          { variant: { tone: 'close' } }
         )
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a {siteName} engagement runs, from the first conversation to the handover.' }, (b) => [
@@ -319,11 +321,101 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           { variant: { tone: 'muted', panel: 'compare', layout: 'foot' } }
         ),
         ...thenWeLeave(b),
-        b.place('cta.banner', { eyebrow: '', heading: 'Ready to talk it through?', lead: 'Tell us what is going on and roughly when you would like help.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Ready to talk it through?', lead: 'Tell us what is going on and roughly when you would like help.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: 'How we quote', secondaryLink: { ...pageLink('faqs'), anchor: 'fees' }, note: 'We reply by email.' }, { variant: { tone: 'close' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The two advisers behind {siteName}, and why the practice works the way it does.' }, (b) => [
         ...nobodyInBetween(b),
-        b.place('cta.banner', { eyebrow: '', heading: 'Start with a conversation', lead: 'Tell us about the business and what is getting in its way.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Start with a conversation', lead: 'Tell us about the business and what is getting in its way.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: 'Meet the advisers', secondaryLink: pageLink('team'), note: 'We reply by email.' }, { variant: { tone: 'close' } })
+      ]),
+      kitPage({ key: 'team', title: 'Team', route: '/team/', description: 'Meet Nadia Okafor and Tom Ashby, the advisers who lead the work at {siteName}.' }, (b) => [
+        b.place('intro.page', {
+          eyebrow: 'Our team',
+          heading: 'Who will lead the work?',
+          lead: 'If a decision keeps coming back to your desk, start with Nadia. If a job disappears between two desks, start with Tom.'
+        }),
+        b.place('team.profile', {
+          eyebrow: 'Operations and strategy',
+          name: 'Nadia Okafor',
+          role: 'Principal',
+          portrait: sampleImage('p-nadia-okafor'),
+          bio: 'I used to run operations in manufacturing and distribution firms. One question still comes up every week. If the owner is away, who can say yes? I sit down with the people who have to ask and the people who have to answer. We work out which decisions need a second pair of eyes.',
+          details: [
+            { label: 'Work I lead', value: 'Operating model reviews', link: entry('en_model') },
+            { label: 'Planning', value: 'Choosing where to grow', link: entry('en_growth') },
+            { label: 'Case study', value: 'Who decides what at a design agency?', link: entry('en_decisions') }
+          ]
+        }, { anchor: 'nadia-okafor', name: 'Nadia Okafor' }),
+        b.place('team.profile', {
+          eyebrow: 'Process and systems',
+          name: 'Tom Ashby',
+          role: 'Senior adviser',
+          portrait: sampleImage('p-tom-ashby'),
+          bio: 'Show me the last order that went wrong. I follow it from the original enquiry to the final invoice with the people who handled it. There is usually a notebook or a spreadsheet doing a job nobody mentioned. That is often the best place to start.',
+          details: [
+            { label: 'Work I lead', value: 'Process and systems improvement', link: entry('en_process') },
+            { label: 'Bring an example', value: 'A job someone had to enter twice' },
+            { label: 'Case study', value: 'How an installer handles quotes', link: entry('en_quotes') }
+          ]
+        }, { anchor: 'tom-ashby', name: 'Tom Ashby', variant: { layout: 'end', tone: 'muted' } }),
+        b.place('cta.banner', {
+          eyebrow: '',
+          heading: 'A bit of both?',
+          lead: 'Tell us what happened last time. Between us we’ll work out who should join the call.',
+          primaryLabel: 'Tell us about the job', primaryLink: pageLink('contact'),
+          secondaryLabel: 'How we work', secondaryLink: pageLink('approach'), note: ''
+        }, { variant: { tone: 'close' } })
+      ]),
+      kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'What to bring to a first call, how we quote for a piece of work and what happens after handover.' }, (b) => [
+        b.place('content.brief', {
+          eyebrow: 'Frequently asked questions',
+          reference: 'First conversation',
+          heading: 'What should I bring to the call?',
+          headingLevel: 'h1',
+          lead: 'One recent example is enough. Pick a job that took a detour, a quote that sat in a tray or a decision that came back to you twice.',
+          facts: [
+            { label: 'Allow', value: 'About an hour' },
+            { label: 'Who joins', value: 'You and the adviser' },
+            { label: 'Paperwork', value: 'None at this stage' }
+          ]
+        }, { variant: { layout: 'band', size: 'large', tone: 'inverse' } }),
+        b.place('faq.list', {
+          eyebrow: 'Getting started',
+          heading: 'From the call to a brief',
+          lead: 'We agree on the question before we plan the work.',
+          items: [
+            { question: 'What if we disagree about the problem?', answer: 'Tell us both versions. We can start by tracing one job through the business, then ask each person where they would have expected it to go next.' },
+            { question: 'Should I send you our figures?', answer: 'Leave names, figures and documents out of the enquiry. If we need records later, we agree which ones and how to share them.' },
+            { question: 'Can we start with one department?', answer: 'Yes. We draw a boundary around a single decision or process. We may need to speak to people on either side of it to understand what happens at handover.' },
+            { question: 'How much time will you need from us?', answer: 'We name one person to coordinate visits and interviews. We set out who else we need and for how long in the brief, so you can see what it asks of the team before agreeing.' },
+            { question: 'What if there is a simpler fix?', answer: 'If one conversation is enough to work out what to try next, we leave it there. We only write a brief when there is a piece of work you want us to do.' }
+          ]
+        }, { variant: { opening: 'first', layout: 'register' } }),
+        b.place('pricing.scope', {
+          eyebrow: 'Example scope',
+          heading: 'A review of the quoting process',
+          lead: 'Suppose quotes keep waiting for the owner. Here is how we would draw the line around that job.',
+          feeLabel: 'How we quote',
+          fee: 'One fee for the review',
+          basis: 'We agree a written price once we know how many teams handle a quote and where they work.',
+          includedHeading: 'In the brief',
+          included: [
+            { text: 'Trace recent quotes with sales and estimating.' },
+            { text: 'Agree a limit for sign-off with the owner.' },
+            { text: 'Try the new handover on a live job and leave a checklist.' }
+          ],
+          extrasHeading: 'By separate agreement',
+          extras: [
+            { text: 'Apply the same process at other branches.' },
+            { text: 'Help choose a new quoting system.' }
+          ],
+          note: 'If the question changes midway, we stop and agree a revised brief and fee with you.'
+        }, { anchor: 'fees', variant: { tone: 'muted', layout: 'columns' } }),
+        b.place('cta.banner', {
+          eyebrow: '', heading: 'What happened on the last job?',
+          lead: 'A few lines will do. Leave out customer names and anything confidential.',
+          primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'),
+          secondaryLabel: 'Read the case studies', secondaryLink: collectionLink('case-studies'), note: ''
+        }, { variant: { tone: 'close' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Tell {siteName} what you need help with and roughly when.' }, (b) => [
         pictureOverForm(b, 'calls', 'Everybody’s calls', 'phone-notes'),
@@ -382,20 +474,12 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           whatNext: 'We reply by email.',
           successMessage: 'Thank you. We have your enquiry and will reply by email.',
           errorMessage: 'Your enquiry did not send. Please try again, or email us directly.',
-          privacyNotice: ['We use these details only to reply to your enquiry. Our privacy notice, linked in the footer, says more.']
+          privacyNotice: privacyNotice('We use your details to respond to this enquiry. Please leave out confidential information.')
         }, { variant: { layout: 'through' } })
       ]),
-      kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
-        b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Your enquiry',
-          body: [
-            'When you send an enquiry through this website, we receive the details you enter in the form. We use them to reply to you and to decide whether and how we can help.',
-            'The form does not ask for passwords, identity numbers or financial records, and you should not send them. Please also leave out confidential detail until we have spoken.',
-            'To ask what we hold about you, or to have it removed, email us at the address on the contact page.'
-          ]
-        })
+      privacyPage('hello@northline.example', 'How we use the details you send when you ask about working with us.', [
+        { title: 'Your enquiry', body: ['The form asks who you are, how to reach you and what you want to change. It also has space for your organisation, a phone number and an idea of timing. We use your answers to decide who should reply and what to discuss with you.'] },
+        { title: 'Before we speak', body: ['An outline is enough. Leave out passwords, identity numbers, financial records and the names of clients or colleagues.'] }
       ])
     ],
     collections: [
@@ -417,7 +501,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         archiveLayout: 'consultant-service-archive',
         inMenu: false,
         entries: [
-          {
+          known('en_model', {
             title: 'Operating model review',
             slug: 'operating-model-review',
             draft: false,
@@ -460,8 +544,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               '## Who makes the changes?',
               'Your leadership team agrees the first moves with us. You keep the working papers and a plan you can carry out yourselves. If you want help putting it into practice, we agree that separately.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_growth', {
             title: 'Growth planning',
             slug: 'growth-planning',
             draft: false,
@@ -500,8 +584,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               'We write down a few priorities, what to drop or delay and the first 90 days of work. The whole management team should be able to read the plan and change it.',
               'We flag any figures we can’t verify. We don’t forecast the market or prepare financial projections for lenders or investors.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_process', {
             title: 'Process and systems improvement',
             slug: 'process-and-systems',
             draft: false,
@@ -539,7 +623,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               '## Can the next person do it?',
               'A process that only its designer understands won’t last. We write the instructions, run short sessions with the team and stay in touch through the first few weeks.'
             ].join('\n\n')
-          }
+          })
         ]
       },
       {
@@ -558,7 +642,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         archiveLayout: 'consultant-case-archive',
         inMenu: false,
         entries: [
-          {
+          known('en_quotes', {
             title: 'Rebuilding the quoting process for a regional installer',
             slug: 'regional-installer-quoting',
             draft: false,
@@ -595,8 +679,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               '## What the team keeps doing',
               'The checklist and pricing assumptions are reviewed together each quarter. When an estimator finds a gap, it is added to the shared version rather than to a private spreadsheet.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_decisions', {
             title: 'Agreeing who decides what at a growing design agency',
             slug: 'design-agency-decisions',
             draft: false,
@@ -626,7 +710,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               '## What the work produced',
               'A one-page statement of who decides what, and a weekly review to replace most of the one-to-one approvals, so the founders keep only the decisions only they can make.'
             ].join('\n\n')
-          },
+          }),
           {
             title: 'Choosing which service line to grow at a family distributor',
             slug: 'family-distributor-growth',
@@ -669,8 +753,10 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         links: [
           { label: 'Services', link: collectionLink('services') },
           { label: 'Approach', link: pageLink('approach') },
+          { label: 'FAQs and fees', link: pageLink('faqs'), sub: true },
           { label: 'Case studies', link: collectionLink('case-studies') },
-          { label: 'About', link: pageLink('about') }
+          { label: 'About', link: pageLink('about') },
+          { label: 'Team', link: pageLink('team'), sub: true }
         ],
         ctaLabel: 'Discuss your needs',
         ctaLink: pageLink('contact'),
@@ -687,7 +773,9 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           { label: 'Services', link: collectionLink('services'), column: '1' },
           { label: 'Approach', link: pageLink('approach'), column: '1' },
           { label: 'Case studies', link: collectionLink('case-studies'), column: '1' },
+          { label: 'FAQs and fees', link: pageLink('faqs'), column: '1' },
           { label: 'About', link: pageLink('about'), column: '2' },
+          { label: 'Team', link: pageLink('team'), column: '2' },
           { label: 'Contact', link: pageLink('contact'), column: '2' }
         ],
         contactHeading: 'Contact',

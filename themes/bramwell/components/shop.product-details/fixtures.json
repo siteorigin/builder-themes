@@ -1,9 +1,24 @@
 {
 	"in-full": {
+		"variants": {
+			"tone": "default",
+			"content": "built-in",
+			"layout": "split"
+		},
 		"props": {
 			"showVendor": true,
+			"showThumbnails": true,
+			"showQuantity": true,
 			"optionStyle": "swatches",
-			"buttonLabel": "A button label"
+			"priceUnit": "per pair",
+			"buttonLabel": "Add to order",
+			"quantityLabel": "Pairs",
+			"note": "We make each pair to order. Contact us about lead times.",
+			"actionLabel": "Ask the workshop",
+			"actionLink": {
+				"type": "email",
+				"target": "orders@example.com"
+			}
 		}
 	},
 	"dropdowns-and-no-extras": {
@@ -20,7 +35,7 @@
 				{
 					"kind": "text",
 					"tag": "p",
-					"text": "A sentence of your own after the built-in controls, such as how an order is sent."
+					"text": "We’ll send a tracking link when your order leaves the workshop."
 				}
 			]
 		}
@@ -33,6 +48,13 @@
 			"gallery": [
 				{
 					"component": "shop.product-gallery",
+					"props": {
+						"caption": "Open the dimensioned drawing",
+						"captionLink": {
+							"type": "url",
+							"target": "https://example.com/drawing.pdf"
+						}
+					},
 					"variants": {
 						"thumbnails": "beside"
 					}
@@ -42,20 +64,45 @@
 	},
 	"own-blocks": {
 		"variants": {
-			"content": "blocks"
+			"tone": "default",
+			"content": "blocks",
+			"layout": "split"
+		},
+		"props": {
+			"showVendor": true
 		},
 		"slots": {
 			"gallery": [
 				{
-					"component": "shop.product-gallery"
+					"component": "shop.product-gallery",
+					"props": {
+						"caption": "Open the dimensioned drawing",
+						"captionLink": {
+							"type": "url",
+							"target": "https://example.com/drawing.pdf"
+						}
+					},
+					"variants": {
+						"thumbnails": "beside"
+					}
 				}
 			],
 			"details": [
 				{
-					"component": "shop.price"
+					"component": "shop.price",
+					"props": {
+						"unit": "per set"
+					}
 				},
 				{
 					"component": "shop.variant-selector",
+					"props": {
+						"guideLabel": "Compare sizes and finishes",
+						"guideLink": {
+							"type": "url",
+							"target": "https://example.com/sizes"
+						}
+					},
 					"variants": {
 						"presentation": "dropdowns"
 					}
@@ -63,7 +110,12 @@
 				{
 					"component": "shop.purchase",
 					"props": {
-						"buttonLabel": "A button label"
+						"buttonLabel": "Add to order",
+						"note": "Delivery areas and time frames",
+						"noteLink": {
+							"type": "url",
+							"target": "https://example.com/delivery"
+						}
 					}
 				}
 			]
@@ -71,11 +123,377 @@
 	},
 	"own-messages": {
 		"props": {
-			"loadingMessage": "A loading message of your own",
-			"emptyMessage": "A message for when nothing is found",
-			"errorMessage": "A message for when the store cannot be reached",
-			"retryLabel": "Try once more",
+			"loadingMessage": "Checking stock…",
+			"emptyMessage": "We couldn’t find this item. Check the reference and try again.",
+			"errorMessage": "We couldn’t reach the shop. Please try again in a moment.",
+			"retryLabel": "Check again",
 			"headingLevel": "h2"
+		}
+	},
+	"buttons-and-guide": {
+		"variants": {
+			"tone": "muted",
+			"content": "blocks",
+			"layout": "split"
+		},
+		"props": {
+			"showVendor": true
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"props": {
+						"caption": "Open the dimensioned drawing",
+						"captionLink": {
+							"type": "url",
+							"target": "https://example.com/drawing.pdf"
+						}
+					},
+					"variants": {
+						"thumbnails": "beside"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"unit": "per set"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"props": {
+						"guideLabel": "Compare sizes and finishes",
+						"guideLink": {
+							"type": "url",
+							"target": "https://example.com/sizes"
+						}
+					},
+					"variants": {
+						"presentation": "buttons"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add to order",
+						"note": "Delivery areas and time frames",
+						"noteLink": {
+							"type": "url",
+							"target": "https://example.com/delivery"
+						}
+					}
+				}
+			]
+		}
+	},
+	"swatches-and-guide": {
+		"variants": {
+			"tone": "inverse",
+			"content": "blocks",
+			"layout": "split"
+		},
+		"props": {
+			"showVendor": true
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"props": {
+						"caption": "Open the dimensioned drawing",
+						"captionLink": {
+							"type": "url",
+							"target": "https://example.com/drawing.pdf"
+						}
+					},
+					"variants": {
+						"thumbnails": "beside"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"unit": "per set"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"props": {
+						"guideLabel": "Compare sizes and finishes",
+						"guideLink": {
+							"type": "url",
+							"target": "https://example.com/sizes"
+						}
+					},
+					"variants": {
+						"presentation": "swatches"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add to order",
+						"note": "Delivery areas and time frames",
+						"noteLink": {
+							"type": "url",
+							"target": "https://example.com/delivery"
+						}
+					}
+				}
+			]
+		}
+	},
+	"no-gallery": {
+		"variants": {
+			"tone": "default",
+			"content": "blocks",
+			"layout": "split"
+		},
+		"props": {
+			"showVendor": true
+		},
+		"slots": {
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"unit": "per set"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"props": {
+						"guideLabel": "Compare sizes and finishes",
+						"guideLink": {
+							"type": "url",
+							"target": "https://example.com/sizes"
+						}
+					},
+					"variants": {
+						"presentation": "buttons"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add to order",
+						"note": "Delivery areas and time frames",
+						"noteLink": {
+							"type": "url",
+							"target": "https://example.com/delivery"
+						}
+					}
+				}
+			]
+		}
+	},
+	"empty-slots": {
+		"variants": {
+			"tone": "default",
+			"content": "blocks"
+		},
+		"props": {}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
+		},
+		"props": {
+			"showVendor": true,
+			"optionStyle": "dropdowns",
+			"showCompareAt": false,
+			"descriptionFirst": true,
+			"thumbnailsBeside": true,
+			"fitImage": false,
+			"priceUnit": "per delegate"
+		}
+	},
+	"enquiry-only": {
+		"variants": {
+			"tone": "muted",
+			"content": "enquiry"
+		},
+		"props": {
+			"actionLabel": "Request a quotation",
+			"actionLink": {
+				"type": "email",
+				"target": "orders@example.com"
+			},
+			"showVendor": true,
+			"note": "Tell us the quantity, material, finish and delivery date you have in mind."
+		}
+	},
+	"enquiry-no-link": {
+		"variants": {
+			"tone": "inverse",
+			"content": "enquiry"
+		},
+		"props": {
+			"actionLabel": "Enquire",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"switch-to-quote": {
+		"variants": {
+			"tone": "inverse",
+			"content": "enquiry"
+		},
+		"props": {
+			"actionLabel": "Request a quotation",
+			"actionLink": {
+				"type": "email",
+				"target": "orders@example.com"
+			}
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"props": {
+						"caption": "Open the dimensioned drawing",
+						"captionLink": {
+							"type": "url",
+							"target": "https://example.com/drawing.pdf"
+						}
+					},
+					"variants": {
+						"thumbnails": "beside"
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price",
+					"props": {
+						"unit": "per set"
+					}
+				},
+				{
+					"component": "shop.variant-selector",
+					"props": {
+						"guideLabel": "Compare sizes and finishes",
+						"guideLink": {
+							"type": "url",
+							"target": "https://example.com/sizes"
+						}
+					},
+					"variants": {
+						"presentation": "swatches"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add to order",
+						"note": "Delivery areas and time frames",
+						"noteLink": {
+							"type": "url",
+							"target": "https://example.com/delivery"
+						}
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"showVendor": true,
+			"quantityLabel": "Number of complete samples requested",
+			"buttonLabel": "Add a full set of samples in the finish and size selected",
+			"priceUnit": "per set, including the fixings for the standard installation",
+			"note": "We make these in small batches. If you need a larger quantity, tell us how many you’re looking for and when you’d like them delivered. We can split an order between sites.",
+			"actionLabel": "Check availability with the team before you order",
+			"actionLink": {
+				"type": "email",
+				"target": "orders@example.com"
+			}
+		}
+	},
+	"rtl": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"actionLabel": "اسأل عن موعد التسليم",
+			"actionLink": {
+				"type": "email",
+				"target": "orders@example.com"
+			},
+			"quantityLabel": "الكمية",
+			"buttonLabel": "أضف إلى الطلب",
+			"priceUnit": "لكل مجموعة",
+			"note": "للتوصيل إلى أكثر من موقع، اتصل بنا قبل الطلب.",
+			"thumbnailsBeside": true,
+			"optionStyle": "swatches"
+		},
+		"lang": "ar"
+	},
+	"narrow-gallery": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"showVendor": true,
+			"showThumbnails": true,
+			"showQuantity": true,
+			"optionStyle": "swatches",
+			"priceUnit": "per pair",
+			"buttonLabel": "Add to order",
+			"quantityLabel": "Pairs",
+			"note": "We make each pair to order. Contact us about lead times.",
+			"actionLabel": "Ask the workshop",
+			"actionLink": {
+				"type": "email",
+				"target": "orders@example.com"
+			},
+			"thumbnailsBeside": true
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 4
+				}
+			}
+		}
+	},
+	"narrow-details": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"showVendor": true,
+			"showThumbnails": true,
+			"showQuantity": true,
+			"optionStyle": "swatches",
+			"priceUnit": "per pair",
+			"buttonLabel": "Add to order",
+			"quantityLabel": "Pairs",
+			"note": "We make each pair to order. Contact us about lead times.",
+			"actionLabel": "Ask the workshop",
+			"actionLink": {
+				"type": "email",
+				"target": "orders@example.com"
+			},
+			"thumbnailsBeside": true
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 8
+				}
+			}
 		}
 	}
 }

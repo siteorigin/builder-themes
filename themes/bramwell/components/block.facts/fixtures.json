@@ -31,6 +31,10 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
 		}
 	},
 	"one-item": {
@@ -140,8 +144,67 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				{
+					"id": "item-11",
+					"label": "Fact 11",
+					"value": "Value 11",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"label": "Fact 12",
+					"value": "Value 12",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-13",
+					"label": "Fact 13",
+					"value": "Value 13",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-14",
+					"label": "Fact 14",
+					"value": "Value 14",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-15",
+					"label": "Fact 15",
+					"value": "Value 15",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-16",
+					"label": "Fact 16",
+					"value": "Value 16",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
-			]
+			],
+			"columns": "4"
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
 		}
 	},
 	"linked-and-empty": {
@@ -152,8 +215,8 @@
 					"label": "Telephone",
 					"value": "+44 117 496 0142",
 					"link": {
-						"type": "url",
-						"target": "tel:+441174960142"
+						"type": "tel",
+						"target": "+441174960142"
 					}
 				},
 				{
@@ -161,8 +224,8 @@
 					"label": "Email",
 					"value": "hello@example.com",
 					"link": {
-						"type": "url",
-						"target": "mailto:hello@example.com"
+						"type": "email",
+						"target": "hello@example.com"
 					}
 				},
 				{
@@ -174,7 +237,12 @@
 						"target": ""
 					}
 				}
-			]
+			],
+			"emptyLabel": "To be confirmed"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "default"
 		}
 	},
 	"law-firm": {
@@ -369,6 +437,180 @@
 					"id": "item-6",
 					"label": "Hours",
 					"value": "Mon–Fri, 09:00–17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"hide-empty": {
+		"variants": {
+			"tone": "muted",
+			"layout": "grid"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Telephone",
+					"value": "+44 117 496 0142",
+					"link": {
+						"type": "tel",
+						"target": "+441174960142"
+					}
+				},
+				{
+					"id": "i2",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "i3",
+					"label": "Registered office",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showEmpty": false,
+			"columns": "2",
+			"note": "For confidential files, ask for an upload link before sending a document."
+		}
+	},
+	"no-labels": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"label": "",
+					"value": "Opening times may change during school holidays.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"label": "This week",
+					"value": "08:00–16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"label": "",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"paired": {
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"label": "Office and deliveries",
+					"value": "Office reception, level 2\n14 Market Square\nMillbrook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "b",
+					"label": "Confirm a booking",
+					"value": "Go",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:width": 45
+				}
+			}
+		}
+	},
+	"hide-all": {
+		"props": {
+			"items": [
+				{
+					"id": "i3",
+					"label": "Registered office",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"showEmpty": false
+		}
+	},
+	"single-grid": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Fee",
+					"value": "£350 fixed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl-links": {
+		"lang": "ar",
+		"variants": {
+			"tone": "inverse",
+			"layout": "grid"
+		},
+		"props": {
+			"heading": "المكتب",
+			"columns": "2",
+			"items": [
+				{
+					"id": "a",
+					"label": "الهاتف",
+					"value": "+44 117 496 0142",
+					"link": {
+						"type": "tel",
+						"target": "+441174960142"
+					}
+				},
+				{
+					"id": "b",
+					"label": "ساعات العمل",
+					"value": "09:00–17:00",
 					"link": {
 						"type": "none",
 						"target": ""

@@ -23,6 +23,9 @@
 				}
 			],
 			"showDownload": false
+		},
+		"variants": {
+			"tone": "default"
 		}
 	},
 	"player-download": {
@@ -94,7 +97,8 @@
 						}
 					]
 				}
-			]
+			],
+			"transcriptLabel": "文字起こし"
 		}
 	},
 	"rtl": {
@@ -114,7 +118,112 @@
 						}
 					]
 				}
+			],
+			"transcriptLabel": "نص التسجيل"
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.wav"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"transcriptOpen": true
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.wav"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
 			]
+		}
+	},
+	"card": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"audio": {
+				"url": "https://example.com/briefing.wav"
+			}
+		}
+	},
+	"transcript-only": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Our first question is what you would like to decide by the end of the meeting. Perhaps you need to choose between two premises or work out when to hire a new colleague."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Bring the figures you use to run the business. We’ll go through one month together, marking the amounts you know and the ones you still need to check. We’ll send the list back to you after the call."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "",
+			"artist": "",
+			"title": ""
+		}
+	},
+	"empty-content": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"title": "",
+			"artist": ""
 		}
 	}
 }

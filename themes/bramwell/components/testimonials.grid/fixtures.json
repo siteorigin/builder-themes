@@ -15,6 +15,10 @@
 					"featured": true
 				}
 			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "default"
 		}
 	},
 	"one-quote-no-source": {
@@ -470,7 +474,8 @@
 					"featured": false
 				}
 			]
-		}
+		},
+		"lang": "ja"
 	},
 	"rtl": {
 		"props": {
@@ -502,6 +507,336 @@
 					"featured": false
 				}
 			]
+		},
+		"lang": "ar"
+	},
+	"interviews": {
+		"variants": {
+			"tone": "default",
+			"layout": "rows"
+		},
+		"props": {
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"quote": "Sample quote: the first in a set of four, from a client with a portrait.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Original interview",
+					"portrait": {
+						"assetId": "@media:p-daniel-reyes",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/0"
+					}
+				},
+				{
+					"id": "b",
+					"quote": "Sample quote: the second.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Project review",
+					"portrait": {
+						"assetId": "@media:p-clara-vance",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/1"
+					}
+				},
+				{
+					"id": "c",
+					"quote": "Sample quote: the third, a little longer than the others, to show rows that differ in height.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Conversation with the team",
+					"portrait": {
+						"assetId": "@media:p-marcus-boateng",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/2"
+					}
+				}
+			]
+		}
+	},
+	"credit-only": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "rows"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "one",
+					"source": "Read the source",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					},
+					"quote": "Place a short extract from the published piece here."
+				}
+			]
+		}
+	},
+	"marked-up": {
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"quote": "“A quotation with its own marks.”",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Original interview",
+					"portrait": {
+						"assetId": "@media:p-daniel-reyes",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/0"
+					}
+				},
+				{
+					"id": "b",
+					"quote": "“The first part of a longer discussion.\n\nA second paragraph from the same interview.”",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Project review",
+					"portrait": {
+						"assetId": "@media:p-clara-vance",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/1"
+					}
+				}
+			]
+		}
+	},
+	"plain-extract": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"quote": "Sample quote: the first in a set of four, from a client with a portrait.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Original interview",
+					"portrait": {
+						"assetId": "@media:p-daniel-reyes",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/0"
+					}
+				},
+				{
+					"id": "b",
+					"quote": "Sample quote: the second.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Project review",
+					"portrait": {
+						"assetId": "@media:p-clara-vance",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/1"
+					}
+				},
+				{
+					"id": "c",
+					"quote": "Sample quote: the third, a little longer than the others, to show rows that differ in height.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Conversation with the team",
+					"portrait": {
+						"assetId": "@media:p-marcus-boateng",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/2"
+					}
+				}
+			],
+			"quotationMarks": false
+		}
+	},
+	"source-only": {
+		"props": {
+			"items": [
+				{
+					"id": "quote",
+					"quote": "Sample extract from the interview.",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		}
+	},
+	"long-account": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "rows"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"quote": "Choose an extract long enough to explain the situation in the speaker’s own words. Keep the question that prompted the comment when a reader would need it to follow the answer.\n\nWith the speaker’s permission, include a link to the complete interview so the rest of the conversation is available too.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Interview with the head of operations and the service team, published in the spring edition of the practice journal",
+					"portrait": {
+						"assetId": "@media:p-daniel-reyes",
+						"alt": "Client name"
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/0"
+					}
+				}
+			]
+		}
+	},
+	"rtl-rows": {
+		"props": {
+			"heading": "آراء العملاء",
+			"lead": "عينات: استبدلها بكلمات عملائك بإذنهم.",
+			"items": [
+				{
+					"id": "a",
+					"quote": "عيّنة: اذكر الغرض من الارتباط وما الذي تغيّر بعده ومن تنصح به.",
+					"name": "اسم العميل",
+					"role": "المنصب، المؤسسة",
+					"source": "المقابلة الكاملة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "b",
+					"quote": "عيّنة: جملة أو جملتان بكلمات العميل نفسه.",
+					"name": "اسم العميل",
+					"role": "المنصب، المؤسسة",
+					"source": "المقابلة الكاملة",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"lang": "ar",
+		"variants": {
+			"tone": "muted",
+			"layout": "rows"
+		}
+	},
+	"no-comments": {
+		"props": {
+			"items": []
+		}
+	},
+	"tight-rail": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"quote": "Sample quote: the first in a set of four, from a client with a portrait.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Original interview",
+					"portrait": {
+						"assetId": "@media:p-daniel-reyes",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/0"
+					}
+				},
+				{
+					"id": "b",
+					"quote": "Sample quote: the second.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Project review",
+					"portrait": {
+						"assetId": "@media:p-clara-vance",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/1"
+					}
+				},
+				{
+					"id": "c",
+					"quote": "Sample quote: the third, a little longer than the others, to show rows that differ in height.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Conversation with the team",
+					"portrait": {
+						"assetId": "@media:p-marcus-boateng",
+						"alt": "Client name"
+					},
+					"featured": false,
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/notes/2"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
 		}
 	}
 }

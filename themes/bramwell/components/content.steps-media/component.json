@@ -1,8 +1,8 @@
 {
 	"componentId": "content.steps-media",
 	"contractVersion": 1,
-	"name": "Steps with framed pictures",
-	"description": "A column of numbered steps beside a picture that stays in view: choosing a step opens its description and shows its own picture. Use for a process, how a project runs or a guided tour of a service.",
+	"name": "Steps with pictures",
+	"description": "A numbered process with a picture beside the steps. Show a picture on either side as the visitor opens each step, or lay out the entire process. On phones and when some pictures are missing, each picture stays with its step.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -68,7 +68,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Three steps from the first visit to an agreed plan. Choose a step to see what it involves.",
+			"default": "We start with a visit to your business and finish with a plan your team can use.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -87,7 +87,7 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "Describe what happens at this step and what the client gets from it.",
+					"default": "Explain what you and the client do, and what they take away.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -96,7 +96,7 @@
 					"label": "Picture",
 					"default": {
 						"assetId": null,
-						"alt": "A picture of this step"
+						"alt": ""
 					}
 				}
 			},
@@ -132,7 +132,30 @@
 			"max": 8,
 			"titleField": "title",
 			"sampleDefault": true,
-			"min": 2
+			"min": 1
+		},
+		"stickyPicture": {
+			"type": "boolean",
+			"label": "Keep the picture in view",
+			"group": "Pictures",
+			"default": true,
+			"description": "On wider screens the picture follows the reader as they move down the list. Give every opening step a picture to show this column.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "media-first"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -310,7 +333,7 @@
 					"css": "--tour-split",
 					"kind": "number",
 					"label": "Steps width",
-					"description": "How many of twelve columns the steps take beside the picture, from tablet up; the picture takes the rest.",
+					"description": "The steps’ share of twelve columns from tablet up when a picture sits beside them. Applies on either side.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -356,7 +379,8 @@
 				"color",
 				"paddingBlock",
 				"minHeight"
-			]
+			],
+			"list": "steps"
 		},
 		"stepText": {
 			"nodeId": "stepText",
@@ -378,7 +402,12 @@
 			"label": "Picture",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"objectPosition",
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		}
 	},
@@ -412,7 +441,26 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Steps first"
+				},
+				"media-first": {
+					"label": "Picture first"
+				},
+				"expanded": {
+					"label": "All steps open"
+				}
+			}
 		}
 	},
-	"fullListingOnly": true
+	"fullListingOnly": true,
+	"clippedPictures": [
+		"picture"
+	]
 }

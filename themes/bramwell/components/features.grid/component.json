@@ -112,7 +112,7 @@
 					"type": "string",
 					"label": "Link label",
 					"default": "",
-					"description": "When set with a link, the whole row of the service index links to it, and this label is the row's link text."
+					"description": "An optional label for the link. Leave blank to link the title. Labels without a destination stay out of the published page."
 				},
 				"link": {
 					"type": "link",
@@ -199,6 +199,35 @@
 			"label": "Leave out when the list is empty",
 			"default": false,
 			"description": "For a list drawn from a collection: the whole section, heading and all, is left out of the page while the list has no entries. The editor still shows it in Edit, so it can be selected."
+		},
+		"pinHeading": {
+			"type": "boolean",
+			"label": "Keep the heading in view",
+			"default": true,
+			"description": "Pin the heading beside the list on wide screens. Clear for a longer introduction.",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "two-columns"
+					}
+				},
+				{
+					"effect": "hide",
+					"when": {
+						"axis": "layout",
+						"equals": "four-columns"
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -374,6 +403,10 @@
 						{
 							"value": 5,
 							"label": "Wide heading"
+						},
+						{
+							"value": 6,
+							"label": "Equal columns"
 						}
 					]
 				}
@@ -480,6 +513,14 @@
 				"width",
 				"height"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"handles": [
@@ -522,7 +563,7 @@
 					"label": "Service index"
 				},
 				"default": {
-					"label": "Three columns"
+					"label": "Balanced grid"
 				},
 				"two-columns": {
 					"label": "Two columns"
@@ -531,7 +572,7 @@
 					"label": "Compact grid"
 				},
 				"sticky-split": {
-					"label": "Heading pinned beside the services",
+					"label": "Heading beside the services",
 					"fullListingOnly": true
 				}
 			}
@@ -613,5 +654,202 @@
 				]
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"features",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"features__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"features__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"features__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"features__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"features__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"features__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "li",
+								"classes": [
+									"features__card"
+								],
+								"part": "card",
+								"children": [
+									{
+										"tag": "h3",
+										"classes": [
+											"features__title"
+										],
+										"part": "cardTitle",
+										"rules": {
+											"base": {
+												"textStyle": "text.h3"
+											}
+										},
+										"text": {
+											"field": "title",
+											"itemHeading": true
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"features__tag"
+										],
+										"part": "cardTag",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "tag"
+										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"features__more"
+										],
+										"children": [
+											{
+												"tag": "p",
+												"classes": [
+													"features__text"
+												],
+												"part": "cardText",
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													},
+													"layout-four-columns": {
+														"textStyle": "text.small"
+													}
+												},
+												"text": {
+													"field": "description"
+												}
+											}
+										]
+									}
+								],
+								"each": "items"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }

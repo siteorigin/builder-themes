@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), laid out as a rail beside a ruled form (its heading, optional numbered steps on what happens next and the ways to write or call instead, which come before the first field on a phone) with labels above, square fields, a visible required mark, clear error, sent and failed messages, and an optional line under the button on what happens next. Its Layout can lead with the phone and email, the form, one column, a first question with large answers, or a ruled specification sheet. Spam protection included. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "An enquiry form with optional direct contacts, numbered next steps and a privacy notice. Use the narrow rail beside a form or open a page with a directory, a first question or a specification sheet. Connect a form service before publishing.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -22,13 +22,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Contact",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 90
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Send us a message",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,16 +68,18 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us a little about your business and what you would like help with.",
+			"default": "What would you like to discuss? A few lines are enough. Please leave out confidential details.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 620
 		},
 		"stepsHeading": {
 			"type": "string",
 			"label": "Steps heading",
 			"default": "What happens next",
-			"group": "Beside the form"
+			"group": "Beside the form",
+			"maxLength": 120
 		},
 		"steps": {
 			"type": "list",
@@ -87,13 +91,15 @@
 				"title": {
 					"type": "string",
 					"label": "Step",
-					"default": "Step"
+					"default": "Step",
+					"maxLength": 130
 				},
 				"text": {
 					"type": "string",
 					"label": "Detail",
 					"default": "",
-					"multiline": true
+					"multiline": true,
+					"maxLength": 420
 				}
 			},
 			"default": [],
@@ -104,7 +110,8 @@
 			"type": "string",
 			"label": "Direct contact heading",
 			"default": "Prefer to write or call?",
-			"group": "Beside the form"
+			"group": "Beside the form",
+			"maxLength": 120
 		},
 		"contacts": {
 			"type": "list",
@@ -121,12 +128,14 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Email"
+					"default": "Email",
+					"maxLength": 96
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": ""
+					"default": "",
+					"maxLength": 240
 				},
 				"link": {
 					"type": "link",
@@ -151,13 +160,15 @@
 					"type": "string",
 					"label": "Group heading",
 					"default": "",
-					"description": "Starts a group of fields in a long form, with a small heading above this field, such as “Your details” or “The part”. Empty: this field continues the group before it."
+					"description": "Starts a group of fields in a long form, with a small heading above this field, such as “Your details” or “The part”. Empty: this field continues the group before it.",
+					"maxLength": 110
 				},
 				"label": {
 					"type": "string",
 					"label": "Label",
 					"default": "Field",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 240
 				},
 				"name": {
 					"type": "string",
@@ -242,7 +253,8 @@
 				"placeholder": {
 					"type": "string",
 					"label": "Placeholder",
-					"default": ""
+					"default": "",
+					"maxLength": 140
 				},
 				"minDate": {
 					"type": "string",
@@ -279,7 +291,8 @@
 					"type": "string",
 					"label": "Hint",
 					"default": "",
-					"description": "Shown under the field and read with it, such as “Weekdays only” or “We’ll text to confirm”. For a file, what it takes, such as “PDF or Word, up to 5 MB”: the form service sets the real limit."
+					"description": "Shown under the field and read with it, such as “Weekdays only” or “We’ll text to confirm”. For a file, what it takes, such as “PDF or Word, up to 5 MB”: the form service sets the real limit.",
+					"maxLength": 360
 				},
 				"value": {
 					"type": "string",
@@ -312,7 +325,7 @@
 					"type": "tel",
 					"required": false,
 					"placeholder": "",
-					"hint": "Optional. Only if you would like a call back."
+					"hint": "Only if you would like a call back."
 				},
 				{
 					"id": "item-4",
@@ -324,7 +337,40 @@
 				}
 			],
 			"max": 12,
-			"titleField": "label"
+			"titleField": "label",
+			"min": 1
+		},
+		"pairFields": {
+			"type": "boolean",
+			"label": "Pair short fields",
+			"default": true,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "layout",
+						"equals": "letter"
+					},
+					"value": false
+				}
+			],
+			"group": "Layout",
+			"description": "Set short answers side by side when the form has room. Longer answers keep a whole row."
+		},
+		"pinIntroduction": {
+			"type": "boolean",
+			"label": "Keep the introduction in view",
+			"default": true,
+			"group": "Layout",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			],
+			"description": "On a large screen, the introduction and contact details follow a long form as the visitor scrolls."
 		},
 		"provider": {
 			"type": "enum",
@@ -351,14 +397,32 @@
 			"label": "Form endpoint URL",
 			"default": "",
 			"description": "The HTTPS address your form service gives you, such as https://formspree.io/f/abc123, or one of the site’s own API endpoints, such as /api/contact, on a Node.js server.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "endpoint"
+					}
+				}
+			]
 		},
 		"accessKey": {
 			"type": "string",
 			"label": "Web3Forms access key",
 			"default": "",
 			"description": "Only used with Web3Forms.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "provider",
+						"equals": "web3forms"
+					}
+				}
+			]
 		},
 		"formName": {
 			"type": "string",
@@ -373,14 +437,24 @@
 			"maxLength": 32,
 			"default": "",
 			"description": "The public site key of a Cloudflare Turnstile widget, for a form that sends to a form service’s HTTPS endpoint or Web3Forms. Its secret key goes in the form service’s settings, never here. Empty: no check.",
-			"group": "Sending"
+			"group": "Sending",
+			"rules": [
+				{
+					"effect": "hide",
+					"when": {
+						"prop": "provider",
+						"equals": "netlify"
+					}
+				}
+			]
 		},
 		"submitLabel": {
 			"type": "string",
 			"label": "Button label",
 			"default": "",
-			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"description": "Leave blank for the standard send button in the visitor’s language.",
+			"group": "Messages",
+			"maxLength": 96
 		},
 		"successMessage": {
 			"type": "string",
@@ -388,7 +462,8 @@
 			"default": "",
 			"multiline": true,
 			"description": "Empty: the sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 480
 		},
 		"errorMessage": {
 			"type": "string",
@@ -396,15 +471,26 @@
 			"default": "",
 			"multiline": true,
 			"description": "Empty: the not-sent message of the site’s visitor text, in the page’s language.",
-			"group": "Messages"
+			"group": "Messages",
+			"maxLength": 480
 		},
 		"privacyNotice": {
 			"type": "richtext",
 			"label": "Privacy notice",
-			"default": [],
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We use your details to reply to this enquiry."
+						}
+					]
+				}
+			],
 			"codeForm": "blocks",
-			"description": "Shown above the send button: how the answers are used, with a link to the privacy policy or terms.",
-			"group": "Messages"
+			"description": "Say how you use the answers and link to your privacy notice. Check these words against your own practice.",
+			"group": "Messages",
+			"sampleDefault": true
 		},
 		"redirect": {
 			"type": "link",
@@ -422,7 +508,8 @@
 			"default": "",
 			"multiline": true,
 			"group": "Messages",
-			"description": "One truthful line under the send button, such as when you reply and what happens to the message. Empty: nothing is shown."
+			"description": "One truthful line under the send button, such as when you reply and what happens to the message. Empty: nothing is shown.",
+			"maxLength": 300
 		}
 	},
 	"copyFields": [
@@ -1011,5 +1098,181 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"stepsHeading": {
+			"has": [
+				"steps"
+			]
+		},
+		"contactsHeading": {
+			"has": [
+				"contacts"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"so-form",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			},
+			"layout-cable": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"so-form__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"so-form__eyebrow"
+						],
+						"part": "eyebrow",
+						"rules": {
+							"base": {
+								"textStyle": "text.eyebrow",
+								"color": {
+									"token": "color.brand"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							},
+							"layout-cable": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "eyebrow"
+						}
+					},
+					{
+						"tag": "h2",
+						"classes": [
+							"so-form__heading"
+						],
+						"part": "heading",
+						"rules": {
+							"base": {
+								"textStyle": "text.h2"
+							},
+							"layout-direct": {
+								"textStyle": "text.h1"
+							},
+							"layout-desk": {
+								"textStyle": "text.h1"
+							},
+							"layout-letter": {
+								"textStyle": "text.h1"
+							},
+							"layout-guided": {
+								"textStyle": "text.h1"
+							},
+							"layout-sheet": {
+								"textStyle": "text.h1"
+							},
+							"layout-through": {
+								"textStyle": "text.h1"
+							},
+							"layout-cable": {
+								"textStyle": "text.h1"
+							}
+						},
+						"text": {
+							"prop": "heading",
+							"tagProp": "headingLevel"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"so-form__lead"
+						],
+						"part": "lead",
+						"rules": {
+							"base": {
+								"textStyle": "text.body",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								},
+								"opacity": 0.86
+							},
+							"layout-direct": {
+								"textStyle": "text.lead"
+							},
+							"layout-desk": {
+								"textStyle": "text.lead"
+							},
+							"layout-letter": {
+								"textStyle": "text.lead"
+							},
+							"layout-guided": {
+								"textStyle": "text.lead"
+							},
+							"layout-sheet": {
+								"textStyle": "text.lead"
+							},
+							"layout-through": {
+								"textStyle": "text.lead"
+							},
+							"layout-cable": {
+								"textStyle": "text.lead",
+								"color": {
+									"token": "color.on-inverse"
+								},
+								"opacity": 0.82
+							}
+						},
+						"text": {
+							"prop": "lead"
+						}
+					}
+				]
+			}
+		]
 	}
 }

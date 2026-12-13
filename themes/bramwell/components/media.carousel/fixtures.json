@@ -1120,7 +1120,378 @@
 						"target": "https://example.com/d"
 					}
 				}
-			]
+			],
+			"openImages": true
+		}
+	},
+	"pair-wide": {
+		"variants": {
+			"layout": "two-columns",
+			"shape": "wide",
+			"tone": "muted"
+		},
+		"props": {
+			"slides": [
+				{
+					"id": "slide-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room"
+					},
+					"caption": "The meeting room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"credit": "Photographs by Ella West",
+			"creditLink": {
+				"type": "url",
+				"target": "https://example.com/photography/"
+			},
+			"openImages": true
+		}
+	},
+	"portrait": {
+		"variants": {
+			"layout": "default",
+			"shape": "portrait",
+			"tone": "default"
+		},
+		"props": {
+			"slides": [
+				{
+					"id": "slide-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room"
+					},
+					"caption": "The meeting room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk"
+					},
+					"caption": "A working desk during a review",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-4",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk"
+					},
+					"caption": "The ledger desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"fit": "contain",
+			"credit": "From the practice archive",
+			"previewNext": false,
+			"openImages": true
+		}
+	},
+	"square": {
+		"variants": {
+			"layout": "default",
+			"shape": "square",
+			"tone": "inverse"
+		},
+		"props": {
+			"slides": [
+				{
+					"id": "slide-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room"
+					},
+					"caption": "The meeting room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk"
+					},
+					"caption": "A working desk during a review",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-4",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk"
+					},
+					"caption": "The ledger desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-5",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A planning table"
+					},
+					"caption": "Planning table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"openImages": true,
+			"lead": "Five views of a project, from the first conversation to the handover."
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"eyebrow": "",
+			"lead": "",
+			"slides": [],
+			"credit": "No pictures"
+		}
+	},
+	"caption-only": {
+		"variants": {
+			"layout": "one-column",
+			"shape": "standard",
+			"tone": "muted"
+		},
+		"props": {
+			"slides": [
+				{
+					"id": "slide-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"lead": "",
+			"heading": "",
+			"eyebrow": "",
+			"credit": "Northline Advisory"
+		}
+	},
+	"mixed": {
+		"variants": {
+			"layout": "default",
+			"shape": "standard",
+			"tone": "default"
+		},
+		"props": {
+			"slides": [
+				{
+					"id": "slide-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Scoping session at a client's office",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "slide-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk"
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-4",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk"
+					},
+					"caption": "The ledger desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Planning table",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"openImages": true
+		}
+	},
+	"viewer": {
+		"variants": {
+			"layout": "one-column",
+			"shape": "wide",
+			"tone": "default"
+		},
+		"props": {
+			"slides": [
+				{
+					"id": "slide-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-2",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room"
+					},
+					"caption": "The meeting room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "slide-3",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk"
+					},
+					"caption": "A working desk during a review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "slide-4",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk"
+					},
+					"caption": "The ledger desk",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"openImages": true,
+			"credit": "Site visits and workshop notes"
+		}
+	},
+	"viewer-single": {
+		"variants": {
+			"layout": "default",
+			"shape": "standard",
+			"tone": "inverse"
+		},
+		"props": {
+			"slides": [
+				{
+					"id": "slide-1",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"caption": "Scoping session at a client's office",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"openImages": true
 		}
 	}
 }

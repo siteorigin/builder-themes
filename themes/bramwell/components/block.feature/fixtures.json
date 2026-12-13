@@ -2,19 +2,27 @@
 	"no-badge": {
 		"props": {
 			"badge": ""
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "stacked"
 		}
 	},
 	"image": {
 		"props": {
 			"image": {
 				"assetId": "@media:meeting-room",
-				"alt": ""
+				"alt": "Notebooks and pens on the meeting room table"
 			},
 			"linkLabel": "Read about the process",
 			"link": {
 				"type": "url",
 				"target": "https://example.com/process"
 			}
+		},
+		"variants": {
+			"tone": "card",
+			"layout": "beside"
 		}
 	},
 	"long-copy": {
@@ -27,6 +35,10 @@
 				"type": "url",
 				"target": "https://example.com/more"
 			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "stacked"
 		}
 	},
 	"no-media": {
@@ -74,6 +86,205 @@
 			"link": {
 				"type": "url",
 				"target": "https://example.com/more"
+			}
+		}
+	},
+	"compact": {
+		"variants": {
+			"layout": "beside",
+			"tone": "muted"
+		},
+		"props": {
+			"media": "icon",
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "Notebooks and pens on the meeting room table"
+			},
+			"link": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"description": "We agree the fee before starting work."
+		}
+	},
+	"numbered": {
+		"variants": {
+			"layout": "beside",
+			"tone": "default"
+		},
+		"props": {
+			"media": "number",
+			"number": "02",
+			"title": "A decision in writing",
+			"badge": "Step two",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"description": "We document the options you considered and the reasons behind your choice."
+		}
+	},
+	"unlinked": {
+		"props": {
+			"link": {
+				"type": "none",
+				"target": ""
+			},
+			"linkLabel": "More on this service",
+			"media": "none"
+		}
+	},
+	"empty": {
+		"props": {
+			"badge": "",
+			"title": "",
+			"description": ""
+		}
+	},
+	"rtl-link": {
+		"lang": "ar",
+		"props": {
+			"title": "نطاق مكتوب وأتعاب ثابتة",
+			"badge": "أتعاب ثابتة",
+			"description": "بعد الاستشارة الأولى نرسل لك نطاق العمل والأتعاب والجدول الزمني في صفحة واحدة.",
+			"linkLabel": "",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/more"
+			},
+			"media": "number",
+			"number": "٠٢"
+		},
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		}
+	},
+	"original": {
+		"variants": {
+			"layout": "beside",
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "Notebooks and pens on the meeting room table"
+			},
+			"linkLabel": "Read about the process",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/process"
+			},
+			"imageShape": "original",
+			"title": "A place at the table",
+			"badge": "Team meeting",
+			"description": "Bring people from across the practice together to review the plan."
+		}
+	},
+	"square": {
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		},
+		"props": {
+			"imageShape": "1/1",
+			"image": {
+				"assetId": "@media:p-priya-nair",
+				"alt": "Priya Nair"
+			},
+			"title": "Your first meeting with Priya",
+			"badge": "",
+			"description": "Tell us what you would like to change.",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"wide": {
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "Notebooks and pens on the meeting room table"
+			},
+			"linkLabel": "",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/process"
+			},
+			"imageShape": "16/9",
+			"badge": "",
+			"title": "How we work"
+		}
+	},
+	"long-label": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "Notebooks and pens on the meeting room table"
+			},
+			"linkLabel": "Read the proposed timetable for a review of the whole practice",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/process"
+			},
+			"title": "",
+			"description": "",
+			"badge": "",
+			"imageShape": "4/3"
+		}
+	},
+	"half": {
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "Notebooks and pens on the meeting room table"
+			},
+			"linkLabel": "Read about the process",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/process"
+			}
+		},
+		"variants": {
+			"tone": "card",
+			"layout": "beside"
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"portrait": {
+		"variants": {
+			"tone": "muted",
+			"layout": "beside"
+		},
+		"props": {
+			"imageShape": "3/4",
+			"image": {
+				"assetId": "@media:p-priya-nair",
+				"alt": "Priya Nair"
+			},
+			"title": "Your first meeting with Priya",
+			"badge": "",
+			"description": "Tell us what you would like to change.",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"var:pictureShare": 3
+				}
 			}
 		}
 	}

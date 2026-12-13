@@ -1,8 +1,7 @@
 <script>
 	/**
-	 * Callout, Bramwell: a ruled note. A square-cornered panel with a 2px rule down its start edge (brand, or gold on
-	 * the dark tone), the icon level with the heading's first line, then eyebrow, heading, text and one button, so it
-	 * reads as a margin note in a report rather than a banner.
+	 * Callout, Bramwell: a ruled note. A square-cornered panel with a rule at the side
+	 * or above. The icon sits beside the first line of text, or above the copy in a narrow column.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -11,12 +10,17 @@
 	let {
 		icon = 'info',
 		eyebrow = '',
-		heading = 'Your first conversation is free of charge',
+		heading = 'Before we talk',
 		headingLevel = 'h3',
-		text = 'Tell us where the business is now and what you want to change. We will say plainly whether and how we can help.',
+		text = 'Bring a decision you’re weighing up. We’ll set out the options and agree which questions to answer first.',
 		actionLabel = '',
 		actionLink = null,
+		actionStyle = 'primary',
 		variant_tone = 'default',
+		variant_rule = 'side',
+		accentRule,
+		markColor = 'var(--so-color-accent)',
+		so_editing = false,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -24,6 +28,10 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+	const accent = $derived(accentRule ?? (variant_tone === 'inverse'));
+	const showAction = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(text));
+
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t  ]*[–—-][ \t  ]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -31,60 +39,72 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-<div class={['callout', `callout--tone-${variant_tone}`, has(icon) && 'callout--icon', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	{#if has(icon)}
-		<span class="callout__mark"><SoIcon name={icon} class={['callout__icon', so_o?.icon]} /></span>
-	{/if}
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="callout__eyebrow">{eyebrow}</p>{/if}
-	{#if has(heading) || has(text) || has(actionLabel)}
+{#if hasCopy || showAction || so_editing}
+<div
+	class={['callout', `callout--tone-${variant_tone}`, `callout--rule-${variant_rule}`, so_o?.root, className]}
+	style:--callout-rule={accent ? markColor : undefined}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['callout__row', so_o?.row, has(icon) && hasCopy && 'callout__row--icon']}>
+		{#if has(icon) && hasCopy}
+			<span class="callout__mark"><SoIcon name={icon} class={['callout__icon', so_o?.icon]} /></span>
+		{/if}
 		<div class={['callout__content', so_o?.content]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['callout__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}
 				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['callout__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
 			{#if has(text)}<p data-so-text={so_text?.('text')} class={['callout__text', so_o?.text]}>{@render prose(text)}</p>{/if}
-			{#if has(actionLabel)}
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['callout__action', so_o?.action]}>{actionLabel}</SoLink>
+			{#if showAction}
+				<SoLink link={actionLink} appearance={actionStyle} class={['callout__action', so_o?.action]} data-so-text={so_text?.('actionLabel')}>{actionLabel}</SoLink>
 			{/if}
 		</div>
-	{/if}
+	</div>
 </div>
+{/if}
 
 <style>
-	/* The icon takes the first column beside the eyebrow and the content, which share the last. */
 	.callout {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-content: start;
-		gap: var(--so-space-xs) var(--so-space-sm);
-		container-type: inline-size;
+		--callout-ink: var(--so-color-brand);
+		container: note / inline-size;
 		width: 100%;
-		padding: var(--so-space-md) var(--so-space-lg);
+		min-width: 0;
+		overflow-wrap: anywhere;
+		padding: var(--so-space-md) min(8%, var(--so-space-lg));
 		border: var(--so-border-default);
-		border-inline-start: 2px solid var(--so-color-brand);
-		border-start-end-radius: var(--so-radius-md);
-		border-end-end-radius: var(--so-radius-md);
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
 	}
-	.callout:where(.callout--icon) {
-		grid-template-columns: auto minmax(0, 1fr);
-	}
 	.callout:where(.callout--tone-muted) {
+		--callout-ink: var(--so-color-text);
 		border-color: transparent;
-		border-inline-start-color: var(--so-color-text);
 		background: var(--so-color-surface-alt);
 	}
 	.callout:where(.callout--tone-inverse) {
+		--callout-ink: var(--so-color-on-inverse);
 		border-color: color-mix(in srgb, currentColor 14%, transparent);
-		border-inline-start-color: var(--so-color-accent);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-
-	.callout__eyebrow,
-	.callout__content {
-		grid-column: -2 / -1;
-		min-width: 0;
+	.callout:where(.callout--rule-side) {
+		border-inline-start: 2px solid var(--callout-rule, var(--callout-ink));
+		border-start-end-radius: var(--so-radius-md);
+		border-end-end-radius: var(--so-radius-md);
+	}
+	.callout:where(.callout--rule-top) {
+		border-block-start: 2px solid var(--callout-rule, var(--callout-ink));
+		border-end-start-radius: var(--so-radius-md);
+		border-end-end-radius: var(--so-radius-md);
+	}
+	.callout__row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xs) var(--so-space-sm);
+	}
+	@container note (min-width: 16rem) {
+		.callout__row:where(.callout__row--icon) {
+			grid-template-columns: auto minmax(0, 1fr);
+		}
 	}
 	.callout__eyebrow {
 		color: var(--so-color-brand);
@@ -104,8 +124,6 @@
 	.callout__mark {
 		display: flex;
 		align-items: center;
-		grid-column: 1;
-		grid-row: 1 / span 2;
 		height: calc(var(--so-text-lead-size) * var(--so-text-h3-line-height));
 		color: var(--so-color-brand);
 		font-size: var(--so-text-lead-size);
@@ -120,6 +138,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: start;
+		min-width: 0;
 		gap: var(--so-space-xs);
 	}
 	.callout__heading {
@@ -141,14 +160,20 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	:where(.callout--tone-inverse) .callout__text {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.callout__content) :global(.callout__action) {
+		min-height: 44px;
+		min-width: min(44px, 100%);
+		max-width: 100%;
 		margin-block-start: var(--so-space-xs);
 	}
+	:where(.callout__content) :global(.callout__action:where(:only-child)) {
+		margin-block-start: 0;
+	}
 	/* In a narrow box the button takes the whole line. */
-	@container (width < 480px) {
-		:where(.callout__content) :global(.callout__action) {
+	@container note (width < 480px) {
+		:where(.callout__content) :global(.callout__action:where(:not(.so-btn--text))) {
 			width: 100%;
 		}
 	}

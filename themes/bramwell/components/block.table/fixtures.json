@@ -3,6 +3,10 @@
 		"props": {
 			"caption": "Fixed monthly fees",
 			"rowHeaders": true
+		},
+		"variants": {
+			"tone": "default",
+			"density": "default"
 		}
 	},
 	"wide": {
@@ -10,69 +14,69 @@
 			"table": {
 				"columns": [
 					{
-						"id": "c1",
+						"id": "col_c1",
 						"label": "Column 1"
 					},
 					{
-						"id": "c2",
+						"id": "col_c2",
 						"label": "Column 2"
 					},
 					{
-						"id": "c3",
+						"id": "col_c3",
 						"label": "Column 3"
 					},
 					{
-						"id": "c4",
+						"id": "col_c4",
 						"label": "Column 4"
 					},
 					{
-						"id": "c5",
+						"id": "col_c5",
 						"label": "Column 5"
 					},
 					{
-						"id": "c6",
+						"id": "col_c6",
 						"label": "Column 6"
 					},
 					{
-						"id": "c7",
+						"id": "col_c7",
 						"label": "Column 7"
 					}
 				],
 				"rows": [
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"c1": [
+							"col_c1": [
 								{
 									"text": "Value 1.1 1,210.50"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "Value 1.2 1,220.50"
 								}
 							],
-							"c3": [
+							"col_c3": [
 								{
 									"text": "Value 1.3 1,230.50"
 								}
 							],
-							"c4": [
+							"col_c4": [
 								{
 									"text": "Value 1.4 1,240.50"
 								}
 							],
-							"c5": [
+							"col_c5": [
 								{
 									"text": "Value 1.5 1,250.50"
 								}
 							],
-							"c6": [
+							"col_c6": [
 								{
 									"text": "Value 1.6 1,260.50"
 								}
 							],
-							"c7": [
+							"col_c7": [
 								{
 									"text": "Value 1.7 1,270.50"
 								}
@@ -80,39 +84,39 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"c1": [
+							"col_c1": [
 								{
 									"text": "Value 2.1 1,210.50"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "Value 2.2 1,220.50"
 								}
 							],
-							"c3": [
+							"col_c3": [
 								{
 									"text": "Value 2.3 1,230.50"
 								}
 							],
-							"c4": [
+							"col_c4": [
 								{
 									"text": "Value 2.4 1,240.50"
 								}
 							],
-							"c5": [
+							"col_c5": [
 								{
 									"text": "Value 2.5 1,250.50"
 								}
 							],
-							"c6": [
+							"col_c6": [
 								{
 									"text": "Value 2.6 1,260.50"
 								}
 							],
-							"c7": [
+							"col_c7": [
 								{
 									"text": "Value 2.7 1,270.50"
 								}
@@ -120,39 +124,39 @@
 						}
 					},
 					{
-						"id": "r3",
+						"id": "row_r3",
 						"cells": {
-							"c1": [
+							"col_c1": [
 								{
 									"text": "Value 3.1 1,210.50"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "Value 3.2 1,220.50"
 								}
 							],
-							"c3": [
+							"col_c3": [
 								{
 									"text": "Value 3.3 1,230.50"
 								}
 							],
-							"c4": [
+							"col_c4": [
 								{
 									"text": "Value 3.4 1,240.50"
 								}
 							],
-							"c5": [
+							"col_c5": [
 								{
 									"text": "Value 3.5 1,250.50"
 								}
 							],
-							"c6": [
+							"col_c6": [
 								{
 									"text": "Value 3.6 1,260.50"
 								}
 							],
-							"c7": [
+							"col_c7": [
 								{
 									"text": "Value 3.7 1,270.50"
 								}
@@ -160,39 +164,39 @@
 						}
 					},
 					{
-						"id": "r4",
+						"id": "row_r4",
 						"cells": {
-							"c1": [
+							"col_c1": [
 								{
 									"text": "Value 4.1 1,210.50"
 								}
 							],
-							"c2": [
+							"col_c2": [
 								{
 									"text": "Value 4.2 1,220.50"
 								}
 							],
-							"c3": [
+							"col_c3": [
 								{
 									"text": "Value 4.3 1,230.50"
 								}
 							],
-							"c4": [
+							"col_c4": [
 								{
 									"text": "Value 4.4 1,240.50"
 								}
 							],
-							"c5": [
+							"col_c5": [
 								{
 									"text": "Value 4.5 1,250.50"
 								}
 							],
-							"c6": [
+							"col_c6": [
 								{
 									"text": "Value 4.6 1,260.50"
 								}
 							],
-							"c7": [
+							"col_c7": [
 								{
 									"text": "Value 4.7 1,270.50"
 								}
@@ -209,24 +213,24 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "A much longer column heading that wraps"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Detail"
 					}
 				],
 				"rows": [
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "A very long value that keeps going until it must wrap onto a second and a third line"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "Supercalifragilisticexpialidocious"
 								}
@@ -242,25 +246,25 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "Item"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "Price",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "Only item"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "£10"
 								}
@@ -277,34 +281,34 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "サービス"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "頻度"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "料金",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "初回相談"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "1回"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "無料"
 								}
@@ -312,19 +316,19 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "月次顧問"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "毎月"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "95,000円"
 								}
@@ -341,34 +345,34 @@
 			"table": {
 				"columns": [
 					{
-						"id": "a",
+						"id": "col_a",
 						"label": "الخدمة"
 					},
 					{
-						"id": "b",
+						"id": "col_b",
 						"label": "الوتيرة"
 					},
 					{
-						"id": "c",
+						"id": "col_c",
 						"label": "الأتعاب",
 						"align": "end"
 					}
 				],
 				"rows": [
 					{
-						"id": "r1",
+						"id": "row_r1",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "استشارة أولية"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "مرة واحدة"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "بدون رسوم"
 								}
@@ -376,19 +380,19 @@
 						}
 					},
 					{
-						"id": "r2",
+						"id": "row_r2",
 						"cells": {
-							"a": [
+							"col_a": [
 								{
 									"text": "استشارة شهرية"
 								}
 							],
-							"b": [
+							"col_b": [
 								{
 									"text": "كل شهر"
 								}
 							],
-							"c": [
+							"col_c": [
 								{
 									"text": "950"
 								}
@@ -397,6 +401,671 @@
 					}
 				]
 			}
+		}
+	},
+	"documents": {
+		"variants": {
+			"tone": "inverse",
+			"density": "roomy"
+		},
+		"props": {
+			"rowHeaders": true,
+			"caption": "Documents for your visit",
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Briefing"
+					},
+					{
+						"id": "col_code",
+						"label": "Reference"
+					},
+					{
+						"id": "col_file",
+						"label": "Document",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_group",
+						"groupColumnId": "col_item",
+						"cells": {
+							"col_item": [
+								{
+									"text": "First appointment"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_brief",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Meeting checklist",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/meeting"
+									}
+								}
+							],
+							"col_code": [
+								{
+									"text": "PREPARATION2027APRILREVISION02"
+								}
+							],
+							"col_file": [
+								{
+									"text": "PDF",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/checklist.pdf"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_where",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Office directions"
+								}
+							],
+							"col_code": [
+								{
+									"text": "MILLBROOK-WEST"
+								}
+							],
+							"col_file": [
+								{
+									"text": "Map",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/map"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_summary",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Summary"
+								}
+							],
+							"col_code": [
+								{
+									"text": "Notes"
+								}
+							],
+							"col_file": [
+								{
+									"text": "Ask us",
+									"link": {
+										"type": "email",
+										"target": "contact@example.com"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"compact": {
+		"variants": {
+			"tone": "muted",
+			"density": "compact"
+		},
+		"props": {
+			"rowHeaders": true,
+			"caption": "Work by engagement",
+			"table": {
+				"columns": [
+					{
+						"id": "col_a",
+						"label": "Engagement"
+					},
+					{
+						"id": "col_b",
+						"label": "Scope"
+					},
+					{
+						"id": "col_c",
+						"label": "Typical length",
+						"align": "end"
+					},
+					{
+						"id": "col_d",
+						"label": "Fee basis"
+					},
+					{
+						"id": "col_e",
+						"label": "Reporting"
+					},
+					{
+						"id": "col_f",
+						"label": "Review cadence"
+					},
+					{
+						"id": "col_g",
+						"label": "Hours per month",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_r0",
+						"cells": {
+							"col_a": [
+								{
+									"text": "Diagnostic review"
+								}
+							],
+							"col_b": [
+								{
+									"text": "Where the business stands and what to do first"
+								}
+							],
+							"col_c": [
+								{
+									"text": "2 weeks"
+								}
+							],
+							"col_d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"col_e": [
+								{
+									"text": "Written report"
+								}
+							],
+							"col_f": [
+								{
+									"text": "At close"
+								}
+							],
+							"col_g": [
+								{
+									"text": "24"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_r1",
+						"cells": {
+							"col_a": [
+								{
+									"text": "Quarterly planning"
+								}
+							],
+							"col_b": [
+								{
+									"text": "A plan for the next three months"
+								}
+							],
+							"col_c": [
+								{
+									"text": "3 months"
+								}
+							],
+							"col_d": [
+								{
+									"text": "Fixed fee"
+								}
+							],
+							"col_e": [
+								{
+									"text": "Plan and a review"
+								}
+							],
+							"col_f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"col_g": [
+								{
+									"text": "16"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_r2",
+						"cells": {
+							"col_a": [
+								{
+									"text": "Finance function support"
+								}
+							],
+							"col_b": [
+								{
+									"text": "Monthly reporting and a standing call"
+								}
+							],
+							"col_c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"col_d": [
+								{
+									"text": "Retainer"
+								}
+							],
+							"col_e": [
+								{
+									"text": "Monthly pack"
+								}
+							],
+							"col_f": [
+								{
+									"text": "Monthly"
+								}
+							],
+							"col_g": [
+								{
+									"text": "12"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_r3",
+						"cells": {
+							"col_a": [
+								{
+									"text": "Board support, "
+								},
+								{
+									"text": "see terms",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/terms"
+									}
+								}
+							],
+							"col_b": [
+								{
+									"text": "Preparing and attending quarterly board meetings"
+								}
+							],
+							"col_c": [
+								{
+									"text": "Ongoing"
+								}
+							],
+							"col_d": [
+								{
+									"text": "Day rate"
+								}
+							],
+							"col_e": [
+								{
+									"text": "Board papers"
+								}
+							],
+							"col_f": [
+								{
+									"text": "Quarterly"
+								}
+							],
+							"col_g": [
+								{
+									"text": "8"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowWidth": "compact"
+		}
+	},
+	"grouped": {
+		"variants": {
+			"tone": "default",
+			"density": "compact"
+		},
+		"props": {
+			"rowHeaders": true,
+			"caption": "Work by engagement",
+			"table": {
+				"columns": [
+					{
+						"id": "col_a",
+						"label": "Step"
+					},
+					{
+						"id": "col_b",
+						"label": "Who"
+					},
+					{
+						"id": "col_c",
+						"label": "By",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_g1",
+						"groupColumnId": "col_a",
+						"cells": {
+							"col_a": [
+								{
+									"text": "Preparing"
+								}
+							],
+							"col_b": [],
+							"col_c": []
+						}
+					},
+					{
+						"id": "row_r1",
+						"cells": {
+							"col_a": [
+								{
+									"text": "Records to us"
+								}
+							],
+							"col_b": [
+								{
+									"text": "You"
+								}
+							],
+							"col_c": [
+								{
+									"text": "30 April"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_r2",
+						"cells": {
+							"col_a": [
+								{
+									"text": "Draft accounts"
+								}
+							],
+							"col_b": [
+								{
+									"text": "We prepare"
+								}
+							],
+							"col_c": [
+								{
+									"text": "31 May"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_g2",
+						"groupColumnId": "col_a",
+						"cells": {
+							"col_a": [
+								{
+									"text": "Filing"
+								}
+							],
+							"col_b": [],
+							"col_c": []
+						}
+					},
+					{
+						"id": "row_r3",
+						"cells": {
+							"col_a": [
+								{
+									"text": "Sign-off and filing"
+								}
+							],
+							"col_b": [
+								{
+									"text": "Together"
+								}
+							],
+							"col_c": [
+								{
+									"text": "30 June"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"empty": {
+		"variants": {
+			"tone": "inverse",
+			"density": "default"
+		},
+		"props": {
+			"rowHeaders": true,
+			"caption": "Work by engagement",
+			"table": {
+				"columns": [
+					{
+						"id": "col_a",
+						"label": "Item"
+					},
+					{
+						"id": "col_b",
+						"label": "Detail"
+					}
+				],
+				"rows": []
+			}
+		}
+	},
+	"wide-names": {
+		"props": {
+			"rowHeaders": true,
+			"rowWidth": "wide",
+			"caption": "The right person for each enquiry",
+			"table": {
+				"columns": [
+					{
+						"id": "col_query",
+						"label": "Your question"
+					},
+					{
+						"id": "col_service",
+						"label": "Service"
+					},
+					{
+						"id": "col_contact",
+						"label": "Ask for"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_0",
+						"cells": {
+							"col_query": [
+								{
+									"text": "Where did the estimate get held up?"
+								}
+							],
+							"col_service": [
+								{
+									"text": "Diagnostic review",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/services"
+									}
+								}
+							],
+							"col_contact": [
+								{
+									"text": "Helen",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/team"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_1",
+						"cells": {
+							"col_query": [
+								{
+									"text": "Can someone take over while we are hiring?"
+								}
+							],
+							"col_service": [
+								{
+									"text": "Interim management",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/services"
+									}
+								}
+							],
+							"col_contact": [
+								{
+									"text": "Mei",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/team"
+									}
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_query": [
+								{
+									"text": "How do we stop typing the same details twice?"
+								}
+							],
+							"col_service": [
+								{
+									"text": "Process redesign",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/services"
+									}
+								}
+							],
+							"col_contact": [
+								{
+									"text": "Priya",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/team"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"codes": {
+		"props": {
+			"rowHeaders": true,
+			"rowWidth": "compact",
+			"caption": "Review dates by team",
+			"table": {
+				"columns": [
+					{
+						"id": "col_id",
+						"label": "Team"
+					},
+					{
+						"id": "col_meeting",
+						"label": "Review"
+					},
+					{
+						"id": "col_lead",
+						"label": "Chair"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_0",
+						"cells": {
+							"col_id": [
+								{
+									"text": "N1"
+								}
+							],
+							"col_meeting": [
+								{
+									"text": "Monday"
+								}
+							],
+							"col_lead": [
+								{
+									"text": "James"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_1",
+						"cells": {
+							"col_id": [
+								{
+									"text": "W2"
+								}
+							],
+							"col_meeting": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"col_lead": [
+								{
+									"text": "Beth"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_id": [
+								{
+									"text": "E1"
+								}
+							],
+							"col_meeting": [
+								{
+									"text": "Friday"
+								}
+							],
+							"col_lead": [
+								{
+									"text": "Helen"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"tone": "inverse"
 		}
 	}
 }

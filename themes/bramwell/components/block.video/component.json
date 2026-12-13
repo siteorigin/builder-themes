@@ -2,7 +2,7 @@
 	"componentId": "block.video",
 	"contractVersion": 1,
 	"name": "Compact video",
-	"description": "One video in a hairline frame with an optional caption: a YouTube or Vimeo link, or an MP4 or WebM file. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A video, linked caption and optional transcript. Use a file or a hosted video from YouTube or Vimeo.",
 	"category": "media",
 	"tags": [
 		"video",
@@ -66,10 +66,39 @@
 			"label": "Caption",
 			"default": "",
 			"maxLength": 300
+		},
+		"captionLink": {
+			"type": "link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"label": "Caption link",
+			"description": "Optionally link the caption to a related page or file."
+		},
+		"transcript": {
+			"type": "richtext",
+			"label": "Transcript",
+			"default": [],
+			"codeForm": "blocks",
+			"description": "Write out what is said in the video. Visitors can read it below the player. It opens automatically when there is no video."
+		},
+		"transcriptLabel": {
+			"type": "string",
+			"label": "Transcript label",
+			"default": "Transcript",
+			"maxLength": 60
+		},
+		"transcriptOpen": {
+			"type": "boolean",
+			"label": "Open transcript initially",
+			"default": false,
+			"description": "Show the transcript in full when the page loads."
 		}
 	},
 	"copyFields": [
-		"caption"
+		"caption",
+		"transcript"
 	],
 	"parts": {
 		"root": {
@@ -100,6 +129,23 @@
 				"textStyle",
 				"maxWidth"
 			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -109,10 +155,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Plain"
+					"label": "Inherit"
 				},
 				"card": {
 					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
@@ -126,10 +175,138 @@
 			"props": {
 				"title": "How an introductory call works",
 				"url": {
-					"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+					"url": "https://example.com/intro.mp4"
 				},
 				"caption": "Four minutes on what we ask, what we do not and what you receive afterwards."
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"transcriptLabel": {
+			"has": [
+				"transcript"
+			]
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"video-block"
+		],
+		"part": "root",
+		"rules": {
+			"tone-card": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"video-block__caption"
+				],
+				"part": "caption",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "caption"
+				}
+			},
+			{
+				"tag": "span",
+				"classes": [
+					"video-block__summary"
+				],
+				"part": "transcriptLabel",
+				"rules": {
+					"base": {
+						"textStyle": "text.body"
+					}
+				},
+				"text": {
+					"prop": "transcriptLabel"
+				}
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"video-block__transcript-text"
+				],
+				"part": "transcript",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "transcript",
+					"rich": true
+				}
+			}
+		]
+	},
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "element",
+					"id": "caption",
+					"tag": "p",
+					"children": [
+						{
+							"kind": "link",
+							"id": "md-caption",
+							"appearance": "link",
+							"label": {
+								"$prop": "caption"
+							},
+							"link": {
+								"$prop": "captionLink"
+							}
+						}
+					],
+					"when": {
+						"$prop": "caption"
+					}
+				},
+				{
+					"kind": "rich",
+					"id": "transcript",
+					"text": {
+						"$prop": "transcript"
+					},
+					"when": {
+						"$prop": "transcript"
+					}
+				}
+			]
+		}
+	}
 }

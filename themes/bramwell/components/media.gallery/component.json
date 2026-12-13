@@ -2,7 +2,7 @@
 	"componentId": "media.gallery",
 	"contractVersion": 1,
 	"name": "Gallery",
-	"description": "A numbered contact sheet: pictures at a fixed shape in hairline frames, each with a caption line led by its plate number. Each image can do nothing when clicked, open full size, or link to a page such as a case study, and the images can settle in as they scroll into view.",
+	"description": "A numbered contact sheet, pairs or one lead photograph with a smaller set alongside. Give each picture a caption, link to a project or let visitors open the full image. Unfilled frames stay in the editor.",
 	"category": "media",
 	"tags": [
 		"gallery",
@@ -18,13 +18,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Selected work",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 92
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "Recent engagements",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 204
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -61,9 +63,10 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "A few places and moments from recent work, shown with each client's agreement.",
+			"default": "A look inside the workshops and planning meetings behind our recent projects.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 610
 		},
 		"images": {
 			"type": "list",
@@ -81,7 +84,8 @@
 				"caption": {
 					"type": "string",
 					"label": "Caption",
-					"default": ""
+					"default": "",
+					"maxLength": 440
 				},
 				"action": {
 					"type": "enum",
@@ -130,12 +134,53 @@
 				}
 			],
 			"description": "How the images come in the first time they scroll into view. Settle in brings each one in, one after another when several come into view together. Images already on screen when the page opens simply show."
+		},
+		"showNumbers": {
+			"type": "boolean",
+			"label": "Number the captions",
+			"default": true,
+			"group": "Pictures"
+		},
+		"fit": {
+			"type": "enum",
+			"label": "Picture fit",
+			"default": "cover",
+			"options": [
+				{
+					"value": "cover",
+					"label": "Fill the frame"
+				},
+				{
+					"value": "contain",
+					"label": "Show the whole picture"
+				}
+			],
+			"description": "Keep diagrams and plans intact, or crop photographs to the selected frame.",
+			"group": "Pictures"
+		},
+		"credit": {
+			"type": "string",
+			"label": "Photo credit",
+			"default": "",
+			"maxLength": 240,
+			"group": "Source"
+		},
+		"creditLink": {
+			"type": "link",
+			"label": "Credit link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Source"
 		}
 	},
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"images.caption",
+		"credit"
 	],
 	"outline": {
 		"root": {
@@ -213,6 +258,27 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "element",
+					"id": "credit",
+					"tag": "p",
+					"children": [
+						{
+							"kind": "link",
+							"id": "md-attribution",
+							"label": {
+								"$prop": "credit"
+							},
+							"link": {
+								"$prop": "creditLink"
+							},
+							"appearance": "link"
+						}
+					],
+					"when": {
+						"$prop": "credit"
+					}
 				}
 			]
 		}
@@ -224,7 +290,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"paddingInline",
+				"color"
 			]
 		},
 		"container": {
@@ -233,7 +301,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"spacing": {
+					"css": "--plate-spacing",
+					"kind": "number",
+					"label": "Picture spacing",
+					"description": "Multiply the usual gap between pictures.",
+					"min": 0.5,
+					"max": 2,
+					"step": 0.25,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.5,
+							"label": "Close"
+						},
+						{
+							"value": 1,
+							"label": "Standard"
+						},
+						{
+							"value": 1.5,
+							"label": "Generous"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -265,8 +359,8 @@
 			"nodeId": "grid",
 			"label": "Plates",
 			"styleControls": [
-				"columns",
-				"gap"
+				"marginBlockStart",
+				"border"
 			]
 		},
 		"item": {
@@ -306,10 +400,63 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "images"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"credit": {
+			"nodeId": "credit",
+			"label": "Photo credit",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Contact sheet"
+				},
+				"two-columns": {
+					"label": "Pairs"
+				},
+				"feature": {
+					"label": "Lead photograph"
+				}
+			}
+		},
+		"shape": {
+			"label": "Frame",
+			"prop": "variant_shape",
+			"default": "standard",
+			"options": {
+				"standard": {
+					"label": "Landscape (4:3)"
+				},
+				"wide": {
+					"label": "Wide (16:9)"
+				},
+				"square": {
+					"label": "Square"
+				},
+				"portrait": {
+					"label": "Portrait (4:5)"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -344,5 +491,193 @@
 				"lead": ""
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"credit": {
+			"has": [
+				"images"
+			]
+		}
+	},
+	"clippedPictures": [
+		"image"
+	],
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"gallery",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"gallery__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"gallery__intro"
+						],
+						"part": "intro",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"gallery__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h2",
+								"classes": [
+									"gallery__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.h2"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"gallery__lead"
+								],
+								"part": "lead",
+								"rules": {
+									"base": {
+										"textStyle": "text.body",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "lead"
+								}
+							}
+						]
+					},
+					{
+						"tag": "ul",
+						"classes": [
+							"gallery__grid"
+						],
+						"part": "grid",
+						"children": [
+							{
+								"tag": "figure",
+								"classes": [
+									"gallery__figure"
+								],
+								"part": "item",
+								"children": [
+									{
+										"tag": "figcaption",
+										"classes": [
+											"gallery__caption"
+										],
+										"part": "caption",
+										"rules": {
+											"base": {
+												"textStyle": "text.small",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"field": "caption"
+										}
+									}
+								],
+								"each": "images"
+							}
+						]
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"gallery__credit"
+						],
+						"part": "credit",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "credit"
+						}
+					}
+				]
+			}
+		]
+	}
 }

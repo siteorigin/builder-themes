@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "Email, telephone, address and opening hours as a ruled list of labels and values, with an optional note and action. There is no form.",
+	"description": "A contact rail, full-width list or directory of offices. Add a phone number, email or directions for each entry and a separate line for hours, access or who answers.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -19,13 +19,15 @@
 			"type": "string",
 			"label": "Eyebrow",
 			"default": "Contact",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 80
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
 			"default": "How to reach us",
-			"group": "Text"
+			"group": "Text",
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,10 +65,11 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Write or call. Tell us a little about your business and what you want help with.",
+			"default": "Tell us what you’d like to discuss and the best time to call you back.",
 			"multiline": true,
 			"group": "Text",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 660
 		},
 		"items": {
 			"type": "list",
@@ -81,12 +84,15 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Email"
+					"default": "Email",
+					"maxLength": 144
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": ""
+					"default": "",
+					"multiline": true,
+					"maxLength": 420
 				},
 				"link": {
 					"type": "link",
@@ -95,6 +101,14 @@
 						"type": "none",
 						"target": ""
 					}
+				},
+				"detail": {
+					"type": "string",
+					"label": "Extra detail",
+					"default": "",
+					"maxLength": 420,
+					"multiline": true,
+					"description": "Opening hours, directions, the person to ask for or a short note below the value."
 				}
 			},
 			"default": [
@@ -149,13 +163,16 @@
 			"default": "",
 			"multiline": true,
 			"group": "Text",
-			"description": "An optional line under the list, such as what to expect on a first call."
+			"description": "An optional line under the list, such as what to expect on a first call.",
+			"maxLength": 620
 		},
 		"actionLabel": {
 			"type": "string",
 			"label": "Action label",
 			"default": "",
-			"group": "Action"
+			"group": "Action",
+			"description": "Choose a destination for the button to appear on the published page.",
+			"maxLength": 100
 		},
 		"actionLink": {
 			"type": "link",
@@ -165,6 +182,12 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": true,
+			"group": "Contact details"
 		}
 	},
 	"copyFields": [
@@ -174,7 +197,8 @@
 		"note",
 		"actionLabel",
 		"items.label",
-		"items.value"
+		"items.value",
+		"items.detail"
 	],
 	"outline": {
 		"root": {
@@ -284,6 +308,17 @@
 													"unless": {
 														"$item": "link"
 													}
+												},
+												{
+													"kind": "text",
+													"id": "detail",
+													"tag": "p",
+													"text": {
+														"$item": "detail"
+													},
+													"when": {
+														"$item": "detail"
+													}
 												}
 											]
 										}
@@ -311,7 +346,9 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"color",
+				"paddingInline"
 			]
 		},
 		"container": {
@@ -437,6 +474,33 @@
 		"body": {
 			"nodeId": "body",
 			"label": "Contact details"
+		},
+		"term": {
+			"nodeId": "term",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"definition": {
+			"nodeId": "definition",
+			"label": "Contact value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Extra detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
 		}
 	},
 	"examples": [
@@ -541,6 +605,22 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Beside the introduction"
+				},
+				"stacked": {
+					"label": "Under the introduction"
+				},
+				"columns": {
+					"label": "Directory"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
@@ -557,5 +637,266 @@
 				}
 			}
 		}
+	},
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "section",
+		"classes": [
+			"contact",
+			"so-section"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.background"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"contact__inner"
+				],
+				"part": "container",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"contact__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "div",
+								"classes": [
+									"contact__intro"
+								],
+								"part": "intro",
+								"children": [
+									{
+										"tag": "p",
+										"classes": [
+											"contact__eyebrow"
+										],
+										"part": "eyebrow",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow",
+												"color": {
+													"token": "color.brand"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"text": {
+											"prop": "eyebrow"
+										}
+									},
+									{
+										"tag": "h2",
+										"classes": [
+											"contact__heading"
+										],
+										"part": "heading",
+										"rules": {
+											"base": {
+												"textStyle": "text.h2"
+											}
+										},
+										"text": {
+											"prop": "heading",
+											"tagProp": "headingLevel"
+										}
+									},
+									{
+										"tag": "p",
+										"classes": [
+											"contact__lead"
+										],
+										"part": "lead",
+										"rules": {
+											"base": {
+												"textStyle": "text.body",
+												"color": {
+													"token": "color.muted"
+												}
+											},
+											"tone-inverse": {
+												"color": {
+													"token": "color.on-inverse"
+												},
+												"opacity": 0.82
+											}
+										},
+										"text": {
+											"prop": "lead"
+										}
+									}
+								]
+							}
+						]
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"contact__body"
+						],
+						"part": "body",
+						"children": [
+							{
+								"tag": "dl",
+								"classes": [
+									"contact__list"
+								],
+								"part": "list",
+								"children": [
+									{
+										"tag": "div",
+										"classes": [
+											"contact__method"
+										],
+										"part": "method",
+										"children": [
+											{
+												"tag": "dt",
+												"classes": [
+													"contact__term"
+												],
+												"part": "term",
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"contact__label"
+														],
+														"text": {
+															"field": "label"
+														}
+													}
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														},
+														"opacity": 0.82
+													}
+												}
+											},
+											{
+												"tag": "dd",
+												"classes": [
+													"contact__definition"
+												],
+												"part": "definition",
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"contact__value"
+														],
+														"text": {
+															"field": "value"
+														}
+													},
+													{
+														"tag": "p",
+														"classes": [
+															"contact__detail"
+														],
+														"part": "detail",
+														"rules": {
+															"base": {
+																"textStyle": "text.small",
+																"color": {
+																	"token": "color.muted"
+																}
+															},
+															"tone-inverse": {
+																"color": {
+																	"token": "color.on-inverse"
+																},
+																"opacity": 0.82
+															}
+														},
+														"text": {
+															"field": "detail"
+														}
+													}
+												],
+												"rules": {
+													"base": {
+														"textStyle": "text.body"
+													}
+												}
+											}
+										],
+										"each": "items"
+									}
+								]
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"contact__note"
+								],
+								"part": "note",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								},
+								"text": {
+									"prop": "note"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
 	}
 }

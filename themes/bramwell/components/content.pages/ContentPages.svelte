@@ -22,6 +22,7 @@
 		headingLevel = 'h2',
 		lead = '',
 		items = [],
+		showFilter = true,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -43,7 +44,7 @@
 	// The category filter, shown once the cards name two categories or more.
 	let chosen = $state(null);
 	const categories = $derived(filterCategories(cards, 'group'));
-	const filtering = $derived(categories.length > 1);
+	const filtering = $derived(showFilter && categories.length > 1);
 	const active = $derived(filtering && categories.some((c) => c.key === chosen) ? chosen : null);
 	const shown = $derived(active === null ? cards.length : cards.filter((item) => filterKey(item.group) === active).length);
 	// Back and Forward bring the category back as the visitor left it in that history entry; a fresh visit begins at All.
@@ -75,7 +76,7 @@
 	<div class={['page-list__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['page-list__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="page-list__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['page-list__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['page-list__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -97,13 +98,13 @@
 					<ul class={['page-list__grid', hasMeta && 'page-list__grid--meta', hasImage && 'page-list__grid--image', so_o?.grid]}>
 						{#each items as item (item.id)}
 							{#if has(item.pageLink) && has(item.title)}
-								<li class={['page-list__card', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
+								<li class={['page-list__card', so_o?.card, so_oi?.[item.id]?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
 									<div class="page-list__body">
-										<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
-										{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
+										<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</SoLink>
+										{#if has(item.description)}<p class={['page-list__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 									</div>
 									{#if has(item.group) || has(item.meta)}
-										<div class={['page-list__meta', so_o?.cardMeta]}>
+										<div class={['page-list__meta', so_o?.cardMeta, so_oi?.[item.id]?.cardMeta]}>
 											{#if has(item.group)}<p class="page-list__group">{item.group}</p>{/if}
 											{#if has(item.meta)}<p class="page-list__detail">{@render prose(item.meta)}</p>{/if}
 										</div>
@@ -204,6 +205,7 @@
 
 	/* The rows hang from one strong rule. */
 	.page-list__main {
+		container-type: inline-size;
 		min-width: 0;
 		border-block-start: 1px solid currentColor;
 	}
@@ -211,6 +213,14 @@
 		margin: 0;
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+	}
+	:where(.page-list__filter) .so-filter__pill {
+		min-width: 44px;
+		min-height: max(44px, 2.5rem);
+	}
+	/* The full directory is readable without scripts. Only offer filters when they can change it. */
+	:where(:global(:root:not(.so-js))) .page-list__filter {
+		display: none;
 	}
 	@media print {
 		.page-list__filter {
@@ -301,14 +311,19 @@
 		content: '';
 		position: absolute;
 		inset: 0;
+		z-index: 1;
 	}
-	/* At phone width the title is a fingertip tall however short it is. */
-	@media (max-width: 767.98px) {
-		:where(.page-list__card) :global(a.page-list__title) {
-			display: block;
-			min-height: 44px;
-			align-content: center;
-		}
+	:where(.page-list__card) :global(a.page-list__title) {
+		min-height: 44px;
+		padding-block: max(0px, (44px - 1lh) / 2);
+		margin-block: min(0px, (1lh - 44px) / 2);
+	}
+	:where(.page-list__card) :global(.page-list__title:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.page-list__card) :global(.page-list__title:where(:focus-visible))::after {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 3px;
 	}
 	.page-list__text {
 		max-width: 34em;
@@ -324,7 +339,7 @@
 		grid-area: meta;
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: var(--so-space-2xs);
 		min-width: 0;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -342,6 +357,8 @@
 	}
 	.page-list__thumb {
 		grid-area: thumb;
+		align-self: start;
+		overflow: clip;
 		margin-block-start: var(--so-space-xs);
 		max-width: 16rem;
 	}
@@ -366,6 +383,9 @@
 		color: var(--so-color-accent);
 	}
 
+	:where(.page-list__arrow:dir(rtl)) :global(.so-icon) {
+		transform: scaleX(-1);
+	}
 	@media (hover: hover) {
 		:where(.page-list__card:hover) :global(a.page-list__title) {
 			text-decoration: underline;
@@ -382,12 +402,15 @@
 			transition: color 160ms cubic-bezier(0.2, 0, 0, 1), transform 160ms cubic-bezier(0.2, 0, 0, 1);
 		}
 		:where(.page-list__card:hover) .page-list__arrow {
-			transform: translateX(4px);
+			transform: translateX(var(--so-space-2xs));
+		}
+		:where(.page-list__card:hover:dir(rtl)) .page-list__arrow {
+			transform: translateX(calc(-1 * var(--so-space-2xs)));
 		}
 	}
 
-	/* From tablet the rows spread into columns: figure, title and description, meta, picture, arrow. */
-	@media (min-width: 768px) {
+	/* When the list is wide enough the rows spread into columns, even beside a custom heading rail. */
+	@container (min-width: 36rem) {
 		.page-list__card {
 			grid-template-columns: 3rem minmax(0, 1fr) 1.5rem;
 			grid-template-areas: 'num body arrow';
@@ -428,10 +451,10 @@
 	}
 
 	/* Two columns: the same rows, two across, meta under the description and the picture beside it. */
-	@media (min-width: 768px) {
-		:where(.page-list--layout-two-columns) .page-list__grid {
+	@container (min-width: 44rem) {
+		:where(.page-list--layout-two-columns) .page-list__grid:where(:has(> :nth-child(2))) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			column-gap: var(--so-space-2xl);
+			column-gap: var(--so-space-xl);
 		}
 		:where(.page-list--layout-two-columns) .page-list__card {
 			grid-template-columns: minmax(0, 1fr) 1.5rem;
@@ -468,7 +491,6 @@
 			max-width: none;
 		}
 		.page-list__main {
-			container-type: inline-size;
 			grid-column: var(--pl-line) / -1;
 			grid-row: 1;
 		}
@@ -483,26 +505,18 @@
 		}
 	}
 
-	/* Beside a wide intro the rows have no room for the small print and a picture as columns of their own: the small
-	   print goes under the description, where a phone has it. */
-	@media (min-width: 1024px) {
-		@container (max-width: 35rem) {
-			.page-list__card:where(.page-list--layout-default .page-list__grid--meta .page-list__card) {
-				grid-template-columns: 3rem minmax(0, 1fr) 1.5rem;
-				grid-template-areas: 'num body arrow' '. meta arrow';
-			}
-			.page-list__card:where(.page-list--layout-choices .page-list__grid--meta .page-list__card) {
-				grid-template-columns: minmax(0, 1fr) 1.5rem;
-				grid-template-areas: 'body arrow' 'meta arrow';
-			}
-			.page-list__card:where(.page-list--layout-default .page-list__grid--meta.page-list__grid--image .page-list__card) {
-				grid-template-columns: 3rem minmax(0, 1fr) 6rem 1.5rem;
-				grid-template-areas: 'num body thumb arrow' '. meta thumb arrow';
-			}
-			.page-list__card:where(.page-list--layout-choices .page-list__grid--meta.page-list__grid--image .page-list__card) {
-				grid-template-columns: minmax(0, 1fr) 6rem 1.5rem;
-				grid-template-areas: 'body thumb arrow' 'meta thumb arrow';
-			}
+	/* Intermediate widths can keep a small picture to the side, with a full line for the metadata. */
+	@container (min-width: 26rem) and (width < 36rem) {
+		:where(.page-list--layout-default .page-list__grid--image) .page-list__card {
+			grid-template-columns: 2rem minmax(0, 1fr) 6rem 1.5rem;
+			grid-template-areas: 'num body thumb arrow' '. meta thumb arrow';
+		}
+		:where(.page-list--layout-choices .page-list__grid--image, .page-list--layout-two-columns .page-list__grid--image) .page-list__card {
+			grid-template-columns: minmax(0, 1fr) 6rem 1.5rem;
+			grid-template-areas: 'body thumb arrow' 'meta thumb arrow';
+		}
+		.page-list__thumb {
+			margin-block-start: 0;
 		}
 	}
 </style>

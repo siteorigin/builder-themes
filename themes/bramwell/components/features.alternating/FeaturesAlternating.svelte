@@ -16,6 +16,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_shape = 'default',
+		variant_order = 'custom',
 		so_text,
 		so_oi,
 		so_editing = false,
@@ -29,6 +30,17 @@
 	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const hasAction = (item) => has(item.linkLabel) && (has(item.link) || so_editing);
+	const rows = $derived(items.filter((item) =>
+		so_editing || has(item.title) || has(item.text) || has(item.eyebrow) || has(item.image) || hasAction(item)
+	));
+	// A text-only row leaves the sequence of pictures on either side intact.
+	const pictures = $derived(rows.filter((item) => has(item.image)));
+	function startsWithPicture(item) {
+		if (variant_order === 'custom') return item.side === 'start';
+		const position = pictures.indexOf(item);
+		return position >= 0 && (position % 2 === 0) === (variant_order === 'picture-first');
+	}
 	const pad = (n) => String(n).padStart(2, '0');
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
@@ -37,6 +49,7 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#if hasIntro || has(rows) || so_editing}
 <section
 	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -44,43 +57,51 @@
 	<div class={['alternating__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['alternating__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['alternating__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(items)}
+		{#if has(rows)}
 			<ul class={['alternating__rows', so_o?.rows]}>
-				{#each items as item, i (item.id)}
-					{@const pictureFirst = item.side === 'start'}
-					<!-- A row with no picture leaves it out (the editor keeps its empty frame, so there is somewhere to choose one). -->
-					{@const pictured = has(item.image) || so_editing}
-					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !pictured && 'alternating__row--text', so_o?.row, so_oi?.[item.id]?.row]}>
-						<div class="alternating__label">
-							<span class="alternating__num" aria-hidden="true">{pad(i + 1)}</span>
-							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-						</div>
-						{#if pictured && pictureFirst}
-							<SoImage image={item.image} sizes="auto, (min-width: 1024px) 60vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-						{/if}
-						<div class={['alternating__copy', pictured && so_o?.rowCopy, pictured && so_oi?.[item.id]?.rowCopy]}>
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-							{#if has(item.linkLabel)}
-								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+				{#each items as item (item.id)}
+					{#if rows.includes(item)}
+						{@const pictureFirst = startsWithPicture(item)}
+						<!-- The editor keeps the empty frame for choosing a picture. -->
+						{@const pictured = has(item.image) || so_editing}
+						<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !pictured && 'alternating__row--text', so_o?.row, so_oi?.[item.id]?.row]}>
+							<div class="alternating__label">
+								<span class="alternating__num" aria-hidden="true">{pad(rows.indexOf(item) + 1)}</span>
+								{#if has(item.eyebrow)}
+									<p data-so-text={so_text?.('items.eyebrow', item.id)} class={['alternating__row-eyebrow', so_o?.rowEyebrow, so_oi?.[item.id]?.rowEyebrow]}>{item.eyebrow}</p>
+								{/if}
+							</div>
+							{#if has(item.title) || has(item.text) || hasAction(item)}
+								<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+									{#if has(item.title)}
+										<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+									{/if}
+									{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+									{#if hasAction(item)}
+										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+									{/if}
+								</div>
 							{/if}
-						</div>
-						{#if pictured && !pictureFirst}
-							<SoImage image={item.image} sizes="auto, (min-width: 1024px) 60vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-						{/if}
-					</li>
+							{#if pictured}
+								<div class={['alternating__frame', item.image?.height > item.image?.width && 'alternating__frame--portrait']}>
+									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 60vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+								</div>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground at no specificity. */
@@ -105,7 +126,7 @@
 		align-content: center;
 	}
 	.alternating:where(.alternating--tone-inverse) {
-		--alternating-quiet: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+		--alternating-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	:where(.alternating--shape-default) {
 		--alternating-shape: 3 / 2;
@@ -176,6 +197,7 @@
 	/* The Rows part. Its split is how many of twelve columns each row's copy takes beside its picture, from tablet up. */
 	.alternating__rows {
 		--alternating-split: 5;
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		border-block-start: 1px solid currentColor;
@@ -185,13 +207,13 @@
 		display: flex;
 		flex-direction: column;
 		/* On a phone the number and label stay close to the title they name; the picture keeps a full step below. */
-		row-gap: var(--so-space-sm);
+		row-gap: var(--so-space-md);
 		padding-block: var(--so-space-xl);
 		border-block-end: 1px solid var(--alternating-rule);
 	}
-	@media (max-width: 767.98px) {
-		:where(.alternating__row) :global(.alternating__picture) {
-			margin-block-start: var(--so-space-sm);
+	@container (width < 42rem) {
+		.alternating__frame {
+			margin-block-start: var(--so-space-xs);
 		}
 	}
 	.alternating__label {
@@ -242,8 +264,18 @@
 		margin-block-start: var(--so-space-xs);
 	}
 	/* The picture: a framed print of one shape (the Picture shape option), never stretched. */
-	:where(.alternating__row) :global(.alternating__picture) {
+	.alternating__frame {
 		order: 3;
+		overflow: clip;
+		min-width: 0;
+	}
+	:where(.alternating__frame--portrait) :global(.alternating__picture) {
+		object-position: 50% 18%;
+	}
+	:where(.alternating--shape-wide .alternating__frame--portrait) :global(.alternating__picture) {
+		object-position: 50% 25%;
+	}
+	:where(.alternating__frame) :global(.alternating__picture) {
 		width: 100%;
 		min-width: 0;
 		height: auto;
@@ -253,7 +285,7 @@
 		object-fit: cover;
 	}
 
-	@media (min-width: 768px) {
+	@container (min-width: 42rem) {
 		.alternating__row {
 			row-gap: var(--so-space-lg);
 			flex-direction: row;
@@ -265,24 +297,17 @@
 			flex: 0 0 100%;
 		}
 		.alternating__copy {
+			align-self: start;
 			order: 2;
 			flex: var(--alternating-split) 1 0;
 		}
-		:where(.alternating__row) :global(.alternating__picture) {
-			order: 3;
+		.alternating__frame {
 			flex: calc(12 - var(--alternating-split)) 1 0;
 			align-self: start;
-			width: auto;
 		}
 		/* A picture before the copy takes the start side. */
-		:where(.alternating__row--side-start) :global(.alternating__picture) {
+		:where(.alternating__row--side-start) .alternating__frame {
 			order: 1;
-		}
-		:where(.alternating__row--side-start) .alternating__copy {
-			order: 2;
-		}
-		.alternating__copy {
-			align-self: start;
 		}
 		/* With no picture beside it, the copy takes the whole row. */
 		:where(.alternating__row--text) .alternating__copy {
@@ -290,7 +315,7 @@
 		}
 	}
 	/* From desktop the number and label hang in a column of their own, ahead of the copy and picture. */
-	@media (min-width: 1024px) {
+	@container (min-width: 57rem) {
 		.alternating__label {
 			flex: 0 0 7rem;
 			flex-direction: column;
@@ -327,6 +352,9 @@
 			grid-row: 2;
 			flex-direction: row;
 			align-items: baseline;
+		}
+		:where(.alternating__row--text:not(:has(.alternating__title))) .alternating__label {
+			grid-row: 1;
 		}
 		:where(.alternating__row--text) .alternating__row-eyebrow {
 			max-width: none;

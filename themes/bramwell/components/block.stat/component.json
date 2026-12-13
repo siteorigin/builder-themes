@@ -2,7 +2,7 @@
 	"componentId": "block.stat",
 	"contractVersion": 1,
 	"name": "Stat card",
-	"description": "One figure in a ruled panel: what it counts, the figure with its unit, and a footnote on where it comes from. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A single tabular figure and its unit with a ruled label, a short explanation and an optional source. Place it in a column or a row.",
 	"category": "social-proof",
 	"tags": [
 		"stat",
@@ -21,26 +21,47 @@
 			"type": "string",
 			"label": "Value",
 			"default": "45",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 48,
+			"description": "Keep the figure short. Put units and context in their own fields. A blank value hides the block."
 		},
 		"unit": {
 			"type": "string",
 			"label": "Unit",
 			"default": "minutes",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 80
 		},
 		"label": {
 			"type": "string",
 			"label": "Label",
 			"default": "First conversation",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 160
 		},
 		"footnote": {
 			"type": "string",
 			"label": "Footnote",
-			"default": "No charge, and no obligation to continue.",
+			"default": "Allow a little longer if you’d like us to look over a document.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 420
+		},
+		"source": {
+			"type": "string",
+			"label": "Source",
+			"default": "",
+			"maxLength": 150,
+			"group": "Reference"
+		},
+		"sourceLink": {
+			"type": "link",
+			"label": "Source link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Reference"
 		}
 	},
 	"copyFields": [
@@ -175,7 +196,33 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"variables": {
+				"scale": {
+					"kind": "number",
+					"css": "--stat-scale",
+					"label": "Figure scale",
+					"description": "Multiply the standard size when there is enough room for all the digits.",
+					"min": 0.75,
+					"max": 1.5,
+					"default": 1,
+					"step": 0.25,
+					"presets": [
+						{
+							"value": 0.75,
+							"label": "Small"
+						},
+						{
+							"value": 1,
+							"label": "Standard"
+						},
+						{
+							"value": 1.5,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"unit": {
 			"nodeId": "unit",
@@ -202,6 +249,14 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"source": {
+			"nodeId": "source",
+			"label": "Source",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -214,10 +269,23 @@
 					"label": "Card"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Muted"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Inverse"
+				}
+			}
+		},
+		"layout": {
+			"label": "Label",
+			"prop": "variant_layout",
+			"default": "ledger",
+			"options": {
+				"ledger": {
+					"label": "Above the value"
+				},
+				"row": {
+					"label": "Beside the value"
 				}
 			}
 		}
@@ -245,5 +313,194 @@
 				"tone": "muted"
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"stat"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "dl",
+				"classes": [
+					"stat__figure"
+				],
+				"part": "figure",
+				"children": [
+					{
+						"tag": "dt",
+						"classes": [
+							"stat__label"
+						],
+						"part": "label",
+						"rules": {
+							"base": {
+								"textStyle": "text.eyebrow",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								},
+								"opacity": 0.82
+							}
+						},
+						"text": {
+							"prop": "label"
+						}
+					},
+					{
+						"tag": "dd",
+						"classes": [
+							"stat__reading"
+						],
+						"children": [
+							{
+								"tag": "span",
+								"classes": [
+									"stat__value"
+								],
+								"part": "value",
+								"rules": {
+									"base": {
+										"textStyle": "text.stat"
+									}
+								},
+								"text": {
+									"prop": "value"
+								}
+							},
+							{
+								"tag": "span",
+								"classes": [
+									"stat__unit"
+								],
+								"part": "unit",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								},
+								"text": {
+									"prop": "unit"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "div",
+				"classes": [
+					"stat__notes"
+				],
+				"children": [
+					{
+						"tag": "p",
+						"classes": [
+							"stat__footnote"
+						],
+						"part": "footnote",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.muted"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								},
+								"opacity": 0.82
+							}
+						},
+						"text": {
+							"prop": "footnote"
+						}
+					},
+					{
+						"tag": "p",
+						"classes": [
+							"stat__source"
+						],
+						"part": "source",
+						"rules": {
+							"base": {
+								"textStyle": "text.small",
+								"color": {
+									"token": "color.brand"
+								}
+							},
+							"tone-inverse": {
+								"color": {
+									"token": "color.on-inverse"
+								}
+							}
+						},
+						"text": {
+							"prop": "source"
+						}
+					}
+				]
+			}
+		]
+	},
+	"shownWhen": {
+		"unit": {
+			"has": [
+				"value"
+			]
+		},
+		"label": {
+			"has": [
+				"value"
+			]
+		},
+		"footnote": {
+			"has": [
+				"value"
+			]
+		},
+		"source": {
+			"has": [
+				"value"
+			]
+		}
+	}
 }

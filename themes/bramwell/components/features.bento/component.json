@@ -2,7 +2,7 @@
 	"componentId": "features.bento",
 	"contractVersion": 1,
 	"name": "Ruled feature grid",
-	"description": "A feature grid with no boxes: one featured cell with a framed picture, two columns and two rows wide, among smaller cells that each hang from a hairline. Use for reasons to choose a firm, principles or a few capabilities of unequal weight.",
+	"description": "One featured point alongside a ruled grid of related notes. Use a lead photograph or let the headline stand on its own. Suited to principles, services and reasons to work with a firm.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -85,7 +85,7 @@
 				"description": {
 					"type": "string",
 					"label": "Description",
-					"default": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+					"default": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
 					"multiline": true,
 					"sampleDefault": true
 				},
@@ -113,7 +113,7 @@
 			},
 			"default": {
 				"title": "One adviser from the first call to the last meeting",
-				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
 				"image": {
 					"assetId": null,
 					"alt": ""
@@ -226,7 +226,7 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2,
+			"min": 0,
 			"sampleDefault": true
 		}
 	},
@@ -492,7 +492,11 @@
 			"styleControls": [
 				"objectPosition",
 				"aspectRatio",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			]
 		},
 		"card": {
@@ -543,9 +547,30 @@
 			"styleControls": [
 				"aspectRatio",
 				"objectPosition",
-				"radius"
+				"radius",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
 			],
 			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"featuredTitle": {
+			"nodeId": "featuredTitle",
+			"label": "Featured title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -574,7 +599,20 @@
 					"label": "Featured cell first"
 				},
 				"featured-end": {
-					"label": "Featured cell on the end side"
+					"label": "Featured cell last"
+				}
+			}
+		},
+		"picture": {
+			"label": "Featured picture",
+			"prop": "variant_picture",
+			"default": "above",
+			"options": {
+				"above": {
+					"label": "Above the text"
+				},
+				"below": {
+					"label": "Below the text"
 				}
 			}
 		}
@@ -610,5 +648,9 @@
 				]
 			}
 		}
+	],
+	"clippedPictures": [
+		"featuredImage",
+		"cardImage"
 	]
 }

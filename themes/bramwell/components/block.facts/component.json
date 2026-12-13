@@ -2,7 +2,7 @@
 	"componentId": "block.facts",
 	"contractVersion": 1,
 	"name": "Key facts",
-	"description": "A compact ruled panel of labelled facts: a heading over one rule, then label and value rows, each value optionally a link. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"description": "A labelled list of key facts for a service, project or office. Choose a ledger, stacked rows or a grid. Link values and explain anything still to be confirmed.",
 	"category": "content",
 	"tags": [
 		"facts",
@@ -22,7 +22,8 @@
 			"type": "string",
 			"label": "Heading",
 			"default": "An introductory conversation",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 180
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -66,14 +67,16 @@
 					"label": "Label",
 					"default": "Label",
 					"required": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 120
 				},
 				"value": {
 					"type": "string",
 					"label": "Value",
 					"default": "Value",
 					"multiline": true,
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 550
 				},
 				"link": {
 					"type": "link",
@@ -106,8 +109,8 @@
 				},
 				{
 					"id": "item-3",
-					"label": "Cost",
-					"value": "No charge",
+					"label": "What to bring",
+					"value": "A recent example of the issue you want to discuss",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -116,7 +119,7 @@
 				{
 					"id": "item-4",
 					"label": "Afterwards",
-					"value": "A short written note of what we heard and what we suggest",
+					"value": "A short note of what we heard and what we suggest",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -127,6 +130,66 @@
 			"titleField": "label",
 			"min": 1,
 			"sampleDefault": true
+		},
+		"columns": {
+			"type": "enum",
+			"label": "Maximum columns",
+			"default": "3",
+			"options": [
+				{
+					"value": "2",
+					"label": "2"
+				},
+				{
+					"value": "3",
+					"label": "3"
+				},
+				{
+					"value": "4",
+					"label": "4"
+				}
+			],
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "grid"
+					}
+				}
+			],
+			"group": "Display"
+		},
+		"showEmpty": {
+			"type": "boolean",
+			"label": "Keep labels with no value",
+			"group": "Display",
+			"default": true
+		},
+		"emptyLabel": {
+			"type": "string",
+			"label": "In place of a missing value",
+			"default": "—",
+			"maxLength": 100,
+			"sampleDefault": true,
+			"description": "Leave blank to hide incomplete rows.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showEmpty",
+						"equals": true
+					}
+				}
+			],
+			"group": "Display"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"maxLength": 450,
+			"multiline": true
 		}
 	},
 	"copyFields": [
@@ -270,10 +333,36 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "Columns of facts",
+			"label": "Facts",
 			"styleControls": [
 				"columnGap"
-			]
+			],
+			"variables": {
+				"width": {
+					"kind": "number",
+					"css": "--facts-share",
+					"label": "Label width",
+					"description": "Percentage of a row reserved for the label beside a value, up to 16 rem.",
+					"min": 20,
+					"max": 50,
+					"step": 5,
+					"default": 30,
+					"presets": [
+						{
+							"value": 25,
+							"label": "Quarter"
+						},
+						{
+							"value": 30,
+							"label": "Standard"
+						},
+						{
+							"value": 45,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"row": {
 			"nodeId": "row",
@@ -303,6 +392,15 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
@@ -315,10 +413,10 @@
 					"label": "Card"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Muted"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Inverse"
 				}
 			}
 		},
@@ -432,5 +530,135 @@
 				"layout": "grid"
 			}
 		}
-	]
+	],
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"facts"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "h3",
+				"classes": [
+					"facts__heading"
+				],
+				"part": "heading",
+				"rules": {
+					"base": {
+						"textStyle": "text.body"
+					}
+				},
+				"text": {
+					"prop": "heading",
+					"tagProp": "headingLevel"
+				}
+			},
+			{
+				"tag": "dl",
+				"classes": [
+					"facts__list"
+				],
+				"part": "list",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"facts__row"
+						],
+						"part": "row",
+						"children": [
+							{
+								"tag": "dt",
+								"classes": [
+									"facts__label"
+								],
+								"part": "label",
+								"rules": {
+									"base": {
+										"textStyle": "text.small",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								},
+								"text": {
+									"field": "label"
+								}
+							},
+							{
+								"tag": "dd",
+								"classes": [
+									"facts__value"
+								],
+								"part": "value",
+								"rules": {
+									"base": {
+										"textStyle": "text.body"
+									}
+								},
+								"text": {
+									"field": "value"
+								}
+							}
+						],
+						"each": "items"
+					}
+				]
+			},
+			{
+				"tag": "p",
+				"classes": [
+					"facts__note"
+				],
+				"part": "note",
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"color": {
+							"token": "color.muted"
+						}
+					},
+					"tone-inverse": {
+						"color": {
+							"token": "color.on-inverse"
+						},
+						"opacity": 0.82
+					}
+				},
+				"text": {
+					"prop": "note"
+				}
+			}
+		]
+	}
 }

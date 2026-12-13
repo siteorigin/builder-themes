@@ -1960,5 +1960,344 @@
 		"variants": {
 			"layout": "sticky-split"
 		}
+	},
+	"index-titles": {
+		"variants": {
+			"tone": "default",
+			"layout": "index"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": "@media:interview-room",
+						"alt": "An interview room"
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns and how their work is handed over.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"short-rail": {
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": "@media:interview-room",
+						"alt": "An interview room"
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns and how their work is handed over.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"pinHeading": false
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"grid-titles": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": "@media:interview-room",
+						"alt": "An interview room"
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns and how their work is handed over.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"partial-services": {
+		"variants": {
+			"tone": "muted",
+			"layout": "index"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "Operating review",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"title": "",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver.",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "removed",
+					"icon": "",
+					"title": "",
+					"tag": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Meet the team",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": "@media:interview-room",
+						"alt": "An interview room"
+					},
+					"title": "",
+					"tag": "",
+					"description": "This appointment is booked through reception.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "",
+					"description": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"cleared-list": {
+		"props": {
+			"items": [
+				{
+					"id": "removed",
+					"icon": "",
+					"title": "",
+					"tag": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Meet the team",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"hideEmpty": true
+		}
 	}
 }

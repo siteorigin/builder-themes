@@ -1,0 +1,391 @@
+{
+	"fee-schedule": {
+		"variants": {
+			"tone": "default",
+			"layout": "default"
+		},
+		"props": {
+			"actionLabel": "Request a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"compare-work": {
+		"variants": {
+			"tone": "muted",
+			"layout": "columns"
+		},
+		"props": {
+			"actionLabel": "Discuss a vacancy",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"eyebrow": "Fees",
+			"heading": "One search for one role",
+			"lead": "We agree the role, the salary range and the people who will interview candidates before we advertise.",
+			"fee": "Per assignment",
+			"basis": "We quote for a single vacancy with one hiring team.",
+			"included": [
+				{
+					"id": "role-1",
+					"text": "Writing the advert"
+				},
+				{
+					"id": "role-2",
+					"text": "Reviewing applications"
+				},
+				{
+					"id": "role-3",
+					"text": "Presenting a shortlist with interview notes"
+				}
+			],
+			"extras": [
+				{
+					"id": "ads-1",
+					"text": "Paid advertising"
+				},
+				{
+					"id": "ads-2",
+					"text": "Additional roles"
+				}
+			],
+			"note": "We check the cost of each advert with you before booking it."
+		}
+	},
+	"night-shift": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "columns"
+		},
+		"props": {
+			"actionLabel": "Request a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"numbered": true,
+			"fee": "Price per visit",
+			"basis": "Agreed once you have chosen a shift for us to observe."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"no-fee": {
+		"props": {
+			"showFee": false,
+			"lead": "",
+			"actionLabel": "A button without a link",
+			"note": ""
+		}
+	},
+	"one-included": {
+		"props": {
+			"extras": [],
+			"included": [
+				{
+					"id": "item-1",
+					"text": "A single visit to your office"
+				}
+			],
+			"note": ""
+		}
+	},
+	"one-extra": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"included": [],
+			"extras": [
+				{
+					"id": "item-1",
+					"text": "Extra visits"
+				}
+			],
+			"numbered": true,
+			"showFee": false
+		}
+	},
+	"fee-alone": {
+		"props": {
+			"included": [],
+			"extras": [],
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"fee": "Quoted on request"
+		}
+	},
+	"no-amount": {
+		"props": {
+			"eyebrow": "Fees",
+			"heading": "One search for one role",
+			"lead": "We agree the role, the salary range and the people who will interview candidates before we advertise.",
+			"fee": "",
+			"basis": "A single written price covers the search.",
+			"included": [
+				{
+					"id": "role-1",
+					"text": "Writing the advert"
+				},
+				{
+					"id": "role-2",
+					"text": "Reviewing applications"
+				},
+				{
+					"id": "role-3",
+					"text": "Presenting a shortlist with interview notes"
+				}
+			],
+			"extras": [
+				{
+					"id": "ads-1",
+					"text": "Paid advertising"
+				},
+				{
+					"id": "ads-2",
+					"text": "Additional roles"
+				}
+			],
+			"note": "We check the cost of each advert with you before booking it."
+		}
+	},
+	"empty-items": {
+		"props": {
+			"included": [
+				{
+					"id": "item-1",
+					"text": "One conversation"
+				},
+				{
+					"id": "item-2",
+					"text": ""
+				},
+				{
+					"id": "item-3",
+					"text": "  "
+				},
+				{
+					"id": "item-4",
+					"text": "One written summary"
+				}
+			],
+			"extras": [
+				{
+					"id": "other-1",
+					"text": "  "
+				}
+			],
+			"fee": "",
+			"basis": ""
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "What we can do before the next scheduled visit",
+			"heading": "What the fee covers if several teams work on the same enquiry",
+			"lead": "We follow the enquiry from one team to the next, compare the different prices that were sent out and write down where each change came from.",
+			"fee": "By agreement before the first scheduled visit",
+			"basis": "We can meet in person or work through records with the team on a call. Your quote lists the arrangements we have agreed.",
+			"includedHeading": "Work included in the initial price we give you",
+			"extrasHeading": "Additional work we can quote for separately",
+			"extras": [
+				{
+					"id": "extra-1",
+					"text": "A review of a further set of records, including NATIONALACCOUNTSMANAGEMENTDEPARTMENTREFERRAL2027"
+				}
+			],
+			"actionLabel": "Arrange an initial call to agree the work and what it will cost",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"all-items": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"included": [
+				{
+					"id": "in-1",
+					"text": "The initial call"
+				},
+				{
+					"id": "in-2",
+					"text": "A review of the enquiry"
+				},
+				{
+					"id": "in-3",
+					"text": "A review of the first estimate"
+				},
+				{
+					"id": "in-4",
+					"text": "A site visit"
+				},
+				{
+					"id": "in-5",
+					"text": "Notes from the team"
+				},
+				{
+					"id": "in-6",
+					"text": "A map of the work"
+				},
+				{
+					"id": "in-7",
+					"text": "A review of the final invoice"
+				},
+				{
+					"id": "in-8",
+					"text": "A list of delays"
+				},
+				{
+					"id": "in-9",
+					"text": "A proposed change"
+				},
+				{
+					"id": "in-10",
+					"text": "A working session"
+				},
+				{
+					"id": "in-11",
+					"text": "A one-page plan"
+				},
+				{
+					"id": "in-12",
+					"text": "A handover meeting"
+				}
+			],
+			"extras": [
+				{
+					"id": "out-1",
+					"text": "A second estimate"
+				},
+				{
+					"id": "out-2",
+					"text": "A second site visit"
+				},
+				{
+					"id": "out-3",
+					"text": "Meetings with suppliers"
+				},
+				{
+					"id": "out-4",
+					"text": "Travel to another site"
+				},
+				{
+					"id": "out-5",
+					"text": "A new team briefing"
+				},
+				{
+					"id": "out-6",
+					"text": "A different workflow"
+				},
+				{
+					"id": "out-7",
+					"text": "Staff training"
+				},
+				{
+					"id": "out-8",
+					"text": "A workshop"
+				},
+				{
+					"id": "out-9",
+					"text": "Rewriting templates"
+				},
+				{
+					"id": "out-10",
+					"text": "A follow-up visit"
+				},
+				{
+					"id": "out-11",
+					"text": "A second review"
+				},
+				{
+					"id": "out-12",
+					"text": "Ongoing support"
+				}
+			]
+		}
+	},
+	"arabic": {
+		"lang": "ar",
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "نطاق العمل",
+			"heading": "مراجعة سير العمل",
+			"lead": "نتابع مشروعاً واحداً من أول طلب حتى إصدار الفاتورة.",
+			"feeLabel": "الرسوم",
+			"fee": "سعر ثابت",
+			"basis": "نرسل عرضاً مكتوباً بعد الاجتماع الأول.",
+			"includedHeading": "تشمل الرسوم",
+			"included": [
+				{
+					"id": "in-1",
+					"text": "زيارة واحدة"
+				},
+				{
+					"id": "in-2",
+					"text": "خريطة سير العمل"
+				},
+				{
+					"id": "in-3",
+					"text": "خطة قصيرة"
+				}
+			],
+			"extrasHeading": "بتكلفة إضافية",
+			"extras": [
+				{
+					"id": "out-1",
+					"text": "زيارة أخرى"
+				},
+				{
+					"id": "out-2",
+					"text": "مساعدة الفريق في التنفيذ"
+				}
+			],
+			"note": "نتفق على التكاليف الإضافية قبل بدء العمل.",
+			"actionLabel": "اطلب عرضاً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"illustrative": {
+		"props": {
+			"eyebrow": "Example estimate",
+			"heading": "Review of one job",
+			"fee": "£850",
+			"basis": "Illustrative fee for a single visit, including travel.",
+			"note": "This example shows the basis of a quote. Ask us for a price for your own review.",
+			"actionLabel": "Request a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	}
+}

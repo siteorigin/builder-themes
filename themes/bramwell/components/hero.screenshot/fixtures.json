@@ -264,5 +264,290 @@
 				}
 			}
 		}
+	},
+	"report": {
+		"variants": {
+			"tone": "muted",
+			"frame": "window",
+			"layout": "report"
+		},
+		"props": {
+			"primaryLabel": "Read the field notes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "A team marking up a printed process diagram"
+			},
+			"pictureAction": "image",
+			"frameTitle": "Notes from the workshop",
+			"heading": "Follow one job from enquiry to delivery",
+			"lead": "We put a recent job on the table and trace every change of hands. The finished sheet shows who owns the next decision.",
+			"caption": "An example of the working session."
+		}
+	},
+	"report-first-view": {
+		"variants": {
+			"tone": "inverse",
+			"frame": "plain",
+			"layout": "report"
+		},
+		"props": {
+			"primaryLabel": "Read the field notes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:p-priya-nair",
+				"alt": "The adviser who runs the workshop"
+			},
+			"pictureAction": "link",
+			"frameTitle": "Notes from the workshop",
+			"heading": "Follow one job from enquiry to delivery",
+			"lead": "We put a recent job on the table and trace every change of hands. The finished sheet shows who owns the next decision.",
+			"caption": "Workshop lead",
+			"crop": "portrait",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:reportShare": 8
+				}
+			}
+		}
+	},
+	"whole-picture": {
+		"variants": {
+			"tone": "default",
+			"frame": "window",
+			"layout": "default"
+		},
+		"props": {
+			"primaryLabel": "See a sample report",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "How we report",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:ledger-desk",
+				"alt": "A ledger, calculator and pen on a desk"
+			},
+			"pictureAction": "image",
+			"crop": "full",
+			"frameTitle": "An illustrative report from the April meeting of the owner and the management team",
+			"caption": "Open the full photograph."
+		}
+	},
+	"square-frame": {
+		"variants": {
+			"tone": "muted",
+			"frame": "plain",
+			"layout": "report"
+		},
+		"props": {
+			"primaryLabel": "Read the field notes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "A team marking up a printed process diagram"
+			},
+			"pictureAction": "none",
+			"frameTitle": "Notes from the workshop",
+			"heading": "Follow one job from enquiry to delivery",
+			"lead": "We put a recent job on the table and trace every change of hands. The finished sheet shows who owns the next decision.",
+			"caption": "An example of the working session.",
+			"crop": "square"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:reportShare": 4
+				}
+			}
+		}
+	},
+	"image-alone": {
+		"variants": {
+			"tone": "muted",
+			"frame": "window",
+			"layout": "report"
+		},
+		"props": {
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "A team marking up a printed process diagram"
+			},
+			"pictureAction": "image",
+			"frameTitle": "",
+			"heading": "",
+			"lead": "",
+			"caption": "",
+			"eyebrow": ""
+		}
+	},
+	"report-removed": {
+		"variants": {
+			"tone": "default",
+			"layout": "report",
+			"frame": "window"
+		},
+		"props": {
+			"primaryLabel": "Read the field notes",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Ask about a workshop",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"pictureAction": "image",
+			"frameTitle": "Notes from the workshop",
+			"heading": "Follow one job from enquiry to delivery",
+			"lead": "We put a recent job on the table and trace every change of hands. The finished sheet shows who owns the next decision.",
+			"caption": "An example of the working session."
+		}
+	},
+	"missing-destination": {
+		"variants": {
+			"tone": "inverse",
+			"frame": "window",
+			"layout": "default"
+		},
+		"props": {
+			"primaryLabel": "Read the field notes",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Call",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:workshop-table",
+				"alt": "A team marking up a printed process diagram"
+			},
+			"pictureAction": "link",
+			"frameTitle": "Notes from the workshop",
+			"heading": "Follow one job from enquiry to delivery",
+			"lead": "We put a recent job on the table and trace every change of hands. The finished sheet shows who owns the next decision.",
+			"caption": "An example of the working session.",
+			"pictureLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
+	},
+	"unnamed-picture-link": {
+		"variants": {
+			"tone": "muted",
+			"frame": "plain",
+			"layout": "centered"
+		},
+		"props": {
+			"primaryLabel": "Read the field notes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:planning-table",
+				"alt": "",
+				"decorative": true
+			},
+			"pictureAction": "link",
+			"frameTitle": "Notes from the workshop",
+			"heading": "Follow one job from enquiry to delivery",
+			"lead": "We put a recent job on the table and trace every change of hands. The finished sheet shows who owns the next decision.",
+			"caption": "",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
+	},
+	"use-picture-description": {
+		"variants": {
+			"tone": "muted",
+			"frame": "plain",
+			"layout": "centered"
+		},
+		"props": {
+			"primaryLabel": "Read the field notes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/reporting"
+			},
+			"image": {
+				"assetId": "@media:planning-table",
+				"alt": ""
+			},
+			"pictureAction": "link",
+			"frameTitle": "Notes from the workshop",
+			"heading": "Follow one job from enquiry to delivery",
+			"lead": "We put a recent job on the table and trace every change of hands. The finished sheet shows who owns the next decision.",
+			"caption": "",
+			"pictureLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			}
+		}
 	}
 }

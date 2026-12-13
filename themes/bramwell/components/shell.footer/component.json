@@ -36,40 +36,103 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer."
+			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
 		},
 		"showSiteName": {
 			"type": "boolean",
 			"label": "Show site name",
 			"default": true,
-			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name."
+			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
 		},
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
-			"default": "Advice on money, tax and growth for independent businesses.",
+			"default": "Operations and growth planning for independent firms.",
 			"multiline": true,
 			"sampleDefault": true
+		},
+		"markColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Rule accent colour",
+			"default": {
+				"token": "color.accent"
+			},
+			"description": "The short decorative mark at the start of the footer rule. Follows the selected site colour."
 		},
 		"linksHeading": {
 			"type": "string",
 			"label": "Column 1 heading",
-			"default": "Explore"
+			"default": "Explore",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"links2Heading": {
 			"type": "string",
 			"label": "Column 2 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"links3Heading": {
 			"type": "string",
 			"label": "Column 3 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"links4Heading": {
 			"type": "string",
 			"label": "Column 4 heading",
-			"default": ""
+			"default": "",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"links": {
 			"type": "list",
@@ -510,7 +573,7 @@
 			"description": "A small advisory firm’s footer: two columns of links, contact details and policy links",
 			"props": {
 				"siteName": "Northline Advisory",
-				"tagline": "Advice on money, tax and growth for independent businesses.",
+				"tagline": "Operations and growth planning for independent firms.",
 				"linksHeading": "Services",
 				"links2Heading": "The firm",
 				"links": [
@@ -755,5 +818,35 @@
 				"layout": "minimal"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"contact.term": {
+			"has": [
+				"contact.label"
+			]
+		},
+		"contactHeading": {
+			"has": [
+				"contact"
+			]
+		},
+		"noticeLinkLabel": {
+			"has": [
+				"noticeLink"
+			]
+		},
+		"noticeHeading": [
+			{
+				"has": [
+					"notice"
+				]
+			},
+			{
+				"has": [
+					"noticeLinkLabel",
+					"noticeLink"
+				]
+			}
+		]
+	}
 }

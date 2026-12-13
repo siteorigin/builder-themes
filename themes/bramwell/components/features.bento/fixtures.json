@@ -6,7 +6,7 @@
 			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
 			"featured": {
 				"title": "One adviser from the first call to the last meeting",
-				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
 				"image": {
 					"assetId": "@media:consultation-room",
 					"alt": "A small consultation room with two armchairs"
@@ -103,6 +103,11 @@
 					}
 				}
 			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "default",
+			"picture": "above"
 		}
 	},
 	"featured-end-pictures": {
@@ -112,7 +117,7 @@
 			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
 			"featured": {
 				"title": "One adviser from the first call to the last meeting",
-				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
 				"image": {
 					"assetId": "@media:consultation-room",
 					"alt": "A small consultation room with two armchairs"
@@ -221,7 +226,7 @@
 			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
 			"featured": {
 				"title": "One adviser from the first call to the last meeting",
-				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
 				"image": {
 					"assetId": "@media:consultation-room",
 					"alt": "A small consultation room with two armchairs"
@@ -330,7 +335,7 @@
 			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
 			"featured": {
 				"title": "One adviser from the first call to the last meeting",
-				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
 				"image": {
 					"assetId": "@media:consultation-room",
 					"alt": "A small consultation room with two armchairs"
@@ -438,8 +443,8 @@
 			"heading": "A small firm, set up to stay close to the work",
 			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
 			"featured": {
-				"title": "A written scope",
-				"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+				"title": "One adviser from the first call to the last meeting",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
 				"image": {
 					"assetId": null,
 					"alt": ""
@@ -517,7 +522,7 @@
 			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
 			"featured": {
 				"title": "One adviser from the first call to the last meeting",
-				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
 				"image": {
 					"assetId": "@media:consultation-room",
 					"alt": "A small consultation room with two armchairs"
@@ -567,7 +572,7 @@
 			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
 			"featured": {
 				"title": "One adviser from the first call to the last meeting",
-				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
 				"image": {
 					"assetId": "@media:consultation-room",
 					"alt": "A small consultation room with two armchairs"
@@ -843,7 +848,7 @@
 			"lead": "",
 			"featured": {
 				"title": "One adviser from the first call to the last meeting",
-				"description": "You do not meet a partner and then hand over to a junior. The adviser who scopes the work does the work, and writes the report you read at the end.",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
 				"image": {
 					"assetId": "@media:consultation-room",
 					"alt": "A small consultation room with two armchairs"
@@ -1070,6 +1075,361 @@
 					}
 				}
 			]
+		}
+	},
+	"one-cell": {
+		"props": {
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "A small consultation room with two armchairs"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/team"
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"linkLabel": "Read a sample scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/scope"
+					}
+				}
+			]
+		},
+		"variants": {
+			"picture": "below",
+			"layout": "featured-end"
+		}
+	},
+	"lead-alone": {
+		"props": {
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "A small consultation room with two armchairs"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/team"
+				}
+			},
+			"items": []
+		},
+		"variants": {
+			"picture": "below"
+		}
+	},
+	"no-feature": {
+		"props": {
+			"featured": {
+				"title": "",
+				"description": "",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "Meet your adviser",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"linkLabel": "Read a sample scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/scope"
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Fixed fee options",
+					"description": "Where the work can be scoped, we quote a fixed fee, so the cost is known before the first meeting.",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A home study corner with a desk and lamp"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "No lock-in",
+					"description": "Projects end when the scope is done. Ongoing advisory is month to month, and you can stop whenever you like.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-links": {
+		"props": {
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
+				"image": {
+					"assetId": "@media:consultation-room",
+					"alt": "A small consultation room with two armchairs"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"title": "",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "Meet your adviser",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"id": "blank"
+				},
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"linkLabel": "Read a sample scope",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"title": "",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"feature-only-copy": {
+		"props": {
+			"items": [],
+			"lead": "",
+			"eyebrow": "",
+			"heading": ""
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "muted"
+		}
+	},
+	"portrait": {
+		"props": {
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
+				"image": {
+					"assetId": "@media:p-anita-sharma",
+					"alt": "Portrait of Anita Sharma"
+				},
+				"linkLabel": "How we are organised",
+				"link": {
+					"type": "url",
+					"target": "https://example.com/team"
+				}
+			},
+			"items": [
+				{
+					"id": "c2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Fixed fee options",
+					"description": "Where the work can be scoped, we quote a fixed fee, so the cost is known before the first meeting.",
+					"image": {
+						"assetId": "@media:p-priya-nair",
+						"alt": "Portrait of Priya Nair"
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "No lock-in",
+					"description": "Projects end when the scope is done. Ongoing advisory is month to month, and you can stop whenever you like.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"picture": "below"
+		}
+	},
+	"text-end": {
+		"props": {
+			"eyebrow": "Why Northline",
+			"heading": "A small firm, set up to stay close to the work",
+			"lead": "We keep the team small on purpose, so the person who advises you is the person who knows your business.",
+			"featured": {
+				"title": "One adviser from the first call to the last meeting",
+				"description": "The person who takes your first call scopes the work, sits in on the meetings and talks you through the final report.",
+				"image": {
+					"assetId": null,
+					"alt": ""
+				},
+				"linkLabel": "",
+				"link": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"items": [
+				{
+					"id": "c1",
+					"title": "A written scope",
+					"description": "Before we start you receive one page saying what we will do, what we need from you and what you will have at the end.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"title": "Reports you can use",
+					"description": "Findings are written for the people who will act on them, with the decisions that need you marked at the top.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"title": "Fixed fee options",
+					"description": "Where the work can be scoped, we quote a fixed fee, so the cost is known before the first meeting.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c4",
+					"title": "No lock-in",
+					"description": "Projects end when the scope is done. Ongoing advisory is month to month, and you can stop whenever you like.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "featured-end",
+			"tone": "inverse"
 		}
 	}
 }

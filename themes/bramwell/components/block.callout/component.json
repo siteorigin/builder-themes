@@ -1,8 +1,8 @@
 {
 	"componentId": "block.callout",
 	"contractVersion": 1,
-	"name": "Callout box",
-	"description": "A ruled note with an icon, a short heading, a sentence or two and an optional button, for a note, an offer or a next step. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"name": "Callout",
+	"description": "A margin note with a rule at the side or across the top. Add an icon, a reminder and a single next step to a column or an article.",
 	"category": "conversion",
 	"tags": [
 		"callout",
@@ -20,18 +20,23 @@
 		"icon": {
 			"type": "icon",
 			"label": "Icon",
-			"default": "info"
+			"default": "info",
+			"group": "Note"
 		},
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": ""
+			"default": "",
+			"group": "Note",
+			"maxLength": 72
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Your first conversation is free of charge",
-			"sampleDefault": true
+			"default": "Before we talk",
+			"sampleDefault": true,
+			"group": "Note",
+			"maxLength": 200
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -63,27 +68,88 @@
 					"label": "Heading 6"
 				}
 			],
-			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Note"
 		},
 		"text": {
 			"type": "string",
 			"label": "Text",
-			"default": "Tell us where the business is now and what you want to change. We will say plainly whether and how we can help.",
+			"default": "Bring a decision you’re weighing up. We’ll set out the options and agree which questions to answer first.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"group": "Note",
+			"maxLength": 800
 		},
 		"actionLabel": {
 			"type": "string",
-			"label": "Button label",
-			"default": ""
+			"label": "Action label",
+			"default": "",
+			"group": "Action",
+			"description": "Add a destination for the action to appear on the published page.",
+			"maxLength": 100
 		},
 		"actionLink": {
 			"type": "link",
-			"label": "Button link",
+			"label": "Action link",
 			"default": {
 				"type": "none",
 				"target": ""
-			}
+			},
+			"group": "Action"
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Action style",
+			"default": "primary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Solid button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				},
+				{
+					"value": "text",
+					"label": "Text link"
+				}
+			],
+			"group": "Action"
+		},
+		"accentRule": {
+			"type": "boolean",
+			"label": "Use an accent colour",
+			"group": "Rule",
+			"default": false,
+			"conditionalDefaults": [
+				{
+					"when": {
+						"axis": "tone",
+						"equals": "inverse"
+					},
+					"value": true
+				}
+			]
+		},
+		"markColor": {
+			"type": "token",
+			"tokenGroup": "color",
+			"label": "Rule colour",
+			"default": {
+				"token": "color.accent"
+			},
+			"description": "The colour of the decorative rule. The icon and the text keep their own colours.",
+			"group": "Rule",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "accentRule",
+						"equals": true
+					}
+				}
+			]
 		}
 	},
 	"copyFields": [
@@ -162,7 +228,6 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing",
-				"gap",
 				"maxWidth"
 			]
 		},
@@ -206,6 +271,21 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Icon and note",
+			"styleControls": [
+				"gap"
+			]
 		}
 	},
 	"variantAxes": {
@@ -215,13 +295,26 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Tinted"
+					"label": "Card"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Muted"
 				},
 				"inverse": {
-					"label": "Dark"
+					"label": "Inverse"
+				}
+			}
+		},
+		"rule": {
+			"label": "Rule",
+			"prop": "variant_rule",
+			"default": "side",
+			"options": {
+				"side": {
+					"label": "At the side"
+				},
+				"top": {
+					"label": "Across the top"
 				}
 			}
 		}
@@ -260,5 +353,125 @@
 				"tone": "muted"
 			}
 		}
-	]
+	],
+	"shownWhen": {
+		"actionLabel": {
+			"has": [
+				"actionLink"
+			]
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"callout"
+		],
+		"part": "root",
+		"rules": {
+			"base": {
+				"background": {
+					"token": "color.surface"
+				},
+				"color": {
+					"token": "color.text"
+				}
+			},
+			"tone-muted": {
+				"background": {
+					"token": "color.surface-alt"
+				}
+			},
+			"tone-inverse": {
+				"background": {
+					"token": "color.inverse"
+				},
+				"color": {
+					"token": "color.on-inverse"
+				}
+			}
+		},
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"callout__row"
+				],
+				"part": "row",
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"callout__content"
+						],
+						"part": "content",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"callout__eyebrow"
+								],
+								"part": "eyebrow",
+								"rules": {
+									"base": {
+										"textStyle": "text.eyebrow",
+										"color": {
+											"token": "color.brand"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "eyebrow"
+								}
+							},
+							{
+								"tag": "h3",
+								"classes": [
+									"callout__heading"
+								],
+								"part": "heading",
+								"rules": {
+									"base": {
+										"textStyle": "text.lead"
+									}
+								},
+								"text": {
+									"prop": "heading",
+									"tagProp": "headingLevel"
+								}
+							},
+							{
+								"tag": "p",
+								"classes": [
+									"callout__text"
+								],
+								"part": "text",
+								"rules": {
+									"base": {
+										"textStyle": "text.body",
+										"color": {
+											"token": "color.muted"
+										}
+									},
+									"tone-inverse": {
+										"color": {
+											"token": "color.on-inverse"
+										},
+										"opacity": 0.82
+									}
+								},
+								"text": {
+									"prop": "text"
+								}
+							}
+						]
+					}
+				]
+			}
+		]
+	}
 }
