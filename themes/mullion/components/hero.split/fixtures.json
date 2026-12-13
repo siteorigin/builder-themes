@@ -280,12 +280,12 @@
 		"props": {
 			"image": {
 				"assetId": "@media:in-landing-1",
-				"alt": "A blue landing"
+				"alt": "A bentwood chair beside a blue wall and red handrail"
 			},
 			"caption": "The landing.",
 			"detail": {
 				"assetId": "@media:in-landing-2",
-				"alt": "A red rail"
+				"alt": "The red handrail cutting across the curved back of a chair"
 			},
 			"detailCaption": "The rail.",
 			"eyebrow": "Casa Vidal, 2025",
@@ -297,12 +297,12 @@
 		"props": {
 			"image": {
 				"assetId": "@media:in-landing-1",
-				"alt": "A blue landing"
+				"alt": "A bentwood chair beside a blue wall and red handrail"
 			},
 			"caption": "The landing.",
 			"detail": {
 				"assetId": "@media:in-landing-2",
-				"alt": "A red rail"
+				"alt": "The red handrail cutting across the curved back of a chair"
 			},
 			"detailCaption": "The rail."
 		},
@@ -319,12 +319,12 @@
 		"props": {
 			"image": {
 				"assetId": "@media:in-landing-1",
-				"alt": "A blue landing"
+				"alt": "A bentwood chair beside a blue wall and red handrail"
 			},
 			"caption": "The landing.",
 			"detail": {
 				"assetId": "@media:in-landing-2",
-				"alt": "A red rail"
+				"alt": "The red handrail cutting across the curved back of a chair"
 			},
 			"detailCaption": "The rail."
 		},
@@ -545,12 +545,12 @@
 		"props": {
 			"image": {
 				"assetId": "@media:in-landing-1",
-				"alt": "A blue landing"
+				"alt": "A bentwood chair beside a blue wall and red handrail"
 			},
 			"caption": "The landing.",
 			"detail": {
 				"assetId": "@media:in-landing-2",
-				"alt": "A red rail"
+				"alt": "The red handrail cutting across the curved back of a chair"
 			},
 			"detailCaption": "The rail."
 		}
@@ -590,7 +590,7 @@
 			"caption": "The landing.",
 			"detail": {
 				"assetId": "@media:in-landing-2",
-				"alt": "A red rail"
+				"alt": "The red handrail cutting across the curved back of a chair"
 			},
 			"detailCaption": "The rail."
 		}
@@ -603,12 +603,12 @@
 		"props": {
 			"image": {
 				"assetId": "@media:in-landing-1",
-				"alt": "A blue landing"
+				"alt": "A bentwood chair beside a blue wall and red handrail"
 			},
 			"caption": "",
 			"detail": {
 				"assetId": "@media:in-landing-2",
-				"alt": "A red rail"
+				"alt": "The red handrail cutting across the curved back of a chair"
 			},
 			"detailCaption": "The rail.",
 			"eyebrow": "Casa Vidal, 2025",
@@ -625,12 +625,12 @@
 		"props": {
 			"image": {
 				"assetId": "@media:in-landing-1",
-				"alt": "A blue landing"
+				"alt": "A bentwood chair beside a blue wall and red handrail"
 			},
 			"caption": "",
 			"detail": {
 				"assetId": "@media:in-landing-2",
-				"alt": "A red rail"
+				"alt": "The red handrail cutting across the curved back of a chair"
 			},
 			"detailCaption": "",
 			"eyebrow": "Casa Vidal, 2025",

@@ -23,8 +23,8 @@
 						"target": "https://example.com/projects"
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples and drawings spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -418,8 +418,8 @@
 						"target": "https://example.com/design"
 					},
 					"image": {
-						"assetId": "@media:ar-long-1",
-						"alt": "A bright living room with oak furniture"
+						"assetId": "@media:ar-long-2",
+						"alt": "A low sofa and table under a timber ceiling beside a meadow window"
 					}
 				},
 				{
@@ -503,8 +503,8 @@
 						"target": "https://example.com/projects"
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "عينات مواد ورسومات على طاولة المكتب"
+						"assetId": "@media:in-materials",
+						"alt": "عينات من خشب البلوط والطلاء الأزرق والقماش الأحمر والحجر والنحاس"
 					}
 				},
 				{
@@ -588,8 +588,8 @@
 						"target": ""
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "机に広げた素材見本と図面"
+						"assetId": "@media:in-materials",
+						"alt": "漆喰の上に並ぶオーク材、青い塗料、赤い布、石、真鍮のサンプル"
 					}
 				},
 				{
@@ -669,8 +669,8 @@
 						"target": "https://example.com/projects"
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples and drawings spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -757,8 +757,8 @@
 						"target": "https://example.com/projects"
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples and drawings spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{
@@ -943,8 +943,8 @@
 						"target": "https://example.com/projects"
 					},
 					"image": {
-						"assetId": "@media:ar-studio-1",
-						"alt": "Material samples and drawings spread across a studio table"
+						"assetId": "@media:in-materials",
+						"alt": "A piece of oak, blue paint, red cloth, stone and a brass offcut on plaster"
 					}
 				},
 				{

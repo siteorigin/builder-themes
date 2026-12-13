@@ -133,7 +133,7 @@
 			"heading": "Small Cloud, Field",
 			"image": {
 				"assetId": "@media:ac-weather-1",
-				"alt": "A cloud"
+				"alt": "A single acacia tree beneath a low cloud"
 			},
 			"width": 25,
 			"height": 25,
@@ -285,7 +285,7 @@
 			"heading": "Night Garden I",
 			"image": {
 				"assetId": "@media:ac-garden-1",
-				"alt": "A garden"
+				"alt": "A pale moon over broad leaves in a blue-green garden"
 			},
 			"width": 40,
 			"height": 42,
