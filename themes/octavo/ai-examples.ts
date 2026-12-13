@@ -10,10 +10,10 @@ export const OCTAVO_EXAMPLES: AiExample[] = [
   {
     id: 'lead-stories-magazine',
     componentId: 'blog.posts',
-    keywords: ['home', 'homepage', 'magazine', 'news', 'latest', 'stories', 'articles', 'publication', 'blog', 'lead story'],
-    description: 'The latest stories of a publication as a lead group: one dominant story, two supporting and a ruled latest rail',
-    variants: { layout: 'lead', tone: 'default' },
-    props: { eyebrow: '', heading: 'Latest stories', railLabel: 'Latest', count: 6, showExcerpt: true, showDate: true, showAuthor: true, showCategories: true }
+    keywords: ['home', 'homepage', 'opening', 'hero', 'magazine', 'news', 'latest', 'stories', 'articles', 'publication', 'blog'],
+    description: 'A publication’s home page opening: the newest story as its cover and Heading 1, two supporting and a rail of more',
+    variants: { layout: 'lead' },
+    props: { eyebrow: '', heading: '', headingLevel: 'h1', railLabel: 'More stories', count: 7 }
   },
   {
     id: 'story-rows-no-images',
@@ -64,10 +64,10 @@ export const OCTAVO_EXAMPLES: AiExample[] = [
   {
     id: 'book-feature',
     componentId: 'book.feature',
-    keywords: ['book', 'novel', 'author', 'cover', 'buy', 'publication', 'new book', 'featured book'],
-    description: 'A book on the page: its cover, subtitle, facts and the places to buy it',
-    variants: { layout: 'cover-start' },
-    props: { eyebrow: 'New novel', heading: 'The Salt Ledger', subtitle: 'A quiet novel about a family that keeps the tide tables for a small harbour.', actionLabel: 'Read an excerpt', actionLink: '/books/' }
+    keywords: ['book', 'novel', 'author', 'cover', 'publication', 'new book'],
+    description: 'An author’s home page opening: the title set over a wide cover picture without lettering, or on its own',
+    variants: { layout: 'landscape' },
+    props: { eyebrow: 'A new novel', heading: 'The Salt Ledger', headingLevel: 'h1', subtitle: 'A family keeps the tide tables for a small harbour.', body: [], facts: [], actionLabel: 'Browse the books', actionLink: '/books/' }
   },
   {
     id: 'appearances',
@@ -85,11 +85,11 @@ export const OCTAVO_EXAMPLES: AiExample[] = [
   },
   {
     id: 'opening-statement',
-    componentId: 'hero.centered',
-    keywords: ['hero', 'opening', 'premise', 'about', 'statement', 'podcast', 'newsletter', 'promise'],
-    description: 'A start-aligned opening statement: a plain headline, a serif deck and one action',
-    variants: { layout: 'start' },
-    props: { eyebrow: 'A podcast', heading: 'Conversations about how people keep their notes', lead: 'Each episode, one guest opens a notebook and talks us through it.', primaryLabel: 'Browse the episodes', primaryLink: '/episodes/' }
+    componentId: 'blog.posts',
+    keywords: ['hero', 'opening', 'home', 'podcast', 'show', 'episodes', 'latest episode'],
+    description: 'A podcast’s home page opening: the newest episode with its number, waveform and artwork, earlier ones in a row under it',
+    variants: { layout: 'feature', side: 'end', rail: 'under', numbers: 'title' },
+    props: { eyebrow: '', heading: '', headingLevel: 'h1', leadLabel: 'New episode', railLabel: 'Earlier episodes', count: 4, showAuthor: false }
   },
   {
     id: 'long-article',
