@@ -666,11 +666,16 @@
 		/* A minimum height taller than the content centres it; with none set, this does nothing. */
 		align-content: center;
 		gap: var(--so-space-lg);
-		padding: var(--so-space-md);
-		border-block-start: 1px solid var(--so-form-rule);
+		/* The footer supplies a rule and aligns a matching ground to its own margins. */
+		padding: var(--signup-plain-inset, var(--so-space-md));
+		border-block-start: var(--signup-rule, 1px solid var(--so-form-rule));
 	}
-	:where(.so-form--tone-muted, .so-form--tone-inverse) .so-form__inner {
-		padding: min(var(--so-space-lg), 6cqi);
+	:where(.so-form--tone-muted) .so-form__inner {
+		padding: var(--signup-soft-inset, min(var(--so-space-lg), 6cqi));
+		border-block-start: 0;
+	}
+	:where(.so-form--tone-inverse) .so-form__inner {
+		padding: var(--signup-dark-inset, min(var(--so-space-lg), 6cqi));
 		border-block-start: 0;
 	}
 	/* The two sides of the split: each fills its share, and the measures sit on what they hold. */

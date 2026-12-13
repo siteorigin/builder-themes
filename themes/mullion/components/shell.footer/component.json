@@ -2,7 +2,7 @@
 	"componentId": "shell.footer",
 	"contractVersion": 1,
 	"name": "Footer",
-	"description": "The site's footer on every page, in ruled rows: one conversion prompt with its action (left out on the page the action leads to), then a single row with the studio's name, tagline and social links, up to four titled columns of page links and the contact details, and the small print with the copyright and policy links. Each link's Column says which column shows it. With One row, the studio, every link and the contact details share one line with no headings. Its Newsletter sign-up slot takes one Signup form, shown above the small print on every page that shows the footer.",
+	"description": "Sign each page with the studio name, contact details and links. Choose a single ruled row or up to four columns. A closing invitation steps aside on its own page. A newsletter can sit above the small print.",
 	"category": "shell",
 	"tags": [
 		"footer",
@@ -21,7 +21,8 @@
 			"type": "string",
 			"label": "Site name",
 			"default": "Site name",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 160
 		},
 		"showLogo": {
 			"type": "boolean",
@@ -36,34 +37,55 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer."
+			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
 		},
 		"showSiteName": {
 			"type": "boolean",
 			"label": "Show site name",
 			"default": true,
-			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name."
+			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name.",
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"prop": "showLogo",
+						"equals": true
+					}
+				}
+			]
 		},
 		"tagline": {
 			"type": "string",
 			"label": "Tagline",
 			"default": "Houses, rooms and the pictures that describe them.",
 			"multiline": true,
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 320
 		},
 		"prompt": {
 			"type": "string",
 			"label": "Prompt",
-			"default": "Planning a project? We would like to hear about it.",
+			"default": "What would you like to make together?",
 			"description": "One line above the footer's links, asking for the next step. Clear it, and the action below, to leave the row out.",
 			"group": "Prompt",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 220
 		},
 		"promptLabel": {
 			"type": "string",
 			"label": "Prompt button label",
 			"default": "",
-			"group": "Prompt"
+			"group": "Prompt",
+			"maxLength": 90
 		},
 		"promptLink": {
 			"type": "link",
@@ -75,25 +97,82 @@
 			"description": "On the page this leads to, the prompt row is left out.",
 			"group": "Prompt"
 		},
+		"promptStyle": {
+			"type": "enum",
+			"label": "Prompt style",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Match the layout"
+				},
+				{
+					"value": "text",
+					"label": "Text link"
+				},
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outline button"
+				}
+			],
+			"group": "Prompt",
+			"description": "One row uses a text link and Columns a filled button."
+		},
 		"linksHeading": {
 			"type": "string",
 			"label": "Column 1 heading",
-			"default": "Explore"
+			"default": "Explore",
+			"maxLength": 80,
+			"description": "In One row this names the navigation for screen readers."
 		},
 		"links2Heading": {
 			"type": "string",
 			"label": "Column 2 heading",
-			"default": ""
+			"default": "",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"links3Heading": {
 			"type": "string",
 			"label": "Column 3 heading",
-			"default": ""
+			"default": "",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"links4Heading": {
 			"type": "string",
 			"label": "Column 4 heading",
-			"default": ""
+			"default": "",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"links": {
 			"type": "list",
@@ -104,7 +183,8 @@
 					"type": "string",
 					"label": "Label",
 					"default": "Page",
-					"sampleDefault": true
+					"sampleDefault": true,
+					"maxLength": 100
 				},
 				"link": {
 					"type": "link",
@@ -147,7 +227,17 @@
 		"contactHeading": {
 			"type": "string",
 			"label": "Contact heading",
-			"default": "Contact"
+			"default": "Contact",
+			"maxLength": 80,
+			"rules": [
+				{
+					"effect": "show",
+					"when": {
+						"axis": "layout",
+						"equals": "default"
+					}
+				}
+			]
 		},
 		"contact": {
 			"type": "list",
@@ -157,7 +247,8 @@
 				"label": {
 					"type": "string",
 					"label": "Text shown",
-					"default": ""
+					"default": "",
+					"maxLength": 180
 				},
 				"link": {
 					"type": "link",
@@ -176,22 +267,6 @@
 						"type": "email",
 						"target": "hello@example.com"
 					}
-				},
-				{
-					"id": "item-2",
-					"label": "+1 555 0134",
-					"link": {
-						"type": "tel",
-						"target": "+15550134"
-					}
-				},
-				{
-					"id": "item-3",
-					"label": "Street address, Town",
-					"link": {
-						"type": "none",
-						"target": ""
-					}
 				}
 			],
 			"max": 8,
@@ -203,7 +278,8 @@
 			"label": "Copyright",
 			"default": "© {year} Site name. All rights reserved.",
 			"description": "{year} after the © shows the year the site is built in.",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"maxLength": 240
 		},
 		"legal": {
 			"type": "list",
@@ -213,7 +289,8 @@
 				"label": {
 					"type": "string",
 					"label": "Label",
-					"default": "Privacy"
+					"default": "Privacy",
+					"maxLength": 100
 				},
 				"link": {
 					"type": "link",
@@ -228,6 +305,25 @@
 			"max": 6,
 			"titleField": "label",
 			"description": "Privacy, terms, cookies and the like, in the small print beside the copyright."
+		},
+		"socialStyle": {
+			"type": "enum",
+			"label": "Profile links",
+			"default": "icons",
+			"options": [
+				{
+					"value": "icons",
+					"label": "Marks"
+				},
+				{
+					"value": "both",
+					"label": "Marks and names"
+				},
+				{
+					"value": "names",
+					"label": "Names"
+				}
+			]
 		},
 		"social": {
 			"type": "list",
@@ -245,7 +341,8 @@
 					"label": "Name",
 					"default": "Instagram",
 					"description": "What screen readers say for the mark, such as “Site name on Instagram”.",
-					"required": true
+					"required": true,
+					"maxLength": 100
 				},
 				"link": {
 					"type": "link",
@@ -259,7 +356,7 @@
 			"default": [],
 			"max": 12,
 			"titleField": "label",
-			"description": "Your profiles, as one-colour marks under the tagline."
+			"description": "Link each profile and give it a name for people who use screen readers. The name can also appear beside its mark."
 		}
 	},
 	"copyFields": [
@@ -273,6 +370,80 @@
 		"contact.label",
 		"legal.label"
 	],
+	"shownWhen": {
+		"linksHeading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			},
+			"parts": [
+				[
+					"linkGroups",
+					"heading"
+				]
+			]
+		},
+		"links2Heading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			},
+			"parts": [
+				[
+					"linkGroups",
+					"heading"
+				]
+			]
+		},
+		"links3Heading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			},
+			"parts": [
+				[
+					"linkGroups",
+					"heading"
+				]
+			]
+		},
+		"links4Heading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			},
+			"parts": [
+				[
+					"linkGroups",
+					"heading"
+				]
+			]
+		},
+		"contactHeading": {
+			"variant": {
+				"layout": [
+					"default"
+				]
+			},
+			"parts": [
+				[
+					"heading"
+				]
+			]
+		},
+		"promptLabel": {
+			"parts": [
+				[
+					"prompt",
+					"action"
+				]
+			]
+		}
+	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -288,7 +459,13 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
+				"maxWidth"
+			]
+		},
+		"rows": {
+			"nodeId": "rows",
+			"label": "Footer rows",
+			"styleControls": [
 				"rowGap"
 			],
 			"variables": {
@@ -412,7 +589,8 @@
 			"nodeId": "linkGroups",
 			"label": "Link columns",
 			"styleControls": [
-				"columnGap"
+				"columnGap",
+				"rowGap"
 			]
 		},
 		"logo": {
@@ -435,6 +613,8 @@
 			"nodeId": "tagline",
 			"label": "Tagline",
 			"styleControls": [
+				"textStyle",
+				"color",
 				"maxWidth"
 			]
 		},
@@ -473,6 +653,30 @@
 				"fontWeight",
 				"color"
 			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Column headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"social": {
+			"nodeId": "social",
+			"label": "Profile links",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"newsletter": {
+			"nodeId": "newsletter",
+			"label": "Newsletter",
+			"styleControls": [
+				"paddingBlock",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -491,7 +695,7 @@
 		{
 			"kind": "split",
 			"label": "Studio and footer content",
-			"part": "container",
+			"part": "rows",
 			"variable": "minimalBrandShare",
 			"between": [
 				"minimalStudioRail",
@@ -549,7 +753,11 @@
 				"siteName": "Mira Field Photography",
 				"tagline": "Portrait and commercial photography in Essex.",
 				"prompt": "Booking sessions for the spring.",
-				"promptLabel": "Enquire about a session"
+				"promptLabel": "Enquire about a session",
+				"promptLink": {
+					"type": "email",
+					"target": "studio@example.com"
+				}
 			}
 		}
 	]
