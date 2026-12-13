@@ -646,7 +646,7 @@
 		}
 	}
 	/* With no store connected, the product's own picture stands where its gallery will. */
-	:where(.product-details__column--gallery) > :global(.product-details__away-picture) {
+	:where(.product-details__column--gallery) :global(.product-details__away-picture) {
 		display: block;
 		width: 100%;
 		height: auto;
