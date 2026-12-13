@@ -121,7 +121,7 @@
 			],
 			"max": 12,
 			"titleField": "title",
-			"min": 1,
+			"min": 0,
 			"sampleDefault": true
 		},
 		"requestLabel": {

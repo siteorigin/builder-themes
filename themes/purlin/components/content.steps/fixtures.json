@@ -526,21 +526,13 @@
 					"id": "gone",
 					"title": "",
 					"description": "",
-					"icon": "wrench",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
+					"icon": "wrench"
 				},
 				{
 					"id": "note",
 					"title": "",
 					"description": "Call first so we can set a time.",
-					"icon": "wrench",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
+					"icon": "wrench"
 				},
 				{
 					"id": "part-0",
@@ -569,21 +561,13 @@
 					"id": "gone",
 					"title": "",
 					"description": "",
-					"icon": "wrench",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
+					"icon": "wrench"
 				},
 				{
 					"id": "note",
 					"title": "",
 					"description": "Call first so we can set a time.",
-					"icon": "wrench",
-					"image": {
-						"assetId": null,
-						"alt": ""
-					}
+					"icon": "wrench"
 				},
 				{
 					"id": "part-0",

@@ -715,8 +715,7 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/page-1"
-					},
-					"column": "1"
+					}
 				}
 			],
 			"copyright": ""
@@ -1384,8 +1383,7 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/page-0"
-					},
-					"column": "1"
+					}
 				},
 				{
 					"id": "page-1",
@@ -1393,8 +1391,7 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/page-1"
-					},
-					"column": "1"
+					}
 				},
 				{
 					"id": "page-2",
@@ -1402,8 +1399,7 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/page-2"
-					},
-					"column": "1"
+					}
 				},
 				{
 					"id": "page-3",
@@ -1411,8 +1407,7 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/page-3"
-					},
-					"column": "1"
+					}
 				},
 				{
 					"id": "page-4",
@@ -1420,8 +1415,7 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/page-4"
-					},
-					"column": "1"
+					}
 				},
 				{
 					"id": "page-5",
@@ -1429,8 +1423,7 @@
 					"link": {
 						"type": "url",
 						"target": "https://example.com/page-5"
-					},
-					"column": "1"
+					}
 				}
 			],
 			"social": [

@@ -228,7 +228,7 @@
 			],
 			"max": 8,
 			"titleField": "title",
-			"min": 2,
+			"min": 0,
 			"sampleDefault": true
 		},
 		"wholePictures": {

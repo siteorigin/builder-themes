@@ -67,7 +67,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Choose a job type to see how we approach it.",
+			"default": "How we trace a fault, plan a repair or fit something new.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -83,7 +83,7 @@
 			"label": "Tabs",
 			"itemLabel": "Tab",
 			"titleField": "label",
-			"description": "Two to six. The first tab is open when the page loads.",
+			"description": "Up to six services. A single service stands alone. Choose the tab to open first under Tabs.",
 			"fields": {
 				"label": {
 					"type": "string",
@@ -220,7 +220,7 @@
 					}
 				}
 			],
-			"min": 2,
+			"min": 0,
 			"max": 6,
 			"sampleDefault": true
 		},

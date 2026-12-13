@@ -123,7 +123,7 @@
 			],
 			"max": 16,
 			"titleField": "label",
-			"min": 1,
+			"min": 0,
 			"sampleDefault": true,
 			"description": "A label and a value make one row. Clear a value to leave a row out of the published page."
 		}

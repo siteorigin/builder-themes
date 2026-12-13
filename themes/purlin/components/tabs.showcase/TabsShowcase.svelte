@@ -10,7 +10,7 @@
 		eyebrow = 'Our work',
 		heading = 'What we do around the home',
 		headingLevel = 'h2',
-		lead = 'Choose a job type to see how we approach it.',
+		lead = 'How we trace a fault, plan a repair or fit something new.',
 		tabIcons = true,
 		openAt = 1,
 		variant_layout = 'default',
@@ -35,6 +35,7 @@
 	const written = (tab) => has(tab.heading) || has(tab.copy) || linked(tab);
 	const shown = (tab) => so_editing || written(tab) || has(tab.image?.src);
 	const available = $derived((tabs ?? []).filter(shown));
+	const multiple = $derived(available.length > 1);
 
 	// The choice stays with the item through reordering and falls back when the editor removes it.
 	let chosen = $state(null);
@@ -58,26 +59,30 @@
 			</div>
 		{/if}
 		{#if has(available)}
-			<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : has(eyebrow) ? eyebrow : 'Services'}>
-				{#each tabs as tab, i (tab.id)}
-					{#if shown(tab)}
-						<SoLink
-							appearance="plain"
-							so_control
-							class={['tabs__tab', so_o?.tab]}
-							role="tab"
-							id={tabId(tab)}
-							aria-selected={open === tab.id}
-							aria-controls={panelId(tab)}
-							tabindex={open === tab.id ? 0 : -1}
-							onclick={() => (chosen = tab.id)}
-							onkeydown={tabKey}
-						>
-							{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
-						</SoLink>
-					{/if}
-				{/each}
-			</div>
+			{#if multiple}
+				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : has(eyebrow) ? eyebrow : 'Services'}>
+					{#each tabs as tab, i (tab.id)}
+						{#if shown(tab)}
+							<SoLink
+								appearance="plain"
+								so_control
+								class={['tabs__tab', so_o?.tab]}
+								role="tab"
+								id={tabId(tab)}
+								aria-selected={open === tab.id}
+								aria-controls={panelId(tab)}
+								tabindex={open === tab.id ? 0 : -1}
+								onclick={() => (chosen = tab.id)}
+								onkeydown={tabKey}
+							>
+								{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
+							</SoLink>
+						{/if}
+					{/each}
+				</div>
+			{:else if has(available[0].label) && available[0].label !== available[0].heading}
+				<p class={['tabs__single', so_o?.tab]} data-so-text={so_text?.('tabs.label', available[0].id)}>{available[0].label}</p>
+			{/if}
 			<div class={['tabs__panels', so_o?.panels]}>
 				{#each tabs as tab, i (tab.id)}
 					{#if shown(tab)}
@@ -85,10 +90,10 @@
 						<div
 							class={['tabs__panel', so_o?.panel, so_oi?.[tab.id]?.panel, open !== tab.id && 'so-state-off']}
 							id={panelId(tab)}
-							role="tabpanel"
-							aria-labelledby={tabId(tab)}
-							tabindex="0"
-							data-tab-label={label(tab, i)}
+							role={multiple ? 'tabpanel' : undefined}
+							aria-labelledby={multiple ? tabId(tab) : undefined}
+							tabindex={multiple ? 0 : undefined}
+							data-tab-label={multiple ? label(tab, i) : undefined}
 						>
 							{#if written(tab)}
 								<div class="tabs__content">
@@ -168,6 +173,14 @@
 		color: var(--tabs-quiet, var(--so-color-muted));
 	}
 
+	.tabs__single {
+		padding-block-end: var(--so-space-xs);
+		border-block-end: 1px solid var(--tabs-rule, var(--so-color-border));
+		font-family: var(--so-text-h3-family);
+		font-weight: var(--so-text-h3-weight);
+		font-stretch: var(--so-container-label-lettering, normal);
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
 	.tabs__list { display: flex; flex-wrap: wrap; min-width: 0; align-items: stretch; border-block-end: 1px solid var(--tabs-rule, var(--so-color-border)); scrollbar-width: thin; column-gap: var(--so-space-sm); }
 	:where(.tabs__list) :global(.tabs__tab) {
 		flex: none;
