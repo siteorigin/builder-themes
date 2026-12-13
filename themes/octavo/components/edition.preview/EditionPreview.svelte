@@ -12,10 +12,10 @@
 	 *
 	 * Opening is a page's first screen: the promise set very large on a field of cover ink, and the edition itself, a white
 	 * letter, lying on the same field at the end. The letter is as long as it is, so on a wide page the
-	 * promise's illustration lies under it, off the page's edge and half under the letter; with no illustration the
+	 * promise's illustration sits beside it. With no illustration the
 	 * promise stays in view while the letter is read past it. Narrower, the promise comes first and the letter under it.
 	 *
-	 * Either way the excerpt ends on a whole sentence at full contrast rather than fading out, and every part is
+	 * The excerpt ends on a whole sentence at full contrast, and every part is
 	 * optional, so a short specimen (a headline and a deck) is as complete.
 	 *
 	 * The date is shown as written: this is a label for an edition, not a calendar value.
@@ -29,84 +29,113 @@
 		eyebrow = 'Sample edition',
 		issue = 'No. 14',
 		date = '4 December 2026',
-		heading = 'How to read a lease in ten minutes',
+		heading = 'Which key opens the blue door?',
 		headingLevel = 'h2',
-		lead = 'Five clauses carry most of the risk. Find them first, read them twice, and leave the rest for the weekend.',
+		lead = 'A drawer full of keys, a roll of paper tape and a wet Saturday afternoon.',
 		body = [],
 		actionLabel = '',
 		actionLink = null,
 		note = '',
 		promiseKicker = '',
 		promise = '',
+		promiseLevel = 'h1',
 		promiseLead = '',
 		promiseLabel = '',
 		promiseLink = null,
 		promiseNote = '',
 		promiseImage = { assetId: null, alt: '' },
+		showWholeImage = true,
+		pinPromise = true,
 		variant_ink = 'first',
 		variant_tone = 'default',
 		variant_layout = 'open',
+		so_editing,
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
 		so_eager = false,
+		so_appear = undefined,
+		so_stagger = undefined,
 		class: className = ''
 	} = $props();
 
 	const opening = $derived(variant_layout === 'opening');
-	const promised = $derived(opening && (has(promise) || has(promiseLead) || has(promiseLabel)));
-	const illustrated = $derived(promised && has(promiseImage));
+	const action = $derived(has(actionLabel) && (has(actionLink) || so_editing));
+	const signup = $derived(has(promiseLabel) && (has(promiseLink) || so_editing));
+	const promised = $derived(opening && (has(promiseKicker) || has(promise) || has(promiseLead) || signup || has(promiseNote)));
+	const art = $derived(opening && has(promiseImage));
 	const masthead = $derived(has(eyebrow) || has(issue) || has(date));
+	const copy = $derived(has(heading) || has(lead) || has(body) || action || has(note));
+	const letter = $derived(masthead || copy);
+	const paired = $derived((letter && (art || promised)) || (art && promised));
+	const illustrated = $derived(art && promised && letter);
+	const sampleLevel = $derived(opening && has(promise) && promiseLevel === 'h1' && headingLevel === 'h1' ? 'h2' : headingLevel);
 </script>
 
-<section class={['edition', 'so-section', `edition--tone-${variant_tone}`, `edition--layout-${variant_layout}`, opening && `edition--ink-${variant_ink} edition--spacing-none`, opening && String(promise ?? '').length > 48 && 'edition--long', illustrated && 'edition--illustrated', so_o?.root, className]} id={so_id}>
-	<div class={['edition__inner', so_o?.container]}>
-		{#if promised}
-			<header class={['edition__promise', so_o?.promise]}>
-				{#if has(promiseKicker)}<p data-so-text={so_text?.('promiseKicker')} class="edition__promise-kicker">{promiseKicker}</p>{/if}
-				{#if has(promise)}<h1 data-so-text={so_text?.('promise')} class={['edition__promise-heading', so_o?.promiseHeading]}>{promise}</h1>{/if}
-				{#if has(promiseLead)}<p data-so-text={so_text?.('promiseLead')} class={['edition__promise-lead', so_o?.promiseLead]}>{promiseLead}</p>{/if}
-				{#if has(promiseLabel)}
-					<SoLink data-so-text={so_text?.('promiseLabel')} link={promiseLink} appearance="primary" class={['edition__promise-action', so_o?.promiseAction]}>{promiseLabel}</SoLink>
-				{/if}
-				{#if has(promiseNote)}<p data-so-text={so_text?.('promiseNote')} class="edition__promise-note">{promiseNote}</p>{/if}
-			</header>
-			{#if has(promiseImage)}<SoImage image={promiseImage} eager={so_eager} sizes="(min-width: 64rem) 58vw, 100vw" class={['edition__promise-image', so_o?.promiseImage]} />{/if}
-		{/if}
-		<div class={['edition__letter', opening && so_o?.letterColumn]}>
-			<article class={['edition__sheet', variant_layout !== 'open' && 'so-surface', so_o?.sheet]}>
-				{#if masthead}
-					<header class={['edition__masthead', so_o?.masthead]}>
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="edition__eyebrow">{eyebrow}</p>{/if}
-						{#if has(issue) || has(date)}
-							<p class="edition__issue">
-								{#if has(issue)}<span data-so-text={so_text?.('issue')} class="edition__number">{issue}</span>{/if}
-								{#if has(date)}<span data-so-text={so_text?.('date')} class="edition__date">{date}</span>{/if}
-							</p>
+{#if promised || art || letter || so_editing}
+	<section
+		class={[
+			'edition', 'so-section', `edition--tone-${variant_tone}`, `edition--layout-${variant_layout}`,
+			opening && `edition--ink-${variant_ink} edition--spacing-none`, opening && (promise?.length ?? 0) > 48 && 'edition--long',
+			paired && 'edition--paired', illustrated && 'edition--illustrated', paired && !art && pinPromise && 'edition--pinned',
+			art && (showWholeImage || promiseImage.height > promiseImage.width) && 'edition--whole', so_o?.root, className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['edition__inner', so_o?.container]}>
+			{#if promised}
+				<header class={['edition__promise', so_o?.promise]}>
+					{#if has(promiseKicker)}<p data-so-text={so_text?.('promiseKicker')} class={['edition__promise-kicker', so_o?.promiseKicker]}>{promiseKicker}</p>{/if}
+					{#if has(promise)}<svelte:element this={promiseLevel} data-so-text={so_text?.('promise')} class={['edition__promise-heading', so_o?.promiseHeading]}>{promise}</svelte:element>{/if}
+					{#if has(promiseLead)}<p data-so-text={so_text?.('promiseLead')} class={['edition__promise-lead', so_o?.promiseLead]}>{promiseLead}</p>{/if}
+					{#if signup}
+						<SoLink data-so-text={so_text?.('promiseLabel')} link={promiseLink} appearance="primary" class={['edition__promise-action', so_o?.promiseAction]}>{promiseLabel}</SoLink>
+					{/if}
+					{#if has(promiseNote)}<p data-so-text={so_text?.('promiseNote')} class={['edition__promise-note', so_o?.promiseNote]}>{promiseNote}</p>{/if}
+				</header>
+			{/if}
+			{#if art}
+				<SoImage image={promiseImage} eager={so_eager} sizes="(min-width: 64rem) 58vw, 100vw" class={['edition__promise-image', so_o?.promiseImage]} />
+			{/if}
+			{#if letter}
+				<div class={['edition__letter', opening && so_o?.letterColumn]}>
+					<article class={['edition__sheet', variant_layout !== 'open' && 'so-surface', so_o?.sheet]}>
+						{#if masthead}
+							<header class={['edition__masthead', so_o?.masthead]}>
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['edition__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+								{#if has(issue) || has(date)}
+									<p class="edition__issue">
+										{#if has(issue)}<span data-so-text={so_text?.('issue')} class={['edition__number', so_o?.issue]}>{issue}</span>{/if}
+										{#if has(date)}<span data-so-text={so_text?.('date')} class={['edition__date', so_o?.date]}>{date}</span>{/if}
+									</p>
+								{/if}
+							</header>
 						{/if}
-					</header>
-				{/if}
-				{#if has(heading) || has(lead) || has(body) || has(actionLabel) || has(note)}
-				<div class={['edition__copy', so_o?.sheetCopy]}>
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['edition__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['edition__lead', so_o?.lead]}>{lead}</p>{/if}
-					{#if has(body)}
-						<div class="edition__excerpt">
-							<SoRichText data-so-text={so_text?.('body')} value={body} class={['edition__body', so_o?.body]} />
-						</div>
-					{/if}
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['edition__action', so_o?.action]}>{actionLabel}</SoLink>
-					{/if}
-					{#if has(note)}<p data-so-text={so_text?.('note')} class={['edition__note', so_o?.note]}>{note}</p>{/if}
+						{#if copy}
+							<div class={['edition__copy', so_o?.sheetCopy]}>
+								{#if has(heading)}
+									<svelte:element this={sampleLevel} data-so-text={so_text?.('heading')} class={['edition__heading', so_o?.heading]}>{heading}</svelte:element>
+								{/if}
+								{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['edition__lead', so_o?.lead]}>{lead}</p>{/if}
+								{#if has(body)}
+									<div class="edition__excerpt">
+										<SoRichText data-so-text={so_text?.('body')} value={body} class={['edition__body', so_o?.body]} />
+									</div>
+								{/if}
+								{#if action}
+									<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['edition__action', so_o?.action]}>{actionLabel}</SoLink>
+								{/if}
+								{#if has(note)}<p data-so-text={so_text?.('note')} class={['edition__note', so_o?.note]}>{note}</p>{/if}
+							</div>
+						{/if}
+					</article>
 				</div>
-				{/if}
-			</article>
+			{/if}
 		</div>
-	</div>
-</section>
+	</section>
+{:else if so_id}
+	<span id={so_id}></span>
+{/if}
 
 <style>
 	/*
@@ -115,6 +144,7 @@
 	 */
 	.edition {
 		align-content: center;
+		overflow-wrap: anywhere;
 		container: edition / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -223,6 +253,7 @@
 	.edition__promise {
 		display: grid;
 		justify-items: start;
+		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		min-width: 0;
 	}
@@ -269,10 +300,23 @@
 	:where(.edition__inner) :global(.edition__promise-image) {
 		inline-size: calc(100% + 2 * var(--so-container-gutter));
 		max-inline-size: none;
-		margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
+		margin-block-start: 0;
 		margin-inline: calc(-1 * var(--so-container-gutter));
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+	}
+	:where(.edition__promise) + :global(.edition__promise-image) {
+		margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
+	}
+	:where(.edition--whole .edition__inner) :global(.edition__promise-image) {
+		object-fit: contain;
+		max-block-size: 30rem;
+		aspect-ratio: auto;
+	}
+	:where(.edition--layout-opening:not(.edition--paired)) .edition__letter {
+		width: 100%;
+		max-width: 46rem;
+		margin-inline: auto;
 	}
 	.edition__sheet:where(.edition--layout-opening .edition__sheet) {
 		align-content: start;
@@ -319,6 +363,13 @@
 		letter-spacing: var(--so-text-small-tracking);
 		font-variant-numeric: tabular-nums;
 		color: var(--edition-muted);
+	}
+	.edition__eyebrow,
+	.edition__issue,
+	.edition__number,
+	.edition__date {
+		min-width: 0;
+		max-width: 100%;
 	}
 	.edition__number {
 		color: var(--edition-ink);
@@ -376,17 +427,27 @@
 		}
 	}
 
-	/* Opening, on a wide page: the promise on seven columns, held in view; the letter on five, starting under the masthead. */
+	/* Two parts share the opening only when there are two things to show. */
 	@container edition (min-width: 56rem) {
-		.edition__inner:where(.edition--layout-opening .edition__inner) {
+		.edition__inner:where(.edition--paired .edition__inner) {
 			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--edition-promise-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-items: start;
 		}
 		.edition__promise {
-			position: sticky;
-			inset-block-start: var(--so-space-lg);
 			padding-block-start: var(--so-space-md);
+		}
+		@media (min-height: 42rem) {
+			:where(.edition--pinned) .edition__promise {
+				position: sticky;
+				inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+			}
+		}
+		:where(.edition--layout-opening .edition__inner) :global(.edition__promise-image) {
+			inline-size: 100%;
+			margin: 0;
+			object-fit: contain;
+			max-block-size: clamp(24rem, 60svh, 40rem);
 		}
 		/*
 		 * With a picture the promise runs across the whole field, the picture lies under it on seven columns at its own
@@ -401,48 +462,55 @@
 			column-gap: var(--so-space-xl);
 			row-gap: 0;
 		}
-		:where(.edition--illustrated .edition__promise) > :is(.edition__promise-kicker, .edition__promise-heading) {
-			grid-column: 1 / -1;
+		:where(.edition--illustrated) .edition__promise-kicker {
+			grid-area: 1 / 1 / auto / -1;
 		}
-		:where(.edition--illustrated .edition__promise) > :is(.edition__promise-lead, .edition__promise-note) {
-			grid-column: 2;
+		:where(.edition--illustrated) .edition__promise-heading {
+			grid-area: 2 / 1 / auto / -1;
+		}
+		:where(.edition--illustrated) .edition__promise-lead {
+			grid-area: 3 / 2;
+		}
+		:where(.edition--illustrated) .edition__promise-note {
+			grid-area: 5 / 2;
 		}
 		:where(.edition--illustrated .edition__promise) > :global(.edition__promise-action) {
-			grid-column: 2;
+			grid-area: 4 / 2;
 			justify-self: start;
 		}
-		:where(.edition__inner) :global(.edition__promise-image) {
+		:where(.edition--illustrated .edition__inner) :global(.edition__promise-image) {
 			grid-column: 1;
 			grid-row: 3 / span 4;
 			inline-size: calc(100% - var(--so-space-lg));
 			margin-inline: calc(-1 * var(--so-space-lg)) 0;
 			margin-block-start: var(--so-space-sm);
-			/* As tall as the first screen has room for under the promise, so what is in the picture is seen at once. */
-			max-block-size: max(24rem, 60svh);
-			object-fit: contain;
 			object-position: 0 0;
+		}
+		:where(.edition--illustrated:dir(rtl) .edition__inner) :global(.edition__promise-image) {
+			object-position: 100% 0;
 		}
 		/* A short promise fills its columns, three or four lines of it; a longer one keeps the display size. */
 		.edition__promise-heading:where(.edition--layout-opening:not(.edition--long) .edition__promise-heading) {
 			font-size: min(calc(var(--so-text-display-size) * 1.5), 6.6cqi);
-			line-height: 0.98;
+			line-height: var(--so-text-display-line-height);
 		}
-		:where(.edition--layout-opening) .edition__letter {
+		:where(.edition--paired) .edition__letter {
 			grid-column: 2;
 			align-self: start;
 		}
-		.edition__sheet:where(.edition--layout-opening .edition__sheet) {
-			position: relative;
-			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-2xl);
-			min-block-size: 100svh;
+		:where(.edition--illustrated) .edition__letter {
+			grid-row: 6;
 		}
-		.edition__promise-heading:where(.edition--illustrated .edition__promise-heading) {
+		.edition__sheet:where(.edition--layout-opening .edition__sheet) {
+			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-xl);
+		}
+		.edition__promise-heading:where(.edition--illustrated:not(.edition--long) .edition__promise-heading) {
 			font-size: min(calc(var(--so-text-display-size) * 2.2), 10.2cqi);
-			line-height: 0.92;
+			line-height: calc(var(--so-text-display-line-height) * 0.94);
 		}
 		/* In a window no taller than a laptop's the promise leaves the picture under it room on the first screen. */
 		@media (max-height: 56rem) {
-			.edition__promise-heading:where(.edition--illustrated .edition__promise-heading) {
+			.edition__promise-heading:where(.edition--illustrated:not(.edition--long) .edition__promise-heading) {
 				font-size: min(calc(var(--so-text-display-size) * 1.7), 10.2cqi);
 			}
 		}
@@ -450,7 +518,6 @@
 			margin-block-start: var(--so-space-lg);
 			padding: var(--so-space-md);
 			row-gap: var(--so-space-sm);
-			min-block-size: 0;
 		}
 	}
 
@@ -476,7 +543,7 @@
 		}
 		:where(.edition--layout-open) .edition__issue {
 			flex-direction: column;
-			row-gap: var(--so-space-2xs);
+			row-gap: var(--so-space-xs);
 		}
 		:where(.edition--layout-open) .edition__copy {
 			display: grid;
@@ -507,12 +574,19 @@
 
 	/* With no picture the promise is larger in its own columns and the letter is as long as its words. */
 	@container edition (min-width: 56rem) {
-		.edition__sheet:where(.edition--layout-opening:not(.edition--illustrated) .edition__sheet) {
-			min-block-size: 0;
-			padding-block-end: var(--so-space-xl);
-		}
 		.edition__promise-heading:where(.edition--layout-opening:not(.edition--long, .edition--illustrated) .edition__promise-heading) {
 			font-size: min(calc(var(--so-text-display-size) * 1.7), 7.6cqi);
 		}
+	}
+
+	:where(.edition--long) .edition__promise-heading {
+		font-size: var(--so-text-display-size);
+	}
+	:where(.edition:lang(ar), .edition:lang(fa), .edition:lang(hi), .edition:lang(ur)) .edition__promise-heading {
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: normal;
+	}
+	:where(.edition__promise) > :global(:first-child) {
+		margin-block-start: 0;
 	}
 </style>
